@@ -2,6 +2,7 @@ import { cancelSessionPermissions } from '../core/pending_permissions.js'
 import { runAgent, activeSessions } from "../core/agent.js"
 import { hasPendingQuestion, resolvePendingQuestion, cancelPendingQuestion } from "../core/pending_questions.js"
 import { eventCall } from '../host/agent_host.js'
+import { publishWebChatResponse } from '../core/web_push.js'
 import * as chatBus from '../core/chat_bus.js'
 import * as queue from '../core/message_queue.js'
 import { resetTurnUsage, getTurnUsage } from '../core/turn_usage.js'
@@ -87,7 +88,18 @@ export function beginEventCycle(sessionId) {
   return eventState.begin(sessionId)
 }
 
-function emitDone(sessionId, response) {
+function requestSubject(req) {
+  return req.principal?.type === 'user' ? req.principal.subject : null
+}
+
+function notifyWebResponse(subject, sessionId, terminal, response) {
+  if (!subject || !terminal) return
+  Promise.resolve().then(() => publishWebChatResponse(eventCall, {
+    subject, sessionId, epoch: terminal.epoch, seq: terminal.id, response,
+  })).catch(() => {})
+}
+
+function emitDone(sessionId, response, subject) {
   const data = { response, session_id: sessionId, usage: getTurnUsage(sessionId), timestamp: new Date().toISOString() }
   const terminal = emit(sessionId, 'done', data)
   if (terminal) {
@@ -95,6 +107,7 @@ function emitDone(sessionId, response) {
       response, sessionId, epoch: terminal.epoch, seq: terminal.id,
     }).catch(() => {})
   }
+  notifyWebResponse(subject, sessionId, terminal, response)
   return terminal
 }
 
@@ -268,7 +281,7 @@ async function startTurn(session_id, message, metadata = {}, { retry = false } =
         onInputTrace: ({ text, inputTrace }) => emit(session_id, 'input_trace', { text, inputTrace }),
       })
 
-      emitDone(session_id, response)
+      emitDone(session_id, response, subject)
     } catch (e) {
       if (watchdog.state.timedOut) {
         emit(session_id, 'timeout', { session_id, retryable: true })
@@ -287,10 +300,12 @@ async function startTurn(session_id, message, metadata = {}, { retry = false } =
       if (queue.size(session_id) > 0 && !hasPendingQuestion(session_id)) {
         const msgs = queue.drain(session_id)
         const next = msgs[0]
+        const nextSubject = next?.subject
         await startTurn(
           session_id,
           msgs.map(item => typeof item === 'string' ? item : item.message).join('\n\n'),
           typeof next === 'string' ? {} : next.metadata,
+          { subject: msgs.every(item => item?.subject === nextSubject) ? nextSubject : null },
         )
       } else {
         
@@ -304,7 +319,7 @@ async function startTurn(session_id, message, metadata = {}, { retry = false } =
   })()
 }
 
-export async function submitChatMessage({ message, session_id = 'default', metadata = {}, retry = false } = {}) {
+export async function submitChatMessage({ message, session_id = 'default', metadata = {}, retry = false } = {}, { subject = null } = {}) {
   if (!message) {
     return { error: '`message` is required', status: 400 }
   }
@@ -319,12 +334,12 @@ export async function submitChatMessage({ message, session_id = 'default', metad
   
   
   if (activeSessions.has(session_id)) {
-    const position = queue.enqueue(session_id, { message, metadata: normalizeMessageMetadata(metadata) })
+    const position = queue.enqueue(session_id, { message, metadata: normalizeMessageMetadata(metadata), subject })
     emit(session_id, 'queued', { text: message, position })
     return { queued: true, position, session_id }
   }
 
-  await startTurn(session_id, message, metadata, { retry: retry === true })
+  await startTurn(session_id, message, metadata, { retry: retry === true, subject })
   return { accepted: true, session_id }
 }
 
@@ -333,7 +348,7 @@ export async function chatSend(req, res) {
    * @register_router chat/send
    * @method POST
    */
-  const result = await submitChatMessage(req.body ?? {})
+  const result = await submitChatMessage(req.body ?? {}, { subject: requestSubject(req) })
   if (result?.status === 400) {
     res.status(400).json({ error: result.error })
     return
@@ -474,6 +489,7 @@ export async function chatStream(req, res) {
     if (terminal) eventCall('agent:response-published', {
       response, sessionId: session_id, epoch: terminal.epoch, seq: terminal.id,
     }).catch(() => {})
+    notifyWebResponse(requestSubject(req), session_id, terminal, response)
   } catch (e) {
     if (watchdog.state.timedOut) {
       send('timeout', { session_id, retryable: true })
