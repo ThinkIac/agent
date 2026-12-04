@@ -17,6 +17,10 @@ O pacote `agent` conduz o ciclo de execução: compõe o contexto, recebe o cat�
 
 O Agent valida as chamadas internas de `run_parallel` contra a mesma lista de tools permitidas no turno. A tool não aumenta privilégios nem ignora governança.
 
+## Interface
+
+O Shell fornece a interface de conversa e sessões. Os links legados `/view/agent/Home` e `/view/agent/Index` redirecionam para `/view/shell/Index` com os parâmetros e o fragmento originais. A tela `/view/agent/Mcp` segue no Agent.
+
 ## Configuração inicial
 
 No primeiro boot, o hook `logos.bootstrap` cria `agent.config.json` a partir da configuração padrão do pacote. Para habilitar o pool do gateway ThinkIac, defina `THINKIAC_API_KEY` ou `LLM_PROXY_TOKEN` no ambiente antes de iniciar.

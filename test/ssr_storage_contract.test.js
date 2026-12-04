@@ -6,11 +6,11 @@ test('browser preference modules can be imported during SSR without localStorage
   try {
     delete globalThis.localStorage;
     for (const module of [
-      '../views/lib/app_folders.js',
-      '../views/lib/app_layout.js',
-      '../views/lib/app_usage.js',
-      '../views/lib/menu_bootstrap.js',
-      '../views/lib/profiles_bootstrap.js',
+      '../../shell/views/lib/app_folders.js',
+      '../../shell/views/lib/app_layout.js',
+      '../../shell/views/lib/app_usage.js',
+      '../../shell/views/lib/menu_bootstrap.js',
+      '../../shell/views/lib/profiles_bootstrap.js',
     ]) {
       await assert.doesNotReject(() => import(`${module}?ssr=${Date.now()}-${Math.random()}`));
     }

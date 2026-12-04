@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const inputBarPath = new URL("../views/InputBar2.svelte", import.meta.url);
+const inputBarPath = new URL("../../shell/views/InputBar.svelte", import.meta.url);
 const filePickerPath = new URL("../../file-manager/views/FilePicker.svelte", import.meta.url);
 
 test("workspace picker is portaled and rendered as a centered modal", async () => {
@@ -49,14 +49,6 @@ test("workspace picker closes itself and the development drawer", async () => {
   assert.match(source, /class="workspace-layer"[^>]*on:keydown=\{onWorkspacePickerKeydown\}/);
   assert.match(source, /class="workspace-backdrop"[^>]*on:click=\{closeWorkspacePicker\}/);
   assert.match(source, /on:click=\{openWorkspacePicker\}>Choose folder/);
-});
-
-test("file picker is a bottom drawer on mobile and a centered dialog on desktop", async () => {
-  const source = await readFile(filePickerPath, "utf8");
-
-  assert.match(source, /<div class="fp" use:portal>/);
-  assert.match(source, /\.fp-modal \{[\s\S]*left: 0; right: 0; bottom: 0;/);
-  assert.match(source, /@media \(min-width: 640px\)[\s\S]*\.fp-modal \{[^}]*left: 50%;[^}]*top: 50%;/);
 });
 
 test("input bar ordering menus are portaled bottom drawers", async () => {

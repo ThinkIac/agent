@@ -15,14 +15,19 @@
   ],
   "requiredPackages": [
     {
-      "name": "auth",
-      "capability": "tool permission discovery and authorization",
-      "contract": "auth/discovery_permissions.cjs and auth/permissions.cjs"
+      "name": "agent-evidence",
+      "capability": "tool evidence recording and consultation",
+      "contract": "agent-evidence/index.js"
     },
     {
       "name": "aura-system",
       "capability": "runtime app and UI contribution discovery",
       "contract": "GET /aura-system/apps/list"
+    },
+    {
+      "name": "auth",
+      "capability": "tool permission discovery and authorization",
+      "contract": "auth/discovery_permissions.cjs and auth/permissions.cjs"
     },
     {
       "name": "classification",
@@ -35,14 +40,14 @@
       "contract": "cognitive-governance/service.js"
     },
     {
-      "name": "file-manager",
-      "capability": "internal file preview protocol",
-      "contract": "file-manager/views/lib/protocol.js"
-    },
-    {
       "name": "hermes",
       "capability": "mobile cloud LLM model discovery and requests",
       "contract": "hermes/index.js"
+    },
+    {
+      "name": "maltese",
+      "capability": "session privacy for model messages",
+      "contract": "maltese/lib/session.js"
     },
     {
       "name": "mcp",
@@ -55,9 +60,19 @@
       "contract": "memory/lib/graph.js"
     },
     {
+      "name": "shell",
+      "capability": "legacy view and client import compatibility",
+      "contract": "/view/shell/Index and shell/views"
+    },
+    {
       "name": "specialists",
       "capability": "agent-file discovery and per-session specialist resolution",
       "contract": "specialists/lib"
+    },
+    {
+      "name": "toon-adapter",
+      "capability": "optional per-turn message encoding selected by session settings",
+      "contract": "toon-adapter/index.js"
     },
     {
       "name": "ui-schema",

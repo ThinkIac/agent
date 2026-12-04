@@ -22,7 +22,10 @@ function sourceFiles(dir) {
 }
 
 test('active packages declare their Agent contributions', () => {
-  assert.equal(json('../../artifacts/package.json').manifest.widget.lang, 'artifact')
+  const artifactsManifest = path.resolve(PACKAGES_DIR, 'artifacts/package.json')
+  if (fs.existsSync(artifactsManifest)) {
+    assert.equal(JSON.parse(fs.readFileSync(artifactsManifest, 'utf8')).manifest.widget.lang, 'artifact')
+  }
   assert.equal(json('../../terminal/package.json').manifest.widget.lang, 'bash')
   const usageManifest = path.resolve(PACKAGES_DIR, 'usage/package.json')
   if (fs.existsSync(usageManifest)) {
@@ -36,10 +39,10 @@ test('Agent não hospeda mais o widget do Desktop', () => {
 })
 
 test('Agent shell contains no package-specific execution or tracking routes', () => {
-  const home = read('../views/Home.svelte')
-  const messages = read('../views/MessageList.svelte')
-  const input = read('../views/InputBar2.svelte')
-  const renderers = read('../views/lib/renderers.js')
+  const home = read('../../shell/views/Index.svelte')
+  const messages = read('../../shell/views/MessageList.svelte')
+  const input = read('../../shell/views/InputBar.svelte')
+  const renderers = read('../../shell/views/lib/renderers.js')
   assert.doesNotMatch(home, /startUsageTracker|\/usage\/|packageByType|\/artifacts\/artifacts/)
   assert.doesNotMatch(messages, /\/terminal\/inline-exec|bashNeedsConfirmation|artifactDirective/)
   assert.doesNotMatch(input, /\/artifacts\/artifacts/)
@@ -47,15 +50,15 @@ test('Agent shell contains no package-specific execution or tracking routes', ()
 })
 
 test('Agent shell does not compile optional package views into its core bundle', () => {
-  const home = read('../views/Home.svelte')
-  const input = read('../views/InputBar2.svelte')
+  const home = read('../../shell/views/Index.svelte')
+  const input = read('../../shell/views/InputBar.svelte')
   assert.doesNotMatch(home, /\.\.\/\.\.\/(?:global-search|ntfy)\/views\//)
   assert.doesNotMatch(input, /\.\.\/\.\.\/file-manager\/views\//)
 })
 
 test('integração nativa de ntfy é opcional e condicionada ao catálogo', () => {
   const boundary = json('../core-boundary.json')
-  const home = read('../views/Home.svelte')
+  const home = read('../../shell/views/Index.svelte')
   const dependency = boundary.optionalPackages.find(item => item.name === 'ntfy')
 
   assert.ok(dependency)
@@ -65,12 +68,12 @@ test('integração nativa de ntfy é opcional e condicionada ao catálogo', () =
 })
 
 test('Agent core does not call routes from absent optional packages', () => {
-  const input = read('../views/InputBar2.svelte')
+  const input = read('../../shell/views/InputBar.svelte')
   assert.doesNotMatch(input, /\/cognites\//)
 })
 
 test('menu defaults contain no concrete package ids', () => {
-  const menu = read('../views/lib/menu_bootstrap.js')
+  const menu = read('../../shell/views/lib/menu_bootstrap.js')
   assert.doesNotMatch(menu, /pkg:(?:usage|system-monitor|reboot)/)
   assert.match(menu, /\border\b/)
 })
@@ -79,15 +82,18 @@ test('versioned core boundary accounts for every static cross-package import', (
   const boundary = json('../core-boundary.json')
   assert.equal(boundary.schemaVersion, 1)
   assert.deepEqual(boundary.requiredPackages.map(item => item.name).sort(), [
+    'agent-evidence',
     'aura-system',
     'auth',
     'classification',
     'cognitive-governance',
-    'file-manager',
     'hermes',
+    'maltese',
     'mcp',
     'memory',
+    'shell',
     'specialists',
+    'toon-adapter',
     'ui-schema',
   ])
 

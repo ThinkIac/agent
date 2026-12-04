@@ -6,8 +6,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('iframes que exibem apps permitem downloads iniciados pelo usuário', async () => {
   const [home, widget] = await Promise.all([
-    read('../views/Home.svelte'),
-    read('../views/components/PackageWidget.svelte'),
+    read('../../shell/views/Index.svelte'),
+    read('../../shell/views/components/PackageWidget.svelte'),
   ]);
 
   for (const view of [home, widget]) {

@@ -1,25 +1,14 @@
 <script>
   import { onMount } from 'svelte'
 
-  // Agent não é mais um shell visual. Mantemos esta view como ponto de
-  // compatibilidade para favoritos, notificações e links publicados antigos.
-  // A query inteira é preservada para que sessão, handoff e agente sobrevivam.
-  export let open
-  export let session
-  export let app
-  export let pkg
-  export let file
-  export let handoff
-  export let desktopSession
-  export let agentId
-
-  let destination = '/view/shell/Index'
+  const destination = '/view/shell/Index'
   let theme = 'dark'
 
   onMount(() => {
     theme = localStorage.getItem('think:theme') === 'light' ? 'light' : 'dark'
     const query = window.location.search
-    window.location.replace(`${destination}${query}`)
+    const hash = window.location.hash
+    window.location.replace(`${destination}${query}${hash}`)
   })
 </script>
 

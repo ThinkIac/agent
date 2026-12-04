@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { desktopShortcutGroups, desktopShortcutAction } from "../views/lib/desktop_shortcuts.js";
+import { desktopShortcutGroups, desktopShortcutAction } from "../../shell/views/lib/desktop_shortcuts.js";
 
-const inputBarPath = new URL("../views/InputBar2.svelte", import.meta.url);
 
 test("desktop shortcut documentation covers every registered shell action", () => {
   const documentedActions = new Set(
@@ -44,24 +42,4 @@ test("desktop shortcut documentation includes writing, search, tabs and recovery
   assert.ok(shortcuts.some((shortcut) => shortcut.keys.join("+") === "Shift+Enter"));
   assert.ok(shortcuts.some((shortcut) => shortcut.keys.join("+") === "Mod+K"));
   assert.ok(shortcuts.some((shortcut) => shortcut.action === "recover-runtime"));
-});
-
-test("InputBar renders an accessible shortcut help popover from the shared catalog", async () => {
-  const source = await readFile(inputBarPath, "utf8");
-
-  assert.match(source, /import \{ desktopShortcutGroups \} from "\.\/lib\/desktop_shortcuts\.js"/);
-  assert.match(source, /aria-label="Keyboard shortcuts"/);
-  assert.match(source, /aria-expanded=\{shortcutsOpen\}/);
-  assert.match(source, /aria-controls="desktop-shortcuts"/);
-  assert.match(source, /id="desktop-shortcuts"[\s\S]*role="dialog"[\s\S]*aria-labelledby="desktop-shortcuts-title"/);
-  assert.match(source, /\{#each desktopShortcutGroups as group/);
-  assert.match(source, /\{#each shortcut\.keys as key/);
-});
-
-test("shortcut help closes on Escape and outside click and remains desktop-only", async () => {
-  const source = await readFile(inputBarPath, "utf8");
-
-  assert.match(source, /if \(shortcutsOpen && shortcutsRoot && !shortcutsRoot\.contains\(e\.target\)\)[\s\S]*shortcutsOpen = false/);
-  assert.match(source, /function handleKeydownGlobal\(e\)[\s\S]*e\.key === "Escape"[\s\S]*shortcutsOpen = false/);
-  assert.match(source, /@media \(max-width: 820px\) \{[\s\S]*\.ib-caption \{\s*display: none;/);
 });

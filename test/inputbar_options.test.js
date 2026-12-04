@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { get } from 'svelte/store';
 
-for (const pkg of ['agent', 'shell']) {
+for (const pkg of ['shell']) {
   const options = await import(`../../${pkg}/views/lib/inputbar_options.js`);
   test(`${pkg}: SSR, valores inválidos e storage bloqueado`, () => {
     assert.deepEqual(options.loadInputBarOptions(null), options.DEFAULT_OPTIONS);

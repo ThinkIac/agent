@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const source = await readFile(
-    new URL("../views/components/PackageWidget.svelte", import.meta.url),
+    new URL("../../shell/views/components/PackageWidget.svelte", import.meta.url),
     "utf8",
 );
 
