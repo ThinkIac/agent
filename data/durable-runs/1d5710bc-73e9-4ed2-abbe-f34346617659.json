@@ -1,0 +1,25 @@
+{
+  "id": "1d5710bc-73e9-4ed2-abbe-f34346617659",
+  "taskId": "1d5710bc-73e9-4ed2-abbe-f34346617659",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "Existe a possibilidade de isolar cada pacote de logos no Android a ponto de subir um atividade própria para cada um mínima, para aparecer no Apps Recentes do quadrado nativo? Aí ao clicar abrir, não depender do Shell principal Runtime, embora, ao abrir ele o cara possa lidar com tudo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T21:37:16.474Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T21:35:46.017Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T21:37:16.489Z",
+  "result": "Sim. É possível fazer cada pacote Lógos aparecer como uma tarefa própria nos Aplicativos Recentes, sem criar um APK separado para cada pacote.\n\nA melhor arquitetura seria:\n\n1. Criar uma `RuntimePackageActivity` genérica no Android.\n2. Ao abrir um pacote, iniciar essa Activity com `FLAG_ACTIVITY_NEW_DOCUMENT`.\n3. Passar no Intent o identificador, título, ícone e rota do pacote.\n4. Aplicar `setTaskDescription()` para cada tarefa aparecer nos Recentes com identidade própria.\n5. Cada instância mantém sua própria WebView e navegação.\n6. Ao ser restaurada pelos Recentes, a Activity abre diretamente o pacote correspondente.\n7. Internamente, o pacote continua podendo acessar chat, ferramentas, arquivos e demais recursos do Runtime.\n\nExemplo visual nos Recentes:\n\n```text\n[ Tasks ]     [ Browser ]     [ Terminal ]\n    │              │               │\n    └──────────────┴───────────────┘\n                   │\n          EdgeRuntimeService\n          Lógos, APIs e Aurora\n```\n\nHá três níveis diferentes de isolamento:\n\n| Modelo | Recentes separados | Sobrevive ao Shell fechar | Runtime independente | Custo |\n|---|---:|---:|---:|---:|\n| Activity documental por pacote | Sim | Sim | Não | Baixo |\n| Activity + WebView própria | Sim | Sim | Compartilha serviço local | Médio |\n| Processo Android por pacote | Sim | Sim | Parcialmente | Muito alto |\n\nEu recomendo o segundo modelo: uma Activity e WebView próprias por pacote, mas todas conectadas ao mesmo `EdgeRuntimeService`.\n\nIsso resolve o principal problema: o pacote não dependeria da tela Flutter principal nem da WebView única atual. Hoje o código preserva deliberadamente apenas uma instância local de `WebViewScreen`, conforme [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:894), e a aplicação declara somente a Activity principal e a do navegador no [AndroidManifest.xml](/root/code/ThinkIac/apps/mobile/android/app/src/main/AndroidManifest.xml:48).\n\nLimitação importante: os pacotes Lógos continuam sendo servidos pelo Runtime loc",
+  "completedAt": "2026-10-21T21:37:16.489Z"
+}

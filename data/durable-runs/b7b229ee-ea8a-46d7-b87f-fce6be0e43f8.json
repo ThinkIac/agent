@@ -1,0 +1,25 @@
+{
+  "id": "b7b229ee-ea8a-46d7-b87f-fce6be0e43f8",
+  "taskId": "b7b229ee-ea8a-46d7-b87f-fce6be0e43f8",
+  "sessionId": "orbit-ns5zw49b15a7",
+  "message": "Os modelos de LLM e etc desapareceram do catálogo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T17:39:16.203Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T17:36:19.978Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T17:39:16.234Z",
+  "result": "A causa foi identificada e corrigida no código: uma falha ou demora ao iniciar o TTS impedia a busca de todo o catálogo, escondendo também os LLMs.\n\nA tela de Modelos agora carrega o catálogo independentemente do TTS e exibe “Recarregar catálogo” se a consulta remota falhar. Alteração em [model_access.dart](/root/code/ThinkIac/apps/mobile/lib/access/model_access.dart:43).\n\nValidação:\n- Endpoint público: 8 modelos, 5 LLMs de geração.\n- Testes do catálogo: 4 aprovados.\n- `flutter analyze`: sem problemas.\n\nNão publiquei APK: o workspace contém muitas mudanças não relacionadas e não é seguro empacotá-las juntas.",
+  "completedAt": "2026-10-15T17:39:16.234Z"
+}

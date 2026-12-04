@@ -1,0 +1,23 @@
+{
+  "id": "13823c92-87f2-48fe-be95-7b413b73af97",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Quais era as outras coisas?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T20:02:27.291Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T20:01:54.554Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T20:02:27.616Z",
+  "result": "Além do que já fizemos, faltam estes blocos no macro:\n\n1. Corrigir as falhas expostas pelo `test:all`:\n   - Aurora depende de contribuições/estado ausentes.\n   - Workloads referencia `packages/vps/hosts.js`, inexistente.\n\n2. Introduzir `runtime.stability` de forma incremental nos pacotes com efeitos externos, rotas, tools ou dados persistidos.\n\n3. Extrair o Auth por domínios internos, preservando as APIs públicas, sessões, permissões e MCP.\n\n4. Modularizar `builtin_tools.js` por domínio, mantendo nomes, contratos e o novo gate de governança.\n\n5. Modularizar `agent.js`, preservando ordem de execução, estado de sessão e eventos.\n\n6. Consolidar a documentação arquitetural oficial:\n   - Lógos como runtime.\n   - Aurora como host agentivo.\n   - Packages como capacidades plugáveis.\n   - Governança como fronteira obrigatória para ações mutáveis.\n\nO próximo passo prático é corrigir as duas falhas reais do `test:all`; isso deixa a base de regressão verde antes das extrações maiores.",
+  "completedAt": "2026-09-05T20:02:27.616Z"
+}

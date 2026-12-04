@@ -1,0 +1,25 @@
+{
+  "id": "f85b14b2-3f99-40e6-ab2c-fc76552dbfa5",
+  "taskId": "f85b14b2-3f99-40e6-ab2c-fc76552dbfa5",
+  "sessionId": "orbit-ouxgv63e4gnb",
+  "message": "Explore se as Tools estão sendo distribuída adequadamente nos Looping de ReAct, eu pedi pra criar tasks e ele não expôs por exemplo as Tools para isso e o agente não fez",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:44:43.263Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:41:29.435Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:44:43.281Z",
+  "result": "A distribuição não é confiável para criar Tasks hoje.\n\n- As tools de Tasks estão registradas e ativas, incluindo `createTask`, `createTaskFromText`, `listBoards` e `listTasks`.\n- Num ReAct comum, a seleção depende do classificador LLM. `createTask` não é obrigatória nem está na lista “sempre disponível”, portanto pode simplesmente não chegar ao modelo. [hook do classificador](/root/code/ThinkIac/apps/thinkiac/packages/classification/hook.js:298)\n- A reclassificação dentro do loop não corrige a primeira seleção. Ela começa reutilizando o conjunto inicial e só amplia após falha, nova instrução ou mudança de catálogo. Além disso, a configuração reativa é lida de `packages/aurora/aurora.config.json`, caminho que não existe neste workspace, deixando a política efetivamente desativada. [política reativa](/root/code/ThinkIac/apps/thinkiac/packages/classification/reactive-policy.js:1)\n- Em salas do Andar com `toolMode: \"selected\"`, a allowlist vence até as `requiredTools`. A simulação confirmou: `createTask` e `listBoards` somem se não estiverem explicitamente selecionadas. O código atual também não põe `createTask` nas ferramentas obrigatórias da coordenadora. [filtro](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/execution_policy.js:2) e [execução da sala](/root/code/ThinkIac/apps/thinkiac/packages/andar/lib/company.js:72)\n\nO histórico confirma dois casos distintos:\n\n- Em um ReAct normal, `tasks.createTask` foi exposta e chamada, mas a execução parou na confirmação de governança, pois a sessão estava em modo Read only.\n- Na sala Andar, `listTasks` foi exposta e funcionou. O erro principal registrado foi `createSpecialist` inexistente, não ausência do pacote Tasks.\n\nPortanto, há falha de desenho: ações esperadas pelo papel do agente não devem depender apenas de classificação probabilística. A correção recomendada é tornar o conjunto de Tasks explícito por contexto de sala, incluir `createTask` nas obrigatórias quando a instrução exigir criação, e corrigir a leitura",
+  "completedAt": "2026-10-09T17:44:43.281Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a69a6ad1-bf6b-462b-8841-6c7444e4888a",
+  "taskId": "a69a6ad1-bf6b-462b-8841-6c7444e4888a",
+  "sessionId": "xdbdfj6j9r7j",
+  "message": "Tem apenas 11 referencia, tem bancos de dados maiores?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "82793a02-5130-463c-bf14-27d07167edb0",
+  "bootId": "396b0c4d-0f94-4fad-8089-77257d69d4d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T21:14:04.008Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T21:13:24.745Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T21:14:04.125Z",
+  "result": "Sim. As 11 referências vêm de uma **amostra** distribuída com o detector; existe uma base pública maior da mesma pesquisa.\n\n- O [dataset original no Zenodo](https://doi.org/10.5281/zenodo.21278557) contém fingerprints de muitos modelos e é distribuído sob licença CC BY 4.0. Uma apresentação dos mesmos dados pela Tosea lista **167 modelos**. [Fonte](https://tosea.ai/blog/verify-llm-api-model-fingerprint)\n- O [projeto HelixCraft](https://github.com/HelixCraft/llm-fingerprint) usa os dados publicados no Zenodo e informa **170 modelos**, 10 tarefas e 4 idiomas. A diferença de contagem pode depender da seleção e do tratamento dos registros; não confirmei quantos seriam aproveitáveis pelo nosso pacote.\n\nHá uma limitação importante: as 11 referências atuais já vieram dessa pesquisa, mas foram coletadas com um protocolo de prompts diferente do usado pelo detector ao vivo. O próprio arquivo do projeto original descreve essas comparações como **indicativas**. Ampliar a base pode melhorar a cobertura de candidatos, mas não garante maior assertividade nem justifica, por si só, renomear um modelo. [Fonte: referências do detector](https://github.com/ToseaAI/llm-fingerprint-detector/blob/main/data/reference-fingerprints.sample.json)\n\nA base maior parece ser o melhor próximo caminho para ampliar os candidatos exibidos. Seria preciso converter e validar as células disponíveis, manter a atribuição da licença e continuar distinguindo resultados indicativos de uma verificação com referência compatível. **Não importei a base nem executei o teste com o Luna nesta consulta.**",
+  "completedAt": "2026-11-16T21:14:04.125Z"
+}

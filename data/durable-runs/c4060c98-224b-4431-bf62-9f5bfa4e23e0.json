@@ -1,0 +1,26 @@
+{
+  "id": "c4060c98-224b-4431-bf62-9f5bfa4e23e0",
+  "taskId": "c4060c98-224b-4431-bf62-9f5bfa4e23e0",
+  "sessionId": "orbit-kxbp9b9tz0dh",
+  "message": "O que eh o KleidiAI?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T20:56:26.813Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T20:27:10.447Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T20:56:26.856Z",
+  "recoveredAt": "2026-10-06T20:54:25.439Z",
+  "result": "KleidiAI é uma biblioteca da Arm que acelera cálculos de IA na CPU ARM, como a do celular Android.\n\nNo nosso caso, ela entraria por baixo do `llama.cpp`: o modelo continua rodando localmente na CPU, mas operações pesadas de matriz usam microkernels mais otimizados para recursos como NEON, dot-product e i8mm. Não é GPU e não muda o modelo nem os arquivos GGUF.\n\nEm termos práticos:\n\n- pode aumentar tokens por segundo e reduzir consumo para o mesmo modelo;\n- é mais portátil que tentar GPU/OpenCL no Android;\n- funciona apenas onde o processador oferece instruções compatíveis, com fallback para kernels normais;\n- exige recompilar o backend nativo com `GGML_CPU_KLEIDIAI=ON`.\n\nO `llama.cpp` já trata KleidiAI como aceleração opcional para Android `arm64-v8a` e seleciona os kernels compatíveis em runtime. [Documentação de build do llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)\n\nEntão a recomendação é: antes de mexer com GPU, habilitar KleidiAI no APK e medir o Qwen atual no mesmo aparelho.",
+  "completedAt": "2026-10-06T20:56:26.856Z"
+}

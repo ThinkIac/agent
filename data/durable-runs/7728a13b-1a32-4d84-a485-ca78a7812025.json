@@ -1,0 +1,25 @@
+{
+  "id": "7728a13b-1a32-4d84-a485-ca78a7812025",
+  "taskId": "7728a13b-1a32-4d84-a485-ca78a7812025",
+  "sessionId": "sg7p0xxn664m",
+  "message": "Exigir visual_proof.asset_id ou renderer_preset, não só texto livre.\nManter um catálogo versionado de assets/presets permitidos.\nValidar que palavras de ênfase existam na narração.\nValidar duração, câmera, personagem, SFX e limites de áudio.\nTratar “correspondência fala→imagem” como regra explícita no storyboard, não inferência frágil por palavras-chave.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7379cc0-176b-4037-b3be-deec44605520",
+  "bootId": "0e6942fd-f15f-44f6-ba73-7544bc712022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-06T20:28:58.052Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-06T20:24:22.899Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-06T20:28:58.067Z",
+  "result": "Implementei o gate editorial determinístico no Estúdio.\n\n- Catálogo fechado e versionado `1.0.0` para assets, presets de renderer/câmera/personagem, SFX e limites em [editorial-catalog.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/editorial-catalog.js).\n- Cada cena agora exige `visual_proof.asset_id` ou `renderer_preset`, `narration_anchor` literal na fala e descrição da prova visual.\n- Ênfases precisam existir na narração.\n- Câmera, personagem, SFX, volume de música e duração mínima de 30 frames são validados.\n- O gate roda na geração e novamente após edição de timeline, antes da fila de render.\n- Timeline rejeita SFX fora do catálogo e mantém áudio normalizado.\n- Contrato atualizado para `2.1.0-editorial-proof`; catálogo disponível em `GET editorial-catalog`.\n\nValidação: `node --test apps/thinkiac/packages/video-automation/test/storyboard.test.js` passou com 35 testes. O `npm test` do pacote continua bloqueado por conflito preexistente de workspaces duplicados `logos`.",
+  "completedAt": "2026-11-06T20:28:58.067Z"
+}

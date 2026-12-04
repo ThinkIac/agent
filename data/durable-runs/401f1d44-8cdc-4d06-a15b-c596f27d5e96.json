@@ -1,0 +1,25 @@
+{
+  "id": "401f1d44-8cdc-4d06-a15b-c596f27d5e96",
+  "taskId": "401f1d44-8cdc-4d06-a15b-c596f27d5e96",
+  "sessionId": "12idy7fwz7z7",
+  "message": "Não consigo fazer upload do Zip no FilePicker, em alguns lugares ele não sobe, acho que quando foge da pasta principal também.\n\nE o fundo fica em branco, não deveria.\nOutro ajuste é que FilePicker deveria filtrar views públicas para não exibir ele e ir para upload normal.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T01:32:18.000Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T01:25:56.035Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T01:32:18.020Z",
+  "result": "Ajustei o FilePicker em três pontos:\n\n- ZIP com `accept=\"application/zip\"` agora é reconhecido, exibido e selecionado após o upload, inclusive em subpastas.\n- O iframe do picker agora aplica e sincroniza o tema canônico, incluindo `html` e `body`, evitando fundo branco.\n- Views públicas não recebem o FilePicker: permanecem com o upload nativo do navegador. Há proteção tanto no hook quanto no navegador.\n\nArquivos alterados:\n\n- [FilePicker.svelte](/root/code/ThinkIac/apps/thinkiac/packages/file-manager/views/FilePicker.svelte)\n- [Picker.svelte](/root/code/ThinkIac/apps/thinkiac/packages/file-manager/views/Picker.svelte)\n- [file-picker-provider.js](/root/code/ThinkIac/apps/thinkiac/packages/file-manager/hooks/file-picker-provider.js)\n- [preview.test.js](/root/code/ThinkIac/apps/thinkiac/packages/file-manager/test/preview.test.js)\n\nValidação aprovada: testes direcionados e compilação DOM/SSR das duas views. A suíte completa tem uma falha pré-existente por ausência de `packages/artifacts/views/Index.svelte`, sem relação com esta mudança.",
+  "completedAt": "2026-11-14T01:32:18.020Z"
+}

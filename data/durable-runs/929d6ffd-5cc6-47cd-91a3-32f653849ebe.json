@@ -1,0 +1,25 @@
+{
+  "id": "929d6ffd-5cc6-47cd-91a3-32f653849ebe",
+  "taskId": "929d6ffd-5cc6-47cd-91a3-32f653849ebe",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Questao da IA eh pegar um bus, trocar so o texto ou editar os votos para enganar o ocr",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:49:46.697Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:49:23.155Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:49:46.708Z",
+  "result": "Exato. Esse é o ataque mais provável: usar um BU verdadeiro como base, alterar apenas os números impressos e tentar fazer o OCR aceitar a versão editada.\n\nPor isso OCR não pode determinar o resultado. A regra precisa ser:\n\n> O QR Code assinado é a fonte de verdade. OCR apenas confere se a foto impressa corresponde ao QR.\n\nFluxo automático seguro:\n\n1. Lê e valida criptograficamente o QR do BU.\n2. Extrai do QR os dados canônicos: eleição, zona, seção, urna, candidatos e totais.\n3. Faz OCR da parte visual do papel.\n4. Compara campo a campo QR versus OCR.\n5. Confronta o QR com o BU oficial do TSE para aquela seção.\n\nSe alguém editar “Lula 300” para “Lula 3.000”, o QR continuará registrando o valor original. Resultado: `inconsistencia_visual_qr`, sem selo de confirmação.\n\nCasos importantes:\n\n| Caso | Resultado |\n|---|---|\n| QR válido, OCR igual, TSE igual | Confirmado automaticamente |\n| QR válido, OCR diferente | Foto manipulada ou OCR falhou, vai para revisão |\n| QR inválido ou ausente | Nunca confirma resultado |\n| OCR mostra BU, mas QR ilegível | Evidência auxiliar, revisão necessária |\n| QR válido de outra seção colado na imagem | Cabeçalho visual, QR e dados oficiais entram em conflito |\n| Imagem de IA com QR inventado | Assinatura do QR falha |\n| Imagem de IA usando QR real | Só pode confirmar os dados reais daquele QR, não o texto adulterado |\n\nTambém vale gerar uma “impressão canônica” do BU diretamente a partir do QR validado e comparar visualmente, por layout e campos, com a foto enviada. Isso identifica troca seletiva de texto mesmo quando o OCR estiver incerto.\n\nDetector de IA, EXIF, marcas de edição e análise de pixels entram apenas como sinal de risco. Eles ajudam a priorizar revisão, mas não comprovam fraude. A segurança real vem da assinatura do QR e da comparação QR, papel e publicação oficial.\n\nO selo público deve dizer algo como: “BU confirmado por QR criptograficamente válido e correspondência com a base oficial”, nunca “foto considerada verdadeira”.",
+  "completedAt": "2026-10-05T21:49:46.708Z"
+}

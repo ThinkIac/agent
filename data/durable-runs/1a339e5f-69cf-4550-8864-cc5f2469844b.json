@@ -1,0 +1,24 @@
+{
+  "id": "1a339e5f-69cf-4550-8864-cc5f2469844b",
+  "taskId": "1a339e5f-69cf-4550-8864-cc5f2469844b",
+  "sessionId": "orbit-3xbim74a1m73",
+  "message": "Implemente",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e26b719e-d03a-4698-81e3-66939131121a",
+  "bootId": "5a48d5b4-fd82-4a5a-9ae9-6e72c6662ad5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T20:34:23.350Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T20:24:54.981Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T20:34:23.386Z",
+  "result": "Implementado localmente no pacote `tool-suggestion`, agora apresentado como Auto Suggest.\n\nPrincipais entregas:\n\n- ChangeSets com até 20 artefatos: tools, rotas, hooks, handlers, schemas, views, manifestos, documentação e testes.\n- ID imutável `AS-AAAAMMDD-XXXXXXXX`.\n- Marcadores `@auto-suggest <proposalId>` em artefatos compatíveis.\n- Aplicação restrita a um pacote por proposta.\n- Hash-base e proteção contra alterações concorrentes.\n- Teste obrigatório.\n- Rollback conjunto em falhas de escrita, teste ou Stabilizer.\n- Estado `active` somente após recibo positivo de `runtime_commit`.\n- Rejeição com motivo estruturado e histórico append-only.\n- Tools somente de consulta:\n  - `auto-suggest-status`\n  - `auto-suggest-history`\n  - `auto-suggest-find-by-marker`\n- Compatibilidade preservada com propostas, rotas e tools antigas.\n- Interface atualizada para revisar todos os artefatos e registrar rejeições.\n\nArquivos principais:\n\n- [engine.js](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/lib/engine.js)\n- [service.js](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/lib/service.js)\n- [files.js](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/lib/files.js)\n- [aplicador Runtime](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/service.js)\n- [rotas e tools](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/index.js)\n- [interface](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/views/Index.svelte)\n- [documentação](/root/code/ThinkIac/apps/thinkiac/packages/tool-suggestion/README.md)\n\nValidação: 28 de 28 testes passaram, incluindo navegador, SSR, compatibilidade antiga, ChangeSet completo, proveniência, ativação por recibo e rejeição estruturada.\n\nA implementação está validada localmente. Não recarreguei nem promovi o pacote no Runtime ativo.",
+  "completedAt": "2026-09-28T20:34:23.386Z"
+}

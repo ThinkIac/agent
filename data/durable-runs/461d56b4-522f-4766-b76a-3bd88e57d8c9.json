@@ -1,0 +1,23 @@
+{
+  "id": "461d56b4-522f-4766-b76a-3bd88e57d8c9",
+  "sessionId": "orbit-xta4xnx5073g",
+  "message": "Faz sentido a gente mover todos testes para um espelho real em tests/ ou algo assim?\nOu mantém ao lado do original?\n\nMigrar assim poderia quebrar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T20:26:12.729Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T20:25:14.557Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T20:26:13.089Z",
+  "result": "Migrar todos para um espelho central `tests/` não me parece vantajoso para o ThinkIac. Eu manteria os testes dentro de cada pacote:\n\n- Teste unitário próximo ao módulo: `core/foo.test.js`\n- Teste de integração, contrato ou fluxo: `test/foo.test.js`\n- Runner global apenas orquestrando as suítes\n\nHoje existem aproximadamente 240 testes em diretórios `test/` e 141 colocados em subdiretórios do código. Essa organização híbrida já expressa bem o escopo de cada teste.\n\nSim, uma migração em massa poderia quebrar:\n\n- Imports relativos como `./commands.js` virariam `../core/commands.js`\n- Scripts `package.json` apontam para caminhos e globs específicos\n- `scripts/test-suites.json` registra arquivos obrigatórios explicitamente\n- Fixtures, snapshots e caminhos baseados em `import.meta.url` podem mudar\n- Testes podem passar a executar sob outro limite de pacote ou configuração\n- Ferramentas que relacionam implementação e teste perderiam proximidade\n\nMinha recomendação é padronizar daqui para frente, sem mover tudo:\n\n```text\npackages/<pacote>/\n├── core/\n│   ├── foo.js\n│   └── foo.test.js       # unidade\n└── test/\n    ├── integration.test.js\n    ├── contract.test.js\n    └── view-ssr.test.js\n```\n\nTambém vale mover gradualmente apenas os testes atualmente soltos na raiz do pacote, como `packages/hermes/message.test.js`, para `packages/hermes/test/`. Isso melhora a organização com risco controlado. Cada pacote deve ser migrado isoladamente, atualizando imports, scripts e manifesto, e executando a suíte antes de seguir para o próximo.",
+  "completedAt": "2026-09-05T20:26:13.089Z"
+}

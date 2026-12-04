@@ -1,0 +1,24 @@
+{
+  "id": "46ec8ebc-1ab7-4f42-969e-f2ba9c45db0a",
+  "taskId": "46ec8ebc-1ab7-4f42-969e-f2ba9c45db0a",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "Pocket roda bem?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:40:05.600Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:39:19.917Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:40:09.906Z",
+  "result": "Sim, tem boa chance de rodar bem, mas ainda não considero garantido sem benchmark no aparelho-alvo.\n\nOs dados atuais mostram:\n\n- Pixel 8a: aproximadamente `1x tempo real` usando LiteRT/GPU.\n- Adreno 620, de 2020: `RTF 1,47`, ou seja, gera 1 segundo de áudio em cerca de 1,47 segundo. Serve para reprodução em blocos, mas pode atrasar numa conversa contínua.\n- Modelo português compacto: 6 camadas, perto de 100 milhões de parâmetros.\n- Há implementação Android com Kotlin/LiteRT, porém comunitária, não um SDK Android oficial pronto. [Pocket TTS oficial](https://github.com/kyutai-labs/pocket-tts/blob/main/README.md), [teste no Adreno 620](https://github.com/kyutai-labs/pocket-tts/issues/222)\n\nPara o ThinkIac Mobile, eu esperaria:\n\n- Celular intermediário recente: utilizável com streaming por frases.\n- Celular topo de linha: provavelmente fluido.\n- Aparelho antigo ou fraco: aquecimento, maior consumo e pausas entre frases.\n- Modelo português de 24 camadas: pesado demais como primeira opção.\n- Modelo português de 6 camadas: candidato correto.\n\nO ponto decisivo será o tempo até o primeiro áudio. Podemos esconder parte da geração começando com a primeira frase enquanto as seguintes são processadas.\n\nMinha avaliação: vale fazer um protótipo bare. Eu usaria LiteRT em Kotlin, modelo português de 6 camadas, reprodução via `AudioTrack` e fallback para `flutter_tts`. Só adotaria como padrão se alcançar:\n\n- primeiro áudio abaixo de 700 ms;\n- geração igual ou superior a tempo real;\n- memória adicional abaixo de aproximadamente 500 MB;\n- temperatura e bateria aceitáveis após 5 minutos de fala.\n\nEntão: roda, sim. Mas a experiência “fala imediatamente como assistente” precisa ser comprovada no aparelho real.",
+  "completedAt": "2026-09-21T04:40:09.906Z"
+}

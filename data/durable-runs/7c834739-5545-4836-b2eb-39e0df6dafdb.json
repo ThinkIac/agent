@@ -1,0 +1,24 @@
+{
+  "id": "7c834739-5545-4836-b2eb-39e0df6dafdb",
+  "taskId": "7c834739-5545-4836-b2eb-39e0df6dafdb",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Jitter baixo, 30~70ms, perda baixa e eu sumo ainda, fico ivnisivel e trava; Isso de sumir acontece especialmente ao andar com AWSD.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bde17388-5eaa-4ebd-8ec2-8f2395fda2e3",
+  "bootId": "6a81e425-bbed-4d76-92cf-5b630de1b15b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T20:27:04.005Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T20:21:01.673Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T20:27:06.144Z",
+  "result": "Corrigi a causa mais provável do sumiço com WASD:\n\n- A câmera isométrica agora acompanha o personagem. Antes, ele podia sair do enquadramento e parecer invisível ou travado.\n- Snapshots antigos não podem mais reverter uma posição de movimento mais recente.\n- O movimento continua preservado durante WebSocket, fallback HTTP e reconexão.\n- Cache compilado do Andar limpo: 9 arquivos removidos.\n\nValidação:\n\n- 22 testes focados passaram.\n- Teste real de navegador passou com WebSocket, WASD, recarga, reconexão e fallback HTTP.\n- Suíte completa: 282 de 284 testes. As duas falhas são antigas, em munição e elevador.\n\nRecarregue o Andar para receber o cliente atualizado. Em primeira pessoa, o próprio corpo continua oculto intencionalmente.",
+  "completedAt": "2026-09-10T20:27:06.144Z"
+}

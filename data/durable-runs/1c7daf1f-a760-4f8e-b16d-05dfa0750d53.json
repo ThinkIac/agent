@@ -1,0 +1,23 @@
+{
+  "id": "1c7daf1f-a760-4f8e-b16d-05dfa0750d53",
+  "sessionId": "orbit-s66m1a9v5b6e",
+  "message": "Isso, invés da boinha é o ícone do app, claro.\n\nMas é algo assim.\nEle vai servir para Flow, para Breadboard e etc.\n\nEntão precisa ser um protocolo escaláve",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T20:01:03.446Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T20:00:43.436Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T20:01:05.934Z",
+  "result": "Entendi. A “bolinha” será o ícone do app e representará uma instância dele no workspace compartilhado. Cada app renderiza seus próprios elementos diretamente no canvas, sem janelas flutuantes.\n\nProponho um protocolo reutilizável de **Single Workspace**:\n\n```markmap\n# Single Workspace Protocol\n## Workspace\n- canvas único por projeto\n- pan, zoom, seleção e persistência centralizados\n## App instance\n- id, appId, posição, tamanho, estado\n- ícone do app como ponto inicial\n- expande para a UI nativa do app dentro do canvas\n## App adapter\n- declara como criar, renderizar e serializar instâncias\n- expõe ações e conexões compatíveis\n## Interações\n- clique no ícone cria ou abre a instância\n- elementos editáveis ficam no canvas\n- conexões entre instâncias são opcionais e padronizadas\n## Persistência\n- layout global separado dos dados internos do app\n- cada app controla sua migração de estado\n```\n\nNo caso do Flow, o ícone abre uma instância de fluxo no canvas e os nós, conexões e painel de edição vivem nela. Breadboard seguiria o mesmo contrato, mas com seus componentes próprios.\n\nAntes de eu detalhar o Blueprint técnico e preparar a implementação, valide uma decisão: esse workspace deve permitir conectar elementos de apps diferentes, por exemplo um fluxo disparando algo no Breadboard, ou inicialmente cada app fica visualmente no mesmo canvas porém isolado?",
+  "completedAt": "2026-09-03T20:01:05.934Z"
+}

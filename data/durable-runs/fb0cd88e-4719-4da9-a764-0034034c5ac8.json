@@ -1,0 +1,25 @@
+{
+  "id": "fb0cd88e-4719-4da9-a764-0034034c5ac8",
+  "taskId": "fb0cd88e-4719-4da9-a764-0034034c5ac8",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Como fica um exemplo do OpenAI integrado nesse recursos em LogosType com modelo, adaptador e etc?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "a3639dab-96c3-4374-8db5-ea50cf9e2e7d",
+  "bootId": "ca35ee07-834d-4260-a6dc-190356633f2b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T16:16:18.186Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T16:15:35.712Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T16:16:18.227Z",
+  "result": "Eu usaria `@models - manual` para expor um alias tipado no `think call:llm`. O pacote `agent` exporta o tipo da entrada, o pacote `openai` declara o provedor e o modelo, e o modelo delega a execução a um `provider-adapter` reutilizável.\n\n### 1. O pacote `agent` exporta o tipo\n\n```prisma\nexport model RequestObject {\n  prompt String\n}\n```\n\nEm LogosType, `Agent.RequestObject` e `agent.RequestObject` resolvem para o mesmo tipo. A grafia de `RequestObject` acompanha o schema.\n\n### 2. O pacote `openai` declara o provedor e o modelo\n\n```text\nprovider openai(): void ->\n  @title - OpenAI\n  @target - https://api.openai.com/v1\n  @adapter - openai\n  @models - manual\n\nmodel openaiText(input: Agent.RequestObject): string ->\n  @provider - openai\n  @id - ID_DO_MODELO_NA_OPENAI\n  @capabilities - [\"text\"]\n  @adapter - openaiTransport.responses\n  throw new Error \"O adaptador deve executar este modelo\"\n```\n\n`openaiText` é o alias usado no Think. `@id` recebe o ID remoto exato. No modo manual, o `@adapter` do **modelo** escolhe quem executa a chamada. O `throw` segue o padrão do teste de integração local, em que o Runtime mantém a validação da assinatura e substitui o corpo pela chamada ao adaptador. [Teste de integração](/code/models/runtime.test.cjs)\n\n### 3. O pacote `openaiTransport` fornece o adaptador\n\nA assinatura LogosType do recurso seria `provider-adapter responses(target: string, request: Json): Json`. Para essa chamada, o Runtime entrega ao recurso o `@target` do provedor e um objeto com esta forma:\n\n```json\n{\n  \"operation\": \"call\",\n  \"id\": \"ID_DO_MODELO_NA_OPENAI\",\n  \"input\": { \"prompt\": \"Resuma este texto.\" }\n}\n```\n\nO corpo do adaptador precisa obter a credencial pela configuração do transporte, enviar `request.id` e `request.input.prompt` à API e devolver o texto extraído. Esse corpo é a parte a implementar para OpenAI. O adaptador `openai` embutido hoje implementa apenas `GET /models`. [Contrato do catálogo e dos adaptadores](/code/models/index.cjs:76)\n\nCom o transporte i",
+  "completedAt": "2026-12-01T16:16:18.227Z"
+}

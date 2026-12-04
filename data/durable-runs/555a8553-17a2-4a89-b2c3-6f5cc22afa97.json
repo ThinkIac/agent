@@ -1,0 +1,24 @@
+{
+  "id": "555a8553-17a2-4a89-b2c3-6f5cc22afa97",
+  "taskId": "555a8553-17a2-4a89-b2c3-6f5cc22afa97",
+  "sessionId": "orbit-9rehy21bm28t",
+  "message": "Investigue e corrija para ser permanente",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:32:03.130Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:27:35.335Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:32:05.143Z",
+  "result": "Corrigido no AntiX `10.10.1.5`.\n\nCausa confirmada:\n\n- O `cloudflared` iniciava antes de rede, DNS e Verdaccio estarem prontos.\n- QUIC falhava repetidamente neste link.\n- As quatro conexões caíram juntas, causando o erro Cloudflare 530.\n\nCorreção permanente:\n\n- Túnel fixado em HTTP/2.\n- Inicialização aguarda rota e DNS funcionais.\n- Aguarda o Verdaccio por até 60 segundos.\n- Supervisor reinicia automaticamente o túnel após falhas.\n- Verdaccio e cloudflared continuam habilitados no boot do AntiX.\n- Configuração anterior preservada em `/usr/local/sbin/cloudflared-supervisor.before-20260921`.\n\nValidação:\n\n- Cinco acessos consecutivos retornaram HTTP 200.\n- `npm ping` retornou `PONG` em 826 ms.\n- Endpoint `/-/ping` retornou `{}`.\n- Quatro conexões Cloudflare foram registradas em HTTP/2.\n- Ambos os serviços estão ativos.\n\nNão reiniciei a máquina inteira, mas reiniciei e validei o serviço do túnel usando exatamente o fluxo configurado para o boot. A publicação do pacote não foi repetida.",
+  "completedAt": "2026-09-21T04:32:05.143Z"
+}

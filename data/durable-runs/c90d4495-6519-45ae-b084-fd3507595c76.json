@@ -1,0 +1,24 @@
+{
+  "id": "c90d4495-6519-45ae-b084-fd3507595c76",
+  "taskId": "c90d4495-6519-45ae-b084-fd3507595c76",
+  "sessionId": "orbit-hver6coah7a1",
+  "message": "Estava pensando em criar um verilog próprio, a ideia é no futuro os pacotes criarem padrão onde eles moldem os fpgas que iremos estudar, a ideia original é usar a luz para gravar no chip e remover o dark silicon e economizar em energia.\n\nA ideia é um chip dinâmico reprogramavel que pode mudar de perfil conforme é usado e possivelmente pode ser extensível ou, se pá, trabalhar em conjunto dois ou mais \n\nMe dá só idieas",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cd121a92-95d8-402a-ab57-11e215a48c5d",
+  "bootId": "304e77e8-d8c0-4d97-b46b-c978122a8e1f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T22:58:30.550Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T22:56:13.901Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T22:58:30.636Z",
+  "result": "A ideia pode ser pensada menos como “um Verilog próprio” e mais como uma linguagem de **intenção arquitetural** para hardware adaptativo. Algumas direções:\n\n- **Perfil em vez de circuito fixo:** cada pacote publica perfis como `visão`, `áudio`, `LLM`, `criptografia` ou `baixo consumo`. O chip carrega somente os blocos necessários naquele momento.\n\n- **Reconfiguração parcial:** manter um núcleo mínimo sempre ativo e dividir o restante em regiões substituíveis. Assim, trocar um acelerador não interrompe o sistema inteiro.\n\n- **Manifesto de hardware por pacote:** o pacote declara operações, paralelismo, memória, latência e limite energético. Um compilador decide como transformar isso em lógica física.\n\n```text\nprofile vision {\n  operation convolution\n  throughput >= 60 fps\n  power <= 3 W\n  precision int8\n  lifetime transient\n}\n```\n\n- **Hardware orientado a eventos:** circuitos só “acordam” quando recebem dados. Combina bem com a meta de reduzir energia desperdiçada.\n\n- **Dark silicon útil:** em vez de tentar eliminá-lo totalmente, tratar regiões desligadas como espaço reservado para futuros perfis. O silício ocioso vira capacidade reconfigurável, não circuito permanentemente inútil.\n\n- **Gravação óptica como plano de configuração:** luz poderia selecionar ou programar células fotossensíveis, enquanto sinais elétricos realizam o processamento. Uma primeira etapa realista seria usar luz para configuração, clock ou comunicação, não para substituir toda a lógica eletrônica.\n\n- **Configuração em camadas:** uma camada persistente define identidade, segurança e interconexão; outra camada volátil recebe os perfis; uma terceira faz pequenos ajustes durante a execução.\n\n- **“Sistema operacional” do chip:** monitora temperatura, consumo e carga, decide quando trocar perfis e pode mover uma função de uma região quente para outra fria.\n\n- **Aprendizado de perfis:** o runtime observa cargas recorrentes e sintetiza aceleradores especializados. Se determinado fluxo aparece muito, ele ",
+  "completedAt": "2026-09-28T22:58:30.636Z"
+}

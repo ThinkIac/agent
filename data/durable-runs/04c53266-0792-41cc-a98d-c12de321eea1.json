@@ -1,0 +1,25 @@
+{
+  "id": "04c53266-0792-41cc-a98d-c12de321eea1",
+  "taskId": "04c53266-0792-41cc-a98d-c12de321eea1",
+  "sessionId": "orbit-81y57i2obvn0",
+  "message": "Existe algum esquema para roupas para personagem .glb compativel com o talking host js?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "21730ac4-2fcc-424d-953f-79d825424556",
+  "bootId": "51666d14-b25e-426b-bdc9-49541ed6554d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T18:36:42.870Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T18:36:00.441Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T18:36:42.889Z",
+  "result": "Sim. O esquema mais compatível é usar roupas como meshes separados dentro do mesmo `.glb`, todos vinculados ao mesmo esqueleto do personagem.\n\nEstrutura recomendada:\n\n```text\nArmature\n├── Body\n├── Head\n├── Hair\n├── Clothes\n│   ├── top_basic\n│   ├── top_jacket\n│   ├── bottom_jeans\n│   ├── dress_black\n│   └── shoes_boots\n└── Accessories\n    ├── glasses\n    └── hat\n```\n\nCada roupa precisa:\n\n- Usar o mesmo `Armature` do corpo.\n- Ter pesos de vértices para os mesmos ossos.\n- Acompanhar a pose A ou T usada pelo avatar.\n- Evitar possuir um esqueleto duplicado.\n- Ter nomes estáveis para permitir ativar e ocultar meshes.\n- Ser exportada junto no GLB ou anexada posteriormente com Three.js.\n\nO TalkingHead.js não possui um sistema nativo de guarda-roupa. Ele carrega o avatar inteiro por `showAvatar({ url })`. Portanto, há três abordagens:\n\n| Abordagem | Compatibilidade | Troca em tempo real |\n|---|---:|---:|\n| Um `.glb` completo para cada roupa | Alta | Recarrega o avatar |\n| Várias roupas no mesmo `.glb`, alternando `visible` | Alta, com pequena extensão | Instantânea |\n| Roupa em `.glb` separado, anexada ao esqueleto | Mais complexa | Instantânea |\n\nPara o nosso Talking Host, eu escolheria a segunda opção. Um único avatar teria slots como:\n\n```json\n{\n  \"outfit\": {\n    \"top\": \"jacket_black\",\n    \"bottom\": \"jeans_blue\",\n    \"shoes\": \"boots_black\",\n    \"accessory\": \"glasses_round\"\n  }\n}\n```\n\nO adaptador do Talking Host percorreria a cena carregada e aplicaria algo equivalente a:\n\n```js\navatar.traverse(object => {\n  if (!object.userData?.clothingSlot) return;\n\n  object.visible =\n    selectedOutfit[object.userData.clothingSlot] ===\n    object.userData.clothingId;\n});\n```\n\nTambém podemos guardar os metadados diretamente no GLB:\n\n```text\nextras:\n  clothingSlot: \"top\"\n  clothingId: \"jacket_black\"\n```\n\nImportante: o avatar completo ainda precisa cumprir o contrato do TalkingHead, incluindo rig compatível com Mixamo e blend shapes faciais ARKit/Oculus. A roupa não precisa de blend shap",
+  "completedAt": "2026-10-30T18:36:42.889Z"
+}

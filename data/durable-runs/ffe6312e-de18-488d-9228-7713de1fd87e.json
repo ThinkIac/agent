@@ -1,0 +1,25 @@
+{
+  "id": "ffe6312e-de18-488d-9228-7713de1fd87e",
+  "taskId": "ffe6312e-de18-488d-9228-7713de1fd87e",
+  "sessionId": "dwpg89jwasyy",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cfa6922-41a6-4a81-a045-4fdde006c5d5",
+  "bootId": "2f5119c4-bc46-44bd-9e28-eaafe36bae04",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T22:50:45.055Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T22:50:04.852Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T22:50:45.065Z",
+  "result": "Os **8 testes controlados passaram novamente**, cobrindo os três modos. Também validei o classificador real com `perplexity/pplx-decider-v1.3:free` e a configuração do Runtime. A OpenRouter retornou HTTP 200 nos dois cenários: selecionou **Arquivos** para um pedido de listagem local e retornou uma seleção vazia para um pedido de tradução.\n\n| Modo | Comportamento confirmado nos testes controlados |\n|---|---|\n| **No prompt** · padrão | O Agent recebe o apêndice do especialista e executa a tarefa diretamente. |\n| **Sob demanda** | O Agent começa sem evidências antecipadas. O especialista só executa após uma consulta explícita, inclusive se ficou fora da seleção. |\n| **Automático** | Os especialistas selecionados entregam evidências limitadas à sua parte antes da primeira chamada do Agent. |\n\nA execução ponta a ponta pelo chat do Runtime com especialistas reais segue pendente. O registro dessa verificação no Bag retornou conflito de revisão.",
+  "completedAt": "2026-11-29T22:50:45.065Z"
+}

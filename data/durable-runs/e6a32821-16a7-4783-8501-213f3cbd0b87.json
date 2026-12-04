@@ -1,0 +1,25 @@
+{
+  "id": "e6a32821-16a7-4783-8501-213f3cbd0b87",
+  "taskId": "e6a32821-16a7-4783-8501-213f3cbd0b87",
+  "sessionId": "zwggp7pgiys9",
+  "message": "Okay, agora, me diz as Tools que você tem disponível",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T01:36:44.092Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T01:36:35.281Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T01:36:44.098Z",
+  "result": "Tenho acesso direto às tools nativas listadas abaixo, além de poder descobrir e executar tools de outros pacotes do runtime sob demanda (com `list_runtime_tools`, `request_tool_access` e `run_runtime_tool`).\n\n### Tools nativas disponíveis nesta chamada\n\n* **Execução e subagentes**\n  * `run_shell`: executa comandos bash no workspace.\n  * `read_file`: lê arquivos do projeto ou caminhos absolutos.\n  * `spawn_agent`: delega tarefas multi-etapa a um subagente com contexto isolado.\n  * `get_agent_result`: consulta o resultado de subagentes em background.\n  * `run_parallel`: roda tools independentes em paralelo.\n* **Runtime e extensões**\n  * `list_runtime_tools`: busca tools disponíveis nos pacotes do runtime.\n  * `run_runtime_tool`: executa uma tool acessível de um pacote do runtime (`package`, `tool`, `args`).\n  * `request_tool_access`: solicita acesso temporário a tools descobertas que exigem aprovação.\n  * `list_runtime_routes`: lista rotas HTTP registradas nos pacotes.\n  * `create_tool`: cria uma tool interna (`sandbox` ou `permanent`).\n  * `runtimeMaintenance`: limpa cache de views compiladas e, opcionalmente, reinicia o runtime.\n  * `reset_infra`: solicita reset da infraestrutura ao fim do ciclo.\n  * `reload_config`: recarrega `AGENT.md`, `PREFERENCES.md` e `agent.config.json`.\n* **Memória, contexto e sessões**\n  * `remember`: salva fatos na memória de longo prazo.\n  * `recall`: busca fatos e relações na memória de longo prazo.\n  * `forget`: remove fatos correspondentes da memória.\n  * `bag_retrieve_evidence`: consulta evidências históricas da tarefa atual.\n  * `bag_update_checkpoint`: atualiza o próximo passo proposto da tarefa.\n  * `list_active_sessions`: lista abas/sessões conectadas e suas capabilities.\n  * `get_secret`: obtém tokens OAuth armazenados (`google`, `github`, `meta`).\n* **LLM e experiência**\n  * `call_llm`: chama a LLM configurada no ambiente.\n  * `setApproximationLevel`, `query_experience`, `record_experience`: apoio de classificação e registro de ",
+  "completedAt": "2026-11-21T01:36:44.098Z"
+}

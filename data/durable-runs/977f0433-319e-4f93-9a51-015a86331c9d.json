@@ -1,0 +1,25 @@
+{
+  "id": "977f0433-319e-4f93-9a51-015a86331c9d",
+  "taskId": "977f0433-319e-4f93-9a51-015a86331c9d",
+  "sessionId": "orbit-ln0syxsx8r2b",
+  "message": "Então, está quebrando, reinciando direto, ao apertar em configurações por ex: \"Load failed\"\n\nPor um outro lado, também, não consigo ver o personagem em momento nenhum",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e79c0d19-ac7b-4867-a84d-a637cddd242f",
+  "bootId": "366989b6-abe7-4164-a33f-09d923b497f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-28T00:48:47.306Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-28T00:47:06.079Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-28T00:48:47.330Z",
+  "result": "Corrigi a causa dos reinícios e do avatar invisível no Talking Host.\n\n- A montagem do personagem agora é serializada. Atualizações do Studio não criam mais várias instâncias WebGL simultâneas.\n- Polling concorrente foi bloqueado.\n- Falhas transitórias de rede não desmontam mais a cena carregada.\n- Instâncias incompletas do avatar agora são descartadas corretamente.\n- Preview e Program aguardam o carregamento anterior antes de atualizar.\n\nValidação: 67 testes aprovados, incluindo SSR, Studio, Transmission, sincronização remota e avatar.\n\nA alteração está local e testada. Não reiniciei o Runtime, pois isso exige aviso prévio. As rotas ativas também redirecionaram o teste sem sessão para o Login, então a confirmação visual final precisa ocorrer após o pacote ser recarregado no Runtime.",
+  "completedAt": "2026-10-28T00:48:47.330Z"
+}

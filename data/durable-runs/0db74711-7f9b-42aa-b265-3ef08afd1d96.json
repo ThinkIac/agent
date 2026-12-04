@@ -1,0 +1,25 @@
+{
+  "id": "0db74711-7f9b-42aa-b265-3ef08afd1d96",
+  "taskId": "0db74711-7f9b-42aa-b265-3ef08afd1d96",
+  "sessionId": "orbit-hi409j0rs1lc",
+  "message": "Não consegui listar voz nenhumaa e as imagem estavam indisponível",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "17c40834-7426-4629-b597-6a3f73cbb205",
+  "bootId": "378fb0d3-e427-49cd-800e-a31da13ad30f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T03:51:48.842Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T03:50:20.194Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T03:51:48.862Z",
+  "result": "Corrigi as duas falhas no modo Jornal:\n\n- A lista do ElevenLabs agora passa por uma bridge interna do próprio Jornal, sem redirecionar para a tela de Login.\n- A geração da voz usa a mesma bridge e envia o `voiceId` selecionado.\n- Imagens externas agora passam pelo backend, evitando bloqueios de reprodução direta pelo navegador.\n- Fotos enviadas pelo usuário continuam funcionando como `data:image`.\n\nValidação:\n\n- ElevenLabs retornou 3 vozes no teste real, todas com `voice_id`.\n- Imagem externa retornou HTTP 200, `image/jpeg`, com 542.132 bytes.\n- 53 testes passaram, incluindo SSR.\n\nA alteração está local. Os pacotes continuam não rastreados pelo Git e o Runtime não foi reiniciado. Ao recarregar automaticamente o pacote, as novas rotas devem entrar; caso o processo não observe novos decorators, será necessário reiniciar somente `tiktok-urna-simple-live`.",
+  "completedAt": "2026-10-30T03:51:48.862Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "00350946-f6fd-4ab8-a983-7c041929500e",
+  "taskId": "00350946-f6fd-4ab8-a983-7c041929500e",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Implemente esses pontos que faltam",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c92dceb2-f428-4545-8b15-3e45895e6ba4",
+  "bootId": "736e2836-648c-4e85-93b1-1d9499666829",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T05:39:50.316Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T05:34:40.204Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T05:40:02.733Z",
+  "result": "Implementei os pontos arquiteturais gerais que faltavam:\n\n- Normalização compartilhada: contrações, abreviações de chat, letras repetidas, tokens, cláusulas e foco da pergunta.\n- Leitura automática conservadora de fatos próprios e de terceiros, sem extrair fatos de perguntas.\n- Integração dos leitores no ciclo `observe`, antes das propostas.\n- Antirrepetição final considerando respostas equivalentes com variação de pronomes.\n- APIs públicas para normalização e leitores personalizados.\n\nArquivos principais:\n\n- [understanding.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/lib/understanding.js)\n- [fact-reader.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/lib/fact-reader.js)\n- [arbiter.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/lib/arbiter.js)\n- [ARCHITECTURE.md](/root/code/ThinkIac/apps/thinkiac/packages/pybot/ARCHITECTURE.md)\n\nValidação aprovada:\n\n- 50 testes JavaScript.\n- 10 cenários diferenciais do runtime.\n- 43 de composição.\n- 22 sequências e 45 passos de memória.\n- 33 de referências.\n- 759 de seleção contextual.\n\nA arquitetura geral está coberta. Os centenas de leitores de culinária, saúde, relacionamentos e outros assuntos do PyBot são comportamentos de domínio, não infraestrutura arquitetural; novos especialistas os implementam pelos hooks `observe`, `respond`, `choose` e `after`.\n\nAs mudanças são locais. Ainda não houve ativação/aceite do Runtime nem integração como Provider do Specialists. O checkpoint no Bag não foi atualizado porque duas tentativas encontraram conflito de revisão.",
+  "completedAt": "2026-11-30T05:40:02.733Z"
+}

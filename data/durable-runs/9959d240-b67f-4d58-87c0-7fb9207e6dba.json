@@ -1,0 +1,24 @@
+{
+  "id": "9959d240-b67f-4d58-87c0-7fb9207e6dba",
+  "taskId": "9959d240-b67f-4d58-87c0-7fb9207e6dba",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "Persona.js como funciona?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4543bf46-fe90-48f6-8ca3-6f1be5f18ecc",
+  "bootId": "7477dcff-5d7a-4923-86f3-7f988140f24c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T12:55:21.338Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T12:54:33.888Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T12:55:22.874Z",
+  "result": "O `persona.js` é o orquestrador da conversa por voz. Ele não chama o modelo diretamente. Recebe funções injetadas pelo `runtime.js` para decidir, executar ações, delegar tarefas, resumir resultados e persistir estado.\n\nO fluxo de cada fala é:\n\n1. Valida `desktopSessionId` e `clientId`.\n2. Impede dois turnos simultâneos para o mesmo cliente.\n3. Carrega histórico, tarefas e contexto atual do Desktop.\n4. Envia tudo à função `decide`.\n5. A decisão retorna como `say`, `action` ou `delegate`.\n6. Executa o caminho escolhido.\n7. Salva a resposta no histórico e envia o evento `final`.\n\n### `say`\n\nResposta conversacional direta:\n\n```json\n{\"kind\":\"say\",\"text\":\"A resposta falada\"}\n```\n\nO texto é normalizado, salvo no histórico e devolvido ao widget.\n\n### `action`\n\nExecuta uma ação simples e imediata no Desktop:\n\n```json\n{\n  \"kind\":\"action\",\n  \"tool\":\"desktop_ui_click\",\n  \"args\":{\"windowId\":\"...\",\"target\":{\"name\":\"Salvar\"}}\n}\n```\n\nSomente oito tools são aceitas:\n\n- abrir aplicativo;\n- focar janela;\n- trocar workspace;\n- inspecionar interface;\n- localizar elemento;\n- preencher campo;\n- selecionar opção;\n- clicar.\n\nO `sessionId` sugerido pelo modelo é ignorado. O código sempre injeta a sessão Desktop validada.\n\nSe a governança exigir confirmação, responde:\n\n> Preciso da sua confirmação no Desktop para executar essa ação.\n\nSe a tool falhar, o erro é propagado. Consultas de inspeção e busca passam novamente pelo modelo para gerar um resumo falável. As demais ações recebem uma confirmação curta.\n\n### `delegate`\n\nCria trabalho independente para o agente executor:\n\n```json\n{\n  \"kind\":\"delegate\",\n  \"title\":\"Revisar pacote\",\n  \"prompt\":\"Revise o pacote e valide os testes...\"\n}\n```\n\nO `persona.js`:\n\n- limita a três tarefas em execução por conversa;\n- cria um ID próprio para a tarefa;\n- cria uma sessão `voice-task:<UUID>`;\n- registra estado inicial `running`;\n- inicia a execução em segundo plano;\n- responde imediatamente que a tarefa começou;\n- mantém a conversa de voz disponível.\n\nO execu",
+  "completedAt": "2026-09-12T12:55:22.874Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "b8479fa3-535c-4388-89fa-d959c3067fcf",
+  "taskId": "b8479fa3-535c-4388-89fa-d959c3067fcf",
+  "sessionId": "orbit-21cnxguvpx7w",
+  "message": "Quais os pacotes essenciais obrigatórios agora?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:24:49.926Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:24:13.126Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:24:50.079Z",
+  "result": "Hoje, para o perfil público com Agent ativa, os obrigatórios reais são:\n\n- Base do Runtime: `logos` e `@thinkiac/module-supervisor`.\n- Segurança: `auth`, `identity-runtime` e `redirect`  \n  `auth` é importado diretamente pelo bootstrap e importa os dois últimos.\n- Agente: `agent`, `memory`, `cognitive-engine`, `cognitive-governance`, `classification` e `specialists`.\n- Interface do chat: `file-manage`, pois o seletor de arquivos é importado pela Agent.\n- Provider: ao menos um provider de LLM, hoje `openrouter`.\n\nObrigatórios pela composição visual atual, não pelo motor:\n\n- `shell`\n- `desktop`\n- `desktop-control`\n- `main-site`\n- `ui-dialogs`\n- `agent/runtime` e `agent/host/logos`\n- `pkgmgr`\n- `artifacts`\n\nO perfil ainda tem duas entradas que não são pacotes válidos neste workspace:\n\n- `views` existe apenas como diretório, sem `package.json`.\n- `android-device` está ausente.\n\nE confirmo que `workloads`, `variants`, `tenant-s3` e `ui-analytics` não aparecem mais como obrigatórios no perfil. Porém o arquivo `public-base.json` ainda lista `desktop-control`, `views` e `android-device`; essa limpeza ficou pendente de ser refletida nele.",
+  "completedAt": "2026-09-23T03:24:50.079Z"
+}

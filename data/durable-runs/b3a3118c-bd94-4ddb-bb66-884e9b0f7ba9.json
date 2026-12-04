@@ -1,0 +1,25 @@
+{
+  "id": "b3a3118c-bd94-4ddb-bb66-884e9b0f7ba9",
+  "taskId": "b3a3118c-bd94-4ddb-bb66-884e9b0f7ba9",
+  "sessionId": "b2yblvipbhdn",
+  "message": "A Ada já é um agente coordenador capaz de chamar ferramentas, ou hoje é apenas um nome/persona associado a um modelo? Qual componente recebe a intenção, chama videoMakerCatalog, salva o storyboard e inicia a prévia? Mostre o caminho real do Runtime, do pedido do usuário até a resposta da Ada, com arquivos e contratos encontrados. Separe evidência executada de código apenas localizado. Depois proponha a menor prova de direção textual que não exige visão multimodal.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3c9102db-6fc8-4881-afa8-a7d76ecb7f19",
+  "bootId": "78776bc8-7d7b-4b37-86f6-25f0b4a90d56",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-28T23:27:02.771Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-28T23:25:21.469Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-28T23:27:02.787Z",
+  "result": "**A Ada pode operar como agente com ferramentas quando é executada pelo laço geral do Agent, mas não encontrei um coordenador de vídeo próprio chamado Ada.** Os IDs `ada-thin`, `ada-flash`, `ada-think` e `ada-expanded` são fachadas para conjuntos de modelos; o código que recebe a mensagem, executa ferramentas e devolve a resposta pertence ao Agent do Runtime. A descrição de `ada-flash` menciona orquestração, mas isso, por si só, não demonstra um fluxo específico de vídeo. Veja [elm.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/elm.js:21) e [bkg.json](/root/code/ThinkIac/apps/thinkiac/packages/agent/bkg.json:820).\n\n**Não consegui confirmar um fluxo de vídeo executável agora.** A descoberta atual, inclusive com atualização forçada, retornou zero ferramentas para `video-maker`. O catálogo histórico e os arquivos públicos de vídeo indicam trabalho anterior, mas não comprovam que o pacote esteja carregado nesta sessão.\n\n### Caminho encontrado no código atual\n\n1. [chat.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/routes/chat.js:181) recebe a mensagem e a sessão, emite eventos de progresso e chama `runAgent(message, session_id, ...)`.\n2. [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1207) prepara o turno, persiste a mensagem, constrói o contexto e chama `agentLoop`.\n3. O laço consulta o modelo com as ferramentas disponíveis. Quando a resposta contém `tool_calls`, [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1685) verifica permissões e governança e despacha cada chamada. O resultado é persistido e entregue ao modelo na iteração seguinte. Sem chamadas pendentes, o texto final é devolvido ao chat. O processamento das chamadas está em [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:2349).\n\nPortanto, **quem decidiria chamar o catálogo é o modelo durante esse laço; quem executaria a chamada é o dispatcher do Agent**, sujeito à disponibilidade da ferramenta e à governança. Não lo",
+  "completedAt": "2026-11-28T23:27:02.787Z"
+}

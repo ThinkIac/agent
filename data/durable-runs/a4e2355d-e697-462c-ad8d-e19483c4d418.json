@@ -1,0 +1,25 @@
+{
+  "id": "a4e2355d-e697-462c-ad8d-e19483c4d418",
+  "taskId": "a4e2355d-e697-462c-ad8d-e19483c4d418",
+  "sessionId": "3d9acqwrw8iy",
+  "message": "Implemente um enquadramento leve de face para quem está falando.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3052ad3b-c793-4ef9-9446-97253dba4086",
+  "bootId": "da233234-c454-4bad-b6c2-86fcb258c68a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T22:27:10.913Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T22:19:29.444Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T22:27:10.967Z",
+  "result": "Implementado o enquadramento facial leve no SupoClip.\n\n- Detecta rostos localmente com OpenCV, sem enviar frames para fora.\n- Compara movimento da região da boca para escolher um interlocutor dominante.\n- Aplica zoom horizontal de 12% e centraliza nesse rosto.\n- Se houver duas pessoas com atividade parecida, rosto incerto ou falha do detector, mantém o quadro completo com fundo desfocado. Assim não corta uma conversa ao meio.\n- Instalei `python3-opencv` e os dados Haar Cascade necessários no host.\n\nValidação concluída:\n\n- 8/8 testes do SupoClip aprovados.\n- Detector executado em um vídeo existente e retornou centro facial `0.4867`.\n- FFmpeg gerou uma amostra vertical válida de `1080×1920`.\n\nArquivos alterados: `packages/supoclip/index.js`, `lib/pipeline.js`, `lib/face-focus.py` e testes. Clips já existentes não são alterados; o enquadramento entra nos próximos processamentos ou ao tentar novamente um job.",
+  "completedAt": "2026-11-15T22:27:10.967Z"
+}

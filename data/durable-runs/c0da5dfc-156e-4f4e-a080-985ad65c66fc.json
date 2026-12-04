@@ -1,0 +1,25 @@
+{
+  "id": "c0da5dfc-156e-4f4e-a080-985ad65c66fc",
+  "taskId": "c0da5dfc-156e-4f4e-a080-985ad65c66fc",
+  "sessionId": "fdd5qnlp7wz7",
+  "message": "Em Shell eu quero incluir um Swipe funcional para abrir os sidebar dos dois lados, também para fechar eles com os movimentos para orientação correta.\n\nIsso na versão mobile.\n\nCrie um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-03T23:04:12.564Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-03T23:03:26.698Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-03T23:04:12.595Z",
+  "result": "Encontrei a base de gestos já preparada no Shell, inclusive para web e WebView. O plano é fechar as lacunas e validar o uso real.\n\n1. Consolidar o contrato de swipe mobile:\n   - Borda esquerda, arrastar para direita: abrir sidebar esquerda.\n   - Borda direita, arrastar para esquerda: abrir sidebar direita.\n   - Sidebar esquerda aberta, arrastar para esquerda: fechar.\n   - Sidebar direita aberta, arrastar para direita: fechar.\n\n2. Preservar a prioridade de apps:\n   - Apps em iframe podem consumir o gesto primeiro se tiverem registrado suporte.\n   - Caso não consumam, o Shell executa o gesto dos sidebars.\n\n3. Garantir convivência com interação normal:\n   - Reconhecer apenas início nas faixas laterais de 24 px.\n   - Exigir deslocamento horizontal predominante e mínimo de 64 px.\n   - Ignorar campos de texto, selects e elementos marcados como protegidos.\n   - Não afetar desktop, mouse ou rolagem vertical.\n\n4. Revisar a ponte mobile nativa:\n   - Confirmar que a WebView envia `fromEdge`, direção, distância e recebe `handled`.\n   - Manter o detector web como fallback para PWA/mobile browser.\n\n5. Criar testes:\n   - Unitários para normalização e reconhecimento dos gestos.\n   - Fluxos: abrir e fechar cada lado, gesto na direção errada sem efeito, gesto interno sem efeito, app que consome gesto e fallback do Shell.\n   - Teste manual em viewport mobile e, se disponível, WebView Android.\n\nHoje o Shell já possui o roteamento principal em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte:976) e o detector de borda em [bus.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/lib/bus.js:167). Ao implementar, o foco será validar e completar a integração nativa, além dos testes de regressão.",
+  "completedAt": "2026-11-03T23:04:12.595Z"
+}

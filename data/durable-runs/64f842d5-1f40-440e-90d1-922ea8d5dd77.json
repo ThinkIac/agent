@@ -1,0 +1,24 @@
+{
+  "id": "64f842d5-1f40-440e-90d1-922ea8d5dd77",
+  "taskId": "64f842d5-1f40-440e-90d1-922ea8d5dd77",
+  "sessionId": "orbit-30e0s82h3xo0",
+  "message": "nó \"Agent (LLM)\": strictTools: nenhum pool LLM consegue respeitar uma lista explícita de tools. Todos os slots ativos são \"modo cli\" com MCP nativo (claude-cli/codex-cli), que ignoram `tools` e usam o catálogo MCP inteiro. Configure um pool de API direta (anthropic/openrouter/thinkiac) ou desligue o MCP do slot com `cli.opts.mcp: false` em agent.config.json.\n\nEle deve poder aceitar qualquer Provider, inclusive cli, implemente essa melhoria.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T22:29:20.123Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T22:26:19.363Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T22:29:20.136Z",
+  "result": "Implementado. O nó `Agent (LLM)` agora aceita qualquer provider, incluindo `claude-cli` e `codex-cli`, mantendo `strictTools`.\n\nPrincipais mudanças:\n\n- Cada chamada cria uma capability efêmera com somente as tools vinculadas ao nó.\n- O MCP do CLI publica exatamente esse catálogo, não o catálogo global.\n- Lista vazia significa nenhuma tool.\n- Chamadas para tools não autorizadas são bloqueadas no servidor.\n- Parâmetros fixos dos Tool Bindings continuam prevalecendo.\n- A capability expira ao concluir ou cancelar o turno.\n- Claude CLI e Codex CLI recebem o token pelo ambiente isolado.\n- Providers HTTP e CLIs sem MCP mantêm o comportamento anterior.\n\nArquivos centrais:\n\n- [llm.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/llm.js)\n- [turn_tools.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/turn_tools.js)\n- [mcp_server.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/mcp_server.js)\n- [session_channel.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/routes/session_channel.js)\n\nValidação:\n\n- 25 testes aprovados.\n- 1 teste opcional ponta a ponta com Codex real não executou porque a conta local está com token expirado: `Your access token could not be refreshed`.\n- Sintaxe e `git diff --check` aprovados.\n- Nenhuma alteração em `agent.config.json` é necessária.\n- Runtime ainda não foi reiniciado.",
+  "completedAt": "2026-09-24T22:29:20.136Z"
+}

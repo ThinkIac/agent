@@ -1,0 +1,25 @@
+{
+  "id": "b2f1581d-f5b9-415b-950d-d15cd97fdcec",
+  "taskId": "b2f1581d-f5b9-415b-950d-d15cd97fdcec",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Estude esse projeto; https://github.com/huggingface/pybot\n\nPensei em criar um pacote para ThinkIac onde pudesse criar \"modelos' desses especialistas em coisas?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "73510c1c-45a1-4ef3-8ae9-d328151f7a8d",
+  "bootId": "99045147-91be-4cde-b17e-f557d7612352",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T02:50:32.752Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T02:48:53.168Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T02:50:32.835Z",
+  "result": "Sim, acho uma ideia interessante: criar **especialistas que executam regras e conhecimentos próprios**, inspirados no PyBot, para resolver tarefas de um domínio específico. Eles poderiam funcionar localmente, com respostas rastreáveis e sem chamar um modelo de linguagem a cada consulta.\n\nNo [PyBot](https://github.com/huggingface/pybot), os especialistas são módulos de código: a cada mensagem, módulos podem propor respostas, e um árbitro escolhe uma delas. O sistema usa regras, padrões e tabelas de conhecimento, sem pesos nem treinamento. Os agentes de IA participaram da **criação e avaliação do código**; o chatbot resultante não precisa de uma LLM para responder. O projeto relata 26% de vitórias no SmolTalkBench, segundo o avaliador usado pelos autores. Esse número é interessante como experimento, mas não demonstra confiabilidade para qualquer domínio.\n\nO ThinkIac já tem uma base relacionada em [specialists/schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/specialists/schema.prisma): permite cadastrar especialistas com instruções, composição de agentes, ferramentas e modelo. Hoje, porém, o [executor](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/executor.js) que examinei chama uma LLM. Portanto, sua ideia acrescentaria um **tipo novo de execução**: um especialista baseado em regras.\n\nEu começaria com um pacote experimental integrado ao catálogo existente, com estes componentes:\n\n1. **Definição do especialista:** nome, domínio, exemplos de perguntas, regras, fontes e limites do que ele sabe responder.\n2. **Motor de consulta:** recebe uma mensagem, identifica regras aplicáveis e retorna uma resposta com a regra ou fonte utilizada. Se não houver correspondência suficiente, informa que não sabe.\n3. **Construtor assistido:** uma LLM pode ajudar a propor regras e exemplos; a pessoa revisa antes de publicar uma versão.\n4. **Avaliação:** um conjunto de perguntas esperadas, perguntas fora do domínio e casos ambíguos, executado sempre que as regras mudare",
+  "completedAt": "2026-11-30T02:50:32.835Z"
+}

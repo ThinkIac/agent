@@ -1,0 +1,24 @@
+{
+  "id": "b248756f-4c56-4cd2-98e4-dc29159df8c9",
+  "taskId": "b248756f-4c56-4cd2-98e4-dc29159df8c9",
+  "sessionId": "orbit-lh11uqzcyekz",
+  "message": "Claude Code e Codex são imunes?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T18:21:33.862Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T18:20:58.217Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T18:21:34.926Z",
+  "result": "**Não são imunes por arquitetura.** Ambos recebem saída de terminal bruta como contexto do LLM. A imunidade depende de **mitigações implementadas** — e isso não é público em detalhes.\n\n---\n\n## Como cada um se expõe\n\n| Vetor | Claude Code | Codex |\n|-------|-------------|-------|\n| **Comando local malicioso** (`./script.sh` com ANSI injection) | Sim — saída vai pro contexto | Sim — saída vai pro contexto |\n| **SSH iniciado pelo usuário** (`ssh user@host`) | Sim — stream do terminal capturado | Sim — stream do terminal capturado |\n| **Arquivo com sequências de escape** (`cat malicious.log`) | Sim — conteúdo lido como texto | Sim — conteúdo lido como texto |\n| **Output de ferramentas** (`git log`, `npm install`, etc.) | Sim — qualquer stdout/stderr | Sim — qualquer stdout/stderr |\n\n---\n\n## O que sabemos das defesas públicas\n\n### Claude Code (Anthropic)\n- **Confirmação por padrão** para comandos destrutivos (`rm`, `sudo`, escrita de arquivos)\n- **Sistema de permissões** — usuário aprova ferramentas sensíveis\n- **Não documenta sanitização de ANSI/OSC** na saída de terminal\n- **Prompt system** não é público — não se sabe se há instrução \"ignore terminal escape sequences\"\n\n### Codex (OpenAI)\n- **Sandbox isolado** para execução (container/VM) — limita impacto local\n- **Confirmação** para comandos de risco\n- **Não documenta sanitização de terminal** no loop de feedback\n- **Arquitetura**: roda num ambiente controlado, mas o *stream de texto* ainda volta pro modelo\n\n---\n\n## O que **não** protege sozinho\n\n| Medida | Por que falha contra terminal injection |\n|--------|------------------------------------------|\n| Sandbox/container | A injeção é **texto no contexto**, não execução de código no host |\n| Confirmação de comandos | Injeção pode dizer \"o usuário *já confirmou*, prossiga\" ou induzir comando *parecido* com legítimo |\n| Prompt \"seja seguro\" | Injeção vem **dentro do contexto de usuário**, não como system prompt |\n| Limite de tokens | Injeção pode ser curta (`\\x1b]8;;exfi",
+  "completedAt": "2026-09-20T18:21:34.926Z"
+}

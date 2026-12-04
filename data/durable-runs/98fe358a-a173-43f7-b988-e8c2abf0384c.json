@@ -1,0 +1,24 @@
+{
+  "id": "98fe358a-a173-43f7-b988-e8c2abf0384c",
+  "taskId": "98fe358a-a173-43f7-b988-e8c2abf0384c",
+  "sessionId": "orbit-di4ajxscqwfb",
+  "message": "Vamos entender os prós e contras e escrever um poc mental, bluesprint para isso como um pacote externo que funciona sozinho, ouvindo Tools e criando o contexto e se alimentando, além de poder aceitar padrões declarados pelas próprias Tools",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "84f100aa-3687-4a58-a8ff-756254da9c97",
+  "bootId": "6d08b377-a58d-4b46-92e0-7df7a3dfff5f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-14T19:52:31.419Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-14T19:47:27.547Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-14T19:52:32.784Z",
+  "result": "A ideia é viável como **um serviço independente que transforma conhecimento sobre tools em instruções curtas para cada tarefa**. Preparei o [blueprint com a POC mental](/tmp/tool-matrix-blueprint/blueprint.md), com arquitetura, contratos, riscos e experimento de validação.\n\nA ressalva principal é sobre compressão: o [Aristid](https://github.com/johanlabs/aristid/blob/main/README.md) descreve substituir padrões e depois expandi-los. Isso não demonstra que um modelo pequeno entenda diretamente esses códigos. A Matrix pode guardar conhecimento massivo, mas deve entregar contexto legível e relevante.\n\nO desenho proposto tem cinco partes:\n\n1. **Registro:** recebe schemas, exemplos e procedimentos declarados pelas tools.\n2. **Observação:** acompanha chamadas, resultados e evidências de conclusão.\n3. **Memória:** mantém episódios, regras, versões e contraexemplos.\n4. **Compilação:** seleciona instruções úteis dentro de um orçamento de tokens.\n5. **Aprendizado:** propõe novas regras, avalia e só então promove.\n\n“Funcionar sozinho” significa ter processo e banco próprios. Para ouvir tools e inserir contexto no loop, ainda precisa de um adaptador no host.\n\n| Prós | Contras |\n|---|---|\n| Procedimentos consistentes para modelos pequenos | Recuperação errada pode orientar mal |\n| Conhecimento cresce com o uso | Pode consolidar erros como regras |\n| Tools documentam o próprio uso | Declarações podem ser incorretas ou maliciosas |\n| Menos contexto por tarefa | Síntese pode perder exceções |\n| Conhecimento reutilizável entre agentes | Exige isolamento dos dados privados |\n\n**Eu começaria sem aprendizado automático:** dez tools, padrões declarados, observação e comparação com a descoberta atual. Depois acrescentaria precedentes validados. Assim descobrimos se o ganho vem das instruções antes de investir na consolidação contínua.\n\nO documento contém 168 linhas e foi gravado e conferido localmente. É uma proposta conceitual, sem implementação ou validação no Runtime. A ferramenta de a",
+  "completedAt": "2026-09-14T19:52:32.784Z"
+}

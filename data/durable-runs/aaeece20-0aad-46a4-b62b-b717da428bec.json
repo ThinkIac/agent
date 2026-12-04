@@ -1,0 +1,23 @@
+{
+  "id": "aaeece20-0aad-46a4-b62b-b717da428bec",
+  "sessionId": "orbit-fgcq3hlfrts2",
+  "message": "Ao tentar inicar uma conversa: {\"error\":\"NOT NULL constraint failed: Conversation.@@unique([instanceId,\"}",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a901bf9a-9e6e-42f3-a4a1-784f6e3a1ceb",
+  "bootId": "1c27402a-db5b-4f45-9394-0cc39c83f3f9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T04:52:56.188Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T04:50:18.288Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T04:52:56.901Z",
+  "result": "Corrigido.\n\nA tabela `Conversation` tinha duas colunas inválidas criadas por um parser antigo, ambas obrigatórias. Removi-as preservando os dados e confirmei a integridade do banco.\n\nTambém deixei um backup recuperável em:\n\n`packages/whatsapp-manager/.database.before-conversation-column-repair-20260902-0353.bak`\n\nAgora tente iniciar a conversa novamente.",
+  "completedAt": "2026-09-02T04:52:56.901Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ceb69c94-7cdf-4eec-9f48-46014d0bd31e",
+  "taskId": "ceb69c94-7cdf-4eec-9f48-46014d0bd31e",
+  "sessionId": "afy9q760kzgn",
+  "message": "Devemos criar um pacote Store, ele terá duas partes\nO server, instalado só nesse tenant para fornecer os endpoints e o cliente, que lista e instala, remove.\n\nNa verdade pensei em apenas inserir uma camada sobre pkgmgr para ter a loja sobre ele e criar um outro pacote que lista, o usuário precisaria em tese subir no github e pedir o cadastro por meio de um formulario e eu aprovar para listar o projeto dele.\n\nO pkgmgr faz o clone do projeto direto em packages.\n\nAlgum plano concreto",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T16:51:02.339Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T16:48:04.779Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T16:51:02.383Z",
+  "result": "Sim. O desenho mais seguro é separar catálogo curado de instalação local:\n\n```text\nAutor → formulário → Store Server (aprovação) → catálogo publicado\nTenant → Store Client → pkgmgr local → pacote desabilitado → usuário habilita\n```\n\nO que já existe:\n\n- `pkgmgr` já instala por Git em staging e só então move o pacote para `.disabled-packages`; ele não executa o código imediatamente.\n- A UI atual lista somente pacotes locais.\n- Há um catálogo GitHub parcial em `pkgmgr/index.js`, mas suas rotas estão explicitamente “legacy” e não são registradas.\n- Hoje o clone usa a branch padrão. Para uma Store isso não basta: uma aprovação precisa fixar um commit SHA, para que o repositório não mude depois da análise.\n\nPlano concreto:\n\n1. Criar `store-server`, instalado somente no tenant operador.\n   - Banco: `Submission`, `Package`, `Release`, `Review`.\n   - Formulário público de submissão: URL GitHub, commit/tag, nome, descrição, categoria e contato.\n   - Área administrativa: revisar manifesto, dependências, tools, rotas, permissões/capacidades e aprovar/rejeitar.\n   - Ao aprovar, publicar uma release imutável com `repoUrl`, `commitSha`, `packageName`, `version`, checksum do conteúdo e metadados visíveis.\n\n2. Expor API de catálogo pequena e versionada.\n   - `GET /store/v1/packages`\n   - `GET /store/v1/packages/:slug`\n   - `GET /store/v1/releases/:id`\n   - A submissão e aprovação ficam em rotas separadas e autenticadas.\n   - Clientes leem apenas releases `published`; rascunhos, submissões e aprovadas não publicadas nunca aparecem.\n\n3. Criar `store-client`, instalado nos tenants consumidores.\n   - View de catálogo, busca, categorias, detalhes, README e capacidades declaradas.\n   - “Instalar” chama o `pkgmgr` local usando somente o `releaseId` retornado pelo servidor, nunca uma URL Git arbitrária enviada pelo navegador.\n   - O `pkgmgr` resolve a release aprovada, clona exatamente o `commitSha`, confere manifesto, nome, versão e checksum antes de arquivar como desabilitada.\n   - O usuá",
+  "completedAt": "2026-11-13T16:51:02.383Z"
+}

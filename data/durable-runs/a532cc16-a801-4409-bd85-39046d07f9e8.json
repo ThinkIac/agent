@@ -1,0 +1,23 @@
+{
+  "id": "a532cc16-a801-4409-bd85-39046d07f9e8",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "16091a59-5326-4239-8a1e-788dee69b85c",
+  "bootId": "9106fa81-2d0a-497f-8035-d2d8f3e2e695",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T01:56:19.166Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T01:54:34.882Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T01:56:19.498Z",
+  "result": "Agora tenho medidas reais, usando a mesma frase: “Olá! Estou aqui. O que você quer abrir?”\n\n| TTS | Primeiro áudio | Geração completa |\n|---|---:|---:|\n| OpenRouter, 3 execuções | Widget espera o áudio completo | 1,16 a 1,69 s |\n| Pocket, primeira execução | 15,28 s | 18,44 s |\n| Pocket, próximas 2 execuções | 0,20 a 0,27 s | 2,76 a 4,88 s |\n\nO Pocket aquecido começou mais rápido; o OpenRouter apresentou tempos mais consistentes nessa amostra. São medidas no servidor, sem incluir reprodução no navegador.\n\n**Também encontrei o problema de contexto:** o widget envia apenas texto e um identificador próprio. O agente cria outra sessão e descarta sua memória ao terminar. Ele não recebe a sessão aberta do Desktop.\n\nSua ideia de separar fala e execução faz sentido. Eu encaminharia ações ao agente capaz, com o contexto correto, e deixaria a camada de voz produzir respostas curtas. Terceirizar toda fala pode acrescentar chamadas e aumentar a demora.\n\nAinda não alterei código nesta revisão.",
+  "completedAt": "2026-09-07T01:56:19.498Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a664aeb7-0e96-418c-a4b3-057bec6e70f0",
+  "taskId": "a664aeb7-0e96-418c-a4b3-057bec6e70f0",
+  "sessionId": "xf44ptnzm9px",
+  "message": "Instagram Suite tem como eu oferece meu App para as pessoas logarem direto? mesmo quando ela ksntlasrem um pacote cru?\n\nOu melhor deixar cada um configurar seu app e gerenciar?\n\nEle precisa ser limpo, o objetivo dele é ser apenas um bridge que oferece Tools, eventos e rotas para outros pacotes integrarem, como Flow ao ouvir um evento\n\nA view dele precisa ser planejada para ui-schema e entrar na parte de integração de settings\n\nMas precisamos enxugar, precisa ter apenas a conexão de conta e o suporte para todos recursos, publicar por exemplo, teria que ser um pacote externo usando o evento sob o protocolo declarado.\n\nCrie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T19:13:03.087Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T19:09:02.999Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T19:13:03.107Z",
+  "result": "Sim: você pode oferecer um App Meta seu para o usuário conectar a conta, sem ele cadastrar App ID e Secret. Mas isso funciona bem apenas no modo gerenciado, com callback OAuth público e estável sob seu domínio.\n\nPara pacote cru e auto-hospedado, recomendo modo híbrido:\n\n| Contexto | Credencial Meta |\n|---|---|\n| ThinkIac hospedado/gerenciado por você | App Meta compartilhado, login direto |\n| Instalação crua, self-hosted ou domínio próprio | “Trazer seu App Meta” |\n| Desenvolvimento | App de teste próprio |\n\nO motivo é operacional e de segurança: o callback OAuth precisa ser público e configurado no App Meta, e uma instalação local não deve receber nem compartilhar seu App Secret. A Graph API usa o app e o token para identificar tanto a aplicação quanto as permissões concedidas pelo usuário. [Meta Graph API overview](https://developers.facebook.com/docs/graph-api/overview/) O app compartilhado também concentra aprovação, limites e responsabilidade de suporte. [Rate limits da plataforma](https://developers.facebook.com/docs/graph-api/overview/rate-limiting/)\n\n## Plano de enxugamento do Instagram Suite\n\n### 1. Fixar o limite do pacote\n\nTransformar `instagram-suite` em conector, não produto de Instagram.\n\nEle será responsável por:\n\n- Conectar, reconectar e desconectar contas.\n- Guardar segredos e tokens sem retorná-los por rota, tool ou evento.\n- Validar capacidades por conta.\n- Receber e normalizar webhooks.\n- Expor leitura de recursos via tools e rotas.\n- Emitir eventos normalizados e auditáveis.\n- Oferecer o adaptador seguro para extensões executarem operações permitidas.\n\nEle não será responsável por:\n\n- Tela de criação/publicação de Reels.\n- Agenda, calendário editorial, IA de conteúdo, trends ou análises de produto.\n- Fluxos prontos de responder DM, moderar comentário ou publicar.\n- UX operacional de campanha ou social media.\n\nObservação: hoje o pacote já mistura conexão, exploração, sincronização e publicação de Reel; também há o pacote legado `instagram`, que s",
+  "completedAt": "2026-11-13T19:13:03.107Z"
+}

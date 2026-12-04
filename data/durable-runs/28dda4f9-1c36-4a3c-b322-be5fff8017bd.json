@@ -1,0 +1,25 @@
+{
+  "id": "28dda4f9-1c36-4a3c-b322-be5fff8017bd",
+  "taskId": "28dda4f9-1c36-4a3c-b322-be5fff8017bd",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "Vamos por partes? O que a gente pode reaproveitar? Hoje android-device não se conecta automático quando a gente conecta em Access e aí o agente nunca vê",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T14:25:39.756Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T14:23:36.076Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T14:25:39.773Z",
+  "result": "Sim. A maior parte já existe e o problema é de integração, não de ADB.\n\nQuando o pareamento é concluído no Access, o Android já:\n\n- guarda a autorização;\n- redescobre portas ADB por mDNS;\n- tenta reconectar automaticamente com backoff;\n- expõe uma ponte limitada e autenticada;\n- mantém ações seguras como `ui-tree`, `foreground`, `open-app` e `prepare`.\n\nTambém já existe o canal Cloud pelo Hermes:\n\n```text\nAgente/Lógos → Hermes → Flutter → ponte ADB → Hermes → Agente\n```\n\nO bloqueio é que `android-device` ainda não usa esse canal Cloud. Ele funciona de dois modos:\n\n- Local: chama `127.0.0.1:5041` e enxerga o aparelho lógico `local`.\n- Remoto: tenta a bridge SSH/ADB antiga.\n\nPortanto, ao conectar no Access em modo Cloud, o celular fica conectado, mas o `android-device` do Runtime remoto não associa aquele `appId` a um dispositivo nem envia chamadas pelo Hermes. Por isso o agente “nunca vê”.\n\nA primeira entrega deve ser pequena: criar um adaptador Cloud no `android-device` que:\n\n1. Descobre os celulares Hermes pareados do usuário.\n2. Registra cada um como dispositivo lógico, vinculado ao `appId`.\n3. Consulta `status` automaticamente ao conectar ou reconectar.\n4. Encaminha as tools existentes pelo `requestAndroidBridge()` do Hermes.\n5. Mantém as mesmas receitas, seletores, confirmações e traces atuais.\n6. Mostra `offline`, `reconnecting` ou `active` ao agente, sem fingir disponibilidade.\n\nNão precisamos refazer Flutter, ADB, receitas ou o modelo de segurança. O reaproveitamento principal é:\n\n- `PrivilegedBridgeController`: conexão, validação e reconexão.\n- Hermes: pedido/resposta correlacionados para Android já implementados.\n- `android-device`: tools, catálogo, receitas e evidência.\n- Access: pareamento e contingência manual.\n\nA mudança correta é conectar essas peças no lado do Lógos. Só depois vale evoluir a tela de execução e memória do agente.",
+  "completedAt": "2026-10-18T14:25:39.773Z"
+}

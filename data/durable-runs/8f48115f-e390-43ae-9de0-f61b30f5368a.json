@@ -1,0 +1,24 @@
+{
+  "id": "8f48115f-e390-43ae-9de0-f61b30f5368a",
+  "taskId": "8f48115f-e390-43ae-9de0-f61b30f5368a",
+  "sessionId": "orbit-lh0nad4fd2nk",
+  "message": "Reiniciei e \"O modelo selecionado \"smart-chat\" falhou no pool \"Pekpik\"; não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool.\"",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "09cbbc94-208a-46f1-b3ee-2cc48b9c98b4",
+  "bootId": "7cfb1c52-db64-4bd6-8cc7-a0f9694cf95d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T20:16:07.436Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T20:13:25.881Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T20:16:13.425Z",
+  "result": "Diagnóstico confirmado:\n\n- Pekpik está corretamente configurado, mas a chave salva foi rejeitada diretamente pela API:\n  - `/v1/models`: `401`, token inválido\n  - `/v1/chat/completions`: `401`, token inválido\n- O endpoint e o modelo `smart-chat` estão corretos. A página da Pekpik informa que chaves compartilhadas duram cerca de 48 horas e podem expirar. [Fonte](https://aiapiv2.pekpik.com/)\n- Ollama está funcionando:\n  - daemon: HTTP 200\n  - primeira resposta: 5,9 s, por carregamento do modelo\n  - chamadas seguintes: cerca de 0,65 s\n  - testes do adaptador: 23 passaram\n\nNão alterei arquivos nem a chave. Substitua a chave no app Pekpik por uma chave nova e teste novamente. Não envie a chave aqui no chat. Depois disso, o pool deve funcionar sem mudar endpoint ou modelo.",
+  "completedAt": "2026-09-22T20:16:13.425Z"
+}

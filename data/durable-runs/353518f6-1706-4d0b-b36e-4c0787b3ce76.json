@@ -1,0 +1,24 @@
+{
+  "id": "353518f6-1706-4d0b-b36e-4c0787b3ce76",
+  "taskId": "353518f6-1706-4d0b-b36e-4c0787b3ce76",
+  "sessionId": "orbit-iauf98ao7ezm",
+  "message": "O primeiro da pra usar ~ 4 milhões de tokens Jev, faz sentido a gente usar para testar?\n\nPor onde começariamos?\nOnde ele mostra uma decisão eficaz?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T19:21:50.151Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T19:20:37.253Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T19:21:51.724Z",
+  "result": "Sim, faz sentido testar. Se os US$ 0,173 estiverem realmente disponíveis nessa chave, isso dá cerca de **4,12 milhões de tokens de entrada** no Jev. O preço atual é US$ 0,042 por milhão, com saída gratuita. [OpenRouter: Jev 1.13](https://openrouter.ai/typesafe/jev-1.13/)\n\nMas eu não gastaria os 4 milhões de uma vez. Isso pode render aproximadamente:\n\n- 8 mil decisões, se cada caso tiver 500 tokens\n- 20 mil decisões, se tiver 200 tokens\n\nComeçaria com um orçamento de 250 mil a 500 mil tokens, em modo sombra. É suficiente para descobrir se ele acerta antes de criar dependência.\n\nO melhor primeiro caso já existe no ThinkIac: o pacote `classification` tem uma suíte chamada “Classificação · Roteamento” e também registra experiências de `intenção`, `tool` e `success`. O piloto seria:\n\n```text\nmensagem + contexto mínimo + ferramentas elegíveis\n                ↓\nJev escolhe: ferramenta | nenhuma | precisa-planejar\n                ↓\nnão executa nada, apenas registra a sugestão\n                ↓\nAurora segue o fluxo atual\n                ↓\ncomparar sugestão, decisão tomada e resultado real\n```\n\nA decisão do Jev é eficaz quando, de forma mensurável:\n\n1. A ferramenta escolhida está entre as realmente elegíveis.\n2. Ela coincide com a escolha revisada por humano ou com o fluxo bem-sucedido.\n3. A ferramenta executa com sucesso sem nova busca, troca de rota ou correção.\n4. A confiança é calibrada: casos acima de 95% realmente acertam perto de 95% das vezes.\n5. Ele reduz chamadas caras, latência ou ferramentas expostas ao modelo principal.\n\nO conjunto inicial de opções deve ser curto, talvez 5 a 15 candidatas já filtradas deterministicamente. Jev não deve receber o catálogo inteiro nem decidir permissões.\n\nEu usaria três faixas:\n\n| Confiança Jev | Comportamento |\n|---|---|\n| ≥ 0,95 | Sugere rota automaticamente, ainda sujeita à governança |\n| 0,70 a 0,94 | Aurora confere ou planeja |\n| < 0,70 | Ignora Jev e usa o fluxo atual |\n\nPara seu plano de treino offline, o dado mais valioso n",
+  "completedAt": "2026-09-20T19:21:51.724Z"
+}

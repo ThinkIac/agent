@@ -1,0 +1,24 @@
+{
+  "id": "55a088cd-ccbb-4a38-81df-1014cc39da5d",
+  "taskId": "55a088cd-ccbb-4a38-81df-1014cc39da5d",
+  "sessionId": "orbit-yrivus1qjc8x",
+  "message": "Exato, apps/mobile é o principal.\n\nAntes inclusive, revise se ele tem 100% do Pro, se sim, podemos até apagar e depois seguir na evolução do principal com a integração, para quando baixar, o runtime local vir com o Android já compatível para ele ao ativar Shizuku ele já poder usar as Tools pelo agente.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f0b39dc-228b-4fa8-941f-4d7bcc9c5b76",
+  "bootId": "4a9e895d-50ba-43a2-aac8-3f70cac91e5b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T19:32:47.255Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T19:30:27.634Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T19:32:49.399Z",
+  "result": "Não: `apps/mobile` ainda não tem 100% do `thinkiac_pro`, então não apaguei o Pro.\n\nO Mobile já é a melhor casca principal e contém recursos a mais: notificações, login externo, anexos, sensores, download/instalação de APK e lista de apps. Porém, o Pro ainda é a fonte do Runtime local distribuível:\n\n- scripts e testes de empacotamento/publicação;\n- template e bundle local completo, publicado em `pro/runtime` com 93,7 MB;\n- `ThinkIacDeviceAdminReceiver`, ausente no Mobile;\n- configuração do runtime que injeta o token Shizuku no processo Node.\n\nA ponte Shizuku nativa já foi migrada ao Mobile, mas ainda não tem paridade com as tools de navegação. Ela suporta captura, toque, swipe, teclas, texto, app atual, pacotes, bateria e abrir app. Faltam `ui-tree`, `app-info`, `screen-state` e `prepare`; sem elas, `android_ui_find`, `android_navigate`, compatibilidade de receitas e desbloqueio seguro ainda recaem na bridge SSH/ADB.\n\nTambém confirmei que o Runtime local recebe o token por `RuntimeVault` e a API fica restrita a `127.0.0.1:5041`. O problema é funcional, não de exposição de token.\n\nValidação: os 27 testes de `packages/android-device` passaram. O `flutter test` do Mobile não iniciou porque o SDK instalado em `/opt/dev/flutter` está com ownership Git não confiável para o usuário atual.\n\nPróxima evolução recomendada: migrar formalmente o pipeline de bundle do Pro para `apps/mobile`, implementar as quatro capacidades nativas acima e mover o ciclo de vida Shizuku da `MainActivity` para serviço supervisionado. Só então o Pro poderá ser removido com segurança.",
+  "completedAt": "2026-09-18T19:32:49.399Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c097b37b-e2eb-4643-94e2-5cbce282c150",
+  "taskId": "c097b37b-e2eb-4643-94e2-5cbce282c150",
+  "sessionId": "orbit-8gfd37w0ju94",
+  "message": "Tiktok oferece isso nativo? Vi API?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8b0536c4-7bcf-4fb1-b104-c9c4ba9da142",
+  "bootId": "86887381-476a-4dd1-89e3-2182386ac226",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T17:34:32.249Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T17:33:59.130Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T17:34:32.263Z",
+  "result": "Até o momento, não há uma API pública oficial do TikTok para receber, em tempo real, eventos de uma LIVE como:\n\n- comentários do chat;\n- likes;\n- Gifts;\n- entrada de espectadores;\n- compartilhamentos;\n- eventos do moderador.\n\nA documentação pública atual lista Login Kit, Display API, Content Posting API, Research API e Webhooks, mas não um produto de eventos de LIVE. Os webhooks existem para produtos específicos e não documentam esses eventos da transmissão. [Produtos oficiais do TikTok](https://developers.tiktok.com/docs/en/welcome), [Webhooks](https://developers.tiktok.com/doc/webhooks-overview)\n\nA Research API também não resolve a Urna: ela permite consultar comentários de vídeos publicados, não o chat em tempo real de uma LIVE, e exige aprovação para pesquisa não comercial. [Query Video Comments](https://developers.tiktok.com/docs/en/research-api-specs-query-video-comments), [Research Tools](https://developers.tiktok.com/docs/en/about-research-api)\n\nPortanto, para a análise da Urna, temos três caminhos:\n\n| Caminho | Eventos em tempo real | Oficial |\n|---|---:|---:|\n| API pública TikTok | Não documentado | Sim |\n| Research API | Não | Sim, com aprovação |\n| `tiktok-live-connector`/bridge | Comentários, likes, Gifts, follows e shares, quando disponíveis | Não |\n| Análise local da transmissão | Vídeo, OCR, áudio, tela e horários | Sim, porque analisamos nosso próprio sinal |\n\nA bridge atual é provavelmente o caminho mais útil para correlacionar os eventos reais com o comportamento da Urna. Ela não informa qual regra causou a restrição, mas permite registrar algo como:\n\n`14:32:10 comentário + Gift → 14:32:12 áudio gravado → 14:32:15 texto “manda like” → 14:32:20 animação`\n\nA conclusão correta é: o TikTok não oferece atualmente uma API pública documentada para esse monitoramento completo; a análise precisa combinar a bridge não oficial com gravação local da live e logs da Urna.",
+  "completedAt": "2026-10-25T17:34:32.263Z"
+}

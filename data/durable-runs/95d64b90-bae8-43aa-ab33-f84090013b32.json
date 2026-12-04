@@ -1,0 +1,25 @@
+{
+  "id": "95d64b90-bae8-43aa-ab33-f84090013b32",
+  "taskId": "95d64b90-bae8-43aa-ab33-f84090013b32",
+  "sessionId": "5rqpmnlq4qsc",
+  "message": "Explica como ele funfa agora",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5116231c-1d59-4082-971e-500e53881e5e",
+  "bootId": "d3d0c979-7db2-413f-a54d-48e92e9baa8b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-22T02:58:31.545Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T02:57:22.413Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T02:58:31.556Z",
+  "result": "Hoje o adaptador funciona como um filtro entre o resultado de uma ferramenta e a próxima chamada do agente ao modelo.\n\n1. O agente prepara as mensagens e dispara o evento `agent:input:transform`.\n2. O adaptador examina mensagens com `role: \"tool\"` cujo conteúdo seja um objeto ou array JSON completo.\n3. Para cada conteúdo elegível, ele compara o JSON minificado com o TOON, incluindo o texto que identifica o formato.\n4. Ele usa TOON somente se ocupar menos bytes pela economia mínima configurada **e** puder ser decodificado de volta para dados estruturalmente equivalentes. Caso contrário, pode usar o JSON minificado.\n5. Se ocorrer erro na conversão ou a entrada ultrapassar os limites, mantém o conteúdo original. O agente também valida a transformação antes de aceitá-la.\n\nPor exemplo, uma resposta com uma lista grande de registros semelhantes pode ficar menor em TOON, porque o formato evita repetir os nomes dos campos em cada registro. Para uma lista pequena, o marcador incluído pelo adaptador pode tornar o TOON maior, então ele escolhe JSON minificado.\n\nA transformação é feita em uma cópia temporária para a chamada ao modelo. A intenção é preservar o histórico original, a ordem das mensagens e seus metadados. Mensagens do usuário, do assistente e textos com JSON embutido não são convertidos.\n\nO adaptador também mantém um cache em memória e registra, quando há conversão, a quantidade convertida, os bytes economizados e o tempo de processamento. Ele pode receber um contador de tokens pela API direta, mas **menos bytes não garantem menos tokens**.\n\nO código do adaptador está publicado no GitHub, mas há uma limitação importante: a integração no agente continua local e ainda não foi testada de ponta a ponta. Então, embora esse seja o comportamento implementado, **ainda não confirmamos que o Runtime carregou o hook nem que um modelo recebeu TOON em uma execução real**.",
+  "completedAt": "2026-11-22T02:58:31.556Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "1062ec9f-3256-4f5e-8307-77bea1ce5bf8",
+  "taskId": "1062ec9f-3256-4f5e-8307-77bea1ce5bf8",
+  "sessionId": "orbit-gjwortbbea0g",
+  "message": "na versão local quando eu tô no Launcher né sem ser no huntime eu tento falar né para poder ouvir só que mesmo com o modelo baixado né o Queen que existe ele não responde ele dá erro e tudo mais e aí eu queria ver alguma forma de depois de baixar o modelo eu consegui literalmente anular apertar no botão falar ele passar pelo llm e me responder com o próprio TTS que existe",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T17:13:39.338Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T17:05:25.717Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T17:13:39.704Z",
+  "result": "Implementado no app local.\n\n- Com GGUF baixado, o botão Falar no Launcher agora usa o `llama.cpp` direto no APK, sem chamar o Runtime em `127.0.0.1:5040`.\n- A resposta volta para o TTS já existente.\n- Sem modelo local instalado, mantém o fallback atual para o Runtime.\n- Se houver modelo instalado, mas ele falhar, o erro local aparece sem fallback remoto silencioso.\n- O mesmo comportamento foi aplicado ao overlay de assistente.\n\nArquivos principais: [local_llm_client.dart](/root/code/ThinkIac/apps/mobile/lib/local_llm_client.dart), [turn_transport.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_transport.dart), [MainActivity.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/MainActivity.kt).\n\nValidação aprovada:\n\n- 5 testes do fluxo de conversa, incluindo prioridade do modelo local e fallback sem modelo.\n- 22 testes de recuperação, instalação e manifesto de modelos.\n- `flutter analyze` sem problemas.\n- Ainda não validei em um aparelho ou gerei APK nesta sessão.",
+  "completedAt": "2026-10-06T17:13:39.704Z"
+}

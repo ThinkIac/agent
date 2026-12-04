@@ -1,0 +1,24 @@
+{
+  "id": "ed0e85ae-dc0b-4e86-aabd-b92e49e319bc",
+  "taskId": "ed0e85ae-dc0b-4e86-aabd-b92e49e319bc",
+  "sessionId": "orbit-vf3wemqitmm6",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "590e48ff-5f60-497e-8e81-d5789cf514ae",
+  "bootId": "a6f18320-6d20-4ba4-b8e4-a07fac0e8918",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T15:17:38.079Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T15:12:18.685Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T15:17:38.092Z",
+  "result": "A falha era de formatação, não prova de números inválidos. Os três envios foram feitos sem o DDI `55`, e o WhatsMeow retornou `no LID found`.\n\nCorrigi:\n\n- Telefones brasileiros com 10/11 dígitos agora recebem `55`.\n- Adicionei “Antecipar envio” em cada contato pendente.\n- A antecipação respeita janela, cota e intervalo anti-bloqueio.\n- Filas antigas corrigem o DDI ao antecipar o contato.\n\nValidação:\n\n- 12/12 testes da prospecção passaram.\n- 8/8 testes direcionados da fila e rotas passaram.\n- Tela Svelte compilou corretamente.\n- A suíte geral teve somente a falha antiga das bridges opcionais ausentes.\n\nReinicie `whatsapp-manager` e depois `daily-prospecting`. Não iniciei novos envios.",
+  "completedAt": "2026-09-28T15:17:38.092Z"
+}

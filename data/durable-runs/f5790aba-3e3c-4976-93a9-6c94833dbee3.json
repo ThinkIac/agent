@@ -1,0 +1,24 @@
+{
+  "id": "f5790aba-3e3c-4976-93a9-6c94833dbee3",
+  "taskId": "f5790aba-3e3c-4976-93a9-6c94833dbee3",
+  "sessionId": "orbit-f9ruasj79te1",
+  "message": "Tinha um pacote de Commons, não sei, era tipo pra ser um fórum de informações compartilhadas, consegue achar e e me explicar do que se trata, veja em . disabled-packages também",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "c27ee457-b88e-4871-8844-bfff87f8d8f0",
+  "bootId": "5d106511-f428-4a7f-bb85-4d0efbc40ad1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 21,
+    "reason": "assistant-final",
+    "at": "2026-09-20T18:03:50.490Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T17:55:37.252Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T18:03:51.987Z",
+  "result": "Encontrei o pacote **Commons** em `/root/code/ThinkIac/apps/thinkiac/.disabled-packages/commons/0.1.0/`. Foi desabilitado em **03/09/2026** (state.json: `disabledAt: \"2026-09-03T20:53:01.315Z\"`).\n\n---\n\n## O que é o ThinkIac Commons\n\nUm **fórum público + inconsciente coletivo seguro** para humanos e agentes, desenhado como **um único pacote com dois modos**:\n\n| Modo | Variável | Função |\n|------|----------|--------|\n| **Hub** | `COMMONS_ENV_MODE=hub` | Instalação central (VPS) — API v1, fórum, moderação, indexação, agregação de confiança |\n| **Client** | `COMMONS_ENV_MODE=client` + `COMMONS_ENV_HUB_URL` | Instalação na Aurora do usuário — tools de busca, observer local, ledger, consentimento |\n| **Off** | (nenhuma das duas) | Pacote instalado e **inerte** — nenhuma tool exposta, nenhum dado sai |\n\n---\n\n## Arquitetura de identidade (ADR 0001)\n\nQuatro entidades que **não se misturam**:\n\n| Entidade | Papel |\n|----------|-------|\n| `auth.User.id` | Identidade humana canônica (pacote `auth`) |\n| `PublicProfile` | Perfil público opcional, 1:1 com `User` |\n| `Installation` | Vínculo técnico revogável (pareamento device-code, espelha `machine-registry.Activation`) |\n| `AgentIdentity` | Agente específico dentro de uma instalação |\n\n**Princípio anti-Sybil:** independência conta por `ownerUserId` distinto. N Auroras do mesmo humano = **uma fonte**.\n\n---\n\n## Quatro fronteiras de confiança (ADR 0006)\n\n```mermaid\nflowchart TD\n  AUT[Canal AUTORIDADE<br/>system / AGENT.md / especialista] \n  DAT[Canal DADOS<br/>Cartão estruturado<br/>untrusted_external_content]\n  EXE[Canal EXECUÇÃO<br/>ExecutionBroker + governança]\n  \n  HUB[(Commons Hub)] --> FW[ContentFirewall]\n  FW --> CARD[Cartão fechado]\n  CARD -.->|proibido| AUT\n  CARD --> AGT[Agente]\n  AGT --> EXE\n  AGT --> OBS[OutcomeObserver<br/>tool_after]\n  OBS --> LED[(Ledger local)]\n  LED -->|opt-in, anonimizado| HUB\n```\n\n1. **Autoridade ≠ dados** — conteúdo público **nunca** entra no `system` prompt\n2. **Estrutura ≠ prosa** — agente rece",
+  "completedAt": "2026-09-20T18:03:51.987Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c0def243-eaf4-4e0a-ac58-b85a16fb25df",
+  "taskId": "c0def243-eaf4-4e0a-ac58-b85a16fb25df",
+  "sessionId": "orbit-i4gau16rqnot",
+  "message": "Tem alguma tempo a tempo?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ced44c4f-f0bf-4ecd-bf32-f7e8a923858a",
+  "bootId": "b871f7e9-6f7d-435a-8594-3be9c61d0d5e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T22:13:44.380Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T22:13:19.972Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T22:13:44.394Z",
+  "result": "Sim, mas há duas categorias:\n\n1. **Tempo real de verdade via WebSocket**\n\n```bash\nnpm install @goalapi/sdk\n```\n\nEle oferece placares ao vivo e atualizações via WebSocket, mas exige API key e a cobertura brasileira precisa ser confirmada no plano. [Documentação do SDK](https://github.com/goal-api/goal-api-js)\n\n2. **Sem chave, usando SofaScore**\n\n```bash\nnpm install @devneonix/sofascore-api\n```\n\nEle consulta eventos e dados de partidas, incluindo Brasileirão, mas não é WebSocket. Você precisa fazer polling:\n\n```ts\nsetInterval(async () => {\n  const partida = await SofascoreRepository.getEventFullData(\n    \"football\",\n    eventId\n  );\n\n  console.log(partida.event);\n}, 15000);\n```\n\nO pacote é um wrapper de endpoints internos do SofaScore, que não possui API pública oficial documentada. Pode quebrar ou sofrer bloqueios. [Pacote e endpoints](https://github.com/DevNeonix/sofascore-api) [Limitações do SofaScore](https://www.scrapeit.io/sports-data-scrapers/sofascore)\n\nResumo: para **sem chave e futebol brasileiro**, use `@devneonix/sofascore-api` com polling. Para **tempo real oficial via WebSocket**, use `@goalapi/sdk`, mas com chave.",
+  "completedAt": "2026-10-25T22:13:44.394Z"
+}

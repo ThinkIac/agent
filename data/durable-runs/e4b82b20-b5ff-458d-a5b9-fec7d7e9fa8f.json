@@ -1,0 +1,24 @@
+{
+  "id": "e4b82b20-b5ff-458d-a5b9-fec7d7e9fa8f",
+  "taskId": "e4b82b20-b5ff-458d-a5b9-fec7d7e9fa8f",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "De alguma forma ainda não parece absurdamente burro, mas melhorou bastante, podíamos usar cache de áudio e o próprio Pocket para gerar frases reaproveitáveis dinamicamente e usar também llm com pouco contexto apenas para reverter a frase \"gostaria de X, y, z\" e reduzir pra ele meio que usar isso como tempo pra processar.\n\nE eu não consigo abrir coisas na tela, pede confirmação de governança, aprovo e nada, fala até que não tem Desktop conectado",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "f434b972-3008-44e4-8dde-586a4a6a1181",
+  "bootId": "0ea5c5d1-37f8-4829-9898-a8e235326195",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T14:28:53.031Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T14:23:50.240Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T14:28:54.500Z",
+  "result": "Implementei os dois avanços no `voice-turn`.\n\nPrincipais mudanças:\n\n- Modelo rápido reduz a intenção para uma frase natural.\n- Processamento rápido e decisão principal acontecem em paralelo.\n- Perguntas simples, confirmações e falas sociais podem pular esse reconhecimento.\n- Cache de áudio por texto, idioma e voz.\n- Cache no servidor para até 256 falas.\n- Cache na aba para até 64 falas.\n- Repetições deixam de chamar o Pocket TTS novamente.\n- Ações do Desktop ficam persistidas enquanto aguardam governança.\n- Depois da aprovação, a ação original é retomada automaticamente.\n- A aprovação é vinculada à mesma tool, argumentos, sessão e decisão.\n- Aprovações não podem ser reutilizadas.\n- Sucesso ou falha da retomada gera anúncio persistente.\n\nA falha de abertura tinha uma causa confirmada: o `voice-turn` criava a aprovação, mas descartava a ação antes da resposta do usuário. O evento de aprovação acordava somente a Aurora. Agora o pacote também recebe esse evento e executa exatamente a ação aprovada.\n\nValidação:\n\n- 32 testes aprovados no total.\n- Teste de navegador aprovado.\n- Retomada após governança coberta por teste específico.\n- Cache e falha real de TTS cobertos no navegador.\n- Verificação de sintaxe aprovada.\n- `git diff --check` aprovado.\n\nArquivos principais:\n\n- [persona.js](/root/code/ThinkIac/apps/thinkiac/packages/voice-turn/lib/persona.js)\n- [runtime.js](/root/code/ThinkIac/apps/thinkiac/packages/voice-turn/lib/runtime.js)\n- [index.js](/root/code/ThinkIac/apps/thinkiac/packages/voice-turn/index.js)\n- [VoiceTurn.svelte](/root/code/ThinkIac/apps/thinkiac/packages/voice-turn/views/widgets/VoiceTurn.svelte)\n\nLimitação atual: o cache de áudio sobrevive durante o processo e durante a aba, mas não após reiniciar o Runtime. Também falta validar a sensação e a latência com microfone, OpenRouter, Pocket TTS e Desktop reais.",
+  "completedAt": "2026-09-12T14:28:54.500Z"
+}

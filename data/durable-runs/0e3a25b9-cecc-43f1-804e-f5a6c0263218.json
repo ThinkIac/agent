@@ -1,0 +1,24 @@
+{
+  "id": "0e3a25b9-cecc-43f1-804e-f5a6c0263218",
+  "taskId": "0e3a25b9-cecc-43f1-804e-f5a6c0263218",
+  "sessionId": "orbit-hb6pu5m8f08w",
+  "message": "Logos ter um registrador temporário de eventos? Um escurador automático temporário \n\nTipo ouvir evento xyz e pode ter uma lógica condicional programada e retornar um propriedade específica ou um padrão para dizer que \"fechou\" e ela nunca mais retorna, então, ela não deve ser um @register_hook normal que ouve tudo, ele deve, sei lá, pensei em um case específico, mas pode ser usado por outro, o meu seria, o agente criar um pacote e já ficar ouvindo o próximo debug para garantir que funcionou quando o usuário testar ou ele mesmo ou algo assim ou é excesso?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "94b2e7cf-b84f-492d-a7e6-56d0bd94e2cd",
+  "bootId": "427e31d9-157e-4ed1-a0eb-bef7d078086b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T13:39:00.392Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T13:38:14.751Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T13:39:07.118Z",
+  "result": "Sim, faz sentido. Não é excesso se for uma primitiva pequena e com ciclo de vida explícito.\n\nHoje o Lógos já tem `EventBus.once()`, mas ele remove o listener no primeiro evento, mesmo que o evento não satisfaça uma condição. Além disso, `@register_hook` é permanente enquanto o pacote estiver ativo e participa do pipeline, podendo transformar o payload. Para esse caso, ambos são inadequados.\n\nEu criaria um observador temporário, separado de hooks:\n\n```js\nconst result = await ctx.events.waitFor('debug:reported', {\n  timeoutMs: 30_000,\n  predicate: event =>\n    event.package === createdPackage &&\n    event.level !== 'error',\n  select: event => ({\n    verified: true,\n    message: event.message\n  })\n});\n```\n\nComportamento:\n\n- Escuta apenas o padrão indicado.\n- Avalia a condição a cada evento.\n- Quando a condição for verdadeira, retorna o valor de `select` e se desregistra imediatamente.\n- Em timeout, cancelamento da sessão ou reload do pacote, remove o listener e retorna um resultado explícito, por exemplo `{ matched: false, reason: 'timeout' }`.\n- Não altera, veta nem atrasa o evento original.\n- Fica vinculado ao escopo do pacote ou da execução que o criou, impedindo listeners órfãos.\n\nPara seu exemplo, o agente cria ou altera um pacote, arma uma espera para o próximo `debug:reported` daquele pacote e só declara a verificação concluída quando o evento compatível chegar. Isso evita polling, evita um hook eterno e mantém a validação próxima da ação que a originou.\n\nEu evitaria permitir JavaScript arbitrário persistido pelo agente como condição. O melhor começo é aceitar predicados declarativos simples, como igualdade de campos, existência, regex limitada e operadores `all`/`any`. Uma função em memória pode existir para código interno confiável, mas não precisa virar contrato público inicialmente.\n\nNome que eu prefiro: `waitFor` ou `observeOnceWhen`. “Registrador temporário” descreve bem o conceito, mas a API deve comunicar que ele aguarda uma evidência e se encerra sozinh",
+  "completedAt": "2026-09-12T13:39:07.118Z"
+}

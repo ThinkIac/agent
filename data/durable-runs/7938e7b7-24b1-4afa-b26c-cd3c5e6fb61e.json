@@ -1,0 +1,25 @@
+{
+  "id": "7938e7b7-24b1-4afa-b26c-cd3c5e6fb61e",
+  "taskId": "7938e7b7-24b1-4afa-b26c-cd3c5e6fb61e",
+  "sessionId": "w5a75j2ubp8h",
+  "message": "OBservability faz o que?!",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T18:26:18.705Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T18:23:38.468Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T18:26:18.759Z",
+  "result": "O pacote `observability` é o “gravador de voo” do Lógos.\n\nEle registra e permite consultar:\n\n- chamadas de tools: qual tool foi usada, quando, com qual `runId`, `sessionId`, `turnId`, `toolCallId` e resultado;\n- passos do agente: início, decisão, execução, recuperação e conclusão;\n- eventos do ciclo do agente: governança, erros, retries e mudanças de estado;\n- agrupamento por execução ou sessão;\n- status geral da instrumentação.\n\nHoje ele expõe rotas protegidas como:\n\n- `/observability/tool-calls`\n- `/observability/agent-steps`\n- `/observability/agent-events`\n- `/observability/status`\n\nNa prática, permite responder:\n\n> “O que este agente fez, quais tools chamou, em que ordem, quanto demorou e onde falhou?”\n\nEle ainda não é um tracing completo. Ainda faltam, por exemplo:\n\n- chamadas detalhadas ao LLM;\n- tokens e custos;\n- prompts e respostas;\n- memória consultada;\n- spans distribuídos no padrão OpenTelemetry;\n- uma interface visual para explorar o fluxo.\n\nPortanto: o pacote já fornece rastreabilidade operacional básica e estruturada, mas ainda não acompanha absolutamente tudo que acontece dentro de um agente.",
+  "completedAt": "2026-11-15T18:26:18.759Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "0c0f749f-c49b-4c21-99a3-ee0794e6f607",
+  "taskId": "0c0f749f-c49b-4c21-99a3-ee0794e6f607",
+  "sessionId": "orbit-lh0nad4fd2nk",
+  "message": "Quero integrar corretamente https://aiapiv2.pekpik.com/ com as chaves que tem ali grátis já e também o Ollama que funciona via terminal mas não via Aurora.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T18:06:52.438Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T18:03:06.968Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T18:06:53.934Z",
+  "result": "Integração validada no disco:\n\n- Pekpik: chave configurada autenticou, `/v1/models` expõe `smart-chat` e um turno real retornou `OK`.\n- Removi `gemini-2.5-flash` do catálogo local, pois não é oferecido pela conta Pekpik.\n- Ollama: daemon ativo, três modelos descobertos e o adaptador interno da Aurora retornou `OK`.\n- Testes relacionados passaram: 27 testes.\n\nO Ollama só não entra no modo automático por política atual, para não substituir modelos remotos sem escolha explícita. Ele está disponível para seleção na Aurora.\n\nPara o Runtime em execução reconhecer a alteração do Pekpik e carregar pacotes novos, preciso reiniciá-lo. Isso encerra sessões ativas. Confirma o reinício?",
+  "completedAt": "2026-09-22T18:06:53.934Z"
+}

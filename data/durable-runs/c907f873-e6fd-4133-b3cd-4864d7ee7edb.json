@@ -1,0 +1,24 @@
+{
+  "id": "c907f873-e6fd-4133-b3cd-4864d7ee7edb",
+  "taskId": "c907f873-e6fd-4133-b3cd-4864d7ee7edb",
+  "sessionId": "orbit-m95gjn2u4pz0",
+  "message": "Oi",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "0feb9e80-31db-4792-8388-fe3f804d10b4",
+  "bootId": "cce6ae61-5245-4716-b3c5-232ec2d917ea",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-17T17:10:44.697Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T17:10:21.371Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T17:10:45.777Z",
+  "result": "Oi! Retomando o fio: antes da sua mensagem eu já tinha lido o `packages/aurora/aurora.config.json` (939 linhas) e mapeado a estrutura. Resumo do que encontrei:\n\n**Estrutura atual:** 7 seções no topo (`llm`, `agent`, `bag`, `fixedinstructions`, `mcp`, `scheduler`, `sessions`), com 19 pools de LLM, sendo 6 habilitados.\n\n**Problemas que justificam a organização:**\n\n| # | Problema | Detalhe |\n|---|----------|---------|\n| 1 | Dois pools OpenRouter duplicados | `gg` (provider `openrouter2`, weight 0) e `openrouter` (provider `openrouter`) — ambos ativos, mesmo modelo `stealth/union-alpha`, chaves sobrepostas |\n| 2 | Typo no ELM | `ada-expanded` tem `deepseek/deepseekk-v4-pro` (k duplicado) |\n| 3 | ELM aponta para modelos inexistentes | Members como `google/gemma-3-12b-it` e `z-ai/glm-5.2` não existem em nenhum pool atual |\n| 4 | Identificação inconsistente | Alguns pools têm `id`, outros só `name` (Pekpik, claude-engineer, maritaca, codex-engineer...) |\n| 5 | Pekpik incompleto | Sem `id` e sem `weight` |\n| 6 | 7 pools free desabilitados | groq, cerebras, google, nvidia, mistral, cloudflare, freellmapi — todos `enabled: false` |\n| 7 | MCP só com exemplos | 4 servidores de exemplo, todos desabilitados |\n\nMinha sugestão de ordem: primeiro deduplicar os OpenRouter (maior impacto real no roteamento), depois corrigir o ELM, e por último decidir o destino dos pools free (manter como catálogo ou remover).\n\nPor onde quer começar: deduplicar os OpenRouter ou prefere uma limpeza geral de uma vez?",
+  "completedAt": "2026-09-17T17:10:45.777Z"
+}

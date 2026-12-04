@@ -1,0 +1,24 @@
+{
+  "id": "2baec7a1-4c8e-43be-9dc7-32d31a1b2794",
+  "taskId": "2baec7a1-4c8e-43be-9dc7-32d31a1b2794",
+  "sessionId": "orbit-qrf7qvbrkul9",
+  "message": "Olhe os arquivos mais pesados no HD todo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cd121a92-95d8-402a-ab57-11e215a48c5d",
+  "bootId": "304e77e8-d8c0-4d97-b46b-c978122a8e1f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T23:11:04.182Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T23:06:31.110Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T23:11:04.209Z",
+  "result": "O disco raiz está em 100%: 96 GB usados, só 734 MB livres. Não apaguei nada.\n\nCandidatos recuperáveis:\n\n| Alvo | Espaço | Observação |\n|---|---:|---|\n| Cache do Gradle `/root/.gradle` | 11 GB | Dependências e builds Android recriáveis |\n| Build Android `apps/mobile/build` | 7,2 GB | Recriado no próximo build |\n| Pacotes desabilitados e legados | 13,2 GB | Arquivos arquivados, não ativos |\n| Lixeira dos perfis do terminal | 1,4 GB | Conteúdo em `.trash` |\n| `node_modules` do repositório | 2,5 GB | Reinstalável |\n| Perfis do terminal | 15 GB | Inclui históricos SQLite, não recomendo apagar sem revisão |\n\nHá também modelos de IA duplicados, e o repositório Git ocupa 2,9 GB. Esses não são a primeira opção para limpeza.\n\nPosso recuperar cerca de 33 GB removendo Gradle, build Android, pacotes desabilitados/legados e a lixeira, sem tocar em código ativo nem históricos.\n\n```thinkiac\n[\n  {\n    \"type\": \"confirm\",\n    \"question\": \"Deseja apagar esses arquivos recuperáveis, com estimativa de liberar 33 GB? Isso remove caches, builds, pacotes desabilitados/legados e a lixeira; dependências e builds serão recriados quando necessário.\",\n    \"confirmLabel\": \"Liberar espaço\",\n    \"cancelLabel\": \"Manter arquivos\",\n    \"destructive\": true\n  }\n]\n```",
+  "completedAt": "2026-09-28T23:11:04.209Z"
+}

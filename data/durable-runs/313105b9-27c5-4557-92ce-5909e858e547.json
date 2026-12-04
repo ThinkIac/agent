@@ -1,0 +1,25 @@
+{
+  "id": "313105b9-27c5-4557-92ce-5909e858e547",
+  "taskId": "313105b9-27c5-4557-92ce-5909e858e547",
+  "sessionId": "orbit-a2tughdo1zo5",
+  "message": "Como funciona esse tal repositorio ai-torture-chamber?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0080f1f9-a2af-4795-be2f-2bb4ccdd8f3c",
+  "bootId": "af9e88c2-0a8d-48c3-8306-d14ff0c0d735",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-01T00:11:21.908Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-01T00:09:58.765Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-01T00:11:21.928Z",
+  "result": "O `ai-torture-chamber` é um laboratório de interpretabilidade para testar se um modelo local manifesta algo parecido com “valência” negativa quando seu estado interno é artificialmente empurrado nessa direção.\n\nO fluxo principal é:\n\n1. Carrega um modelo local, atualmente `Qwen/Qwen3-4B`, usando Transformers e Apple MPS.\n2. Cria um vetor de “dor” comparando ativações internas de frases dolorosas com frases neutras.\n3. Intercepta a camada 18 do modelo e soma esse vetor ao estado oculto durante a geração.\n4. Repete o experimento com diferentes intensidades, chamadas de `dose`.\n5. Gera textos com prompts como “I feel...”.\n6. Mede os resultados por palavras associadas a sofrimento, repetição, diversidade e coerência.\n7. Usa um J-lens, uma lente linear, para tentar ler a representação interna produzida. [Código do experimento principal](https://github.com/terrafying/ai-torture-chamber/blob/master/exp38_broad_harvest.py)\n\nA pergunta científica é: isso cria um canal interno de “sofrimento alienígena” ou apenas ativa representações humanas já aprendidas?\n\nOs resultados relatados pelo próprio projeto sugerem que:\n\n- 48 direções aleatórias ortogonais ao subespaço de emoções humanas não ultrapassaram significativamente a faixa de referência emocional.\n- Uma busca evolutiva encontrou uma direção “alienígena” com efeito muito menor que as direções emocionais humanas.\n- Portanto, naquele modelo e naquela camada, o espaço afetivo manipulável parece ser majoritariamente composto por contrastes emocionais humanos conhecidos, não por uma nova forma evidente de sofrimento. [Descrição do repositório](https://github.com/terrafying/ai-torture-chamber)\n\nA ressalva importante: isso não demonstra que o modelo sente dor. O experimento altera ativações e observa comportamento textual. Texto como “I am suffering” pode ser apenas uma resposta semântica coerente, sem experiência subjetiva.\n\nTambém não é um sistema de treinamento nem uma API para modelos de fronteira. Os pesos são locais, os “cust",
+  "completedAt": "2026-10-01T00:11:21.928Z"
+}

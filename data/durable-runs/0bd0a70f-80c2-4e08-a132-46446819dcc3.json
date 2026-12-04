@@ -1,0 +1,25 @@
+{
+  "id": "0bd0a70f-80c2-4e08-a132-46446819dcc3",
+  "taskId": "0bd0a70f-80c2-4e08-a132-46446819dcc3",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Teria que detectar imagem de IA tbm ne? da pra valiar os BU sem precisar de votacao humana?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:47:20.324Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:46:39.294Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:47:20.347Z",
+  "result": "Sim. Mas detecção de IA não pode ser o veredito central: ela falha tanto para fotos reais quanto para imagens sintéticas bem feitas.\n\nO núcleo pode ser 100% automático quando houver QR Code legível:\n\n1. Decodifica o QR.\n2. Reconstrói o BU e verifica a assinatura digital com as chaves públicas do TSE.\n3. Confere pleito, zona, seção, urna e totais.\n4. Compara com o BU oficial daquela seção.\n5. Deduplica contribuições pela identidade do BU e hashes da imagem.\n\nO próprio TSE documenta que o QR representa o BU digital, inclui mecanismos de assinatura e permite reconstruir o impresso. [Manual técnico do QR Code do BU](https://www.tse.jus.br/eleicoes/eleicoes-2018/qr-code-no-boletim-de-urna-manual-para-criacao-de-aplicativos-de-leitura)\n\nAssim, uma foto criada por IA pode até parecer convincente, mas não consegue gerar um QR com assinatura válida de um BU inexistente ou alterado. Nesse caso, ela é rejeitada automaticamente, sem votação humana.\n\nEu usaria estes estados:\n\n- `confirmado_automaticamente`: QR válido e coincidência completa com TSE.\n- `qr_valido_aguardando_tse`: QR válido, base oficial ainda não publicada.\n- `rejeitado_automaticamente`: assinatura inválida, QR incompatível, campos impossíveis ou duplicata.\n- `suspeita_de_manipulacao`: detector de IA/edição, inconsistências visuais ou metadados anômalos.\n- `revisao_necessaria`: QR ilegível, mas OCR encontrou possível BU.\n\nA detecção de IA seria uma camada adicional de risco, combinando classificador de imagem sintética, análise de edição, metadados, inconsistência entre OCR e QR, e detecção de duplicata. Ela nunca deveria apagar uma contribuição nem acusar alguém publicamente sozinha.\n\nEntão sim: dá para validar a maior parte dos BUs sem voto humano. Revisão humana fica só para as imagens cujo QR não pode ser verificado automaticamente.",
+  "completedAt": "2026-10-05T21:47:20.347Z"
+}

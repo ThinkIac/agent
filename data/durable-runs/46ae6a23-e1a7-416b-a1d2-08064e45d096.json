@@ -1,0 +1,25 @@
+{
+  "id": "46ae6a23-e1a7-416b-a1d2-08064e45d096",
+  "taskId": "46ae6a23-e1a7-416b-a1d2-08064e45d096",
+  "sessionId": "orbit-hdho6ennskiz",
+  "message": "Busque na Internet o projeto Yao, Yao Agents e tal",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "653bf98f-0c6e-45fd-9c04-10a9b2598674",
+  "bootId": "a9e77502-2743-4981-91c4-687da881500d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T05:00:33.617Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T04:59:45.211Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T05:00:33.637Z",
+  "result": "Encontrei o projeto correto. O nome oficial é **Yao Agents**, mantido pela organização **YaoApp**.\n\n### O que é\n\nÉ uma plataforma self-hosted para executar agentes de IA em seus próprios computadores:\n\n- Workspaces isolados\n- Quadro de tarefas\n- Agentes especializados\n- Execução em várias máquinas\n- Memória baseada em documentos\n- Integração por API, SSE e WebSocket\n- Suporte a MCP, Hooks, Skills e processos\n- Providers como OpenAI, Anthropic, DeepSeek, Google, Ollama e APIs compatíveis\n\nO runtime é chamado **Yao Engine**. O projeto principal está em Go e funciona como um binário único, sem exigir Node.js ou Python. [Repositório oficial](https://github.com/YaoApp/yao) · [guia oficial](https://github.com/YaoApp/yao/issues/1595)\n\n### Ele é Electron?\n\nPelo material oficial atual, **não há evidência de que o Yao Agents principal seja Electron**.\n\nA separação parece ser:\n\n| Componente | Implementação indicada |\n|---|---|\n| Yao Engine | Binário Go |\n| Yao Agents | Aplicação cliente para desktop, Android e navegador |\n| Desktop | Bundle separado que inclui a interface e o engine |\n| Linux | CLI do engine para servidor |\n| Android | Aplicativo ARM64 beta |\n\nA página oficial descreve o Yao Engine como binário desktop e CLI, e não menciona Electron. [Página de downloads](https://www.yaoagents.com/download)\n\nExiste um projeto antigo chamado `yao-knowledge-desktop` que usa Electron, com `main.js`, `preload.js` e dependência `electron`. Porém, ele parece ser um cliente separado de conhecimento, não a implementação atual do Yao Agents. [Repositório `yao-knowledge-desktop`](https://github.com/YaoApp/yao-knowledge-desktop)\n\nTambém existe `cui-desktop`, escrito em Rust, descrito como cliente desktop nativo. Isso reforça que o ecossistema não depende necessariamente de Electron. [Repositório `cui-desktop`](https://github.com/YaoApp/cui-desktop)\n\n### Como ele se organiza\n\n```text\nYao Agents\n├── Yao Engine\n│   └── runtime Go, agentes, APIs, MCP, tarefas\n├── Aplicação desktop\n│   └── da",
+  "completedAt": "2026-10-23T05:00:33.637Z"
+}

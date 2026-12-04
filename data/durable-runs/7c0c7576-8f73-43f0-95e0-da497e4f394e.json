@@ -1,0 +1,23 @@
+{
+  "id": "7c0c7576-8f73-43f0-95e0-da497e4f394e",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Sim, a verdade é que o desta casa e o whatsapp deveria usar o mesmo agente.\n\nPEnsei em isso virar um specialist, mas acho que desativei esse cara.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T21:32:03.570Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T21:31:13.351Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T21:32:04.539Z",
+  "result": "O `specialists` está ativo, mas ele só configura sessões do chat. Para usar o mesmo agente no Desta Casa e no WhatsApp, a solução correta é extrair a lógica atual do catálogo para um módulo compartilhado e criar um adaptador de WhatsApp que reutilize esse módulo com o histórico da conversa.\n\nPlano proposto:\n\n1. Preservar o chat público do Desta Casa como está.\n2. Centralizar prompt, catálogo, resposta estruturada e solicitação de visita em uma única lógica reutilizável.\n3. No WhatsApp, processar mensagens recebidas somente para instâncias Meta.\n4. Permitir resposta automática apenas se a última mensagem do contato tiver menos de 24 horas.\n5. Persistir a resposta enviada e manter o envio manual intacto.\n6. Criar testes para janela ativa, expirada, ausência de mensagem recebida e fluxo atual do Desta Casa.\n7. Opcionalmente, cadastrar essa persona como especialista visível no chat, mas sem depender dele para o funcionamento do WhatsApp.\n\nO pacote `agentic` realmente está desativado e não parece ser a base certa para reativar aqui.\n\nPreciso confirmar uma decisão antes de construir: dentro da janela de 24 horas, o agente deve responder automaticamente a toda mensagem recebida nas instâncias Meta vinculadas, ou alguém precisa ativá-lo manualmente para cada conversa?",
+  "completedAt": "2026-09-04T21:32:04.538Z"
+}

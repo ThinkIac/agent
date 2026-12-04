@@ -1,0 +1,24 @@
+{
+  "id": "7717b973-e47d-4659-8a56-bdf9382292b9",
+  "taskId": "7717b973-e47d-4659-8a56-bdf9382292b9",
+  "sessionId": "orbit-8n4bbu13iv3l",
+  "message": "EdenFS o que é? Faz sentido em relação ao logos?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "3223f9db-9f7c-4b3f-b3e6-d98a87dcdbb4",
+  "bootId": "45f67680-0fdc-44ff-99a7-673b4333c1ec",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 6,
+    "reason": "assistant-final",
+    "at": "2026-09-17T04:10:39.104Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T04:06:36.712Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T04:10:39.520Z",
+  "result": "**EdenFS é um sistema de arquivos virtualizado criado pela Meta para trabalhar com repositórios de código muito grandes.** Ele apresenta o checkout como uma árvore normal de arquivos, mas busca o conteúdo conforme os arquivos são acessados, em vez de materializar tudo antecipadamente. É usado no ecossistema do Sapling.\n\nIsso ajuda a:\n- Reduzir o tempo para preparar um checkout grande.\n- Evitar baixar e ocupar disco com conteúdo que você não usa.\n- Acelerar operações de desenvolvimento em monorepos enormes.\n\nNão é um runtime, um banco de dados nem uma sandbox de segurança.\n\n### Faz sentido para o Logos?\n\n**Como infraestrutura opcional dos workspaces, pode fazer. Como parte central do Logos, eu não colocaria agora.**\n\nO adaptador que consegui ler confirma que o Logos fornece acesso a LLM, ferramentas MCP e eventos. EdenFS atua em outra camada: como o código chega ao sistema de arquivos.\n\n| Necessidade no Logos | EdenFS se encaixa? |\n|---|---|\n| Orquestrar modelos, ferramentas e eventos | Não |\n| Disponibilizar grandes repositórios aos agentes sob demanda | Sim, potencialmente |\n| Reduzir preparação e armazenamento de checkouts grandes | Sim, vale medir |\n| Isolar agentes e impedir acesso indevido | Não, exige controles separados |\n| Gerenciar estado, memória ou dados dos pacotes | Não é a finalidade |\n\nUm encaixe possível seria:\n\n**Logos → gerenciador de workspaces → checkout servido pelo EdenFS**\n\nO agente continuaria usando arquivos normalmente. EdenFS ficaria abaixo, sem precisar virar dependência de todos os pacotes.\n\n**Minha recomendação:** manter diretórios comuns e Git worktrees enquanto isso atender bem. Avaliar EdenFS se houver gargalo medido com tamanho dos repositórios, tempo de checkout ou muitos ambientes de desenvolvimento. Ele acrescenta um serviço de filesystem e complexidade operacional; não é só instalar uma biblioteca.\n\nA inspeção foi limitada ao adaptador, não ao núcleo do Logos. Portanto, isso é uma avaliação arquitetural, não uma compatibilidade ",
+  "completedAt": "2026-09-17T04:10:39.520Z"
+}

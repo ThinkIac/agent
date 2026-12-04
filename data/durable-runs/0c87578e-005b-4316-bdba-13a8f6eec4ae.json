@@ -1,0 +1,23 @@
+{
+  "id": "0c87578e-005b-4316-bdba-13a8f6eec4ae",
+  "sessionId": "orbit-ntbqbc5dobam",
+  "message": "sim",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "762797b7-0c77-4533-b256-0b7a0ff41397",
+  "bootId": "7899e8a3-f0a9-462f-92d9-64d62c02fbf4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T23:17:41.728Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T23:11:33.983Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T23:17:42.553Z",
+  "result": "Implementado, sem reiniciar.\n\n- `.public.svelte` e `.Public.svelte` agora expõem a view pela URL limpa.\n- Anônimo recebe a pública; com sessão, a privada equivalente tem prioridade.\n- `/view/pacote` resolve `Index`, depois `Home`, conforme as prioridades combinadas.\n- `/view/pacote/Index.public` não é exposta.\n- Desta Casa migrou para [Index.public.svelte](/root/code/ThinkIac/apps/thinkiac/packages/desta-casa/views/Index.public.svelte).\n- Removida a allowlist manual de Desta Casa no Auth.\n\nValidação aprovada:\n\n- Lógos: 37 testes.\n- Auth + Desta Casa: 30 testes, incluindo SSR.\n\nArquivos centrais: [resolvedor de views](/root/code/ThinkIac/packages/logos/src/modules/views/index.ts), [gate de acesso](/root/code/ThinkIac/apps/thinkiac/packages/auth/index.js), [documentação](/root/code/ThinkIac/packages/logos/docs/views.md).\n\nA instância em execução continua com o código antigo até um futuro restart autorizado.",
+  "completedAt": "2026-09-03T23:17:42.553Z"
+}

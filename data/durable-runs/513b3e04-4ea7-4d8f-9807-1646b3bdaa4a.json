@@ -1,0 +1,25 @@
+{
+  "id": "513b3e04-4ea7-4d8f-9807-1646b3bdaa4a",
+  "taskId": "513b3e04-4ea7-4d8f-9807-1646b3bdaa4a",
+  "sessionId": "b32f7w8thigh",
+  "message": "Tem algum Open Source que faz isso? É preciso muito hardware?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T19:14:58.022Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T19:13:59.241Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T19:14:58.040Z",
+  "result": "Sim. Para o seu caso, eu escolheria o **WhisperX**: ele transcreve, faz alinhamento acústico e entrega início/fim de cada palavra. Usa o `faster-whisper` por baixo e pode acelerar muito com GPU. [WhisperX](https://github.com/m-bain/whisperX)\n\nSe você já tiver a transcrição exata, o **Montreal Forced Aligner** é excelente para refinar o alinhamento palavra e até fonema a fonema. [MFA](https://montreal-forced-aligner.readthedocs.io/en/latest/)\n\nHardware não precisa ser absurdo:\n\n- Teste e baixo volume: CPU moderna com 4–8 núcleos e 8–16 GB RAM. Funciona, mas processa em lote mais lentamente.\n- Uso confortável: GPU NVIDIA com 8 GB de VRAM, por exemplo RTX 3060/4060 Ti. É o ponto de equilíbrio para vídeos e áudios com frequência.\n- Alto volume ou vários processamentos simultâneos: 12–24 GB de VRAM ou múltiplas GPUs.\n\nO `faster-whisper` é especialmente econômico: em benchmark oficial, o modelo pequeno em CPU levou cerca de 1m42 para transcrever 13 minutos de áudio usando quantização INT8 e ~1,5 GB de RAM. Em GPU, o modelo grande pode operar em aproximadamente 3–6 GB de VRAM conforme o modo escolhido. [Benchmarks do faster-whisper](https://github.com/SYSTRAN/faster-whisper)\n\nPara a primeira versão da ferramenta, eu usaria:\n\n`áudio/vídeo → faster-whisper + WhisperX → JSON por palavra → SRT/legenda animada`\n\nPara português, vale validar uma amostra real antes de escalar, especialmente se houver música, fala acelerada ou sotaques fortes.",
+  "completedAt": "2026-11-08T19:14:58.040Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "351681b1-ecb1-449e-94e9-a746166676db",
+  "taskId": "351681b1-ecb1-449e-94e9-a746166676db",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Pf",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a712a3bd-a9cd-464d-84a4-993fe58b505d",
+  "bootId": "076003eb-5c21-400d-9e2c-8bd2b3529b81",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T02:41:49.205Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T02:41:00.718Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T02:41:49.224Z",
+  "result": "O provider `thinkiac` é o pool padrão de IA do Runtime. Ele não expõe nem usa uma chave direta de OpenRouter no aparelho ou no agente.\n\nFluxo:\n\n1. O `agent.config.json` define um pool `thinkiac`, normalmente com modelo `auto`.\n2. O agente envia a conversa para o gateway ThinkIac em `/chat/completions`.\n3. A autenticação usa o `LLM_PROXY_TOKEN` do tenant como Bearer token.\n4. O gateway valida crédito e escolhe um modelo homologado conforme a tarefa. O código indica OpenRouter por trás.\n5. A resposta volta no formato compatível com Chat Completions, inclusive chamadas de ferramentas quando o modelo selecionado suportar isso.\n\nA configuração padrão é equivalente a:\n\n```json\n{\n  \"provider\": \"thinkiac\",\n  \"model\": \"auto\",\n  \"base_url\": \"https://thinkiac.cloud/billing/proxy\",\n  \"api_keys\": [\"LLM_PROXY_TOKEN\"]\n}\n```\n\nEle também prevê embeddings pelo mesmo gateway, com padrão `openai/text-embedding-3-small`.\n\nImportante: `thinkiac-edge` e `thinkiac-mobile-cloud` são providers distintos. O Edge fala com um modelo baixado localmente no Android pela porta `5040`; o ThinkIac comum é cloud, roteado pelo gateway e cobrado por crédito.\n\nNo checkout atual, o pacote antigo `packages/thinkiac-provider` não está presente. A lógica ativa que restou está no agente, especialmente em [llm_keys.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/llm_keys.js:453) e na configuração padrão em [agent.config.default.json](/root/code/ThinkIac/apps/thinkiac/agent.config.default.json:1). Isso sugere que a parte de provisionamento do token/gateway foi movida ou removida deste repositório, enquanto o cliente do agente continua suportado.",
+  "completedAt": "2026-09-26T02:41:49.224Z"
+}

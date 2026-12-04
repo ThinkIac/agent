@@ -1,0 +1,25 @@
+{
+  "id": "bdca5c00-fe0d-45e8-aca9-4fc3038f9a43",
+  "taskId": "bdca5c00-fe0d-45e8-aca9-4fc3038f9a43",
+  "sessionId": "y9tmxecf23pf",
+  "message": "A instância que subiu em my.thinkiac.cloud não pegou essa melhoria, né? Faça isso.\nTem como fazer a instância my.thinkiac.cloud ser sempre o /think/cloud main atualizado?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "933406c0-972e-4d69-b504-9bfa99b97feb",
+  "bootId": "692c1a18-c401-484e-a6c0-3bb50eee8233",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:46:55.986Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T18:39:31.250Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:47:08.034Z",
+  "result": "O `my.thinkiac.cloud` ainda roda a geração `ae6bfd09`, sem o novo OpenAI. Preparei uma candidata no servidor com `openai`, `openai-vault`, `models` e o Lógos compatível. **Os 17 testes passaram** com os módulos da geração ativa. O Settings descobriu as abas **OpenAI API** e **Codex CLI**, e o Lógos registrou as **25 rotas**.\n\nA candidata **ainda não foi ativada**. A ferramenta do servidor retornou HTTP 500 sem detalhes ao gravar o inicializador que configura o desbloqueio do Vault. O serviço segue ativo com o `openai-bridge`. As chamadas autenticadas e a retomada Codex continuam pendentes. [Geração candidata](/var/lib/thinkiac-my/.thinkiac/default/generations/openai-candidate.qtinju)\n\n**Dá para manter a instância acompanhando a `main`.** Cada atualização pode gerar uma versão com o perfil e o lock do commit publicado, promovê-la após os testes e manter a geração anterior disponível para rollback. Reiniciar o Supervisor hoje apenas recarrega a geração instalada. A automação ainda não está configurada, e a consulta ao GitHub voltou a pedir um token em **Settings → GitHub**. As melhorias do OpenAI seguem fora da `origin/main` conhecida neste host. [Perfis e gerações do Think](/code/think/docs/profiles.md)",
+  "completedAt": "2026-12-01T18:47:08.034Z"
+}

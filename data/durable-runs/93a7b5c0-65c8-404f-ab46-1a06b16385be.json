@@ -1,0 +1,25 @@
+{
+  "id": "93a7b5c0-65c8-404f-ab46-1a06b16385be",
+  "taskId": "93a7b5c0-65c8-404f-ab46-1a06b16385be",
+  "sessionId": "orbit-syhh2dassxom",
+  "message": "**Que tipo de entrega você quer?** (1/3)\n\nCrie um plano\n\n---\n\n**Qual problema isso deve resolver e para quem?** (2/3)\n\nCrie um plano\n\n---\n\n**Qual prioridade deve guiar a primeira versão?** (3/3)\n\nFlexibilidade para evoluir",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T20:18:47.294Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T20:18:17.496Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T20:18:47.310Z",
+  "result": "## Plano: ações de IA no menu de seleção do Android\n\nObjetivo: permitir que usuários selecionem texto em aplicativos Android compatíveis e usem o ThinkIac para reescrever o trecho ou iniciar uma pergunta com esse contexto.\n\nEscopo: somente `apps/mobile`. Sem foco em Desktop e sem serviço de Acessibilidade na primeira versão.\n\n### 1. Base de integração nativa\n\nRegistrar duas atividades Android para `ACTION_PROCESS_TEXT`:\n\n- `Reescrever com ThinkIac`\n- `Perguntar ao ThinkIac`\n\nO Android exibirá essas ações no menu nativo de texto selecionado dos apps que suportam a integração.\n\n### 2. Fluxo “Reescrever com ThinkIac”\n\n1. Usuário seleciona um trecho em outro app.\n2. Escolhe `Reescrever com ThinkIac`.\n3. O app abre uma tela Flutter leve, recebendo texto e sinalizando se o app de origem aceita substituição.\n4. Usuário escolhe um preset ou escreve uma instrução.\n5. ThinkIac gera a resposta usando o stream local já existente.\n6. A tela mostra o resultado, com ações:\n   - Aplicar\n   - Copiar\n   - Tentar novamente\n   - Cancelar\n7. Ao aplicar, o texto retorna pelo contrato Android e substitui somente a seleção original.\n\nSe o app de origem não aceitar retorno, o resultado continuará disponível para cópia.\n\n### 3. Fluxo “Perguntar ao ThinkIac”\n\n1. Usuário seleciona texto e escolhe `Perguntar ao ThinkIac`.\n2. O ThinkIac abre diretamente no chat.\n3. O composer recebe um rascunho, sem envio automático:\n\n```text\n\"Texto selecionado\"\n\n// escreva sua pergunta aqui\n```\n\n4. Cursor e teclado ficam prontos para o complemento do usuário.\n5. A origem pode ser registrada internamente para contexto, sem acrescentar informação invisível ao texto enviado.\n\n### 4. Proteções e UX\n\n- Bloquear ou alertar para campos de senha e seleções marcadas como sensíveis.\n- Definir limite inicial de tamanho para texto recebido.\n- Nunca enviar conteúdo automaticamente.\n- Exibir claramente o texto que será processado.\n- Tratar Runtime indisponível, cancelamento e retorno inválido.\n- Preservar o texto recebido na",
+  "completedAt": "2026-10-15T20:18:47.310Z"
+}

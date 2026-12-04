@@ -1,0 +1,25 @@
+{
+  "id": "58d76feb-f674-4980-afeb-f66acb3bedbf",
+  "taskId": "58d76feb-f674-4980-afeb-f66acb3bedbf",
+  "sessionId": "fv8t2lnl0ui5",
+  "message": "**Informe a nova chave da API para o provider OpenAI-compatible API.**\n\nsk-7f5be083a6c26747-30ab2c-add8f84e",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c69c9fe-90a2-48c4-bdc1-373a8901774b",
+  "bootId": "48f33f97-3deb-4f58-9bd8-f513792093d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T03:45:11.620Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T03:41:35.006Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T03:45:11.816Z",
+  "result": "Provider corrigido e recarregado ao vivo.\n\n- Chave cadastrada com segurança.\n- Corrigi a base URL: removi o `/v1` duplicado que faria o Runtime chamar `/v1/v1/chat/completions`.\n- O catálogo do Runtime agora expõe os três modelos como `enabled`, `authenticated` e `available`; portanto eles aparecem no seletor da InputBar.\n\nValidação HTTP pelo caminho usado pelo Runtime:\n\n- `gpt-5.6-terra` → HTTP 200, retornou o próprio modelo.\n- `Claude Sonnet 5.5` → HTTP 200, mas o endpoint respondeu como `gemini-3.1-flash-lite`.\n- `cx/gpt-5.6-terra-max` → HTTP 200, mas respondeu como `gpt-5.6-terra`.\n\nOu seja: a integração e a InputBar estão funcionais. Os dois últimos IDs são aceitos pelo servidor, mas estão sofrendo fallback no endpoint externo, não no ThinkIac.",
+  "completedAt": "2026-11-16T03:45:11.816Z"
+}

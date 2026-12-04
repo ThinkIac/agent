@@ -1,0 +1,23 @@
+{
+  "id": "fd20945e-a572-45cc-851c-2026e6863ac8",
+  "sessionId": "orbit-ntbqbc5dobam",
+  "message": "Agora preciso de umas APIs que trabalharem com a página inicial\n\nA ideia é desta.casa/:ADDRESS\n\nPodendo ser CEP mas com regra inteligente, se fr /2 busta todas casas com CEP2*** pra exibir, 289*** assim adiante, ou seja, não precisa ser completo\n\nSe for, SP, MG, RJ, sabe-se que é estado, então busca as casas do estado\n\nSe por acaso for um nome solto é cidade \"Araruama\" \"sao-bernados-dos-campos\" e etc.\n\nCada imóvel deve ter uma lading page própria, nos mesmos moldes da página atual, mesmo esquema, fluxo e agente, com detalhe que o agente precisa asaber \"Atenção usuario está na página de tal imovel\".\n\nUma casa completa pode ser:\n\ndesta.casa/2898860/13\n\nOu seja, CEP e número, faz sentiddo?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "762797b7-0c77-4533-b256-0b7a0ff41397",
+  "bootId": "7899e8a3-f0a9-462f-92d9-64d62c02fbf4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T22:29:11.751Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T22:28:30.868Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T22:29:12.937Z",
+  "result": "Faz sentido. Vou tratar `desta.casa/:address` assim:\n\n- Prefixo numérico: busca por CEP iniciado pelo valor. Ex.: `/289`, `/28988`, `/2898860`.\n- UF: `/sp`, `/mg`, `/rj` retorna imóveis daquele estado.\n- Cidade: `/araruama` ou `/sao-bernardo-do-campo` retorna imóveis daquela cidade.\n- CEP + número: `/2898860/13` identifica o imóvel naquele CEP/endereço e abre sua landing própria.\n- Landing do imóvel reutiliza a página atual, com galeria, detalhes e chat. O chat recebe o imóvel como contexto obrigatório: “usuário está na página de Casa X”, e só conversa sobre ele salvo se o usuário pedir outra busca.\n\nBlueprint técnico:\n\n1. Criar uma API pública de resolução de endereço que normaliza acentos, hífens, UF e CEP parcial.\n2. Criar uma API de detalhe para resolver CEP + número ou o identificador do imóvel.\n3. Adaptar a landing para reconhecer a URL. Busca com vários resultados mostra o catálogo filtrado; resultado único abre o perfil do imóvel.\n4. Passar `propertyId` ao chat e validar no servidor, para impedir que a IA invente ou use outro imóvel como contexto.\n5. Cobrir CEP parcial, estado, cidade com acento, imóvel inexistente, propriedade correta no chat e URL com CEP+número.\n\nConfirma este Blueprint para eu criar os testes e implementar?",
+  "completedAt": "2026-09-03T22:29:12.937Z"
+}

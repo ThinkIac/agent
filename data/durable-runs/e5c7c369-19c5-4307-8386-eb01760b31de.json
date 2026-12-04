@@ -1,0 +1,24 @@
+{
+  "id": "e5c7c369-19c5-4307-8386-eb01760b31de",
+  "taskId": "e5c7c369-19c5-4307-8386-eb01760b31de",
+  "sessionId": "orbit-p78jy2qzr23o",
+  "message": "Descobre agora porquê todos estão dando erro kkk\n\nE olha, o gb1 era folco, mas é pra manter aceitando outra instâncias normalmente de WhatsApp Manager e E-mail também",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "357c6ce0-94dc-4e26-93e2-fddc5f8119ff",
+  "bootId": "1be87b3a-f451-4319-b842-036f9629807a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-27T00:10:50.557Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-27T00:06:27.838Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-27T00:10:50.567Z",
+  "result": "Descobri e corrigi a causa dos erros.\n\nO scraper entrega o telefone no campo `phone`, mas a prospecção não reconhecia esse campo. Por isso todas as linhas eram tratadas como “sem telefone completo com DDI”.\n\nCorreções:\n\n- `phone` agora é reconhecido pela Prospecção e pelo WhatsApp Manager.\n- Contatos ainda não enriquecidos ou sem telefone são ignorados, sem derrubar a campanha inteira.\n- A reconciliação final também filtra somente telefones válidos.\n- `gb1` não está fixa no código. Qualquer instância QR compatível do WhatsApp Manager continua aceita.\n- Caixas de e-mail continuam aceitas e são preparadas ao terminar a raspagem.\n- A interface agora explica corretamente que `gb1` é apenas o foco do piloto.\n\nArquivos principais:\n\n- [orchestrator.js](/root/code/ThinkIac/apps/thinkiac/packages/daily-prospecting/lib/orchestrator.js:135)\n- [campaigns.js](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/routes/campaigns.js:18)\n- [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/daily-prospecting/views/Home.svelte:51)\n\nValidação:\n\n- Prospecção: 11/11 testes passaram.\n- WhatsApp Manager: 109/110 passaram.\n- A única falha é preexistente: o teste exige bridges opcionais Baileys e Evolution, mas o ambiente possui apenas WhatsMeow.\n- Tela compilada para SSR.\n- `git diff --check` aprovado.\n- Nenhuma mensagem real foi enviada.\n\nA execução que já aparece como falha continuará no histórico; é necessário iniciar uma nova para usar a correção. Não reiniciei o Runtime nem disparei novamente porque o preset está configurado para lançamento automático e isso poderia enviar mensagens reais.",
+  "completedAt": "2026-09-27T00:10:50.567Z"
+}

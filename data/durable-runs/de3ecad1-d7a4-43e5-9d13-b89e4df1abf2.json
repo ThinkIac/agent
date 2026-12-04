@@ -1,0 +1,25 @@
+{
+  "id": "de3ecad1-d7a4-43e5-9d13-b89e4df1abf2",
+  "taskId": "de3ecad1-d7a4-43e5-9d13-b89e4df1abf2",
+  "sessionId": "46htu4eb90z5",
+  "message": "Em /code/think tem a documentação, na parte de tools tem detalhe completo de como funciona os campos? Faz sentido essa documentação estar no modulo de tools (la está as regras? disso?) e o Readme.md principal apenas fazer refernecia.\n\nGostaria de explorar melhor essa parte de tools, e também a classificação, que provavelmente entra dentro do package no Readme dele e usa também referencia.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T18:01:37.690Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T17:59:49.108Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T18:01:37.714Z",
+  "result": "Não. Hoje [tools.md](/root/code/ThinkIac/apps/thinkiac/packages/engineer/docs/tools.md) tem só exemplos básicos; o contrato completo está em [decorators.md](/root/code/ThinkIac/apps/thinkiac/open-source/logos/docs/decorators.md#register_tool-name--llm-tool).\n\nOs campos reais de uma tool são:\n\n- `@register_tool [nome]`\n- `@description`\n- `@param`, incluindo opcional (`type?`), array (`name[]`) e campo aninhado (`input.campo`)\n- `@enum` e `@enumSource`\n- `@only` / `@when` / `@never`\n- `@reach auto|always|manual`\n\n`@reach` é justamente a regra de participação na classificação: `auto` é selecionável, `always` entra sempre e `manual` fica fora da seleção automática.\n\nA organização que faz mais sentido é:\n\n| Local | Responsabilidade |\n|---|---|\n| `open-source/logos/docs/decorators.md` | Contrato canônico e sintaxe dos decorators |\n| `packages/engineer/docs/tools.md` | Guia ThinkIac: como criar tools, exemplos e links ao contrato canônico |\n| `packages/agent/README.md` | Como o Agent descobre, filtra, recebe e executa tools |\n| `packages/classification/README.md` | Como classificação, `reach`, níveis de aproximação, MoE e permissões interagem |\n| `packages/classification/PROTOCOL.md` | Contrato detalhado para `classification.examples` e decisões |\n| `README.md` da raiz | Apenas mapa de documentação, sem duplicar regras |\n\nA classificação já está relativamente melhor documentada em [classification.md](/root/code/ThinkIac/apps/thinkiac/packages/engineer/docs/classification.md): ela cobre `examples`, `experts`, limiares, MoE e deixa explícito que classificar não concede permissão. Mas falta uma página de entrada do pacote `classification`, e o `agent` também não possui README próprio.\n\nEu faria a documentação em três camadas: contrato canônico no Lógos, comportamento operacional em cada pacote, e referências curtas na raiz. Isso evita divergência e deixa claro onde cada regra vive.",
+  "completedAt": "2026-11-15T18:01:37.714Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "56efc2b1-2014-4795-a2a9-6a9860731b61",
+  "taskId": "56efc2b1-2014-4795-a2a9-6a9860731b61",
+  "sessionId": "orbit-fq5uq8k2s04n",
+  "message": "Fica apenas em start session",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "fbed7e4a-0424-425c-9d4d-9f2d86db4dbd",
+  "bootId": "3754cba2-b451-466c-82b9-45fb9016c834",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T18:08:42.887Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T18:05:52.176Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T18:08:42.903Z",
+  "result": "Corrigido o travamento em “Starting session…”.\n\nA causa era uma corrida no WebSocket: `auth` e `start` eram enviados juntos, mas o Runtime pode processar `start` antes da autenticação terminar.\n\nAgora o Terminal só inicia o PTY após receber `terminal:pty:authenticated` do servidor.\n\nValidação:\n\n- Protocolo confirmou autenticação com sucesso.\n- 14 testes do Terminal passaram.\n- Runtime recarregou o pacote Terminal e aprovou 4 verificações internas.\n\nAtualize a página do Terminal. Não é necessário reiniciar o Runtime.",
+  "completedAt": "2026-10-03T18:08:42.903Z"
+}

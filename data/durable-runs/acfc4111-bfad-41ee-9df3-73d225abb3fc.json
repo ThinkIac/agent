@@ -1,0 +1,24 @@
+{
+  "id": "acfc4111-bfad-41ee-9df3-73d225abb3fc",
+  "taskId": "acfc4111-bfad-41ee-9df3-73d225abb3fc",
+  "sessionId": "orbit-qacx3caw56xi",
+  "message": "O evento não parece ter sido chamado depois de eu comentar lá, recebemos o webhook e emitivos o e vento nesse caso?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a91f7695-a3ec-4a8d-ad1f-c7ce58c04aec",
+  "bootId": "fd7227ef-e24f-47ee-802c-a804d78ce258",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T00:57:04.340Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T00:54:55.858Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T00:57:07.686Z",
+  "result": "Confirmado: o comentário anterior não chegou ao ThinkIac. Não há entrega registrada no Instagram Suíte nem execução no Flow, então nenhum evento foi emitido.\n\nA causa era a conta sem assinaturas de webhook ativas na Meta. Corrigi e validei as assinaturas:\n\n- `comments`\n- `messages`\n- `message_reactions`\n- `mentions`\n\nO comentário já feito não será reenviado pela Meta. Faça um novo comentário no Reel e o Flow deverá receber `instagram:comment.created` e responder automaticamente.\n\nValidação local: 20 testes do Instagram Suíte aprovados.",
+  "completedAt": "2026-09-11T00:57:07.686Z"
+}

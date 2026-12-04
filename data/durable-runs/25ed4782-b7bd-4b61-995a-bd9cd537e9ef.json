@@ -1,0 +1,25 @@
+{
+  "id": "25ed4782-b7bd-4b61-995a-bd9cd537e9ef",
+  "taskId": "25ed4782-b7bd-4b61-995a-bd9cd537e9ef",
+  "sessionId": "orbit-hdho6ennskiz",
+  "message": "Como posso usar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "653bf98f-0c6e-45fd-9c04-10a9b2598674",
+  "bootId": "a9e77502-2743-4981-91c4-687da881500d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T04:54:52.434Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T04:54:25.132Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T04:54:52.450Z",
+  "result": "Você pode usar o `@thinkiac/rea` de duas formas.\n\n### Pelo Runtime\n\nAs tools disponíveis são:\n\n- `reaStatus`: verifica a instalação, capacidades e providers.\n- `reaDoctor`: diagnostica provider, cliente ou arquivo.\n- `reaAnalyze`: analisa estaticamente JavaScript, Electron ou ASAR.\n- `reaRead`: executa operações de leitura permitidas.\n\nExemplos:\n\n```json\n{\n  \"path\": \"/caminho/absoluto/app.asar\"\n}\n```\n\nUse esse objeto em `reaAnalyze`.\n\nPara diagnosticar:\n\n```json\n{\n  \"provider\": \"ghidra\",\n  \"client\": \"codex\",\n  \"target\": \"/caminho/absoluto/app.asar\"\n}\n```\n\nEm `reaRead`, informe o comando e argumentos literais:\n\n```json\n{\n  \"command\": \"inspect\",\n  \"args\": [\"/caminho/absoluto/app.asar\", \"--json\"]\n}\n```\n\nOs comandos aceitos são somente de leitura, como `inspect`, `search`, `function`, `xrefs`, `trace`, `decompile`, `compare` e `doctor`. Não são permitidos `setup`, `update`, `uninstall`, execução arbitrária ou captura que execute o programa-alvo.\n\n### Diretamente no código\n\n```js\nimport {\n  reaStatus,\n  reaDoctor,\n  reaAnalyze,\n  reaRead\n} from '@thinkiac/rea'\n\nconst status = await reaStatus()\n\nconst diagnóstico = await reaDoctor({\n  target: '/caminho/absoluto/app.asar'\n})\n\nconst análise = await reaAnalyze({\n  path: '/caminho/absoluto/app.asar'\n})\n\nconst inspeção = await reaRead({\n  command: 'inspect',\n  args: ['/caminho/absoluto/app.asar', '--json']\n})\n```\n\nA análise exige caminho absoluto. O pacote não interpreta argumentos como shell e limita o tempo padrão a 120 segundos, com máximo de 30 minutos.\n\nO pacote está em [packages/rea/README.md](/root/code/ThinkIac/apps/thinkiac/packages/rea/README.md).",
+  "completedAt": "2026-10-23T04:54:52.450Z"
+}

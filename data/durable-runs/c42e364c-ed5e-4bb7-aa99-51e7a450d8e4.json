@@ -1,0 +1,24 @@
+{
+  "id": "c42e364c-ed5e-4bb7-aa99-51e7a450d8e4",
+  "taskId": "c42e364c-ed5e-4bb7-aa99-51e7a450d8e4",
+  "sessionId": "orbit-cmldi0dw89sk",
+  "message": "Job is not defined, e, eu queria um auto complete das cidades igual tem no CNPJ, ou não tem? E no cnae e tal também.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d0745977-e77a-4130-94f0-ffc40397b929",
+  "bootId": "6d58c86a-2fb3-4ec6-ae53-3497bad261c7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-25T00:14:08.560Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-25T00:11:25.017Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-25T00:14:08.619Z",
+  "result": "Corrigi o `Job is not defined`: faltava importar o controlador do CNPJ Scraper na rota de status do processo.\n\nTambém atualizei o pré-set diário:\n\n- Cidade agora tem autocomplete igual ao CNPJ Scraper, com busca sem diferenciar acentos.\n- CNAE ganhou autocomplete por código ou descrição.\n- É possível selecionar vários CNAEs e eles são enviados ao scraper na próxima execução.\n- Selecionar uma opção não fecha o campo indevidamente, permitindo montar a lista com rapidez.\n\nValidação concluída:\n\n- 7 testes do `daily-prospecting` aprovados.\n- Compilação SSR da view aprovada.\n- Rota `process/status` executada sem o erro anterior.\n- Verificação de diferenças aprovada.\n\nRecarregue a página de Prospecção diária.",
+  "completedAt": "2026-09-25T00:14:08.619Z"
+}

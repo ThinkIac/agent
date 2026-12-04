@@ -1,0 +1,25 @@
+{
+  "id": "fdf410c5-b9ae-4074-9f8e-c63eb21a3bed",
+  "taskId": "fdf410c5-b9ae-4074-9f8e-c63eb21a3bed",
+  "sessionId": "orbit-0fjwb1hcha8j",
+  "message": "Mas isso acontece só no local do apps/mobile não no ThinkIac corrente",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T01:14:52.531Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T01:13:42.236Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T01:14:52.556Z",
+  "result": "Você tem razão: o diagnóstico anterior foi no Runtime errado. O problema está no supervisor local de `apps/mobile`.\n\nDiagnóstico corrigido:\n\n- O Node local roda no processo Android isolado `:edge_runtime`.\n- O watchdog considera o Runtime caído após apenas 3 falhas seguidas no loopback.\n- Cada sonda tem timeout de 500 ms e o intervalo entre tentativas é 250 ms. Na prática, uma pausa de cerca de 750 ms após já estar online pode marcar a Shell como morta.\n- Ao marcar falha, o serviço encerra a própria VM Node e mata o processo. Em seguida agenda a recriação com backoff. Isso explica quedas aparentemente aleatórias, sobretudo sob compilação, GC, WebView ou inferência local.\n\nO ponto crítico está em [EdgeRuntimeService.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/EdgeRuntimeService.kt): `watchHealth()` derruba o processo após três respostas perdidas, sem distinguir lentidão transitória de processo realmente encerrado.\n\nNão há evidência, neste código, de incompatibilidade de versões. O candidato principal é falso positivo do monitor de saúde.\n\nValidação local executada: `flutter test test/runtime_recovery_test.dart test/local_runtime_test.dart`, com 26 testes aprovados.\n\nA correção deve tornar o watchdog tolerante a pausas breves, exigir uma janela maior de falha contínua e registrar duração/causa antes de matar a VM.",
+  "completedAt": "2026-10-11T01:14:52.556Z"
+}

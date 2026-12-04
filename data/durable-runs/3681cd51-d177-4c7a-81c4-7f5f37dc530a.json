@@ -1,0 +1,24 @@
+{
+  "id": "3681cd51-d177-4c7a-81c4-7f5f37dc530a",
+  "taskId": "3681cd51-d177-4c7a-81c4-7f5f37dc530a",
+  "sessionId": "orbit-y181hfrihw38",
+  "message": "Não tem como fazer ter suporte o Cloud ao local usando o Flutter como ponte?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T19:19:49.805Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T19:19:30.567Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T19:19:49.828Z",
+  "result": "Sim. Mas o Flutter não consegue transformar o celular em uma ponte ADB completa por conta própria, pois o Android bloqueia esse nível de controle para apps comuns.\n\nO caminho viável é:\n\n```text\nCloud ⇄ WebSocket seguro ⇄ app Flutter no celular ⇄ bridge local autorizada ⇄ ADB/dispositivo\n```\n\nO app Flutter faz uma conexão de saída persistente para o Cloud, então não exige IP público nem acesso do Cloud à sua rede `192.168.x.x`.\n\nHá dois níveis possíveis:\n\n- Para funções do próprio app: Flutter recebe comandos via WebSocket e responde dados ou ações permitidas. É simples e seguro.\n- Para automação real do Android/ADB: precisa de um companion local com ADB, ou de permissões especiais como Device Owner, acessibilidade ou root, conforme o que quiser automatizar. O Flutter pode ser a interface e canal de pareamento, mas não substitui essa camada.\n\nAssim, o Cloud envia uma solicitação ao celular, o celular encaminha ao Runtime local conectado por ADB e devolve o resultado. Isso resolve a limitação de rede sem expor a porta ADB na internet.",
+  "completedAt": "2026-09-23T19:19:49.828Z"
+}

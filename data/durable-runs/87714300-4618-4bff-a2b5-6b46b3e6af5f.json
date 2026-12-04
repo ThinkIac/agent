@@ -1,0 +1,25 @@
+{
+  "id": "87714300-4618-4bff-a2b5-6b46b3e6af5f",
+  "taskId": "87714300-4618-4bff-a2b5-6b46b3e6af5f",
+  "sessionId": "gl4vtn0ozf09",
+  "message": "?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f85c486f-4366-4df6-a9a9-2e797d2d862f",
+  "bootId": "ba2be83c-a2cc-454f-a64e-6de92103a96e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T22:39:49.921Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T22:37:21.333Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T22:39:49.943Z",
+  "result": "O `classification` é o roteador de ferramentas do ThinkIac: antes de o agente agir, ele reduz o catálogo de ferramentas para as que parecem necessárias ao pedido.\n\nComo funciona:\n\n1. Descobre as tools disponíveis no Runtime e exclui as de uso manual.\n2. Lê a mensagem e ranqueia tools por relevância textual.\n3. Chama um LLM para devolver apenas uma lista JSON com os nomes das tools necessárias.\n4. Mantém ferramentas obrigatórias e acrescenta perfis determinísticos para casos críticos, como navegação, criação, leitura e atualização de tarefas.\n5. Entrega essa seleção ao agente. A seleção não executa nada, não libera permissões e não contorna governança.\n\nTambém possui mecanismos auxiliares:\n\n- Níveis de contexto: `compact` mostra cerca de 8 tools, `detailed` cerca de 25 e `full` o catálogo inteiro por uma iteração.\n- Recuperação após falhas: registra o resultado das tools; em erros, invalida o cache, pode aumentar o detalhamento e reclassificar com o histórico recente.\n- Memória operacional local: salva intenção, ferramenta usada e resultado em `data/experiences.json`, reutilizando experiências similares como contexto.\n- Roteamento semântico declarativo: pacotes podem registrar exemplos de frases e destinos; ele usa embeddings locais simples e só aceita uma tool que esteja de fato no catálogo atual.\n- Decisor opcional Jev: se configurado, recomenda a melhor primeira tool. Em `shadow`, só observa; em `assist`, apenas prioriza uma candidata. A validação final continua no fluxo normal.\n\nEm resumo: ele tenta dar ao modelo menos ferramentas, mais relevantes e com feedback das tentativas anteriores, para reduzir custo, ruído e escolhas erradas.",
+  "completedAt": "2026-11-01T22:39:49.943Z"
+}

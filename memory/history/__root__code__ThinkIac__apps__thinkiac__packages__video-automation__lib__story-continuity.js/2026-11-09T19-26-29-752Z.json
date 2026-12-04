@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-09T19-26-29-752Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/story-continuity.js",
+  "timestamp": "2026-11-09T19:26:29.752Z",
+  "session_id": "ym7zsff27xu8",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "// An explicit, deterministic continuity plan. Unknown assets and actions stay\n// visible as gaps rather than being represented as completed animation.\nexport function planStoryContinuity(scenes) {\n  if (!Array.isArray(scenes) || !scenes.length) throw new TypeError('Informe ao menos uma cena.')\n  const characters = new Map()\n  let time = 0\n  const timeline = scenes.map((scene, index) => {\n    const duration = Number(scene.duration_seconds)\n    if (!Number.isFinite(duration) || duration <= 0) throw new TypeError(`Duração inválida na cena ${index + 1}.`)\n    const character = scene.character\n    let continuity = null\n    if (character?.id && character.id !== 'none') {\n      const previous = characters.get(character.id)\n      continuity = {\n        character_id: character.id,\n        initial: previous || { facial_state: 'não definido', position: 'não definida' },\n        final: { facial_state: character.facial_state || previous?.facial_state || 'neutral', position: previous?.position || 'não definida' },\n        action: character.animation_preset || 'none',\n      }\n      characters.set(character.id, continuity.final)\n    }\n    const entry = { scene_id: scene.scene_id, start: time, end: time + duration, action: scene.visual_brief || '', continuity }\n    time += duration\n    return entry\n  })\n  return { duration: time, scenes: timeline, limitations: ['Posições não especificadas permanecem indefinidas; o renderer atual usa movimentos predefinidos.'] }\n}\n"
+}

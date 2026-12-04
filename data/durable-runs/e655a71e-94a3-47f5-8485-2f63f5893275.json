@@ -1,0 +1,25 @@
+{
+  "id": "e655a71e-94a3-47f5-8485-2f63f5893275",
+  "taskId": "e655a71e-94a3-47f5-8485-2f63f5893275",
+  "sessionId": "orbit-984ejguc9qii",
+  "message": "FSM e invariantes, isso parece mais importante",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-19T00:32:55.794Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-19T00:32:14.127Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-19T00:32:55.809Z",
+  "result": "Sim. Esse é o ponto de maior valor arquitetural.\n\nO Logos já possui várias FSMs, mas elas estão separadas:\n\n| Área | Estados atuais | Problema |\n|---|---|---|\n| Pacotes | `discovered`, `wiring`, `active`, `failed`, `staging`, `rolled_back`, `stopped` | `setState()` aceita qualquer transição |\n| Dependências | `registered`, `waiting_dependencies`, `activating`, `active`, `draining`, `failed`, `stopped` | Regras estão embutidas no reconciliador |\n| Recursos | `open`, `disposing`, `disposed` | É a FSM mais consistente |\n| Saúde | `unknown`, `healthy`, `degraded`, `unhealthy`, `recovering`, `quarantined` | Separada corretamente do lifecycle |\n| Aprovações | aprovadas, consumidas, revogadas | Já possui receipts, mas não uma FSM geral |\n\nArquivos centrais:\n\n- [lifecycle.ts](/root/code/ThinkIac/packages/logos/src/kernel/lifecycle.ts)\n- [registry.ts](/root/code/ThinkIac/packages/logos/src/kernel/registry.ts)\n- [effects.ts](/root/code/ThinkIac/packages/logos/src/kernel/effects.ts)\n- [stabilizer.md](/root/code/ThinkIac/packages/logos/docs/stabilizer.md)\n\nA recomendação é não criar uma FSM gigante. O melhor desenho é ter um pequeno motor genérico no kernel e declarar máquinas específicas.\n\nA primeira FSM realmente útil para ThinkIac seria a execução de agente:\n\n```text\ncreated\n  -> planning\n  -> awaiting_approval\n  -> authorized\n  -> executing\n  -> succeeded\n\nexecuting\n  -> failed\n  -> recoverable\n  -> cancelled\n\nrecoverable\n  -> executing\n  -> failed\n```\n\nInvariantes fundamentais:\n\n1. Nenhum efeito externo ocorre antes de `authorized`.\n2. Uma execução terminal não pode voltar para estado ativo.\n3. Cada transição é validada pela origem, evento e autoridade.\n4. Toda transição gera um receipt encadeado ao anterior.\n5. Uma execução só pode ter um dono ativo e uma tentativa ativa.\n6. Falha parcial não pode ser reportada como sucesso.\n7. Recuperação cria uma nova tentativa, sem apagar o histórico anterior.\n8. Estado desconhecido bloqueia a operação.\n9. Transições concorrentes são s",
+  "completedAt": "2026-10-19T00:32:55.809Z"
+}

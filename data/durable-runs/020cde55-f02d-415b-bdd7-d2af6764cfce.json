@@ -1,0 +1,23 @@
+{
+  "id": "020cde55-f02d-415b-bdd7-d2af6764cfce",
+  "sessionId": "orbit-ntbqbc5dobam",
+  "message": "Sim!",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "762797b7-0c77-4533-b256-0b7a0ff41397",
+  "bootId": "7899e8a3-f0a9-462f-92d9-64d62c02fbf4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T22:34:45.188Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T22:30:32.778Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T22:34:46.169Z",
+  "result": "Implementado e validado.\n\n- `GET /desta-casa/resolve/:address`\n- `GET /desta-casa/resolve/:address/:number`\n\nExemplos:\n\n- `/desta-casa/resolve/289` busca CEP iniciado por `289`\n- `/desta-casa/resolve/sp` filtra SP\n- `/desta-casa/resolve/sao-bernardo-do-campo` filtra cidade\n- `/desta-casa/resolve/28988600/13` resolve o imóvel pelo CEP e número\n\nA landing lê o endereço da URL, filtra o catálogo e, no caso CEP+número, abre o imóvel específico. O chat envia o `propertyId`, que é validado no servidor e acrescenta o contexto de que o usuário está naquela página.\n\nTambém atualizei as liberações públicas para `desta-casa`, mantendo o admin protegido.\n\nValidação: 32 testes do Desta Casa e 11 do Auth aprovados.\n\nArquivos principais: [rotas](packages/desta-casa/routes.js), [landing](packages/desta-casa/views/Index.svelte), [gate público](packages/auth/index.js).\n\nPara `desta.casa/28988600/13` funcionar no domínio, o proxy do domínio precisa servir a landing `Index` como fallback para essas URLs.",
+  "completedAt": "2026-09-03T22:34:46.169Z"
+}

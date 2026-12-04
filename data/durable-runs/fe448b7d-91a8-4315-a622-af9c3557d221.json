@@ -1,0 +1,24 @@
+{
+  "id": "fe448b7d-91a8-4315-a622-af9c3557d221",
+  "taskId": "fe448b7d-91a8-4315-a622-af9c3557d221",
+  "sessionId": "orbit-9rehy21bm28t",
+  "message": "E por que The publication response did not identify the release. The package was not republished; refresh the Registry to confirm its status.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:35:05.629Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:34:14.568Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:35:06.722Z",
+  "result": "Porque houve incompatibilidade no formato da resposta, não necessariamente falha no Verdaccio.\n\nO Runtime retornou o recibo dentro de `data` ou `result`, mas a interface procurava `name` e `version` diretamente na raiz. Sem encontrá-los, mostrou essa mensagem preventiva para impedir uma publicação duplicada.\n\nA correção local já reconhece os três formatos de resposta. Os 14 testes relacionados passaram.\n\nImportante: essa mensagem não comprova que a publicação falhou. Ela apenas diz que a interface não conseguiu identificar com segurança qual versão foi publicada. Atualizar o Registry confirma se ela entrou. A correção ainda precisa estar na versão carregada pelo Runtime.",
+  "completedAt": "2026-09-21T04:35:06.722Z"
+}

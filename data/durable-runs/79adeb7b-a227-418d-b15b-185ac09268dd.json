@@ -1,0 +1,24 @@
+{
+  "id": "79adeb7b-a227-418d-b15b-185ac09268dd",
+  "taskId": "79adeb7b-a227-418d-b15b-185ac09268dd",
+  "sessionId": "orbit-ke7gju8h6llb",
+  "message": "Certo, veja o que falta para Edge. Achei que estava pronto, e, por outro lado, gostaria que fosse um pacote integrado ativado, não fosse algo padrão por si, mas instalado e ativado para tornar o local online",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5d650647-8974-4b91-b34c-e16aec7c63cd",
+  "bootId": "be0740ef-ef04-4f1f-904a-b0e29d69fb93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-16T17:31:03.923Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-16T17:27:22.096Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-16T17:31:05.655Z",
+  "result": "Não está pronto para uso público ainda. O código-base existe, mas foi desativado e a infraestrutura não está publicada.\n\nO que existe:\n\n- Relay próprio `link-edge`, com HTTP, WebSocket e streaming, sempre restrito a `127.0.0.1`.\n- Agente Linux `machine-agent`, que cria o link por WebSocket.\n- Registro de máquinas, credencial e estado de conexão.\n- 9 testes do relay e conector passaram.\n\nO que falta:\n\n1. O endpoint real está fora: `edge.thinkiac.cloud/_thinkiac/health` respondeu `502`.\n2. `link-edge`, `machine-agent`, `machine-registry` e a interface de máquinas estão em `.disabled-packages`, portanto não fazem parte do runtime self-hosted.\n3. Não há wildcard DNS e proxy publicado para `*.thinkiac.cloud` ou `*.thinkiac.space`.\n4. O conector atual é Linux, exige root/systemd ou modo compatível. O APK Pro ainda não tem conector de túnel Android.\n5. O `deviceId` aleatório do Pro não é suficiente para autenticar o relay. Falta o vínculo seguro de instalação com uma credencial emitida pelo control plane.\n6. Não há pacote instalável `tunnel` no catálogo, com tela de ativar, status, URL pública, desativar e revogar acesso.\n\nA forma certa de entregar é exatamente como você descreveu: um pacote `tunnel` opcional. Instalado, ele fica desligado. Ao ativar, registra a instalação, inicia o conector em segundo plano e publica `https://<id>.thinkiac.cloud`. Ao desativar, encerra o conector e o endereço deixa de responder. Cloudflare, se usado na borda, permanece invisível ao usuário.\n\nA maior pendência externa é publicar o Edge e configurar o domínio wildcard. Depois posso transformar o código desativado no pacote integrado e adaptar o conector para o ThinkIac Pro.",
+  "completedAt": "2026-09-16T17:31:05.655Z"
+}

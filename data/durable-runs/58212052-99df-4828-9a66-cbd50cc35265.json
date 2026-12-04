@@ -1,0 +1,24 @@
+{
+  "id": "58212052-99df-4828-9a66-cbd50cc35265",
+  "taskId": "58212052-99df-4828-9a66-cbd50cc35265",
+  "sessionId": "orbit-lh0nad4fd2nk",
+  "message": "Tente de novo adicione Tools aos modelos de pekpik",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "53a6a8dc-cfbb-490f-8325-cac0e20369d5",
+  "bootId": "2186db43-1ae0-46cc-bd27-a6b0e4bafc78",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T21:33:57.427Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T21:26:07.311Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T21:33:59.129Z",
+  "result": "Corrigido.\n\n- `Pekpik` agora declara suporte a Tools em `smart-chat` e `gemini-2.5-flash`.\n- O atualizador diário deixou de forçar `smart-chat`.\n- Cada chave agora usa o modelo publicado no feed, incluindo DeepSeek quando disponível.\n- Modelos de chat adicionados dinamicamente recebem Tools automaticamente.\n- O catálogo agora aceita `gemini-2.5-flash@Pekpik` com `tools: true`.\n\nValidação:\n\n- Seleção com Tools: aprovada.\n- 16 testes: aprovados.\n- O teste real retornou HTTP 429 por cota, não `override_incompatible`.\n- `smart-chat` foi confirmado incompatível com a chave Gemini atual, retornando HTTP 403.\n\nArquivos alterados:\n\n- [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json)\n- [pekpik/index.js](/root/code/ThinkIac/apps/thinkiac/packages/pekpik/index.js)\n\nRecarregue o Runtime novamente para aplicar o código atualizado.",
+  "completedAt": "2026-09-22T21:33:59.129Z"
+}

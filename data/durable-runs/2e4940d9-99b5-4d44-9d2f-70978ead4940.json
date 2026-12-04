@@ -1,0 +1,25 @@
+{
+  "id": "2e4940d9-99b5-4d44-9d2f-70978ead4940",
+  "taskId": "2e4940d9-99b5-4d44-9d2f-70978ead4940",
+  "sessionId": "5rqpmnlq4qsc",
+  "message": "Esse integração foi adicionada como? via evento ?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5116231c-1d59-4082-971e-500e53881e5e",
+  "bootId": "d3d0c979-7db2-413f-a54d-48e92e9baa8b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-22T02:41:09.010Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T02:40:45.751Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T02:41:09.043Z",
+  "result": "Sim. A integração foi implementada por um **hook de evento** chamado `agent:input:transform`.\n\nNo [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1995), o agente chama esse evento com uma cópia das mensagens antes da chamada ao modelo. O [adaptador](/root/code/ThinkIac/apps/thinkiac/packages/toon-adapter/index.js:29) declara um handler para o evento, que compara JSON minificado e TOON nos resultados de ferramentas elegíveis.\n\nO agente usa os conteúdos retornados pelo hook e, se houver falha, continua com as mensagens originais. O histórico da sessão não é alterado.\n\nEsse é o mecanismo **implementado no código**. Ainda não foi confirmado que o Runtime registrou o hook nem que ele foi executado em uma chamada real.",
+  "completedAt": "2026-11-22T02:41:09.043Z"
+}

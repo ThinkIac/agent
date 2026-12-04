@@ -1,0 +1,25 @@
+{
+  "id": "cb2a3a00-8dfe-4d0c-91bb-fb037458dc1e",
+  "taskId": "cb2a3a00-8dfe-4d0c-91bb-fb037458dc1e",
+  "sessionId": "orbit-09i3gqbr9m41",
+  "message": "Jev faz sentido no classificador em Approval para o semi-auto para ele classificar o que hoje é por LLM?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "10939824-6b28-430a-9138-95a513ab41ae",
+  "bootId": "32deeb4f-fe7b-4a02-bc2e-35f578b74704",
+  "leaseExpiresAt": 1789953062403,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T00:12:40.948Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T00:00:21.007Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T01:10:32.403Z",
+  "recoveredAt": "2026-09-21T00:11:30.629Z",
+  "result": "Sim, faz sentido. O Approval semi-auto é um caso mais adequado ao Jev do que o roteamento de tools: decisão binária, contexto delimitado e resposta curta.\n\nMas eu não substituiria diretamente o classificador atual. A implementação segura seria:\n\n- Manter `blocked` e `read-only` totalmente determinísticos.\n- Enviar ao Jev a política da sessão, tool real, argumentos, categoria e classificação-base.\n- Oferecer apenas duas candidatas: `allow` e `confirm`.\n- Tratar resposta inválida, timeout, baixa confiança ou ambiguidade como `confirm`.\n- Preservar o cache atual por hash da ação.\n- Usar a LLM genérica como fallback opcional, nunca como fallback permissivo.\n- Começar em `shadow`, comparando Jev e LLM antes de promover o Jev a decisor.\n\nO adaptador Jev existente não deve ser reutilizado como está. Hoje ele foi desenhado para escolher tools e sanitiza o estado para `intent + candidates`; isso não preserva adequadamente os argumentos e a política necessários para uma decisão de autorização. Eu criaria um `kind: 'governance'` ou um adaptador próprio dentro de `governance/lib/semi.js`.\n\nFluxo recomendado:\n\n```text\nbloqueio determinístico\n        ↓\nprova read-only / presets\n        ↓\nJev: allow ou confirm\n        ↓ falha ou baixa confiança\nLLM atual\n        ↓ falha\nconfirmar com o usuário\n```\n\nMinha recomendação concreta é Jev como classificador primário do semi-auto, depois de uma fase `shadow` com uma suíte de casos perigosos. Isso reduz custo e latência sem entregar ao Jev poder para ultrapassar bloqueios absolutos. O ponto de integração já está bem isolado em `classifyWithPolicy()`, então a mudança pode ser pequena e compatível.",
+  "completedAt": "2026-09-21T00:12:43.510Z"
+}

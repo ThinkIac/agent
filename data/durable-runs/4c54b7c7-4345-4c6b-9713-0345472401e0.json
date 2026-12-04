@@ -1,0 +1,25 @@
+{
+  "id": "4c54b7c7-4345-4c6b-9713-0345472401e0",
+  "taskId": "4c54b7c7-4345-4c6b-9713-0345472401e0",
+  "sessionId": "orbit-shwichzcukz4",
+  "message": "Como seria com maps?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T03:31:18.423Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T03:30:08.066Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T03:31:18.442Z",
+  "result": "Com Google Maps/Places, o fluxo seria:\n\n`CNPJ Scraper → empresa (CNPJ, razão/nome, cidade) → Google Places → perfil da empresa → telefone/site/endereço → site oficial → WhatsApp público`\n\nPara cada linha:\n\n1. Busca pelo nome + cidade, e usa o CNPJ como critério de validação quando disponível.\n2. Seleciona o resultado com maior confiança, considerando nome, cidade, endereço e categoria.\n3. Obtém do Google Places dados públicos como telefone, site, endereço, avaliações e link do perfil.\n4. Visita somente o site apontado no perfil para procurar contatos publicados, como `wa.me`, botão “WhatsApp” ou telefone explicitamente indicado como WhatsApp.\n5. Salva os dados com origem, data da consulta e confiança. Exemplo:\n\n```json\n{\n  \"phone\": \"+551133334444\",\n  \"website\": \"https://empresa.com.br\",\n  \"whatsapp\": \"+5511999999999\",\n  \"whatsappPublic\": true,\n  \"sourceUrl\": \"https://empresa.com.br/contato\",\n  \"mapsPlaceId\": \"ChIJ...\",\n  \"confidence\": 0.91\n}\n```\n\nO Google Maps é especialmente útil para encontrar telefone, endereço e site oficial. Já o WhatsApp normalmente não vem direto na API do Maps: ele deve ser confirmado no site, perfil social ou link público da própria empresa.\n\nTecnicamente, seria necessário configurar uma chave da Google Maps Platform, habilitar Places API e cobrar por consulta conforme o uso. Também colocaria cache por CNPJ para não pagar novamente por empresas já consultadas.",
+  "completedAt": "2026-10-11T03:31:18.442Z"
+}

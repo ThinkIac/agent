@@ -1,0 +1,23 @@
+{
+  "id": "8af30ebd-3ee4-4e3a-9cb2-f845658b2e91",
+  "sessionId": "orbit-8x6xn3lvmuip",
+  "message": "Agora o problema é que ao criar em aprovação necessária, ele não abre a tela de aprovar.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f192d47-fc41-4933-b854-c5b66c350662",
+  "bootId": "e59e59da-7a5c-4685-a7e6-27c42dacfebf",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T01:08:48.462Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T01:08:09.957Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T01:08:49.461Z",
+  "result": "Achei a causa: o Desktop bloqueia a abertura quando a sessão da notificação não é exatamente a `current_sessionId`. Isso impede abrir a própria confirmação, embora o overlay já suporte carregar a decisão pelo vínculo da notificação.\n\nPlano: remover esse bloqueio indevido, manter a validação pelo `sessionId` e `decisionId` da notificação, e adicionar teste para confirmação vinda de outra sessão. Confirma que eu implemente?",
+  "completedAt": "2026-09-04T01:08:49.461Z"
+}

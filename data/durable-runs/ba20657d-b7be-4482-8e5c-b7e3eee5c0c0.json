@@ -1,0 +1,23 @@
+{
+  "id": "ba20657d-b7be-4482-8e5c-b7e3eee5c0c0",
+  "sessionId": "orbit-abax4nyyneay",
+  "message": "Sim, ou seja, deve ter eventos para ouvir e eventos e tools para responder\n\nAlém desses cases quais mais dá pra extender seguindo essa lógica?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T17:02:14.809Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T17:01:56.540Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T17:02:15.742Z",
+  "result": "Além de comentários e inbox, eu estruturaria o pacote como uma ponte Instagram ↔ Flows, com eventos de entrada e tools de ação.\n\nEventos úteis:\n\n- `instagram:comment.created`: comentário novo em post, reel ou anúncio.\n- `instagram:comment.replied`: alguém respondeu uma thread.\n- `instagram:message.received`: DM recebida, texto, mídia ou reação.\n- `instagram:message.postback`: clique em resposta rápida, botão ou anúncio com mensagem.\n- `instagram:story.mention`: perfil foi mencionado em Story.\n- `instagram:story.reply`: resposta recebida a um Story.\n- `instagram:media.published`: publicação concluída, útil para automações pós-postagem.\n- `instagram:live.comment`: comentário em live, se a API e a conta suportarem.\n- `instagram:conversation.updated`: mudança de estado, atribuição ou última mensagem de uma conversa.\n- `instagram:webhook.failed`: falha de validação, assinatura ou processamento, para observabilidade.\n\nTools correspondentes:\n\n- `instagram_send_message`\n- `instagram_reply_to_comment`\n- `instagram_hide_comment`\n- `instagram_delete_comment`\n- `instagram_like_comment`\n- `instagram_mark_conversation_seen`\n- `instagram_send_private_reply` para levar uma conversa pública ao inbox\n- `instagram_get_conversation`\n- `instagram_get_profile`\n- `instagram_get_media_comments`\n- `instagram_publish_media`, como extensão futura e separada do núcleo de atendimento\n\nA lógica fica bem flexível:\n\n```text\nInstagram webhook\n  → evento do pacote\n  → Flow filtra, classifica e decide\n  → tool do Instagram executa a ação\n  → Flow registra resultado, agenda follow-up ou escala humano\n```\n\nCases interessantes em cima disso:\n\n- Atendimento automático com IA, mas só para intenções permitidas.\n- Triagem comercial: comentário “preço” vira DM, lead no CRM e tarefa de follow-up.\n- Moderação: ocultar spam, palavrões ou links suspeitos.\n- Recuperação de interessados: detectar intenção de compra e responder dentro de uma janela.\n- SAC: classificar reclamações, pedir dados por DM e criar ticket.",
+  "completedAt": "2026-09-05T17:02:15.742Z"
+}

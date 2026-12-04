@@ -1,0 +1,23 @@
+{
+  "id": "76dfe3df-9059-482c-8fe7-f0b160689a6c",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Não vamos instalar, é só ter ali mostrando pra conectar mesmo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T23:11:19.860Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T23:10:07.899Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T23:11:20.940Z",
+  "result": "Perfeito. Não vamos instalar Evolution API.\n\nO painel terá uma conexão externa: o usuário informa URL base e API key, cria uma instância remota vinculada ao tenant e recebe o QR para parear. O ThinkIac apenas integra e opera essa instância.\n\nPlano final:\n\n- Provedor `evolution`, separado de `meta_cloud` e `baileys`.\n- QR e reconexão somente para Baileys e Evolution. Meta permanece sem QR.\n- URL/API key por instância, sem expor a chave nas respostas da API.\n- Criar a instância remota, configurar webhook do ThinkIac, receber mensagens e enviar textos pelo mesmo motor atual.\n- Preservar agente, espera/acúmulo, opt-out, handoff e histórico.\n- Exibir aviso de que é uma integração não oficial, com risco operacional.\n- Testes de criação, QR, webhook, envio e regressões Meta/Baileys.\n\nA Evolution v2 expõe criação remota de instância e QR via API, então esse fluxo é viável. [Documentação Evolution](https://docs.evolutionfoundation.com.br/en/evolution-api/create-instance)\n\nConfirma para eu implementar nesse formato?",
+  "completedAt": "2026-09-04T23:11:20.940Z"
+}

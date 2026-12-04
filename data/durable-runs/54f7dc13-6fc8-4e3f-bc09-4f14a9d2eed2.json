@@ -1,0 +1,25 @@
+{
+  "id": "54f7dc13-6fc8-4e3f-bc09-4f14a9d2eed2",
+  "taskId": "54f7dc13-6fc8-4e3f-bc09-4f14a9d2eed2",
+  "sessionId": "gke6vseey2lu",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T15:45:02.597Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T15:36:53.584Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T15:45:02.825Z",
+  "result": "Concluído.\n\n- `process-bridge`: removi `LegacyProcBridge` do Logos. O protocolo JSONL, spawn, timeout e restart agora existem apenas em `packages/modules/process-bridge`; o Logos mantém só adaptação de barramento, escopo e supervisor.\n- `websocket`: `WsHub` não é mais exposto pelo adaptador do Logos. Os testes do Logos consomem o módulo externo diretamente.\n- Novos testes cobrem erro do processo, parada, runtime inválido e conexão WebSocket real com sessão e envio direcionado.\n\nValidação aprovada:\n\n- `process-bridge`: 5 testes\n- `websocket`: 4 testes\n- Logos: build TypeScript\n- Logos: 25 testes de WebSocket e isolamento\n- Sem referências ao `LegacyProcBridge`, `spawn`, `readline` ou export interno de `WsHub` nos adaptadores\n\nPróximo módulo recomendado: `storage` com `storage-s3`. Ele fornece catálogo, integridade, sincronização/restauração e armazenamento S3, sendo uma capacidade reutilizável para pacotes que manipulam arquivos.",
+  "completedAt": "2026-11-10T15:45:02.825Z"
+}

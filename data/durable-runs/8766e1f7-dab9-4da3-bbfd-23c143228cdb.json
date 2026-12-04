@@ -1,0 +1,25 @@
+{
+  "id": "8766e1f7-dab9-4da3-bbfd-23c143228cdb",
+  "taskId": "8766e1f7-dab9-4da3-bbfd-23c143228cdb",
+  "sessionId": "gvmh5qeerx47",
+  "message": "Widget Sessions tem que identificar, igual o Conversation para ter um ícone de Work e ao clicar ele filtra as que estão trabalhando e as últimas respostas.\n\nE deve sinalizar sutilmente igual Convesation que usa Branco, Cinza.\nSe possível reutiliar o mesmo protocolo para evitar duplicidade e revisar o caminho atual para ver se está 100% porquê as vezes parece não atualizar a tempo.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "742a7c04-b2dd-4ed5-8413-5fd64adedbd1",
+  "bootId": "38002e2e-e765-4aff-9e86-e0a176c57b8f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T19:25:46.760Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T19:20:47.925Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T19:25:46.781Z",
+  "result": "Implementado no widget Sessions.\n\n- Botão Work filtra sessões em andamento ou com resposta nova.\n- Reutiliza `loadingMap` e `unreadMap`, o mesmo protocolo do Conversations.\n- Sinalização discreta:\n  - aro cinza: resposta em andamento\n  - ponto branco: resposta nova\n- Mantém progresso de bags, favoritos e paginação.\n- Atualização do histórico ficou mais rápida, 150 ms, e respostas antigas não sobrescrevem uma atualização mais recente.\n\nValidação aprovada:\n\n- 3 testes unitários.\n- SSR do Shell via Vitest.\n- Verificação de whitespace do diff.",
+  "completedAt": "2026-11-01T19:25:46.781Z"
+}

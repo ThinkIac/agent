@@ -1,0 +1,23 @@
+{
+  "id": "c3703835-26b0-42c7-a8ee-2a44e07ee77c",
+  "sessionId": "orbit-0pnj2t7u91ys",
+  "message": "Qual forma inteligente de resolve?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "762797b7-0c77-4533-b256-0b7a0ff41397",
+  "bootId": "7899e8a3-f0a9-462f-92d9-64d62c02fbf4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T22:50:09.982Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T22:49:47.883Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T22:50:11.007Z",
+  "result": "A forma mais inteligente é tratar isso como um estado temporário de interação do Workspace.\n\nAo começar arrastar, redimensionar ou selecionar múltiplas janelas, o Desktop ativa `data-manipulating=\"true\"` no canvas. Nesse estado, bloqueia seleção nativa com `user-select: none` e cancela `selectstart`. Ao terminar em `pointerup`, `pointercancel` ou perda de foco, sempre remove o estado.\n\nO ponto importante é usar `setPointerCapture(pointerId)`: mesmo que o cursor saia da janela durante o arrasto, o Desktop recebe o término do gesto e não fica travado com a tela azul.\n\nNão bloqueie seleção globalmente. A regra deve valer só no canvas do Workspace e apenas enquanto há gesto ativo. Iframes das aplicações continuam permitindo selecionar e copiar texto normalmente.",
+  "completedAt": "2026-09-03T22:50:11.007Z"
+}

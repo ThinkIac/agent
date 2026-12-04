@@ -1,0 +1,25 @@
+{
+  "id": "63306c18-f25b-4059-aaaa-e5a73328c567",
+  "taskId": "63306c18-f25b-4059-aaaa-e5a73328c567",
+  "sessionId": "orbit-u3dumttmzbz2",
+  "message": "Me descreve como funciona CLI virar API dentro do Agent? Descreva o algoritmo simplificado para enviar a um amigo.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "265fef8d-699b-4ff0-9139-f27613e6c92c",
+  "bootId": "cbea30db-21e4-498e-b4cd-9042fe4f7226",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T23:48:20.250Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T23:47:33.320Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T23:48:20.267Z",
+  "result": "É como colocar um adaptador entre uma CLI e o Agent. A CLI não “vira uma API pública”; ela passa a funcionar como um provider interno, com o mesmo contrato dos providers HTTP.\n\nAlgoritmo simplificado:\n\n```text\n1. Usuário manda uma mensagem ao Agent.\n\n2. O Agent escolhe um provider configurado como “modo CLI”\n   Ex.: Claude CLI ou Codex CLI, usando uma conta já autenticada.\n\n3. Em vez de fazer POST para uma API externa, o Agent:\n   - prepara prompt, contexto e sessão;\n   - inicia o binário local com argumentos seguros;\n   - acompanha stdout/stderr em streaming.\n\n4. O Agent converte a resposta da CLI\n   para o formato interno padrão, igual ao de uma API de LLM:\n   texto, uso, erro, streaming e fim de turno.\n\n5. Para usar ferramentas, o Agent injeta um servidor MCP local na CLI.\n   A CLI enxerga ferramentas como “listar arquivos”, “rodar comando” etc.\n\n6. Quando a CLI pede uma ferramenta:\n   CLI → MCP local → Agent já iniciado → runtime ThinkIac → resultado → CLI.\n\n7. O Agent devolve a resposta final ao usuário\n   e mantém histórico, sessão, permissões, failover e logs.\n```\n\nEm uma frase: **o Agent transforma a CLI em um provider padronizado, sem precisar da chave de API do modelo, usando a sessão autenticada da própria CLI.**\n\nA parte importante de segurança é que a CLI não ganha acesso direto ao servidor: as tools passam pelo MCP e pelo runtime já ativo, que aplica sessão, escopo e governança. O código atual faz isso para Claude e Codex, com MCP injetado automaticamente.",
+  "completedAt": "2026-10-03T23:48:20.267Z"
+}

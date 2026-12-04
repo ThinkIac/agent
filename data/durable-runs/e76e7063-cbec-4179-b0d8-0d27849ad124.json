@@ -1,0 +1,25 @@
+{
+  "id": "e76e7063-cbec-4179-b0d8-0d27849ad124",
+  "taskId": "e76e7063-cbec-4179-b0d8-0d27849ad124",
+  "sessionId": "fs8wiqt0e4fy",
+  "message": "Invés de usar a imagem como base64 faz sentido apenas usar como referência?\n\nCrie um plano focado em ao acionar a IA ela consiga editar tudo com precisão do protocolo, usando keyframes, opacidade, elementos e etc",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T15:38:17.219Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T15:36:40.742Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T15:38:17.264Z",
+  "result": "Sim. Para a IA, mídia deve ir por referência, não como base64 no JSON. Base64 é necessário somente no armazenamento e na renderização final. Para compreensão visual, envie uma prévia controlada da mídia ao modelo multimodal, associada ao `assetId`.\n\nO código atual confirma dois pontos: a edição manda o documento completo, cortado em 50 mil caracteres, e a normalização dá precedência a `canvas` e `layers` do topo sobre `pages[0]`. Isso explica a perda de contexto e as saídas padronizadas.\n\nPlano proposto:\n\n1. Definir uma fonte de verdade\n   - Tornar `pages[0]` a única estrutura interna autoritativa, ou manter explicitamente `layers` e `canvas` do topo como autoridade, mas nunca ambas.\n   - Gerar aliases apenas ao serializar para compatibilidade.\n   - Rejeitar respostas que tragam cópias divergentes.\n\n2. Separar documento de mídia\n   - Criar um manifesto de assets: `id`, tipo, MIME, nome, dimensões, duração e miniatura.\n   - Nas camadas, manter apenas `assetId`, crop, transformações e timing.\n   - Mídia original continua guardada localmente; base64 não entra no contexto textual da IA.\n   - Para modelos com visão, enviar miniaturas como anexos de referência, identificadas pelo mesmo `assetId`.\n\n3. Enviar contexto completo e enxuto\n   - Remover o corte cego de caracteres.\n   - Enviar: contrato do protocolo, documento canônico sem dados binários, manifesto de assets, camada selecionada e intervalo atual da timeline.\n   - Incluir explicitamente campos editáveis: `opacity`, `visible`, posição, escala, rotação, crop, `timing`, animações de entrada/saída e `keyframes`.\n   - Incluir um snapshot do frame atual e, para vídeo, referências de frames relevantes.\n\n4. Trocar “documento inteiro” por operações\n   - A IA responde com operações tipadas, não com um CreativeSpec completo.\n   - Exemplos: `updateLayer`, `addLayer`, `removeLayer`, `moveLayer`, `setCanvas`, `replaceKeyframes`.\n   - Cada operação usa `layerId` existente e declara somente os campos alterados.\n   - Isso preserva",
+  "completedAt": "2026-11-10T15:38:17.264Z"
+}

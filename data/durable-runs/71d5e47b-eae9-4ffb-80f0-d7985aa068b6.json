@@ -1,0 +1,24 @@
+{
+  "id": "71d5e47b-eae9-4ffb-80f0-d7985aa068b6",
+  "taskId": "71d5e47b-eae9-4ffb-80f0-d7985aa068b6",
+  "sessionId": "orbit-kpy9kzm31mp0",
+  "message": "ThinkIac Provider não faz isso?  Ele tem que gerar uma chave e deixar um Provider já usável, mas no ota antigo ele ainda dizia que tools não tinha suporte em auto",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T20:09:27.425Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T20:07:59.282Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T20:09:27.449Z",
+  "result": "Sim. Esse é exatamente o papel do `thinkiac-provider`: gerar ou renovar a credencial do dispositivo e deixar um único provider `ThinkIac Auto` pronto para a Aurora usar.\n\nO OTA antigo falhou na reconciliação do estado existente. Hoje há evidência de três problemas:\n\n- Há dois pools gerenciados duplicados: `thinkiac-default` e `default`.\n- O pool antigo usa `https://thinkiac.cloud/billing/v1`, mas o adaptador `thinkiac` espera o proxy em `/billing/proxy`; o histórico registra `404` em `/billing/v1/chat/completions`.\n- A configuração declara `tools.supported: true`, mas isso não comprova que o gateway Auto encaminha tool calls de ponta a ponta.\n\nO conserto deve ficar no provisionador e no OTA:\n\n1. Em todo boot/atualização, reconciliar o provider gerenciado, inclusive instalações antigas.\n2. Manter somente `thinkiac-default`; migrar/remover o pool legado `default`.\n3. Corrigir a URL para o endpoint real do proxy.\n4. Preservar a identidade e credencial do aparelho, renovando apenas se inválida, sem gerar chaves novas desnecessariamente.\n5. Testar uma tool call real antes de anunciar suporte a tools.\n6. No gateway Auto, encaminhar `tools`, `tool_choice`, chamadas e resultados de `role: tool`, inclusive em streaming, e rotear somente para upstreams compatíveis.\n\nOu seja: não é o usuário que deveria configurar isso. Uma atualização do Runtime deve reparar automaticamente o provider já instalado e deixá-lo funcional com tools.",
+  "completedAt": "2026-09-23T20:09:27.449Z"
+}

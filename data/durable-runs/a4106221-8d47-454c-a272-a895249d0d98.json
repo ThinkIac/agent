@@ -1,0 +1,25 @@
+{
+  "id": "a4106221-8d47-454c-a272-a895249d0d98",
+  "taskId": "a4106221-8d47-454c-a272-a895249d0d98",
+  "sessionId": "orbit-wa7gm1h0fo9f",
+  "message": "A chave é: euler_YTFkZTk3NzkyNDlhY2Q1MTc1YjdhY2MzMDNkODE1ZmQ3NDk4N2Q2MTJhYzFhNDMxNGNkZGQ2\n\nComo testar agora?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "95514478-9ef0-49a4-948d-7f84fbe1e28d",
+  "bootId": "64826d37-fb96-40cd-9730-b8a98414e0d1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T05:22:22.611Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T05:19:09.280Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T05:22:22.629Z",
+  "result": "A chave deve ser tratada como exposta, pois foi enviada no chat. Após o teste, gere outra no EulerStream.\n\nPara testar, falta o `@uniqueId` da conta TikTok que fará a live. Com o Runtime autenticado, envie:\n\n```bash\nexport EULER_API_KEY='sua_chave'\nexport TIKTOK_UNIQUE_ID='usuario_sem_@'\n\ncurl -X PUT http://localhost:5040/tiktok-live-bridge/config \\\n  -H 'Content-Type: application/json' \\\n  -d \"{\\\"uniqueId\\\":\\\"$TIKTOK_UNIQUE_ID\\\",\\\"apiKey\\\":\\\"$EULER_API_KEY\\\"}\"\n```\n\nO retorno esperado é:\n\n```json\n{\"uniqueId\":\"usuario_sem_@\",\"configured\":true}\n```\n\nDepois inicie a descoberta da sala:\n\n```bash\ncurl -X POST http://localhost:5040/tiktok-live-bridge/session/start\ncurl http://localhost:5040/tiktok-live-bridge/status\n```\n\nSe a chave e o usuário forem válidos, o status terá `\"state\":\"ready\"` e, quando disponível, `roomId`.\n\nVerifique a saúde sem expor a chave:\n\n```bash\ncurl http://localhost:5040/tiktok-live-bridge/health\n```\n\nEu confirmei que, neste momento, `localhost:5040/tiktok-live-bridge/health` redireciona para o login do Runtime (`HTTP 302`). Portanto, os comandos precisam ser executados em uma sessão autenticada, ou pela interface/cliente já autenticado do Runtime.\n\nMe informe apenas o `@uniqueId` da conta TikTok e eu conduzo o teste de conexão.",
+  "completedAt": "2026-10-21T05:22:22.629Z"
+}

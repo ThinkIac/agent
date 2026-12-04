@@ -1,0 +1,24 @@
+{
+  "id": "fd86c16c-fd2e-4d04-a01e-3d9754fea3a3",
+  "taskId": "fd86c16c-fd2e-4d04-a01e-3d9754fea3a3",
+  "sessionId": "orbit-5tcjke2g3hmf",
+  "message": "Só que não consegui usar Proxy com autenticação, como faz?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "eff965ea-b80d-4b28-888b-003f025d7b0e",
+  "bootId": "bfeeb6d9-cd78-4335-9665-82b138cbf6d5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T19:31:42.753Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T19:30:43.224Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T19:31:42.770Z",
+  "result": "O Proxy Router espera a credencial numa variável de ambiente no formato:\n\n```env\nPROXY_BR_01=\"usuario:senha\"\n```\n\nNo painel, ao criar ou editar o proxy, preencha:\n\n- Protocolo: `http` ou `https`\n- Host: endereço do proxy, sem `http://`\n- Porta: por exemplo `8080`\n- Variável da credencial: `PROXY_BR_01`\n\nNão informe `usuario:senha` diretamente no painel. O campo deve conter apenas o nome da variável.\n\nSe usa o arquivo `.env` do Runtime, inclua a linha acima nele. Use aspas se a senha tiver caracteres como `#`, espaços ou `$`. Em shell, seria:\n\n```bash\nexport PROXY_BR_01='usuario:senha'\n```\n\nDepois, reinicie o processo do Runtime para ele receber a variável de ambiente. Sem essa reinicialização, o painel exibirá **“credencial ausente”**; com a variável disponível, exibirá **“credencial disponível”**. A senha não é gravada no `config.json`, nem retornada para a interface ou logs.\n\nExemplo completo do registro salvo pelo painel:\n\n```json\n{\n  \"protocol\": \"http\",\n  \"host\": \"br.proxy.exemplo\",\n  \"port\": 8080,\n  \"credentialRef\": \"PROXY_BR_01\",\n  \"enabled\": true\n}\n```\n\nA configuração atual não existe em `data/proxy-router/config.json` neste workspace, então também vale confirmar que o pacote está ativo e que ao menos um proxy foi adicionado no painel.",
+  "completedAt": "2026-09-28T19:31:42.770Z"
+}

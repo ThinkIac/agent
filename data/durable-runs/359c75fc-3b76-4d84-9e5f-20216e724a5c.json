@@ -1,0 +1,25 @@
+{
+  "id": "359c75fc-3b76-4d84-9e5f-20216e724a5c",
+  "taskId": "359c75fc-3b76-4d84-9e5f-20216e724a5c",
+  "sessionId": "vgubxpx768vm",
+  "message": "Corrija no host a autenticação do conector da Ada após o reinício. O endpoint /mcp/tools retorna 401 UNAUTHENTICATED, e a execução está sem AGENT_TURN_TOOLS_TOKEN e THINKIAC_MCP_TOKEN.\n\nRastreie o código que inicia a execução da Ada e associa a sessão ao conector. Identifique qual mecanismo de autenticação deve ser usado e restaure sua emissão e propagação pelo fluxo interno. Verifique também a renovação após reinícios.\n\nValide pela conexão afetada: autenticação aceita, catálogo descoberto e uma ferramenta de leitura executada. Apresente os resultados com segredos ocultados.\n\nSe este agente também estiver limitado a ask_user e say_to_user, informe isso imediatamente. Nesse caso, a correção precisa ser executada por um terminal administrativo fora dessa conexão.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1c014caa-9b39-47c2-8751-3ca9914dc103",
+  "bootId": "0fb340b3-b89e-4467-affc-04cb49fac82c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T20:59:42.505Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T20:58:29.797Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T20:59:42.522Z",
+  "result": "**Este agente está limitado a `ask_user` e `say_to_user`.** O catálogo desta conexão não inclui `list_runtime_tools`, `request_tool_access` ou `run_runtime_tool`; portanto, não consigo validar o acesso por ela nem executar a leitura solicitada.\n\nRastreei o fluxo no checkout. No caminho normal do Agent, `agent.js` cria uma capability efêmera por chamada, e `llm.js` a passa ao subprocesso como `AGENT_TURN_TOOLS_TOKEN`. O proxy MCP usa essa capability para listar e chamar as ferramentas por `/agent/session/tools`. Ela fica na memória do processo e é descartada ao fim do turno ou no reinício. Não deve ser substituída por um segredo persistente.\n\nNa execução atual, `AGENT_SESSION_ID`, `AGENT_SESSION_TOKEN` e `AGENT_BASE_URL` estão definidos, mas `AGENT_TURN_TOOLS_TOKEN` e `THINKIAC_MCP_TOKEN` estão ausentes. Isso aponta para o binding/catálogo do host: a sessão está associada, mas a capability operacional não foi fornecida. Como a capability precisa ser criada pelo processo que controla o turno, não posso restaurá-la a partir deste subprocesso. Também não emiti uma credencial MCP estática; essa credencial é destinada a clientes MCP externos e requer emissão autenticada pelo mecanismo de Auth.\n\n**A correção precisa ser feita no host que inicia a execução da Ada:** restaurar o binding para a ponte operacional do ThinkIac, garantir que o executor crie e injete a capability efêmera no subprocesso MCP e renovar o catálogo da conexão após o reinício. A sessão anterior pode ter tido tokens apagados pelo reinício, como esperado; o novo turno precisa receber uma capability nova. Não envie credenciais pelo chat.\n\nNão consegui autenticar, descobrir o catálogo ou executar uma ferramenta de leitura por esta conexão. Apollo também permanece pendente: não criei nem reabri o projeto e não gerei prévia ou MP4.",
+  "completedAt": "2026-11-29T20:59:42.522Z"
+}

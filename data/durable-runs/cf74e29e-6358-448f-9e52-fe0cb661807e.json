@@ -1,0 +1,25 @@
+{
+  "id": "cf74e29e-6358-448f-9e52-fe0cb661807e",
+  "taskId": "cf74e29e-6358-448f-9e52-fe0cb661807e",
+  "sessionId": "dwpg89jwasyy",
+  "message": "Implemente isso, deve ser a primeira opção em sessão de settings e o comportamento atual deve ser padrão",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cfa6922-41a6-4a81-a045-4fdde006c5d5",
+  "bootId": "2f5119c4-bc46-44bd-9e28-eaafe36bae04",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T22:25:58.073Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T22:17:11.388Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T22:25:58.093Z",
+  "result": "Implementei **Ativação de especialistas** como a primeira aba de Settings. **No prompt** continua sendo o padrão e preserva o comportamento atual.\n\n- **Sob demanda** permite ao Agent consultar um especialista elegível com uma pergunta específica.\n- **Observação** roda a triagem e registra quais especialistas seriam selecionados. A consulta direta fica disponível.\n- **Automático** executa os especialistas selecionados antes da primeira chamada do Agent e entrega evidências estruturadas. O Agent ainda pode consultar um especialista que ficou fora da triagem ou quando ela falha.\n\nO piloto inclui **Arquivos e GitHub**, com consultas de leitura. Cada especialista usa o modelo configurado no perfil ou herda o modelo efetivo da sessão. O seletor de triagem começa com `perplexity/pplx-decider-v1.3:free` via OpenRouter. [Decisions API](https://openrouter.ai/docs/guides/features/decisions)\n\n**Validação local:** 18 testes direcionados passaram, e a tela compilou sem avisos. A suíte ampliada teve seis falhas por arquivos ausentes no workspace. A chamada autenticada à OpenRouter e a ativação no Runtime ainda estão pendentes.\n\nRegistrei a evolução do catálogo de Providers em **Sistema → Backlog**, tarefa `51b66e84-3c71-4ac7-bd76-07c841fbeea3`.",
+  "completedAt": "2026-11-29T22:25:58.093Z"
+}

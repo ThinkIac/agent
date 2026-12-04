@@ -1,0 +1,25 @@
+{
+  "id": "923d0913-e66d-4ec7-85d6-fe50637918e8",
+  "taskId": "923d0913-e66d-4ec7-85d6-fe50637918e8",
+  "sessionId": "ywcegzjujj88",
+  "message": "Reiniciei manualmente o Runtime. Valide neste turno se a capability foi recebida, se o catálogo operacional está disponível e se uma ferramenta de leitura funciona.\n\nSe funcionar, retome packages/agent/runtime-window-checkpoint-20261129.md. Conclua Apollo: valide model3d-scene, crie o projeto, releia por ID e gere PNG e MP4 a partir do documento persistido.\n\nSe falhar, confira os marcadores de diagnóstico desta execução e informe o primeiro ponto de falha.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e69da13f-05fd-48c5-8979-5c136a1541a7",
+  "bootId": "c4332280-9f8a-4f60-927c-1ebd1fa9db18",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T21:52:08.979Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T21:51:48.503Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T21:52:08.988Z",
+  "result": "Falhou antes da validação operacional.\n\nA capability do Runtime está exposta, mas as três chamadas falharam no mesmo primeiro ponto:\n\n`Transição inválida do turno: model-selected -> checkpointed` (`MCP_CLIENT_ERROR`, 500)\n\nIsso bloqueou:\n- acesso ao catálogo operacional;\n- leitura de `packages/agent/runtime-window-checkpoint-20261129.md`;\n- consulta ao Bag para retomar Apollo.\n\nPortanto não foi possível validar `model3d-scene`, criar/reler o projeto, nem gerar PNG e MP4 nesta execução.",
+  "completedAt": "2026-11-29T21:52:08.988Z"
+}

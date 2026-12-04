@@ -1,0 +1,24 @@
+{
+  "id": "b803bcbe-e4c7-4334-a86c-24c848929ab0",
+  "taskId": "b803bcbe-e4c7-4334-a86c-24c848929ab0",
+  "sessionId": "orbit-1xxpl1r65ouq",
+  "message": "Laya podia ser uma camada baixada em Modelos? Em access? Que roda no flutter invés do node, na verdade, em ambos, mas no Android já lida lical",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T17:54:15.788Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T17:53:02.705Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T17:54:17.132Z",
+  "result": "Sim. Essa arquitetura é melhor.\n\nO Laya deveria aparecer em **Access > Modelos** como uma camada local baixável, independente do provider Jev:\n\n- Desktop/servidor: executa pelo Node com `@receptron/laya`.\n- Android: executa dentro do Flutter com ONNX Runtime Mobile.\n- Mesmo bundle ONNX, tokenizer, configuração e contrato `systemOne`.\n- Jev remoto continua prioritário.\n- Laya instalado no dispositivo vira fallback local.\n- Heurística permanece como último recurso.\n\nA base Android já existe: o instalador Flutter baixa modelos com HTTPS, tamanho e SHA-256 e mantém a versão anterior até o novo download ser validado em [runtime_installer.dart](/root/code/ThinkIac/apps/thinkiac/packages/flutter-studio/projects/thinkiac-edge-llm/lib/runtime_installer.dart:56). Porém, o manifesto atual aceita somente arquivos `.gguf` em [runtime_manifest.dart](/root/code/ThinkIac/apps/thinkiac/packages/flutter-studio/projects/thinkiac-edge-llm/lib/runtime_manifest.dart:65). Para Laya, precisamos generalizá-lo para bundles ONNX compostos por:\n\n- `laya.onnx`\n- `laya.onnx.data`\n- `laya_config.json`\n- `tokenizer/tokenizer.json`\n- `tokenizer/tokenizer_config.json`\n\nNo Flutter não dá para reutilizar diretamente o pacote npm. A lógica de tokenização, montagem dos tensores, inferência e calibração precisa ser portada para Dart, usando ONNX Runtime via FFI ou uma ponte Kotlin. Isso roda inteiramente no aparelho e pode usar CPU, XNNPACK ou, após validação, NNAPI. O ONNX Runtime oferece suporte oficial para Android e execução local móvel ([documentação](https://onnxruntime.ai/docs/tutorials/mobile/)); o pacote Laya confirma que esses cinco arquivos formam o bundle portátil ([repositório](https://github.com/receptron/laya)).\n\nEu colocaria a interface assim:\n\n```text\nAccess > Modelos\n  Laya Multilingual\n  Estado: não instalado | baixando | pronto | incompatível\n  Tamanho: ~1,7 GB\n  Execução: neste dispositivo\n  Uso: fallback de decisões\n  [Baixar] [Testar] [Remover]\n```\n\nA configuração deixaria de apont",
+  "completedAt": "2026-09-21T17:54:17.132Z"
+}

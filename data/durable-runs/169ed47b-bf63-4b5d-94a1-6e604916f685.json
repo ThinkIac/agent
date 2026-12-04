@@ -1,0 +1,25 @@
+{
+  "id": "169ed47b-bf63-4b5d-94a1-6e604916f685",
+  "taskId": "169ed47b-bf63-4b5d-94a1-6e604916f685",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Fica aparecendo Preparando avatar… e não mostra nunc",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4268e1f0-cd6c-461e-8a04-e6f3375a28b9",
+  "bootId": "ad0bf317-4071-4ffe-b346-229996c7f745",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T15:55:34.390Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T15:52:52.394Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T15:55:34.407Z",
+  "result": "Corrigi o travamento de “Preparando avatar…”.\n\n- A prévia agora muda para pronta quando a renderização termina.\n- Carregamentos de engine ou modelo 3D têm limite de 45 s. Se falharem, mostram erro técnico e tentam novamente, sem espera infinita.\n- Falhas de montagem removem o canvas incompleto antes da nova tentativa.\n\nTambém confirmei que o `.glb` enviado é válido, com 31.088.212 bytes. Ele existe como `Avatar enviado`, mas não está inserido em nenhuma cena salva. A cena “Nova cena” contém outro Actor sem modelo.\n\nValidação: 63 testes aprovados.\n\nA alteração está local e o Runtime precisa recarregar o pacote para a prévia em execução refletir a correção.",
+  "completedAt": "2026-10-30T15:55:34.407Z"
+}

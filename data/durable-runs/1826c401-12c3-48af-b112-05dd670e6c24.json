@@ -1,0 +1,24 @@
+{
+  "id": "1826c401-12c3-48af-b112-05dd670e6c24",
+  "taskId": "1826c401-12c3-48af-b112-05dd670e6c24",
+  "sessionId": "orbit-5v0r2vvhvdwa",
+  "message": "Implemente isso, uma atualização não deve apagar ou mexer em pacotes extra, deve manter os essencial atualizando só código dos pacotes",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T17:41:01.031Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T17:38:26.849Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T17:41:01.048Z",
+  "result": "Implementado no Android.\n\n- Atualizações agora renovam apenas os pacotes essenciais do Runtime.\n- Pacotes extras instalados pelo usuário permanecem intactos, mesmo se vierem incluídos no ZIP da atualização.\n- A preservação substitui a cópia do bundle, sem mesclar arquivos residuais.\n- Pacotes desabilitados, bancos locais, credenciais e memórias continuam preservados.\n\nAlterações em [runtime_installer.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_installer.dart:59) e teste de regressão em [runtime_recovery_test.dart](/root/code/ThinkIac/apps/mobile/test/runtime_recovery_test.dart:47).\n\nValidação aprovada:\n\n- `flutter test test/runtime_recovery_test.dart test/local_runtime_test.dart`: 13 testes.\n- `flutter analyze lib/runtime_installer.dart test/runtime_recovery_test.dart`: sem problemas.\n\nA mudança está no código fonte. Ela entra nos aparelhos quando a próxima versão do APK ou Runtime for gerada e publicada.",
+  "completedAt": "2026-09-23T17:41:01.048Z"
+}

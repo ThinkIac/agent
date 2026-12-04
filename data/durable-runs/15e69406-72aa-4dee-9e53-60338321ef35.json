@@ -1,0 +1,25 @@
+{
+  "id": "15e69406-72aa-4dee-9e53-60338321ef35",
+  "taskId": "15e69406-72aa-4dee-9e53-60338321ef35",
+  "sessionId": "qj8rb3eiok4i",
+  "message": "Corrija a demora para abrir aplicativos no Widget de Menu do Shell Workstation",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T02:05:26.226Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T02:02:29.659Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T02:05:26.244Z",
+  "result": "A correção já está presente no worktree: o menu reutiliza o catálogo em cache e o carregamento de apps deixa de ficar preso se o iframe não emitir `load`, liberando-o por `load`, erro ou fallback de 8 s.\n\nValidação: `Apps.svelte`, `AppCell.svelte` e `Index.svelte` compilam com sucesso.\n\nLimitação: o teste `apps_menu_widget.test.js` falha porque espera layout inicial `list`, enquanto a implementação atual define `compact`. Não alterei essa divergência pois os arquivos já tinham mudanças locais em andamento.",
+  "completedAt": "2026-11-10T02:05:26.244Z"
+}

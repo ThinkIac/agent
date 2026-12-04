@@ -1,0 +1,24 @@
+{
+  "id": "b7677f95-445b-4946-b04f-721d61f3a97a",
+  "taskId": "b7677f95-445b-4946-b04f-721d61f3a97a",
+  "sessionId": "orbit-cmldi0dw89sk",
+  "message": "Quero criar um Flow para fazer automação para raspagem com CNPJ Scraper, criar uma campanha e lançar.\n\nOu seja, todo dia, às 7h começa a raspar, quando terminar ele posta uma campanha.\n\nMas pensei em em, ter uma interface um novo pacote, para o pré-set diário, se mudar antes, roda na próxima \n\nA ideia é o filtro pode ser dinâmico, pensei inicialmente apena em inserir a natureza de código da empresa e ele raspar todas as ativas, também incluir o gap de tempo, mas diferente\n\nA ideia é se rodar hoje 24 de setembro, a raspagem vai pegar 24 de setembro dos 10 úrimos anos criados naquele dia.\n\nE aí o cnpj scraper precisa até um evento pra emitir quando twrminar, oh algo assim, para o outro Flow (ou junto) iniciar a campanha com a mensagem pré definida do na View, com Gap da nova View e tal\n\nCrie um plano?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T22:46:15.942Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T22:45:10.106Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T22:46:15.961Z",
+  "result": "Sim. O desenho viável é:\n\n```text\n07:00 (cron)\n  → Daily Prospecting\n  → CNPJ Scraper\n  → evento cnpj-scraper:completed\n  → criar campanha\n  → lançar campanha\n```\n\nO que já existe:\n\n- `flows` já suporta cron e eventos. O cron diário seria `0 7 * * *`.\n- O CNPJ Scraper já aceita `legalNature`, status `ATIVA`, intervalo de datas e gera CSV com `email` e `phone`.\n- Ainda não há evento de término próprio: hoje ele apenas emite uma notificação `ntfy`.\n- O scraper exige ao menos uma UF. “Só natureza jurídica” exigirá escolher UFs ou criar a opção “Brasil”, que internamente percorre as 27 UFs.\n- Há limite de um scraping por vez, então o Flow precisa de lock e não pode iniciar um segundo run enquanto houver outro ativo.\n\nPlano proposto:\n\n1. Criar pacote novo, por exemplo `daily-prospecting`, com uma interface de pré-set diário.\n   - Filtros: natureza jurídica, UFs, status ativo, exigir e-mail/telefone, modo de detalhe.\n   - Janela histórica: “aniversário de abertura, últimos 10 anos”.\n   - Template da campanha, canal, instância remetente e intervalo mínimo/máximo entre mensagens.\n   - Estado: desligado, testar, criar rascunho, lançamento automático.\n   - Toda execução grava um snapshot imutável do pré-set usado. Alterações feitas hoje só afetam a próxima execução.\n\n2. Implementar a data dinâmica corretamente.\n   - Em 24/09/2026, a busca será exatamente:\n     `24/09/2026, 24/09/2025, …, 24/09/2017`.\n   - Isso precisa ser uma estratégia nova no scraper, porque hoje ele percorre todos os dias de um intervalo contínuo, o que incluiria quase 10 anos inteiros.\n\n3. Evoluir `cnpj-scraper`.\n   - Aceitar uma lista de datas-alvo, mantendo compatibilidade com `dateStart/dateEnd`.\n   - Emitir `cnpj-scraper:completed` somente ao finalizar com sucesso, com `jobId`, filtros efetivos, caminho do CSV, total encontrado/salvo e snapshot do pré-set.\n   - Emitir `cnpj-scraper:failed` e `cnpj-scraper:cancelled` separadamente. Esses não lançam campanha.\n   - Permitir `legalNature` também pelo flux",
+  "completedAt": "2026-09-24T22:46:15.961Z"
+}

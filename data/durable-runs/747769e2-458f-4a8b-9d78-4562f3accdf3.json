@@ -1,0 +1,23 @@
+{
+  "id": "747769e2-458f-4a8b-9d78-4562f3accdf3",
+  "sessionId": "orbit-fgcq3hlfrts2",
+  "message": "A configuraçao anti-bloqueio para meta API não precisa de proxy mas acredito que o resto pode servir como \"controle de gastos\".\n\nDevemos ter uma parte nova provavelmente para templates bussiness ligado a API do meta para o numero, as campanhas de META acho que sempre devem ser template, certo?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1c5deaa4-aab9-427a-b38e-94f3bfe9aec0",
+  "bootId": "62bc0796-3168-45a3-bb71-9326afeb27bb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T04:27:14.339Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T04:26:36.867Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T04:27:15.301Z",
+  "result": "Sim. Para campanhas Meta, vamos exigir template aprovado. Mensagem livre continua permitida apenas dentro da janela de atendimento de 24 horas após o cliente falar.\n\nPlano final:\n\n- Substituir, em instâncias Meta, “anti-bloqueio” por “Controles de envio e gasto”.\n  - limite por hora e por dia;\n  - máximo de destinatários por campanha;\n  - pausa automática ao atingir limite;\n  - limite de gasto estimado por campanha;\n  - histórico de consumo, entregas, falhas e leituras.\n- Criar catálogo de templates ligado à WABA:\n  - sincronizar templates aprovados pela Meta;\n  - exibir nome, idioma, categoria, status e variáveis;\n  - escolher template no chat e na campanha;\n  - bloquear campanha se o template não estiver aprovado.\n- Criar campanhas Meta separadas:\n  - somente uma instância Meta por campanha, para manter rastreabilidade e custo;\n  - CSV mapeia colunas às variáveis do template;\n  - envio registra ID da mensagem Meta e atualiza status por webhook;\n  - Baileys mantém o fluxo atual de texto livre e intervalos anti-ban.\n- O controle de gasto será preventivo, baseado em limites definidos e estimativa configurável. O custo final depende de país, categoria do template e regras comerciais vigentes da Meta, então não deve ser tratado como valor garantido.\n\nPosso avançar com esse escopo?",
+  "completedAt": "2026-09-02T04:27:15.301Z"
+}

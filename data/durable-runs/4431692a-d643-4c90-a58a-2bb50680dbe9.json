@@ -1,0 +1,23 @@
+{
+  "id": "4431692a-d643-4c90-a58a-2bb50680dbe9",
+  "sessionId": "orbit-5t2gf5v71oyv",
+  "message": "\"Nenhum pacote declarou papéis de acesso. Verifique se o pacote está instalado e se possui permissionGroups no manifesto.\" tá ceto?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4a0aacac-c5e5-4d53-bf7b-241913b5ae95",
+  "bootId": "d4369006-fc59-47a5-b3be-7ea3bf8be2b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T01:34:19.443Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T01:32:23.859Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T01:34:19.843Z",
+  "result": "Não. O Inbox declara corretamente os papéis `Leitor`, `Operador` e `Gestor`, e o catálogo local encontra os três.\n\nA mensagem aparece porque o Runtime foi iniciado antes dessas alterações e o backend do Auth ainda está carregado em memória com a versão anterior. A interface também está errada ao tratar falha ou resposta antiga como “nenhum pacote declarou”.\n\nÉ necessário recarregar o `auth` ou reiniciar o Runtime. Depois disso, os três papéis devem aparecer para seleção.",
+  "completedAt": "2026-09-07T01:34:19.843Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "afc397f0-f9d8-4aa8-8c6d-0d1e7ce5a5a6",
+  "taskId": "afc397f0-f9d8-4aa8-8c6d-0d1e7ce5a5a6",
+  "sessionId": "47qlvd9mwy29",
+  "message": "https://imasters.com.br/noticia/separar-memoria-conhecimento-e-contexto-reduz-alucinacao-em-agentes-de-ia-mostra\n\nLeia isso e veja se a gente lida da mesma forma aqui ou vale algum aperfeiçoamento local",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cf261a4d-d2ac-49eb-bd63-9e09cb4f252e",
+  "bootId": "1d7fb99c-3f3d-4e7a-8383-75917bd0719f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T20:12:14.866Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T20:10:41.090Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T20:12:14.880Z",
+  "result": "Sim, estamos bem mais próximos dessa arquitetura do que a média descrita no artigo. A separação existe, mas ainda há aperfeiçoamentos importantes.\n\n| Camada | Estado no ThinkIac | Avaliação |\n|---|---|---|\n| Contexto ativo | `ContextCompiler` seleciona, prioriza, deduplica, limita orçamento, expira fragmentos e delimita conteúdo não confiável | Bom |\n| Memória operacional da tarefa | Bag persistente com evidências, checkpoints, proveniência e compactação conservadora de leituras | Bom |\n| Memória de longo prazo | Grafo de observações com busca semântica e preferência por itens relevantes | Parcialmente bom |\n| Conhecimento curado | Instruções, skills, catálogo de tools e snapshots existem, mas não há uma camada explícita e versionada de “verdades do domínio” | Principal lacuna |\n\nA arquitetura local já incorpora pontos centrais do artigo: não despeja tudo no prompt, possui orçamento único de contexto, trata fontes externas como não confiáveis e guarda evidência de ferramentas separadamente. Isso está implementado no [context_compiler.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/context_compiler.js) e na Bag operacional.\n\nEu priorizaria estes aperfeiçoamentos:\n\n1. Criar uma camada formal de conhecimento curado, distinta de memória: regras do Runtime, políticas, documentação e fatos técnicos versionados, com dono, validade e fonte. Hoje parte disso se mistura em instruções, snapshots e fatos.\n\n2. Trocar o TTL genérico de sete dias da memória por política por tipo. Preferências estáveis e decisões validadas não deveriam expirar como contexto efêmero; incidentes, telemetria e hipóteses devem expirar rápido. O refinador atual poda fatos antigos salvo itens fixados.\n\n3. Evoluir a seleção para busca híbrida: correspondência exata para paths, IDs e símbolos, busca lexical e semântica combinadas. Hoje a recuperação usa embedding com fallback por palavras, o que pode falhar justamente em identificadores técnicos.\n\n4. Corrigir a compactação legada de sessão: ela c",
+  "completedAt": "2026-11-04T20:12:14.880Z"
+}

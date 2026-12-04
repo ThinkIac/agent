@@ -1,0 +1,24 @@
+{
+  "id": "70d8ecde-ff7c-4fcb-9093-57eab91f1853",
+  "taskId": "70d8ecde-ff7c-4fcb-9093-57eab91f1853",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "compensação histórica de acerto? Explique",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "25c8888c-6e16-4189-8036-492d560ac4c6",
+  "bootId": "5cbdbb0c-d923-4b53-bb6b-8cc6b2df3f87",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T14:07:17.630Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T14:06:57.066Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T14:07:19.249Z",
+  "result": "É o servidor avaliar um tiro usando **as posições que o jogador via quando disparou**, considerando o atraso da rede.\n\nExemplo:\n\n1. Você vê outro jogador, mira e atira.\n2. Seu comando demora para chegar ao servidor.\n3. Nesse intervalo, o alvo se move.\n4. Se o servidor verificar apenas a posição atual, pode considerar erro um tiro que, na sua tela, acertou.\n\nCom a **compensação histórica**, o servidor guarda um histórico curto das posições. Ao receber o tiro, consulta o instante correspondente, verifica a trajetória e decide se houve acerto. Essa consulta não move os personagens na tela.\n\nO servidor precisa limitar quanto pode voltar no tempo e validar o disparo, para impedir que alguém invente um atraso e ganhe vantagem.\n\nExiste uma troca: para quem atira, o resultado fica mais coerente; para quem se protege, às vezes o dano pode chegar logo depois de entrar atrás de uma parede.\n\n**Isso serve principalmente para tiros instantâneos.** A fluidez ao andar depende de previsão, reconciliação e interpolação. São mecanismos diferentes, e o movimento pode ficar fluido sem essa compensação de tiros.",
+  "completedAt": "2026-09-10T14:07:19.249Z"
+}

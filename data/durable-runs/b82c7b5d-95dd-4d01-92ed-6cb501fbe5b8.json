@@ -1,0 +1,25 @@
+{
+  "id": "b82c7b5d-95dd-4d01-92ed-6cb501fbe5b8",
+  "taskId": "b82c7b5d-95dd-4d01-92ed-6cb501fbe5b8",
+  "sessionId": "orbit-wtr1icdm5nnx",
+  "message": "Clico para atualizar e da unfined na fila de geração de roteiro",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a2fd85b-2aeb-4667-9f3a-768cef01f2d9",
+  "bootId": "f578ac57-cbd9-49de-ada5-dc40bd6748b3",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-31T23:02:57.065Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-31T23:01:31.602Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-31T23:02:57.083Z",
+  "result": "Corrigi o `undefined` ao atualizar a fila de geração de roteiro.\n\nA causa era o retorno de `GET /projects/:id`: a tela tratava `{ project: ... }` como se fosse o projeto diretamente. Agora ela desempacota corretamente `project` antes de ler e persistir o status dos lotes.\n\nAssim, “Atualizar” mantém estados como `queued`, `generating`, `review` e `ready`, em vez de gravar `undefined`.\n\nValidação aprovada:\n\n- 21 testes do Stick Stage, incluindo SSR da view.\n- Teste novo cobre especificamente a atualização da fila.\n- Verificação de whitespace aprovada nos arquivos alterados.\n\nArquivos alterados:\n\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/stick-stage/views/Index.svelte)\n- [service.test.js](/root/code/ThinkIac/apps/thinkiac/packages/stick-stage/test/service.test.js)\n\nNão reiniciei nem publiquei o Runtime.",
+  "completedAt": "2026-10-31T23:02:57.083Z"
+}

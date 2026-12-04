@@ -1,0 +1,25 @@
+{
+  "id": "94d53e87-88d9-4053-b4c1-a74cca35d376",
+  "taskId": "94d53e87-88d9-4053-b4c1-a74cca35d376",
+  "sessionId": "n0hgfi6dmpy5",
+  "message": "Como funciona os plugins de Claude que fazem vídeos completos com gráfico não perfeitos mas muito bons?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "452de5c5-342a-4c75-bc2f-bc7072378977",
+  "bootId": "d904ee5d-4ec5-4256-ad1b-3d873b7a223c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T19:52:18.929Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T19:51:55.970Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T19:52:18.938Z",
+  "result": "Eles normalmente não “geram um vídeo inteiro” em uma única etapa. O Claude atua como diretor e programador, coordenando ferramentas especializadas.\n\nFluxo típico:\n\n1. Você descreve o vídeo: “explique juros compostos com gráficos animados”.\n2. O Claude cria roteiro, narração, cenas e instruções visuais.\n3. Um plugin ou servidor MCP usa ferramentas como:\n   - Remotion, Manim ou HTML/Canvas para gráficos e animações\n   - FFmpeg para montar cenas, áudio, legendas e transições\n   - TTS para voz\n   - modelos de imagem ou vídeo para fundos, personagens e b-roll\n4. O sistema renderiza tudo para MP4 e pode gerar novas versões após seu feedback.\n\nOs gráficos ficam “muito bons, mas não perfeitos” porque geralmente são renderizados por código a partir da interpretação do modelo. O Claude é ótimo em montar componentes visuais, escolher cores, e animar valores, mas pode errar alinhamento, escala, tipografia, dados ou ritmo. Revisões iterativas resolvem boa parte disso.\n\nA arquitetura costuma ser assim:\n\n`Claude → roteiro/JSON/código → ferramenta de gráficos → renderizador → MP4`\n\nPara resultados mais consistentes, o plugin restringe o Claude a um conjunto de templates e componentes prontos, em vez de deixá-lo inventar cada gráfico do zero. Isso reduz erros e mantém identidade visual.",
+  "completedAt": "2026-11-14T19:52:18.938Z"
+}

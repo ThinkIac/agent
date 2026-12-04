@@ -1,0 +1,25 @@
+{
+  "id": "5ea354fe-133c-420b-8e7b-1e34e32d44c1",
+  "taskId": "5ea354fe-133c-420b-8e7b-1e34e32d44c1",
+  "sessionId": "jirkkrgmlxgx",
+  "message": "faça essas implementações\n\n```\n// Path: /root/code/ThinkIac/apps/thinkiac/uploads/0319a941-7fee-4d1b-ab30-e4e85343a208.unkwn\n{\r\n  \"sistema\": \"Estúdio de Vídeo ThinkIac - Módulo de Voz e Síntese Neural (OpenRouter / HeyGen Voice Turbo)\",\r\n  \"versao_do_contrato\": \"thinkiac.video-automation-pipeline 1.9.0-voice-turbo\",\r\n  \"objetivo\": \"Expandir as opções de locução e síntese de voz para o português (e multilíngue) integrando a API da HeyGen (Voice Turbo / OpenRouter), complementando o Edge TTS para cenários que exigem maior expressividade, emoção ou variedade de vozes profissionais sem perder o controle do pipeline.\",\r\n  \"provedores_de_voz_integrados\": [\r\n    {\r\n      \"nome\": \"HeyGen Voice Turbo (API / Free/Paid Tiers)\",\r\n      \"proposito\": \"Oferecer vozes neurais de altíssima qualidade hiper-realistas, com foco em entonação natural em português do Brasil e suporte a múltiplos idiomas.\",\r\n      \"vantagem\": \"Qualidade de estúdio profissional para ganchos (hooks) de alta retenção onde a expressividade da voz é crítica.\"\r\n    },\r\n    {\r\n      \"nome\": \"OpenRouter TTS / Modelos Multimodais\",\r\n      \"proposito\": \"Servir como agregador flexível de APIs de áudio e texto, permitindo alternar provedores de fala conforme a necessidade do projeto.\",\r\n      \"vantagem\": \"Redundância e acesso unificado a diferentes motores de IA generativa de áudio.\"\r\n    },\r\n    {\r\n      \"nome\": \"Microsoft Edge TTS (Fallback / Custo Zero)\",\r\n      \"proposito\": \"Motor padrão local e gratuito (`edge-tts`) mantido como base principal do pipeline para produção em massa sem custos de API.\",\r\n      \"vantagem\": \"100% gratuito, ideal para o ecossistema open-source da comunidade.\"\r\n    }\r\n  ],\r\n  \"configuracao_de_provedor_no_payload\": {\r\n    \"provider\": \"heygen-voice-turbo\",\r\n    \"voice_id\": \"pt-BR-AntonioProfessional\",\r\n    \"fallback_provider\": \"edge-tts\",\r\n    \"language\": \"pt-BR\"\r\n  },\r\n  \"contrato_payload_json_esperado\": {\r\n    \"scene_id\": \"hook\",\r\n    \"voice_config\": {\r\n      \"engine\": \"heygen-voice-turbo\",\r\n      \"voice_name\": \"Portuguese (Brazil) - Natural Expressive\",\r\n      \"speed\": 1.15\r\n    },\r\n    \"tts_text\": \"Crie vídeos virais usando apenas código e inteligência de áudio avançada.\"\r\n  }\r\n}\n```\n",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af8f707d-9254-489d-aa15-1f1833333ad3",
+  "bootId": "f4165280-3fe9-4fd9-ad60-5d9023c1b4a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T23:09:26.245Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T23:07:25.934Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T23:09:26.258Z",
+  "result": "Implementado no Estúdio de Vídeo.\n\n- Contrato atualizado para `thinkiac.video-automation-pipeline@1.9.0-voice-turbo`.\n- Novo `voice_config` com `edge-tts`, `heygen-voice-turbo` e `openrouter-tts`.\n- Modal do Estúdio agora permite selecionar motor, ID da voz e velocidade.\n- Edge TTS segue como padrão gratuito e fallback automático, com motivo do fallback registrado no resultado.\n- OpenRouter TTS integrado via `/api/v1/audio/speech`, conforme a [documentação oficial](https://openrouter.ai/blog/tutorials/text-to-speech/).\n- HeyGen Voice Turbo usa ponte autenticada configurável, sem inventar endpoint ou expor token.\n- Variáveis documentadas em [.env.example](/root/code/ThinkIac/apps/thinkiac/.env.example:165) e contrato em [VOICE-PROVIDERS.md](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/VOICE-PROVIDERS.md).\n- Implementação principal em [voice.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/voice.js), com UI em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/views/Index.svelte).\n\nValidação: 23 testes aprovados e compilação Svelte aprovada.\n\nLimitação: não havia credencial nem endpoint de ponte HeyGen configurados, então a integração remota não foi chamada ao vivo. Sem essas configurações, uma escolha HeyGen cai de forma segura para Edge TTS.",
+  "completedAt": "2026-11-02T23:09:26.258Z"
+}

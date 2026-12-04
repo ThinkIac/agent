@@ -1,0 +1,25 @@
+{
+  "id": "77d75ecd-891d-4197-ae95-09468ee8437d",
+  "taskId": "77d75ecd-891d-4197-ae95-09468ee8437d",
+  "sessionId": "orbit-kxbp9b9tz0dh",
+  "message": "Antes, uma pergunta, da pra mudar a interencia de llama do cpu local para o gpu? no Android? e 0.5b para 0.6b mudaria mesmo algo? se pa eh o mesmo e eu que errei. O gemma qual a preocupacoa de licensa?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T20:25:13.883Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T20:21:34.131Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T20:25:13.933Z",
+  "result": "Dá para usar GPU no Android, mas não é só trocar uma flag.\n\nHoje o app está em CPU de propósito: o código define `n_gpu_layers = 0` e o build não inclui backend de GPU. O caminho viável no `llama.cpp` para Android é OpenCL, focado em GPUs Adreno recentes. Isso exige compilar o APK com `GGML_OPENCL=ON`, empacotar o loader OpenCL e testar aparelho a aparelho. Em Mali, PowerVR e alguns Adreno o suporte pode variar muito. Para um modelo de 0.5B, a cópia CPU/GPU e o aquecimento podem até anular o ganho.\n\nEu faria assim:\n\n1. Primeiro habilitar KleidiAI para CPU ARM64. O `llama.cpp` recomenda isso no Android e escolhe kernels compatíveis automaticamente. É mais portátil e menos arriscado.\n2. Depois criar uma variante experimental OpenCL apenas para aparelhos Adreno compatíveis, com fallback automático para CPU.\n3. Medir tokens/s, RAM, temperatura e bateria no aparelho real antes de anunciar “GPU”.\n\nSobre 0.5B versus 0.6B: você não errou. Em tamanho, é apenas cerca de 20% a mais, então não espere uma revolução por quantidade de parâmetros. A diferença potencial vem de ser outra geração: o Qwen3 0.6B declara melhorias em instruções, raciocínio, multilíngue e tools, mas em celular ele ainda será um modelo pequeno. Vale trocar o padrão se o teste em português mostrar ganho, mas eu não manteria os dois no catálogo, porque são próximos demais. Qwen3 0.6B usa Apache 2.0. [Modelo e características oficiais](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/README.md)\n\nSobre Gemma: não é que seja proibido comercialmente. A preocupação é que não é Apache/MIT. Ao distribuir o GGUF dentro ou por download do app, você precisa:\n\n- incluir os termos da Gemma e um arquivo de aviso;\n- repassar as restrições de uso da Google nos termos do ThinkIac;\n- não usar marca ou logo Google/Gemma como se houvesse endosso;\n- aceitar que a Google pode atualizar os termos e que há política de usos proibidos.\n\nIsso torna a operação jurídica e de produto mais trabalhosa, especialmente para um download públi",
+  "completedAt": "2026-10-06T20:25:13.933Z"
+}

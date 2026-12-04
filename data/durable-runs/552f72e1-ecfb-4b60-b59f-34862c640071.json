@@ -1,0 +1,25 @@
+{
+  "id": "552f72e1-ecfb-4b60-b59f-34862c640071",
+  "taskId": "552f72e1-ecfb-4b60-b59f-34862c640071",
+  "sessionId": "kh40cvfrj2ae",
+  "message": "Elevenlabs deve migrar para Integrations no Settings via UI Schema sem View próprio, mas mantendo todas features, invés de um view pra o app e listar, ele insere em Settings o mesmo de hoje",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "fbf0cb48-fae2-4e9e-bf1a-9fb0b176f4c9",
+  "bootId": "3fb98c5b-8221-4b5c-b2f9-3ddb72dc54ca",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-12T02:08:38.675Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-12T02:03:28.253Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-12T02:08:38.689Z",
+  "result": "Migração concluída.\n\n- ElevenLabs saiu do menu e da view própria.\n- Agora aparece em Settings → Integrações como `keysTab` com renderer `schema`.\n- A surface preserva geração de áudio, catálogo de vozes/modelos, ajustes de voz, reprodução/download e configuração segura da chave.\n- Rotas e tools existentes de ElevenLabs foram mantidas.\n- A seção do Settings foi renomeada para “Integrações”.\n\nArquivos principais: [elevenlabs/index.js](/root/code/ThinkIac/apps/thinkiac/packages/elevenlabs/index.js), [ElevenLabsIntegrationSurface.svelte](/root/code/ThinkIac/apps/thinkiac/packages/ui-schema/views/ElevenLabsIntegrationSurface.svelte), [package.json](/root/code/ThinkIac/apps/thinkiac/packages/elevenlabs/package.json).\n\nValidação aprovada:\n\n- `npm test --workspace elevenlabs` — 6 testes\n- `npm test --workspace settings` — 6 testes\n- `node --test packages/ui-schema/test/*.test.js` — 2 testes\n- SSR integrado do `SystemSurface` com a surface ElevenLabs\n\nNão reiniciei nem publiquei o Runtime.",
+  "completedAt": "2026-11-12T02:08:38.689Z"
+}

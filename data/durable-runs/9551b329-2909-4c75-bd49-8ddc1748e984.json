@@ -1,0 +1,26 @@
+{
+  "id": "9551b329-2909-4c75-bd49-8ddc1748e984",
+  "taskId": "9551b329-2909-4c75-bd49-8ddc1748e984",
+  "sessionId": "rr781snetkdj",
+  "message": "Olhe o Board Her, precisamos resolver \"Stop Generation no Shell\" em nosso agent local e em ThinkIac/agent (acho).\n\nEntão implemente o ajuste local e envie um PR para lá\nDeve funcionar para todos providers, inclusive o Codex com ambos harness (configurado na view, runtime e codex native).\n\nO stop deve sempre parar com segurança toda execução.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "380b829d-2f65-45ea-8012-8990648bf49c",
+  "bootId": "9b77ac07-48c7-41e3-9689-9d1b9e93137e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T22:09:51.703Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T21:57:38.628Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T22:09:51.712Z",
+  "recoveredAt": "2026-11-27T22:08:06.002Z",
+  "result": "Ajuste local aplicado e [PR #3 aberto em ThinkIac/agent](https://github.com/ThinkIac/agent/pull/3).\n\nO Stop propaga o cancelamento aos CLIs e ferramentas, impede fallback após cancelar e encerra processos descendentes no POSIX. Inclui Codex runtime-controlled e codex-native.\n\nValidação: 25 testes passaram, além das verificações de sintaxe.\n\nA garantia universal ainda está incompleta: ferramentas que ignoram o sinal e serviços remotos sem cancelamento podem continuar. Não houve validação com providers reais nem confirmação de aceite pelo Runtime. Esses limites estão documentados no PR.",
+  "completedAt": "2026-11-27T22:09:51.712Z"
+}

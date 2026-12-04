@@ -1,0 +1,25 @@
+{
+  "id": "51ee6c24-43e1-4a26-9e2f-cca1b693e80d",
+  "taskId": "51ee6c24-43e1-4a26-9e2f-cca1b693e80d",
+  "sessionId": "orbit-wtr1icdm5nnx",
+  "message": "O pacote só deve se chamar stick-stage, ele deve ter como importar JSON completos e criar vídeos normais além da ideia de QTE (se tiver erreado, a ideia é ter uma base forte protocolar para um Until Dawn procedural se pudermos dizer assim)",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d7bef5ad-2971-40ac-9e74-49c7b9861e79",
+  "bootId": "0f779265-a67d-4345-8c1d-677d8674bb3a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-31T02:08:11.745Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-31T02:07:18.867Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-31T02:08:11.777Z",
+  "result": "Sim. O pacote deve se chamar somente `stick-stage`.\n\nE QTE está parcialmente correto: QTE é uma interação com tempo limitado, como apertar, deslizar ou escolher rapidamente. Para algo no estilo Until Dawn, o protocolo precisa abranger também escolhas narrativas, exploração, eventos condicionais, relações, inventário e consequências persistentes.\n\n## Visão revisada\n\nO `stick-stage` será um motor protocolar de narrativas audiovisuais, capaz de produzir:\n\n- Vídeos verticais e horizontais\n- Curtas, apresentações, novelas, séries e episódios\n- Histórias lineares sem interação\n- Histórias ramificadas\n- QTEs com tempo limitado\n- Experiências procedurais conduzidas por IA\n- Exportação de uma rota escolhida como vídeo normal\n- Importação e exportação integral em JSON\n\nO projeto original já trabalha com cenas declarativas em JSON, render determinístico, Remotion, vídeos 9:16 e histórias narradas em 16:9. Também possui serviço HTTP de validação e renderização. Isso oferece uma base concreta para evolução, mas o protocolo narrativo interativo será uma extensão nossa. [Repositório StickStage](https://github.com/tamtree-ai/stick-stage)\n\n## Princípio arquitetural\n\nNão haverá um pacote separado para narrativa ou QTE.\n\n```text\nstick-stage\n├── protocolo narrativo\n├── editor de projetos\n├── motor procedural de IA\n├── motor de decisões e consequências\n├── adaptador para o StickStage original\n├── renderizador\n└── player interativo\n```\n\nO projeto completo será representado por um grafo versionado. Cada cena é um nó e cada decisão, condição ou consequência cria transições para outros nós.\n\n## Três modos principais\n\n| Modo | Funcionamento |\n|---|---|\n| Vídeo | Percorre uma rota definida e produz um MP4 normal |\n| Interativo | Pausa em escolhas ou QTEs e continua conforme a ação |\n| Procedural | A IA expande a história durante a execução, respeitando o estado canônico |\n\nO mesmo projeto poderá funcionar nos três modos. Uma narrativa interativa também poderá ser exportada como vídeo, escolhe",
+  "completedAt": "2026-10-31T02:08:11.777Z"
+}

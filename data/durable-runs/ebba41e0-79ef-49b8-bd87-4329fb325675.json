@@ -1,0 +1,23 @@
+{
+  "id": "ebba41e0-79ef-49b8-bd87-4329fb325675",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Mas aí ele está usando unrestricfed não é uma falha de segurança? Só deveria consultar os imóveis",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:12:14.281Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:11:36.055Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:12:17.034Z",
+  "result": "Você identificou uma fragilidade de desenho.\n\nNo fluxo atual do Desta Casa, o executor recebe explicitamente só três tools, portanto ele não ganha acesso a todas as tools do Runtime. Mas o especialista genérico está marcado como `unrestricted`, o que permite uma futura chamada sem essa lista restrita. Além disso, hoje ele também pode solicitar visitas, não apenas consultar imóveis.\n\nProponho corrigir assim:\n\n- `pkg:desta-casa` terá allowlist fixa e declarada no próprio especialista.\n- O executor exigirá allowlist para especialistas usados por canais externos.\n- Para o agente imobiliário, liberar apenas `destaCasaBuscarImoveis` e `destaCasaDetalharImovel`.\n- Pedido de visita ficará fora do agente, tratado por fluxo humano ou por uma confirmação específica posterior.\n\nConfirma que “somente consultar imóveis” significa remover também a tool de solicitar visita?",
+  "completedAt": "2026-09-04T22:12:17.034Z"
+}

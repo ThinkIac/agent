@@ -1,0 +1,23 @@
+{
+  "id": "f0835afc-a1c7-4f7f-b3b0-29a93d7036f2",
+  "sessionId": "orbit-s66m1a9v5b6e",
+  "message": "Ainda não parece ser o protocolo ideal, como revisra o que foi feito para fazer algo melhor e mais escalavel? Visando depois de faze um modelo também para o Breadboard",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "27d549f1-8fa7-4ff8-afcb-285072acb83e",
+  "bootId": "cc5c42a7-b257-4436-b500-6bdbe985c557",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T03:41:25.801Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T03:40:21.279Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T03:41:26.673Z",
+  "result": "Você está certo: o modelo atual ainda é uma colagem de protocolos, não uma base reutilizável.\n\nO problema central é que `nativeCanvas` continua montando iframes numa camada paralela ao `WorkCanvas`. O canvas do Flow, catálogo e inspector têm coordenadas e comunicação próprias, enquanto o Desktop tem outro sistema para pan, zoom e “Editar UI”. Isso explica os nós invisíveis e o comportamento inconsistente.\n\nO redesenho que proponho:\n\n```mermaid\nflowchart TB\n  D[WorkCanvas nativo do Desktop]\n  D --> S[CanvasDocumentHost]\n  S --> C[Surface do documento: FlowCanvas ou BreadboardCanvas]\n  D --> U[UI normal do Desktop]\n  U --> P[Inspector]\n  U --> L[Catálogo / biblioteca]\n  U --> K[Controles]\n\n  C <-->|eventos tipados do documento| P\n  C <-->|eventos tipados do documento| L\n  C -->|persiste dados do domínio| API[API do pacote]\n  U -->|persiste somente layout| DL[Layout por workspace]\n```\n\nO protocolo novo seria `canvasDocument` v1, substituindo `singleWorkspace` inteiro:\n\n- Um documento tem uma única superfície de trabalho: Flow ou Breadboard.\n- A superfície pertence ao app e desenha suas entidades reais: nós, fios, componentes, conexões, seleção e viewport.\n- Catálogo, inspector e controles são itens normais do “Editar UI” do Desktop, sem zona, janela ou host especial.\n- O Desktop persiste apenas layout e visibilidade desses itens por `workspaceId`.\n- O pacote persiste apenas o domínio: workflow, nós, trigger, edges; ou circuito, componentes, fios e firmware.\n- A comunicação deixa de depender de `BroadcastChannel` implícito. Um canal tipado do documento entrega eventos como `node.create`, `node.select`, `component.add` e `document.changed`.\n- O manifesto deixa de declarar `presentation`, `mode`, `uiPosition` e as variações legadas. Declara apenas a superfície, os controles e seus layouts iniciais.\n- Migração única: instâncias v1-v5 viram documentos v1, preservando o `flowId` e, quando possível, os tamanhos dos painéis.\n\nPara o Flow, o resultado é uma superfície contínua ",
+  "completedAt": "2026-09-04T03:41:26.673Z"
+}

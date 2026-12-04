@@ -1,0 +1,23 @@
+{
+  "id": "f851b0ea-abb1-4817-bdc0-8655dbf0aecc",
+  "sessionId": "orbit-9yl8kndznfl9",
+  "message": "Perdão é no Telegram, na integração do Telegram, provavelmente o Endpoint de resposta",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4a0aacac-c5e5-4d53-bf7b-241913b5ae95",
+  "bootId": "d4369006-fc59-47a5-b3be-7ea3bf8be2b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T01:13:18.160Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T01:12:29.907Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T01:13:18.473Z",
+  "result": "Confirmado: o endpoint é a causa.\n\nO Telegram chama `POST /aurora/chat/stream` internamente sem sessão autenticada. O Runtime responde:\n\n```text\n302 → /view/auth/Login\nContent-Type: text/plain\nFound. Redirecting to /view/auth/Login\n```\n\nO cliente Telegram tenta interpretar essa resposta como JSON e gera `Unexpected token`, provavelmente no caractere `F` ou `<` após o redirecionamento.\n\nPlano de correção:\n\n- criar um contrato interno autenticado entre Telegram e Aurora;\n- impedir que o cliente tente interpretar HTML/texto como JSON;\n- retornar um erro descritivo quando o tipo de conteúdo for inesperado;\n- adicionar testes para redirecionamento de login, resposta não JSON e SSE válido;\n- preservar as rotas públicas e o fluxo atual do chat Aurora.\n\nNenhuma alteração foi feita ainda. Confirma esse plano para eu implementar?",
+  "completedAt": "2026-09-07T01:13:18.473Z"
+}

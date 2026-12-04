@@ -1,0 +1,25 @@
+{
+  "id": "09aa004a-22fa-4617-b5f3-038408007c2e",
+  "taskId": "09aa004a-22fa-4617-b5f3-038408007c2e",
+  "sessionId": "7sk9zz6tmdlv",
+  "message": "No celular o ator não aparece, reclama de WebGL e o full-screen deve ser tipo o play, ao apertar ele vai começar narrar e aparecer as noticias, no desktop ele renderiza limitado pra ficar vetical, mas no mobile deve ser full mesmo.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "24ceab41-b8f7-427e-b22e-2231a1670d64",
+  "bootId": "876b780e-77e9-4cd9-9d23-32afe52794cc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T03:24:05.382Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T03:19:14.901Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T03:24:05.402Z",
+  "result": "Implementado no Live Studio Jornal.\n\n- `Play Jornal FullScreen` agora inicia a narração e a sequência de notícias.\n- No desktop, a reprodução mantém o palco vertical 9:16.\n- No celular, o Play ocupa toda a tela disponível e tenta abrir o fullscreen nativo.\n- Incluído botão discreto para sair da reprodução.\n- Actor mobile usa menor resolução e FPS para reduzir pressão no WebGL.\n- Perda de contexto WebGL agora limpa o canvas e tenta recuperar uma vez automaticamente.\n\nValidação aprovada:\n\n- `live-studio-jornal`: 10 testes\n- `actors`: 11 testes\n\nArquivos alterados: [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/live-studio-jornal/views/Index.svelte) e [ActorPreview.svelte](/root/code/ThinkIac/apps/thinkiac/packages/actors/views/ActorPreview.svelte).\n\nA renderização em um aparelho físico ainda depende do suporte WebGL e memória gráfica dele, mas o componente agora reduz o consumo e se recupera de perda transitória de contexto.",
+  "completedAt": "2026-11-02T03:24:05.402Z"
+}

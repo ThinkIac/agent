@@ -1,0 +1,24 @@
+{
+  "id": "efa875b9-29d6-4603-ada0-318684662ad3",
+  "taskId": "efa875b9-29d6-4603-ada0-318684662ad3",
+  "sessionId": "orbit-nuxbws1p77ru",
+  "message": "O que mais faria com Jev?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "92583c35-1ac4-4c0b-84ac-683751864523",
+  "bootId": "a6ea046f-3423-4a36-a432-ed829f498d5a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T23:14:27.825Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T23:14:08.982Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T23:14:28.940Z",
+  "result": "Eu evoluiria o Jev como **seletor de contexto da Aurora**, mantendo a execução no agente principal. Nesta ordem:\n\n1. **Validar o modo `shadow`.** Comparar suas recomendações com as tools realmente usadas, medindo acerto, latência, custo e recuperação após falhas. Isso daria evidência para ativar `assist`.\n\n2. **Selecionar `AGENT.md` e skills dinamicamente.** Recomendar quais instruções especializadas entram no contexto quando o pedido muda. Instruções obrigatórias ficam preservadas; em falha, vale o seletor atual.\n\n3. **Detectar estagnação no ReAct.** Identificar chamadas repetidas sem avanço e sugerir reclassificação, consulta a um procedimento ou uma pergunta ao usuário. Com limite de intervenções por turno.\n\n4. **Recuperar procedimentos do Matrix.** Após selecionar uma capacidade, buscar uma receita pertinente para orientar a Aurora. A receita continua sujeita às permissões e ao estado atual.\n\n5. **Aproveitar feedback validado.** Registrar quando uma recomendação ajudou, falhou ou foi ignorada para avaliar e ajustar o seletor. Isso não significa retreinar o modelo automaticamente.\n\n**Minha próxima entrega seria a seleção dinâmica de `AGENT.md` em `shadow`**, enquanto coletamos evidências da seleção de tools. É a extensão mais direta do trabalho atual: escolher tanto as ferramentas disponíveis quanto as instruções relevantes, sempre com fallback.",
+  "completedAt": "2026-09-20T23:14:28.940Z"
+}

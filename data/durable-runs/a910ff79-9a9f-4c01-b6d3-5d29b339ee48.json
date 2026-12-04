@@ -1,0 +1,25 @@
+{
+  "id": "a910ff79-9a9f-4c01-b6d3-5d29b339ee48",
+  "taskId": "a910ff79-9a9f-4c01-b6d3-5d29b339ee48",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Code a próxima etapa de conectar e baixar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd2b06fc-f168-4860-aa5e-31f04b578bf6",
+  "bootId": "9519a031-58d2-4920-8855-28e633571a9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T20:36:48.460Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T20:30:59.112Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T20:36:48.478Z",
+  "result": "Implementei a etapa de conectar e baixar fontes oficiais do TSE no pacote `observatorio-eleitoral`.\n\n- Consulta o catálogo oficial de cada ano em tempo real.\n- Seleciona somente ZIPs de votação por seção no CDN oficial do TSE.\n- Permite escolher uma UF no painel e importar 2022.\n- Registra URL, tamanho, instante, escopo e SHA-256 em `.local/observatorio-eleitoral/imports.json`.\n- Valida HTTPS, domínio oficial, limite de tamanho, integridade do ZIP e colunas essenciais do CSV.\n- Adicionadas rotas `imports` e `import/section-voting`.\n\nValidação real concluída com Acre, 2022:\n\n- 6.680.201 bytes baixados\n- SHA-256: `d17b815a4d6faa49…`\n- CSV validado com ano, UF, zona, seção e votos\n\nTambém passaram 6 testes e a compilação SSR da view.\n\nLimitação honesta: a etapa atual baixa e certifica os arquivos. A próxima é processar o CSV completo para persistir agregados por seção e reconciliar totais, antes de liberar comparações no mapa. O catálogo de resultados de 2026 ainda não está disponível no TSE, então o painel informa isso sem inventar dados.",
+  "completedAt": "2026-10-05T20:36:48.478Z"
+}

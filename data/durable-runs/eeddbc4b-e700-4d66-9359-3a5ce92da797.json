@@ -1,0 +1,24 @@
+{
+  "id": "eeddbc4b-e700-4d66-9359-3a5ce92da797",
+  "taskId": "eeddbc4b-e700-4d66-9359-3a5ce92da797",
+  "sessionId": "orbit-ui6gtc74ss43",
+  "message": "Ele é compatível para a versão local que roda via flutter em apps/mobile?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f0b39dc-228b-4fa8-941f-4d7bcc9c5b76",
+  "bootId": "4a9e895d-50ba-43a2-aac8-3f70cac91e5b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T21:29:32.802Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T21:28:33.863Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T21:29:39.468Z",
+  "result": "Não, ainda não é compatível com o Runtime local do Flutter.\n\nEvidências:\n\n- O gerador do bundle Android usa uma lista fechada de pacotes e não inclui `ollama`.\n- O runtime Flutter inicia apenas o Node local em `127.0.0.1:5040`; não instala nem inicia um daemon Ollama na porta `11434`.\n- Portanto, a rota `/ollama`, a tela de gerenciamento e pull/remoção de modelos não chegam ao APK. Mesmo incluído, `localhost:11434` apontaria para o próprio celular, onde não há Ollama.\n\nA integração com Aurora já existe no código compartilhado, mas para funcionar localmente no Flutter falta adaptar o release Android: incluir o pacote no bundle, definir sua compatibilidade e prover um daemon Ollama compatível com Android, com armazenamento e controle de ciclo de vida.",
+  "completedAt": "2026-09-18T21:29:39.468Z"
+}

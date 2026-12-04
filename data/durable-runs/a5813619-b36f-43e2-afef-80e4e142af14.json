@@ -1,0 +1,25 @@
+{
+  "id": "a5813619-b36f-43e2-afef-80e4e142af14",
+  "taskId": "a5813619-b36f-43e2-afef-80e4e142af14",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "Tem que ser real offline, o que pensei é usar modelos pequenos fortemente enviesado sm gerar uma resposta óbvia para a solicitação, mas antes classificar, para um modelo médio rodando local também responder coisas mais simples e escalar para o runtime em complexos, sobre o modelo atual para reproduzir não tem suporte a stream né? Queria pensar na infra pra pegar o stream direto e ele sair falando com a saída do modelo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T21:01:49.977Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T21:00:18.158Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T21:01:49.994Z",
+  "result": "Sim. Sua ideia está alinhada com a arquitetura certa, e parte dela já existe no app. O problema atual é que os dois fluxos não são realmente incrementais de ponta a ponta.\n\nHoje funciona assim:\n\n```text\nfala finalizada\n  → classificador MiniLM\n  → modelo local OU Runtime\n  → texto acumulado\n  → frase completa\n  → Supertonic gera WAV inteiro\n  → reprodução\n```\n\nO que confirmei no código:\n\n- O Runtime já oferece stream SSE com eventos `token`.\n- A interface já acumula esses tokens.\n- A voz já separa frases completas e as coloca numa fila.\n- Porém o GGUF executado diretamente no Android retorna apenas a resposta completa.\n- O Supertonic atual recebe texto fechado, gera todas as amostras daquele trecho, grava um WAV e depois o reproduz.\n- Portanto, o nome `splitForStreaming` hoje significa “vários WAVs menores”, não áudio realmente progressivo.\n\n## Arquitetura que recomendo\n\n```text\n                   ┌─ resposta determinística imediata\nfala → ASR → router├─ modelo rápido local → stream de tokens\n                   ├─ modelo médio local → stream de tokens\n                   └─ Agent Runtime local → SSE de tokens\n                                               ↓\n                                   agregador semântico\n                                               ↓\n                                 fila incremental de TTS\n                                               ↓\n                                     fila PCM contínua\n                                               ↓\n                                          AudioTrack\n```\n\n### Camada 1: roteamento barato\n\nEu evitaria usar um modelo gerador pequeno para tudo. O primeiro nível deveria combinar:\n\n- regras determinísticas para comandos inequívocos;\n- MiniLM/NLI para classificação sem geração;\n- limiar de confiança;\n- política explícita de segurança e capacidade.\n\nExemplos:\n\n- “Que horas são?” → função local + resposta formatada.\n- “Abra o WhatsApp” → intenção local conhecida.\n- “Obrigado” → resposta curta predefinida ou m",
+  "completedAt": "2026-10-12T21:01:49.994Z"
+}

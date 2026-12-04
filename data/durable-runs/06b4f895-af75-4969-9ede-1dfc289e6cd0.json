@@ -1,0 +1,25 @@
+{
+  "id": "06b4f895-af75-4969-9ede-1dfc289e6cd0",
+  "taskId": "06b4f895-af75-4969-9ede-1dfc289e6cd0",
+  "sessionId": "92b26zybooos",
+  "message": "Só entram no rasto quando são assim? Aí não compensa, não é feito pra ser assim kkk",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d918e032-4b84-4960-86a8-ef52a9507cee",
+  "bootId": "0fa4271f-8d61-4d6f-bcbc-647343a88931",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T20:36:19.602Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T20:32:50.484Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T20:36:19.695Z",
+  "result": "Corrigi o rastreamento dos serviços em `/think/code`. Agora `ctx.services.use('notifications.push').notify(message)` entra automaticamente na árvore. O mesmo vale para serviços obtidos por `ctx.inject()` no ciclo de vida. Se uma tool chama o serviço, a árvore mostra `tool → serviço`, sem exigir `ctx.services.invoke()`.\n\nTools, rotas, hooks e comandos já entram automaticamente. Para recursos customizados, declarar o recurso já o coloca no mapa. Se o módulo executa a função diretamente, fora de um ponto de execução do Lógos, a chamada ainda precisa de `ctx.trace.invoke()` para aparecer no rastro.\n\nCom o rastreamento ativo, a injeção retorna um proxy estável por serviço. Métodos síncronos continuam síncronos. O commit local é `265bf029` na branch `feature/logos-resource-tracing`. **50 testes passaram em 8 suítes.** A compilação completa segue bloqueada pelos 10 imports ausentes na base.",
+  "completedAt": "2026-11-17T20:36:19.695Z"
+}

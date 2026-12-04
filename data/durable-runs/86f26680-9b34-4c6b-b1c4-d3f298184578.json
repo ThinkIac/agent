@@ -1,0 +1,24 @@
+{
+  "id": "86f26680-9b34-4c6b-b1c4-d3f298184578",
+  "taskId": "86f26680-9b34-4c6b-b1c4-d3f298184578",
+  "sessionId": "orbit-fvlio6erz5ya",
+  "message": "App assistente virtual, o que falta em ThinkIac apps/mobile para ele poder ser um assistente completo?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f0b39dc-228b-4fa8-941f-4d7bcc9c5b76",
+  "bootId": "4a9e895d-50ba-43a2-aac8-3f70cac91e5b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T21:30:58.017Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T21:28:06.303Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T21:31:06.000Z",
+  "result": "O app mobile já é uma boa casca conectada ao Runtime, mas ainda não é um assistente pessoal completo.\n\n| Já existe | Ainda falta para ser assistente completo |\n|---|---|\n| Chat via WebView, login, anexos, câmera e microfone | Voz conversacional nativa: STT em streaming, TTS confiável em segundo plano, controle de áudio e interrupção |\n| Notificações ntfy e socket Hermes autenticado | Push confiável com app fechado: FCM no Android e APNs no iOS; ações nas notificações |\n| Inventário e abertura de apps Android | Catálogo governado de ações no aparelho, com confirmação, auditoria, retorno de resultado e permissões por capacidade |\n| Sensor giroscópio | Contexto móvel útil: localização, calendário, contatos, lembretes, bateria, conectividade e rotina, todos opt-in |\n| Base de runtime local e Shizuku | Continuidade offline real: fila de comandos, dados locais criptografados e sincronização posterior |\n| Android foreground service | Estratégia de background econômica com WorkManager/push; hoje o serviço persistente é necessário para manter o canal vivo |\n| Pareamento Hermes | Armazenamento seguro de credenciais, rotação/revogação por dispositivo e migração do ntfy, cujo tópico pode vazar por URL/localStorage |\n| Android | Paridade iOS. O próprio `AGENT.md` confirma que iOS ainda não suporta socket persistente em segundo plano |\n\nPrioridade que eu seguiria:\n\n1. Push FCM/APNs + central de notificações com botões “responder”, “concluir”, “adiar” e deep links.\n2. Voz nativa: pressionar para falar primeiro, depois conversa contínua. O microfone existe, mas não há um pipeline de assistente por voz no app.\n3. Ponte de ações do aparelho: abrir app já existe; evoluir para capacidades explícitas, por exemplo criar lembrete, navegar, compartilhar arquivo, iniciar ligação, ler status, sempre sob governança.\n4. Memória e contexto pessoal opt-in: agenda, tarefas, localização contextual e preferências.\n5. Compartilhamento nativo: receber texto, links, imagens e arquivos pelo menu “Compa",
+  "completedAt": "2026-09-18T21:31:06.000Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c7419e06-4cfe-4d21-a1b4-edaffd2c5b39",
+  "taskId": "c7419e06-4cfe-4d21-a1b4-edaffd2c5b39",
+  "sessionId": "orbit-vf3wemqitmm6",
+  "message": "Versão 24 falhou igual",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d85df583-1bfc-4b0f-8f04-b5c0712d401c",
+  "bootId": "6fd2fe06-ee7b-4b5c-af5e-fd72a894c2be",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T14:30:41.166Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T14:28:36.270Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T14:30:41.179Z",
+  "result": "A versão 24 falhou por um erro diferente: `CampaignRecipient.createdAt` obrigatório. Isso confirma que o reparo anterior da coluna `campaign` funcionou.\n\nCorrigi a fila para gravar `createdAt` e `updatedAt` ao adicionar destinatários.\n\nValidação:\n\n- 8 testes da fila/migração passaram.\n- 12 testes do `daily-prospecting` passaram.\n- Suíte geral: 111 de 112 passaram; a única falha é antiga e não relacionada, no registro de bridges opcionais.\n\nReinicie somente o `whatsapp-manager` e teste novamente. Não iniciei campanha nem enviei mensagens.",
+  "completedAt": "2026-09-28T14:30:41.179Z"
+}

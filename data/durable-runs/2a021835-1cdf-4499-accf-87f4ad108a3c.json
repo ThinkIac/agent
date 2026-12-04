@@ -1,0 +1,25 @@
+{
+  "id": "2a021835-1cdf-4499-accf-87f4ad108a3c",
+  "taskId": "2a021835-1cdf-4499-accf-87f4ad108a3c",
+  "sessionId": "orbit-syhh2dassxom",
+  "message": "Android Device deveria fala automaticamente com o ADB conectado via Access, mas não, o que sugere? Crie um plano onde a partir da conexão ele já tenha essa ponte",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T21:01:55.342Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T21:01:05.827Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T21:01:55.448Z",
+  "result": "O problema está claro: hoje a ponte local só é ativada por ação explícita. O `android-device` chama `POST /v1/android-bridge/activate`, mas o app Android não a inicia automaticamente ao detectar um ADB já conectado.\n\n## Plano: ativação automática da bridge após conexão ADB\n\nObjetivo: quando o Access/cliente ADB do ThinkIac confirmar uma conexão válida, disponibilizar automaticamente as ações permitidas ao Runtime local, sem expor porta ADB, token ou shell arbitrário.\n\nFluxo proposto:\n\n```text\nAccess conecta/recupera ADB\n  → valida estado e identidade do aparelho\n  → ativa bridge local\n  → Runtime local detecta status \"active\"\n  → android-device expõe operações da allowlist\n  → monitor mantém/reconecta enquanto autorizado\n```\n\n1. Detectar conexão ADB no Android  \n   No controlador nativo, após pareamento, reconexão mDNS ou retorno do Access, consultar o estado real do ADB. Só seguir se o estado for `device`, nunca em `offline`, `unauthorized` ou identidade divergente.\n\n2. Ativar a bridge automaticamente  \n   Quando a conexão for confirmada, chamar internamente a mesma rotina hoje usada por `androidBridgeActivate()`. A ativação continua local, autenticada pelo token do Runtime e limitada ao loopback `127.0.0.1:5041`.\n\n3. Publicar estado consistente  \n   A API local de status deve informar claramente:\n\n   - `state`: `activating`, `active`, `reconnecting`, `offline` ou `failed`\n   - identidade validada do ADB\n   - momento da última confirmação\n   - motivo diagnosticável de falha, sem tokens ou dados sensíveis\n\n   O `android-device` passa a refletir esse estado imediatamente, em vez de depender do botão “Reconectar ADB já pareado”.\n\n4. Reativar em reconexões  \n   Se Wireless ADB trocar de porta ou o Access recuperar a conexão, o Android deve repetir validação de identidade e ativação. Aplicar backoff para não criar tentativas contínuas em caso de ADB desligado.\n\n5. Separar ativação automática de autorização de ação  \n   A ponte pronta não deve significar controle irrestr",
+  "completedAt": "2026-10-15T21:01:55.448Z"
+}

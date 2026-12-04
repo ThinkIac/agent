@@ -1,0 +1,25 @@
+{
+  "id": "fbb1d519-9aef-4d79-be20-060ba6346c50",
+  "taskId": "fbb1d519-9aef-4d79-be20-060ba6346c50",
+  "sessionId": "orbit-1tn2x2imkcm5",
+  "message": "tente uma alternativa sem chave e ve consegue extrair algo desse user",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "473b8174-a4bc-42a3-9943-f294c208f5a8",
+  "bootId": "5b27ee02-19ab-4445-b99e-e2ab6670c7a9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T04:33:24.026Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T04:31:01.124Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T04:33:24.040Z",
+  "result": "Não consegui extrair comentários nem dados da live sem chave.\n\nEvidência:\n- `https://www.tiktok.com/@3rthings/live` respondeu com desafio anti-bot do TikTok, sem sala ou metadados.\n- O conector direto `tiktok-live-connector`, sem credenciais, também falhou ao resolver a live: `Failed to retrieve live status from all sources`.\n\nIsso indica bloqueio do TikTok ao IP/ambiente do Runtime. Não deixei a dependência experimental instalada nem alterei a bridge. Os 4 testes existentes da bridge continuam aprovados.\n\nPara captar sem API key, será necessário um relay direto executando em uma rede/IP que o TikTok aceite. Ainda assim, a conexão de websocket atual pode exigir um serviço de assinatura compatível.",
+  "completedAt": "2026-10-25T04:33:24.040Z"
+}

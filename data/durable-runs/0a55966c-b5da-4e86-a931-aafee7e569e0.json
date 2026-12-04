@@ -1,0 +1,25 @@
+{
+  "id": "0a55966c-b5da-4e86-a931-aafee7e569e0",
+  "taskId": "0a55966c-b5da-4e86-a931-aafee7e569e0",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "A versão de voz não parece nada a original, não sei se é a gravação que está ruim, precisaria tratar ela ou algo assim.\n\nO que sugere? Ou é o pacote de idioma? É um modelo muito pequeno talevez? ele tem até um delay pra falar que hoje é aceitavel",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T16:42:16.710Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T16:41:06.409Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T16:42:16.722Z",
+  "result": "Não parece ser pacote de idioma. O problema mais provável é a combinação de referência fraca e configuração muito econômica do PocketTTS.\n\nO código atual usa a gravação praticamente crua: só verifica se é WAV, tamanho e duração entre 3 e 30 segundos. Não há limpeza de ruído, normalização de volume, remoção de silêncios, avaliação de qualidade ou seleção de um melhor trecho. Além disso, o PocketTTS está configurado com `numSteps: 2`, priorizando velocidade. Isso reduz semelhança e expressividade.\n\nMinha sugestão, por ordem de impacto:\n\n1. Gravar uma referência guiada de 20 a 30 segundos, em ambiente silencioso, sem eco, música ou microfone distante. Não usar uma fala curta improvisada.\n2. Tratar a referência localmente antes de salvá-la: cortar silêncios, normalizar loudness, aplicar redução leve de ruído e rejeitar áudio com clipping, ruído ou pouca fala.\n3. Subir a qualidade do PocketTTS para 4 passos como padrão, mantendo 2 como “rápido”. Isso deve melhorar a identidade da voz, com algum custo de atraso.\n4. Comparar três amostras fixas: voz original, PocketTTS tratado em 2 passos e em 4 passos. Assim descobrimos se o limite é a gravação ou o modelo.\n5. Se mesmo com referência boa e 4 passos continuar distante, trocar o motor de clonagem, não o pacote pt-BR. O português não é o principal suspeito aqui.\n\nO Supertonic não é o culpado porque ele não clona a voz, apenas oferece vozes prontas. Para a sua própria voz, a qualidade depende do PocketTTS e da referência.\n\nEu implementaria primeiro um fluxo de gravação guiada com análise e tratamento local, junto de perfis `Rápido`, `Natural` e `Fiel`. Isso resolve a maior parte dos casos sem aumentar demais o delay.",
+  "completedAt": "2026-10-18T16:42:16.722Z"
+}

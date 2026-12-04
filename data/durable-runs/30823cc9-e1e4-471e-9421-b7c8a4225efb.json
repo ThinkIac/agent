@@ -1,0 +1,25 @@
+{
+  "id": "30823cc9-e1e4-471e-9421-b7c8a4225efb",
+  "taskId": "30823cc9-e1e4-471e-9421-b7c8a4225efb",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7c8baa1-f60d-40b3-ba1c-e98df2edfac1",
+  "bootId": "3f30b621-83fe-40a8-b294-e5a1cefc7740",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T23:13:56.824Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T23:06:27.682Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T23:13:56.839Z",
+  "result": "Corrigi o preview funcionalmente.\n\nCausa real: a conversão FBX mantinha uma raiz `AvatarRoot` com escala `100×`. O TalkingHead calculava os movimentos nessa hierarquia incorreta e deslocava o personagem para fora da câmera.\n\nResultado validado:\n\n- Personagem visível e enquadrado no preview.\n- 56.134 pixels do personagem detectados na captura real.\n- GLBs antigos são normalizados ao carregar.\n- Novas conversões já gravam a hierarquia corrigida.\n- A mesma correção foi aplicada ao Talking Host.\n- Actors: 11 testes aprovados.\n- Talking Host: 77 testes aprovados.\n- `diff --check` aprovado.\n\nO `npm test` geral continua bloqueado por dois workspaces com o mesmo nome `tiktok-talking-host`; os 88 testes foram executados diretamente com Node. A alteração está local e a tela precisa ser recarregada.",
+  "completedAt": "2026-10-30T23:13:56.839Z"
+}

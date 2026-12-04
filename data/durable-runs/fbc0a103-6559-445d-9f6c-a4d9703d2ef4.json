@@ -1,0 +1,24 @@
+{
+  "id": "fbc0a103-6559-445d-9f6c-a4d9703d2ef4",
+  "taskId": "fbc0a103-6559-445d-9f6c-a4d9703d2ef4",
+  "sessionId": "orbit-6anngd78fojk",
+  "message": "Prossiga",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b83bb734-143b-488f-8adb-f85177a98353",
+  "bootId": "8d84377e-2e1b-46b9-96f2-7a8a7cc6ad6d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T20:09:11.786Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T20:06:49.421Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T20:09:15.131Z",
+  "result": "Implementado no WhatsApp Manager.\n\n- Instância Meta agora inicia conversa apenas por template aprovado, com idioma e variáveis.\n- A rota valida o catálogo remoto da Meta antes do envio.\n- O fluxo nativo preserva a conversa criada na resposta.\n- Seleção diferencia templates de mesmo nome em idiomas diferentes.\n- Tool adicionada: `whatsapp_start_meta_template`.\n\nValidação: `npm test --prefix apps/thinkiac/packages/whatsapp-manager` com 65 testes aprovados, além de `git diff --check`.\n\nNota: o template inicia o contato oficial, mas o opt-in do destinatário continua sendo requisito da política da Meta, não algo que o envio em si consiga comprovar.\n\nArquivos principais: [rota de conversa](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/routes/conversations.js:97), [modal](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/views/components/NewConversationModal.svelte:51), [tool](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/tools.js:24).",
+  "completedAt": "2026-09-10T20:09:15.131Z"
+}

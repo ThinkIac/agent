@@ -1,0 +1,23 @@
+{
+  "id": "f79160c1-d2da-41a6-86bb-4ae2977aca91",
+  "sessionId": "orbit-hp1vvbq8awlr",
+  "message": "Como isso funciona?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "0db20cfe-6703-4049-9017-c1ff2e0d97c0",
+  "bootId": "f691072b-5ca0-4a74-8362-d9c23c4e9404",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T04:57:07.250Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T04:56:40.282Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T04:57:08.129Z",
+  "result": "Ao publicar, a tela envia os dados do pacote ao backend. Se a publicação der certo, o backend deve responder algo como:\n\n```json\n{ \"name\": \"meu-pacote\", \"version\": \"1.0.0\" }\n```\n\nA tela usa esses dois campos para confirmar qual pacote e qual versão foram publicados. A mensagem apareceu porque a resposta recebida não trouxe `name` e `version` no formato esperado.\n\nIsso pode ocorrer se:\n\n- o backend retornou um erro em outro formato;\n- a rota em execução é uma versão antiga;\n- a publicação ocorreu, mas a resposta final foi incompleta.\n\nA correção proposta faria a tela reconhecer o formato real retornado e, se ainda faltar algo, exibir a resposta do servidor para sabermos a causa exata.",
+  "completedAt": "2026-09-04T04:57:08.129Z"
+}

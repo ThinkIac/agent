@@ -1,0 +1,24 @@
+{
+  "id": "fa8e3e25-dd80-4f11-9f2f-6a54fd2640f3",
+  "taskId": "fa8e3e25-dd80-4f11-9f2f-6a54fd2640f3",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T18:15:44.882Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T18:15:03.284Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T18:15:45.942Z",
+  "result": "Com um APK comum, mesmo com todas as permissões que o usuário pode conceder, ainda há limite. Ele pode detectar estado, abrir tela, atender via acessibilidade e reproduzir áudio, mas não ganha acesso garantido ao áudio interno da chamada nem injeta voz diretamente no canal do microfone.\n\nHá três níveis:\n\n| Tipo de APK | O que muda |\n|---|---|\n| APK comum | Controle, eventos, viva-voz, reprodução e automação de interface |\n| Serviço de acessibilidade | Pode receber o microfone em alguns cenários, mas a chamada continua prioritária |\n| App privilegiado do sistema | Pode capturar áudio de ligação com `CAPTURE_AUDIO_OUTPUT` |\n| Root ou ROM modificada | Pode, em tese, alterar a rota de áudio e criar uma entrada virtual, mas passa a depender do modelo e versão do Android |\n\nA documentação do Android é explícita: durante uma chamada, ela sempre recebe o microfone; capturar o áudio da ligação exige app pré-instalado e privilegiado com `CAPTURE_AUDIO_OUTPUT`. Uma permissão mostrada nas configurações do aparelho não concede isso a um APK instalado normalmente. [Android: compartilhamento de entrada de áudio](https://developer.android.com/media/platform/sharing-audio-input)\n\nEntão o APK Flutter continua muito valioso, mas como agente residente:\n\n```text\nChamada detectada\n→ APK envia evento ao Runtime\n→ Runtime inicia o especialista de voz\n→ APK controla atender, viva-voz, estado e reprodução\n→ APK informa sucesso, silêncio, erro e fim da chamada\n```\n\nPara a resposta da IA chegar ao interlocutor, há dois caminhos reais:\n\n1. Reprodução acústica pelo viva-voz: rápida para validar, porém sujeita a eco e cancelamento de ruído.\n2. Roteamento privilegiado de áudio: um APK de sistema ou integração root que conecta a saída da IA ao canal de uplink da chamada. É o caminho robusto, mas não é universal nem seguro prometer antes de identificar aparelho, Android e possibilidade de root/ROM.\n\nO próximo desenho correto é criar o APK como ponte de eventos e diagnóstico de áudio, inclusive medin",
+  "completedAt": "2026-09-15T18:15:45.942Z"
+}

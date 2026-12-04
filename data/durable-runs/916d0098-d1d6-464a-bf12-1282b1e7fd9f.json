@@ -1,0 +1,25 @@
+{
+  "id": "916d0098-d1d6-464a-bf12-1282b1e7fd9f",
+  "taskId": "916d0098-d1d6-464a-bf12-1282b1e7fd9f",
+  "sessionId": "orbit-syhh2dassxom",
+  "message": "Agora quero explorar em Runtime local o uso de Apps Funciona nativas do Android, tem como explorar as funções disponíveis e expor no runtime através de um pacote bridge?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T21:00:01.377Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T20:59:00.537Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T21:00:01.408Z",
+  "result": "Sim. O caminho correto é estender o pacote existente `android-device`, não criar uma ponte genérica nova.\n\nJá existe uma bridge local autenticada em loopback (`127.0.0.1:5041`) e o Android nativo já limita as operações por allowlist. Ela já conhece, entre outras, estas funções:\n\n- abrir app e observar o app em primeiro plano;\n- catálogo de apps instalados;\n- árvore de UI, captura de tela e navegação confirmada;\n- informações de versão/layout do app;\n- descoberta de contratos públicos de Intent;\n- lançamento de Intent com ação permitida.\n\nHá uma lacuna concreta: `intent-protocols` e `launch-intent` existem no Android, mas ainda não estão expostos pelo `android-device` ao Runtime.\n\nProposta de evolução:\n\n1. Criar `android_app_capabilities({ packageName, deviceId })`\n   - Consulta os contratos públicos realmente resolvidos naquele aparelho.\n   - Retorna somente ações como `VIEW`, `SEND`, `DIAL`, `EDIT`, `PICK` e `GET_CONTENT`, mais componentes encontrados.\n   - Nunca presume que todo app oferece as mesmas funções.\n\n2. Criar `android_launch_intent({ packageName, action, deviceId, sessionId })`\n   - Só aceita uma ação previamente descoberta.\n   - Sem URI arbitrária, extras livres ou shell.\n   - Confirma que o app foi aberto e registra a execução.\n\n3. Expor um catálogo Runtime\n   - `android_list_app_capabilities({ deviceId })` percorre apps lançáveis e produz inventário paginado.\n   - Separar capacidades de leitura, navegação e efeitos externos. Ações que possam enviar, publicar, comprar ou alterar dados continuam exigindo fluxo específico e confirmação.\n\nLimite importante: não é possível chamar “funções internas” de qualquer app. Só podemos usar APIs Android públicas que o próprio app declara, como activities, deep links, share targets e Intents. Apps sem contrato público permanecem acessíveis apenas pela navegação visual já existente.\n\nA base atual está validada: os 30 testes do pacote `android-device` passaram, incluindo a recusa de ações fora da allowlist e a garantia",
+  "completedAt": "2026-10-15T21:00:01.408Z"
+}

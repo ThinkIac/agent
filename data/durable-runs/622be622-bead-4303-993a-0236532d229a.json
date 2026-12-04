@@ -1,0 +1,25 @@
+{
+  "id": "622be622-bead-4303-993a-0236532d229a",
+  "taskId": "622be622-bead-4303-993a-0236532d229a",
+  "sessionId": "orbit-gjwortbbea0g",
+  "message": "O que mais temos?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T22:18:13.075Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T22:17:11.851Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T22:18:13.091Z",
+  "result": "Ainda há boas opções, com **15 GB livres** agora.\n\n| Alvo | Espaço | Efeito |\n|---|---:|---|\n| `apps/mobile/build` | **5,0 GB** | Seguro limpar. É saída intermediária do Flutter/Gradle e será recriada no próximo build. |\n| `.disabled-packages/cognitive-perception` | **453 MB** | Pacote desativado com banco local de 452 MB. Pode remover o pacote todo. |\n| `.disabled-packages/sadtalker` | **143 MB** | Restaram servidor Python e uploads, sem os pesos. Pode remover se não for reativar. |\n| `.disabled-packages/flutter-studio` | **87 MB** | Dados e APKs de pacote desativado. |\n| `.disabled-packages/observability` | **57 MB** | Banco local de pacote desativado. |\n| `.local/observatorio-eleitoral` | **1,9 GB** | Base eleitoral ativa, incluindo 1,35 GB de dados 2022 e dois ZIPs-fonte de 586 MB. Não apagaria sem confirmar se o recurso ainda é usado. |\n| Perfis do terminal | **9,8 GB** | Principalmente sessões e bancos do Codex, que você pediu para preservar. Não recomendo limpar. |\n| `.git` | **2,9 GB** | Histórico Git real. Não é cache descartável. |\n| `.tools/go` | **307 MB** | Toolchain Go comum, não duplicada. |\n\nOs modelos permanecem corretamente consolidados: as três localizações apontam para o mesmo inode, com 3 hard links. Não há ganho adicional ali.\n\nMinha sugestão de próxima limpeza segura é apagar `apps/mobile/build`, liberando cerca de **5 GB**. Depois, se não pretende reativá-los, remover os pacotes desativados `cognitive-perception`, `sadtalker`, `flutter-studio` e `observability`, por mais **740 MB**.",
+  "completedAt": "2026-10-06T22:18:13.091Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "54e9c41f-9c84-47bc-a4c4-7b3f0096f640",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Meta precisa de uma regra própria que é o opt-in, o agente tem que poder ser ativado somente dentro do prazo de 24 horas da última mensagem do usuario.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T21:30:33.251Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T21:29:37.519Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T21:30:34.251Z",
+  "result": "Entendi: para instâncias Meta, o agente só poderá ser ativado quando houver uma mensagem recebida do usuário nos últimos 24h.\n\nHoje o `whatsapp-manager` já persiste mensagens recebidas com data, mas ainda não aplica essa janela como bloqueio local. Minha proposta é:\n\n- criar uma regra central que encontra a última mensagem de entrada da conversa;\n- liberar a ativação somente até 24h após ela;\n- bloquear quando não houver mensagem do usuário ou quando a janela estiver expirada, com motivo claro;\n- testar os casos ativo, expirado e sem histórico;\n- preservar os templates aprovados para mensagens fora da janela.\n\nPreciso confirmar um detalhe antes de implementar: “ativar o agente” significa habilitar as respostas automáticas por IA numa conversa Meta, sem afetar o envio manual?",
+  "completedAt": "2026-09-04T21:30:34.251Z"
+}

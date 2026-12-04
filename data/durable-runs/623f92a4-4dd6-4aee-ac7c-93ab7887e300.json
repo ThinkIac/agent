@@ -1,0 +1,25 @@
+{
+  "id": "623f92a4-4dd6-4aee-ac7c-93ab7887e300",
+  "taskId": "623f92a4-4dd6-4aee-ac7c-93ab7887e300",
+  "sessionId": "orbit-7ky52l6n5q3z",
+  "message": "Tentei usar o modelo local O modelo selecionado \"local:lfm2.5-1.2b-instruct\" falhou no pool \"thinkiac-mobile-local\"; não troquei automaticamente para outro provider. Verifique se o modelo foi baixado e se o Runtime local está online.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T21:01:18.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T20:58:24.013Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T21:01:18.325Z",
+  "result": "Não consegui confirmar o estado no aparelho: a bridge/ADB não detecta nenhum dispositivo conectado nesta sessão.\n\nO código está preparado para o modelo `lfm2.5-1.2b-instruct`, mas o erro genérico pode ocultar três causas distintas:\n\n- o download não concluiu ou o GGUF não está no armazenamento privado;\n- o Runtime não subiu na porta local `5040`;\n- o motor nativo de inferência, na porta `5042`, falhou ao carregar o GGUF.\n\nValidações locais aprovadas:\n\n- `flutter test test/local_runtime_test.dart --no-pub`: 12 testes.\n- descoberta do provider Edge: 3 testes.\n- `thinkiac-provider`: 17 testes.\n\nNão alterei arquivos nem reiniciei o Runtime. Para concluir a verificação real, conecte/autorize o aparelho via ADB ou disponibilize novamente a bridge Android; então posso checar `/v1/models`, o status do Runtime e o log nativo sem trocar de provider.",
+  "completedAt": "2026-10-15T21:01:18.325Z"
+}

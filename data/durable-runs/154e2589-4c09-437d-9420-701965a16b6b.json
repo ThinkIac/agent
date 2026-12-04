@@ -1,0 +1,25 @@
+{
+  "id": "154e2589-4c09-437d-9420-701965a16b6b",
+  "taskId": "154e2589-4c09-437d-9420-701965a16b6b",
+  "sessionId": "orbit-55hpeg6lmg5z",
+  "message": "Quero criar uma campanha com esses, mas quero que seja escalar, nos 10 primeiro dias manda pra 10 pessoas, depois 20 dias de 20 mensagem, 30 de 30, aí depois pula pra 50 por 50 dias e depois 60 adiante\n\nAcho que WhatsSpp Manager não tem os recursos necessários, né?\n\nQueria fazer a partir de gb1, com um período diário das 9 até às 18h, sem enviar fora, com Gap de 7 a 25 minutos\n\nO que sugere como plano para preparar o caminho antes da campanha?\nA mensagem deve ser algo relacionado a venda das Desta Casa, conforme o especialista que vai responder depois.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a495761-5e3a-47af-8006-1c557fea09b2",
+  "bootId": "410d852a-465e-4f54-835a-8ce74a16d516",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-30T23:29:52.621Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-30T23:28:20.641Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-30T23:29:52.635Z",
+  "result": "O WhatsApp Manager tem boa parte do motor necessário, mas ainda não está pronto para configurar essa campanha pela tela normal.\n\nValidei no código e nos testes:\n\n- Agenda progressiva por etapas.\n- Janela por horário e fuso.\n- Cota diária.\n- Gap aleatório.\n- Pausa, retomada e acompanhamento.\n- Exclusão para impedir campanhas simultâneas na `gb1`.\n- Os 6 testes da agenda progressiva passaram.\n\nFaltam expor esses recursos no assistente visual e suportar adequadamente a etapa “60 por dia adiante”, pois hoje as etapas precisam ter duração finita.\n\nHá dois limites no plano original:\n\n1. Os 462 contatos acabam antes da fase de 30/dia.\n\n   - 10 dias × 10 = 100.\n   - Restam 362.\n   - Acabam após aproximadamente mais 19 dias enviando 20/dia.\n\n2. Gap de 7 a 25 minutos não entrega 50 ou 60 mensagens entre 9h e 18h.\n\n   - Gap médio: 16 minutos.\n   - Capacidade provável: aproximadamente 34 mensagens/dia.\n   - Para 50/dia, o gap médio teria de ficar perto de 11 minutos.\n   - Para 60/dia, perto de 9 minutos.\n\nMinha recomendação é manter o gap de 7 a 25 e tratar 30 mensagens como teto inicial. Só subir depois com evidência de boa recepção e com novos contatos entrando continuamente.\n\nPlano de preparação:\n\n1. Preparar a base\n\n   - Adicionar DDI `55` de forma consistente.\n   - Separar celulares atuais dos formatos legados.\n   - Remover duplicados por telefone e CNPJ.\n   - Criar lista permanente de bloqueados e pessoas que pediram para não receber.\n   - Verificar quais números realmente possuem WhatsApp. O CSV atual valida formato, mas não confirma linha ativa.\n   - Segmentar por cidade e atividade econômica para não mandar uma abordagem genérica para todas as empresas.\n\n2. Preparar a `gb1`\n\n   - Confirmar conexão estável.\n   - Configurar o Especialista Desta Casa como responsável pelas respostas.\n   - Testar perguntas sobre catálogo, disponibilidade, visita, atendimento humano e número incorreto.\n   - Garantir que nenhuma resposta invente preço, endereço ou disponibilidade.\n   - Imped",
+  "completedAt": "2026-09-30T23:29:52.635Z"
+}

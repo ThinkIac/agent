@@ -1,0 +1,23 @@
+{
+  "id": "1c7a5ab4-a45e-4d37-b01b-19ae5b5a72e7",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Vamos nessa crie o bluesprint do próximo passo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T19:44:50.810Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T19:43:25.760Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T19:44:51.240Z",
+  "result": "## Blueprint: unificar a governança na execução de tools\n\nO objetivo é garantir que toda execução de tool mutável passe por uma decisão de governança rastreável, sem quebrar leituras, automações legítimas ou a retomada após aprovação.\n\n### Estado atual confirmado\n\n- O `agentLoop` da Aurora já protege tools nativas e `run_runtime_tool` com `governanceGate`.\n- Chamadas MCP/HTTP do Lógos passam por `tool_before`, onde `cognitive-governance` pode vetar a execução.\n- `runtime_bridge.invokeRuntimeTool()` tem uma proteção parcial: só avalia governança quando recebe `governance.sessionId`.\n- Há consumidores diretos do bridge:\n  - Aurora, via `run_runtime_tool`;\n  - Flows;\n  - Agenda, para lembretes;\n  - Specialists;\n  - Engineer, para snapshots.\n- Portanto, uma chamada direta sem contexto de governança ainda pode alcançar `tool._call(args)` sem passar pelo mesmo gate.\n\nO worktree já possui muitas alterações não relacionadas. Esta tarefa tocará somente os arquivos do fluxo de execução e seus testes.\n\n### 1. Definir o contrato único de execução\n\nCriar uma fronteira interna única no `runtime_bridge` que receba:\n\n- package, tool e argumentos;\n- origem da chamada;\n- `sessionId`, quando houver;\n- uma marca explícita de autorização consumida, quando aplicável;\n- um modo de automação de sistema, somente para fluxos internos previamente autorizados.\n\nA fronteira decidirá entre:\n\n- executar leitura segura;\n- criar ou validar uma decisão de governança;\n- exigir confirmação;\n- bloquear por ausência de sessão;\n- permitir uma exceção de sistema declarada e auditável.\n\nNão serão aceitos atalhos implícitos baseados apenas em “quem chamou” ou em nomes de sessão artificiais.\n\n### 2. Convergir os caminhos existentes\n\nAdaptar sem mudar contratos públicos:\n\n| Caminho | Tratamento |\n|---|---|\n| `agentLoop` | Evitar avaliação duplicada e encaminhar uma autorização já aprovada ao bridge |\n| `run_runtime_tool` | Propagar a sessão ativa e a marca de já governado |\n| MCP/HTTP do Lógos | Preservar `to",
+  "completedAt": "2026-09-05T19:44:51.239Z"
+}

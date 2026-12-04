@@ -1,0 +1,25 @@
+{
+  "id": "a5e828c7-c02d-46c6-925c-dbbbcd54e548",
+  "taskId": "a5e828c7-c02d-46c6-925c-dbbbcd54e548",
+  "sessionId": "btp8ef8gprlt",
+  "message": "Como é esse protocolos do Creative e o que dá pra fazer, mostra um exemplo \n\n\nE como expandir?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T21:04:35.409Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T21:01:48.685Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T21:04:35.430Z",
+  "result": "O `thinkiac.creative-spec` é um documento JSON que descreve uma composição visual ou vídeo: tamanho, duração, fundo e camadas.\n\nEle suporta versões `1.0` e `2.0`. Para vídeo, use `2.0` com `document.duration > 0`.\n\n```json\n{\n  \"protocol\": \"thinkiac.creative-spec\",\n  \"version\": \"2.0\",\n  \"document\": {\n    \"name\": \"Reel de lançamento\",\n    \"width\": 1080,\n    \"height\": 1920,\n    \"unit\": \"px\",\n    \"duration\": 8,\n    \"fps\": 30\n  },\n  \"metadata\": {\n    \"template\": \"story\",\n    \"prompt\": \"Vídeo de lançamento de produto\"\n  },\n  \"canvas\": {\n    \"shape\": \"square\",\n    \"safeArea\": 0.08,\n    \"background\": {\n      \"type\": \"gradient\",\n      \"color\": \"#111827\",\n      \"color2\": \"#7C3AED\",\n      \"angle\": 135\n    }\n  },\n  \"layers\": [\n    {\n      \"id\": \"headline\",\n      \"type\": \"text\",\n      \"value\": \"Crie com\\\\nmais clareza\",\n      \"x\": 0.5,\n      \"y\": 0.32,\n      \"textAlign\": \"center\",\n      \"textWidth\": 0.82,\n      \"font\": \"Ubuntu\",\n      \"weight\": 700,\n      \"fontSize\": 98,\n      \"color\": \"#FFFFFF\",\n      \"animation\": {\n        \"enter\": \"slide-up\",\n        \"enterDuration\": 0.45,\n        \"exit\": \"fade\",\n        \"exitDuration\": 0.3\n      }\n    },\n    {\n      \"id\": \"accent\",\n      \"type\": \"shape\",\n      \"shape\": \"circle\",\n      \"x\": 0.5,\n      \"y\": 0.64,\n      \"scale\": 0.22,\n      \"color\": \"#A78BFA\",\n      \"opacity\": 0.9,\n      \"keyframes\": [\n        { \"time\": 0, \"x\": 0.5, \"y\": 0.70, \"scale\": 0.12, \"opacity\": 0 },\n        { \"time\": 0.6, \"x\": 0.5, \"y\": 0.64, \"scale\": 0.22, \"opacity\": 0.9 },\n        { \"time\": 7.5, \"x\": 0.5, \"y\": 0.58, \"scale\": 0.30, \"opacity\": 0 }\n      ]\n    },\n    {\n      \"id\": \"brand-icon\",\n      \"type\": \"iconify\",\n      \"icon\": \"lucide:sparkles\",\n      \"x\": 0.5,\n      \"y\": 0.64,\n      \"scale\": 0.14,\n      \"color\": \"#FFFFFF\"\n    }\n  ]\n}\n```\n\nO que dá para fazer:\n\n- Artes estáticas: ícones, posts, capas, thumbnails e telas.\n- Vídeos de até 600 segundos no documento, com exportação prática limitada a 120 s.\n- Camadas de `text`, `shape`, `iconify`, `image`, `video` e `a",
+  "completedAt": "2026-11-09T21:04:35.430Z"
+}

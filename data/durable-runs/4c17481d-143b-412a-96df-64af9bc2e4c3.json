@@ -1,0 +1,25 @@
+{
+  "id": "4c17481d-143b-412a-96df-64af9bc2e4c3",
+  "taskId": "4c17481d-143b-412a-96df-64af9bc2e4c3",
+  "sessionId": "cvunj6yp5hyp",
+  "message": "O que falta?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "73510c1c-45a1-4ef3-8ae9-d328151f7a8d",
+  "bootId": "99045147-91be-4cde-b17e-f557d7612352",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T00:57:04.799Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T00:56:47.790Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T00:57:04.844Z",
+  "result": "Falta principalmente **comprovar o funcionamento na instância ativa** e medir se a recuperação automática do Bag está atingindo o objetivo:\n\n- Medir quantas consultas ao Bag acontecem em um turno real e avaliar se as evidências recuperadas são relevantes para o pedido.\n- Confirmar que a instância carregou a versão alterada e que a rota do resumo operacional está registrada e autorizada. A consulta anterior ao catálogo não encontrou rotas do pacote Bags.\n- Validar no Runtime os cenários do widget: carregamento, ausência de plano, falha de leitura, plano existente, resumo operacional e troca de sessão sem mostrar dados antigos.\n- Atualizar a task com os resultados e movê-la para concluída quando os critérios forem comprovados.\n\nO resumo operacional e a recuperação automática foram implementados localmente; **27 testes locais passaram e o widget compilou**. Essas verificações ainda não demonstram o comportamento da versão ativa. O checkpoint do próprio Bag também retornou conflito de revisão nas tentativas anteriores; as pendências foram registradas no card.",
+  "completedAt": "2026-11-30T00:57:04.844Z"
+}

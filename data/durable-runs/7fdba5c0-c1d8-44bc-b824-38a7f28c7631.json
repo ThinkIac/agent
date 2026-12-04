@@ -1,0 +1,25 @@
+{
+  "id": "7fdba5c0-c1d8-44bc-b824-38a7f28c7631",
+  "taskId": "7fdba5c0-c1d8-44bc-b824-38a7f28c7631",
+  "sessionId": "orbit-v40xbctas45q",
+  "message": "como funfa",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "653bf98f-0c6e-45fd-9c04-10a9b2598674",
+  "bootId": "a9e77502-2743-4981-91c4-687da881500d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T04:40:37.401Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T04:40:11.511Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T04:40:37.415Z",
+  "result": "O app MCP centraliza integrações de ferramentas externas para todo o Runtime.\n\nVocê cria um provider com:\n\n- Nome\n- URL do servidor MCP\n- Chave, se ele exigir autenticação\n- Estado ativo ou desativado\n\nAo clicar em sincronizar, o ThinkIac conversa com o servidor pelo protocolo MCP, inicializa a conexão e lê a lista de tools disponíveis. Essas tools passam a aparecer como ferramentas virtuais do provider, podendo ser usadas pelo Agent e em nós de Flow.\n\nFluxo:\n\n```text\nApp MCP\n  → cadastra provider\n  → conecta na URL com a chave\n  → descobre tools\n  → disponibiliza ao Runtime\n  → Agent e Flows podem chamá-las\n```\n\nA chave fica salva somente no arquivo de configuração do pacote MCP e não retorna para a tela ou para APIs de listagem. Se desativar ou remover o provider, as tools dele deixam de ficar disponíveis.\n\nExemplo: você configura um MCP de banco de dados, GitHub ou automação. Depois de sincronizar, o agente pode usar as tools que esse servidor oferece sem precisar transformar cada uma em um pacote nativo manualmente.",
+  "completedAt": "2026-10-23T04:40:37.415Z"
+}

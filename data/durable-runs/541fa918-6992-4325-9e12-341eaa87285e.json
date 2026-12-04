@@ -1,0 +1,24 @@
+{
+  "id": "541fa918-6992-4325-9e12-341eaa87285e",
+  "taskId": "541fa918-6992-4325-9e12-341eaa87285e",
+  "sessionId": "orbit-18l4akk9k2mv",
+  "message": "Agora esse ota deu erro ao tentar falar com o agente Erro: Not found",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T06:07:40.645Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T06:04:23.922Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T06:07:44.415Z",
+  "result": "Confirmei que o OTA 0.1.24 não está retornando `Not found` em uma instalação limpa:\n\n- `/aurora/chat/send` foi registrado.\n- A mensagem foi aceita.\n- A Aurora respondeu `OK`.\n- O provider ThinkIac estava configurado e com saldo.\n\nPortanto, o erro está no estado instalado no aparelho, provavelmente Runtime antigo ainda ativo ou configuração preservada de uma sessão anterior. O smoke test da 0.1.24 também tinha uma lacuna: validava Shell e WebSocket, mas não uma conversa real.\n\nNo aplicativo, use **Atualizar ou reparar Runtime local**, feche o modo Local e abra novamente. Depois crie uma conversa nova. Se ainda aparecer `Erro: Not found`, preciso do diagnóstico exibido na tela Local para identificar se o 404 vem da rota, do provider ou de uma sessão persistida. Não publiquei outra versão ainda.",
+  "completedAt": "2026-09-21T06:07:44.415Z"
+}

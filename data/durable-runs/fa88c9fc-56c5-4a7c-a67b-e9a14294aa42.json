@@ -1,0 +1,25 @@
+{
+  "id": "fa88c9fc-56c5-4a7c-a67b-e9a14294aa42",
+  "taskId": "fa88c9fc-56c5-4a7c-a67b-e9a14294aa42",
+  "sessionId": "orbit-0fjwb1hcha8j",
+  "message": "A versão apps/flutter não é nada fluida, inclusive ao apertar home, as vezes ele ativa direto o microfone, a home uma vez deve apenas voltar para tela inicial, pressionar deveria abrir o falar direto.\n\nEle parece tentar renderizar sempre que Clico home, parece pesar, se eu aperto várias vezes ele parece travar, crie um diagnóstico",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T00:52:36.279Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T00:50:12.913Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T00:52:36.297Z",
+  "result": "Diagnóstico confirmado: há três causas combinadas.\n\n1. Home ativa o microfone por erro de fluxo.  \n   [`abrirHome()`](/root/code/ThinkIac/apps/mobile/lib/main.dart:800) chama `LauncherVoiceActivation.request()` antes de abrir a Home. O Launcher consome esse pedido e inicia reconhecimento de voz em [`_activateRequestedVoice()`](/root/code/ThinkIac/apps/mobile/lib/launcher_screen.dart:337). Portanto, um toque normal em Home pode abrir o microfone.\n\n2. Cada Home tende a recriar o Launcher.  \n   A checagem em [`abrirThinkUi()`](/root/code/ThinkIac/apps/mobile/lib/main.dart:760) usa o contexto do `Navigator`, que não identifica de forma confiável a rota visível. Assim, cai em `pushAndRemoveUntil`, desmontando e criando a tela novamente. Cada recriação executa `_load()` e consulta apps Android, catálogo e 15 preferências em paralelo ([`launcher_screen.dart:152`](/root/code/ThinkIac/apps/mobile/lib/launcher_screen.dart:152)). Isso explica o peso e a sensação de renderização a cada clique.\n\n3. No primeiro início pelo Home, o mesmo evento pode ser entregue até três vezes.  \n   O Android agenda Home em `onCreate` e novamente ao configurar o Flutter ([`MainActivity.kt:60`](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/MainActivity.kt:60), [`:95`](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/MainActivity.kt:95)); além disso, Dart consome o Home inicial em [`main.dart:830`](/root/code/ThinkIac/apps/mobile/lib/main.dart:830). Cada entrega tem atraso de 700 ms, sem cancelamento ou coalescência. Toques repetidos acumulam essas navegações.\n\nA intenção correta já existe no restante do app: toque único em Home deve apenas retornar à raiz preservada; acionamento de voz deve vir somente do assistente Android, pressionamento prolongado, wake word ou botão de microfone.\n\nCorreção recomendada, em ordem:\n\n- Remover a ativação de voz de `abrirHome()`.\n- Tornar `abrirThinkUi()` idempotente, preservando o Launcher já ",
+  "completedAt": "2026-10-11T00:52:36.297Z"
+}

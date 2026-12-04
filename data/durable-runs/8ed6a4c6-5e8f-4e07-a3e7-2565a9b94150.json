@@ -1,0 +1,24 @@
+{
+  "id": "8ed6a4c6-5e8f-4e07-a3e7-2565a9b94150",
+  "taskId": "8ed6a4c6-5e8f-4e07-a3e7-2565a9b94150",
+  "sessionId": "orbit-vvneal6sa68t",
+  "message": "Como seria tornar ThinkIac em Owner Device?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T19:57:30.611Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T19:54:19.075Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T19:57:32.360Z",
+  "result": "Sim. Para tornar o ThinkIac um **Device Owner**, o aplicativo Android atual precisaria incorporar um DPC próprio, o componente nativo que o Android reconhece como administrador integral do aparelho.\n\nHoje isso ainda não existe. O app já funciona como launcher e possui serviço em primeiro plano, mas o manifesto não declara `DeviceAdminReceiver`, serviço administrativo nem atividades de provisionamento: [AndroidManifest.xml](/root/code/ThinkIac/apps/mobile/android/app/src/main/AndroidManifest.xml).\n\n## Arquitetura recomendada\n\n```text\nAndroid\n  reconhece o APK ThinkIac como Device Owner\n                     ↓\nDPC ThinkIac recebe autoridade do sistema\n                     ↓\nMotor local aceita somente políticas assinadas\n                     ↓\nSeed do cliente define quem pode autorizar\n                     ↓\nHermes, VPN ou API apenas transportam mensagens\n```\n\nIsso separa três papéis:\n\n- Android concede poder ao APK ThinkIac.\n- A seed do cliente determina quem controla esse poder.\n- A Scriba fornece software e transporte, mas não possui uma chave universal da frota.\n\n## O que precisa ser criado no aplicativo\n\n### 1. Núcleo DPC nativo\n\nDentro do app Flutter, criar uma camada Kotlin contendo:\n\n- `ThinkIacDeviceAdminReceiver`\n- `ThinkIacDeviceAdminService`\n- integração com `DevicePolicyManager`\n- receptor de boot\n- armazenamento seguro de identidade\n- executor de políticas declarativas\n- registro assinado de resultados\n\nO manifesto passaria a declarar aproximadamente:\n\n```xml\n<receiver\n    android:name=\".admin.ThinkIacDeviceAdminReceiver\"\n    android:permission=\"android.permission.BIND_DEVICE_ADMIN\"\n    android:exported=\"true\">\n    <meta-data\n        android:name=\"android.app.device_admin\"\n        android:resource=\"@xml/device_admin_receiver\" />\n\n    <intent-filter>\n        <action android:name=\"android.app.action.DEVICE_ADMIN_ENABLED\" />\n    </intent-filter>\n</receiver>\n```\n\nPara Android 12 ou superior, também precisamos implementar as atividades de `ACTION_GET_PROVISIONI",
+  "completedAt": "2026-09-15T19:57:32.360Z"
+}

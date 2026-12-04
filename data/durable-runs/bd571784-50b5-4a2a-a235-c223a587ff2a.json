@@ -1,0 +1,24 @@
+{
+  "id": "bd571784-50b5-4a2a-a235-c223a587ff2a",
+  "taskId": "bd571784-50b5-4a2a-a235-c223a587ff2a",
+  "sessionId": "orbit-nuxbws1p77ru",
+  "message": "Como isso funciona agora?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "10939824-6b28-430a-9138-95a513ab41ae",
+  "bootId": "32deeb4f-fe7b-4a02-bc2e-35f578b74704",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T23:56:03.914Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T23:54:56.996Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T23:56:05.158Z",
+  "result": "Hoje o Jev é um recomendador seguro dentro do motor cognitivo, não um executor.\n\n| Parte | Estado atual | Efeito |\n|---|---|---|\n| Tools | `shadow` por herança da Aurora | Jev recomenda, mas não muda a lista efetiva |\n| Reclassificação no ReAct | Ativa | Reavalia após falha recuperável, nova instrução ou catálogo alterado |\n| AGENT.md e skills | `off` | Jev não participa dessa escolha por padrão |\n| Governança | Sempre ativa | Jev nunca concede permissão nem executa ação |\n\nFluxo das tools:\n\n1. A Aurora monta as tools elegíveis e a governança filtra permissões.\n2. Jev recebe só intenção, nomes e descrições de até 15 candidatas.\n3. Em `shadow`, registra a recomendação para comparação, sem interferir.\n4. Se houver falha recuperável, nova instrução ou mudança no catálogo, o ReAct pode reclassificar até 2 vezes no turno, com intervalo mínimo de 2 iterações.\n5. Se Jev der timeout, erro ou resposta inválida, entra o classificador normal. Para tools, ainda há fallback opcional por histórico.\n6. A Aurora executa apenas tools que já eram permitidas.\n\nA consulta ao Jev tem timeout de 1,5 s. Seleção vazia não abre todo o catálogo, e uma pendência ou negação de governança não dispara alternativas.\n\nPara `AGENT.md`, o painel permite:\n\n- `off`: roteador atual escolhe sozinho.\n- `shadow`: Jev sugere uma skill e compara com a escolha final.\n- `assist`: a sugestão sobe na ordem de candidatas, mas o roteador ainda decide e pode ignorá-la.\n\nMesmo em `assist`, skills fixas e explicitamente solicitadas são preservadas; o corpo de AGENT.md não é enviado ao Jev. A seleção é cacheada por intenção, modo e catálogo. Não há recomposição de skills a cada iteração do ReAct.",
+  "completedAt": "2026-09-20T23:56:05.158Z"
+}

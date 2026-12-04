@@ -1,0 +1,25 @@
+{
+  "id": "fbf6c816-6333-47aa-bd1d-37b184e8db2c",
+  "taskId": "fbf6c816-6333-47aa-bd1d-37b184e8db2c",
+  "sessionId": "2blthz3u3o5z",
+  "message": "Ativei o Whatsapp Manager, me explique melhor o -agent",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T21:37:29.963Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T21:36:29.628Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T21:37:29.978Z",
+  "result": "O `whatsapp-agents` não é um atendente de IA nem um disparador. Ele é uma fronteira de segurança entre qualquer agente e o WhatsApp.\n\nFluxo pretendido:\n\n```text\nAgente gera proposta de mensagem\n        ↓\ncria uma intenção de entrega\n        ↓\nwhatsapp-agents registra que observou a intenção\n        ↓\naprovação humana\n        ↓\nfila do Manager → bridge/provedor → WhatsApp\n```\n\nO que ele faz hoje, de fato:\n\n- Escuta o evento `whatsapp:delivery:intent-created`.\n- Só processa eventos com `schemaVersion: 1` e `deliveryIntentId`.\n- Acrescenta `observedBy: \"whatsapp-agents\"` ao evento.\n- Não importa Baileys, Evolution, Meta Cloud ou qualquer provedor.\n- Não envia mensagem, não responde cliente e não aprova nada automaticamente.\n- Não possui rotas HTTP nem interface própria.\n\nNa prática, é um ponto de auditoria/extensão. Serve para manter agentes incapazes de falar diretamente com WhatsApp: eles apenas propõem uma entrega, que deveria passar pela aprovação e fila do Manager.\n\nImportante: o código atual ainda é mínimo. Ele não aplica políticas próprias, como horário permitido, limite por contato, bloqueio de palavras, consentimento ou pontuação de risco. Também não há rota ativa de `whatsapp-manager` ou `whatsapp-agents` no catálogo atual do Runtime, então não consegui confirmar uma esteira operacional completa apenas pela ativação do pacote.",
+  "completedAt": "2026-11-13T21:37:29.978Z"
+}

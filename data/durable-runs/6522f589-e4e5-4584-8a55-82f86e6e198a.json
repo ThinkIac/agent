@@ -1,0 +1,25 @@
+{
+  "id": "6522f589-e4e5-4584-8a55-82f86e6e198a",
+  "taskId": "6522f589-e4e5-4584-8a55-82f86e6e198a",
+  "sessionId": "gke6vseey2lu",
+  "message": "Vamos migrar mcp e db, ambos precisam em si seguir o mesmo fluxo até a remoção segura.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T16:51:53.298Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T16:45:16.945Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T16:51:53.313Z",
+  "result": "Migração concluída para módulos externos:\n\n- `packages/modules/mcp`: servidor MCP, descoberta dinâmica, transporte HTTP, sessão, autenticação, rate limit, auditoria e autorização.\n- `packages/modules/db`: ciclo multi-tenant Scriba, resolução de dados persistentes, proxy autorizado, documentos, schemas e banco privado.\n\nO Logos agora mantém somente adaptadores de host em:\n\n- `packages/logos/src/modules/mcp.ts`\n- `packages/logos/src/modules/db.ts`\n\nEles injetam container, autoridade, schema, vault e observabilidade. A lógica foi removida desses arquivos.\n\nValidação aprovada:\n\n- Build TypeScript do Logos.\n- MCP: 2 testes do módulo, 9 testes de integração e 7 testes de autenticação.\n- DB: 2 testes do módulo e testes de integração para data dir, documentos, schema, peer resolution e adaptador Android.\n- `git diff --check` nos arquivos alterados.\n\nNota: uma execução inicial conjunta dos testes MCP falhou por colisão de porta da própria suíte. A execução isolada posterior passou.\n\nO checkpoint no Bag não foi persistido: conflito de revisão, de `848` para `903`.\n\nPróximo candidato recomendado: `repo`, que pode oferecer operações Git, branches e worktrees como capacidade externa, mantendo no Logos apenas ciclo de vida e autoridade.",
+  "completedAt": "2026-11-10T16:51:53.313Z"
+}

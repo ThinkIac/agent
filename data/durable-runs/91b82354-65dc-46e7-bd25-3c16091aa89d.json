@@ -1,0 +1,25 @@
+{
+  "id": "91b82354-65dc-46e7-bd25-3c16091aa89d",
+  "taskId": "91b82354-65dc-46e7-bd25-3c16091aa89d",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "Pegue o OpenDroid e separe ele em camadas, quero destrinchar tudo que ele faz e o que a gente faz de diferente para tomar as decisões de embasamento l",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T15:32:06.677Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T15:30:02.524Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T15:32:06.698Z",
+  "result": "## Leitura arquitetural\n\nO OpenDroid concentra quase tudo dentro do APK. O ThinkIac já é distribuído por desenho: inteligência e governança no Runtime, execução limitada no Android e transporte autenticado pelo Hermes.\n\n```text\nOpenDroid\nAPK: UI + agente + memória + providers + permissões + execução Android\n\nThinkIac\nLógos/Aurora: agente + política + memória + auditoria\n        ↕ Hermes autenticado\nAndroid/Access: pareamento + ADB local + execução permitida\n```\n\nA arquitetura declarada do OpenDroid confirma as camadas de UI, domínio, dados e serviços Android. Porém, a roadmap reconhece que alguns itens importantes ainda não estão maduros de ponta a ponta, como macros aprendidas, métrica de confiabilidade da visão e inferência local como caminho principal. [Arquitetura](https://github.com/yashab-cyber/opendroid/blob/main/docs/architecture.md), [roadmap](https://github.com/yashab-cyber/opendroid/blob/main/ROADMAP.md).\n\n| Camada | OpenDroid faz | ThinkIac hoje | Decisão sugerida |\n|---|---|---|---|\n| 1. Entrada | Chat, voz, wake word e UI Compose no APK | Aurora e interfaces do Runtime; Android é executor | Reaproveitar notificações Hermes como entrada contextual. Não duplicar o agente completo no APK |\n| 2. Planejamento | LLM monta plano/DAG e replana após falha | Lógos já orquestra tools e mantém contexto | Formalizar plano estruturado para tarefas Android com estado por passo |\n| 3. Catálogo de ações | Cerca de 60 actions, incluindo SMS, mídia, sistema e automações específicas | ADB estruturado, tools e receitas versionadas | Crescer o catálogo por capacidades, nunca por comandos livres |\n| 4. Escada de execução | API nativa, Intent, Accessibility e visão | ADB, `ui-tree`, seletores, screenshot e Hermes | Instituir a ordem oficial: integração, Intent, ADB, árvore UI, visão, coordenadas |\n| 5. Observação de tela | Accessibility tree e MediaProjection para visão multimodal | `ui-tree`, seletores e screenshots pela bridge | Adicionar política de confiança e evidência a",
+  "completedAt": "2026-10-18T15:32:06.698Z"
+}

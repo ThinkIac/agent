@@ -1,0 +1,25 @@
+{
+  "id": "be1907d3-fcc5-4436-be17-6fabc857df8a",
+  "taskId": "be1907d3-fcc5-4436-be17-6fabc857df8a",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Okay, pode ser ### apenas encima para começar.\nMe dê exemplos mais práticos de type e module, onde ambos são reais e práticos.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T02:33:10.754Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T02:32:44.464Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T02:33:10.765Z",
+  "result": "Vamos usar **um agendador de tarefas**: ele precisa manter um relógio funcionando e aceitar declarações de tarefas.\n\n- **`module scheduler`** mantém o agendador: inicia o relógio e encerra os timers.\n- **`type tarefa`** interpreta cada tarefa: lê o intervalo e associa a função ao agendador.\n- **`tarefa limparTemporarios`** é uma tarefa concreta criada por um pacote.\n\nOs exemplos abaixo ilustram o contrato proposto. Os argumentos dos handlers e os metadados como `@intervalo` precisam ser definidos na implementação; não são uma API já validada.\n\n**1. O módulo mantém o serviço**\n\n```coffee\n# packages/infra/agendador/index.type\n\n###\n# @register module scheduler\n###\nexports.scheduler = ->\n  timers = new Set()\n\n  agendar = (intervalo, executar) ->\n    timer = setInterval executar, intervalo\n    timers.add timer\n\n    # Permite remover uma tarefa individualmente.\n    ->\n      clearInterval timer\n      timers.delete timer\n\n  {\n    agendar\n\n    close: ->\n      for timer from timers\n        clearInterval timer\n\n      timers.clear()\n  }\n```\n\nEsse registro cria **uma instância do serviço**, responsável pelos timers. Ele ainda não define quais tarefas existirão.\n\n**2. O tipo conecta declarações ao serviço**\n\nNo mesmo pacote:\n\n```coffee\n###\n# @register type tarefa\n###\nexports.tarefa = (recurso, scheduler) ->\n  intervalo = Number recurso.metadata.intervalo\n\n  unless intervalo > 0\n    throw new Error 'A tarefa precisa de um intervalo positivo'\n\n  cancelar = scheduler.agendar intervalo, ->\n    await recurso.handler()\n\n  {\n    dispose: cancelar\n  }\n```\n\nEsse registro define o significado de `@register tarefa`: validar o intervalo, agendar o handler e oferecer uma forma de cancelamento.\n\nA associação entre esse tipo e o módulo `scheduler` precisa fazer parte do contrato. **O nome do parâmetro, sozinho, não implica injeção automática.**\n\n**3. Outro pacote declara uma tarefa real**\n\n```coffee\n# packages/operacao/limpeza/index.type\n\nfs = require 'node:fs/promises'\n\n###\n# @register tarefa ",
+  "completedAt": "2026-11-25T02:33:10.764Z"
+}

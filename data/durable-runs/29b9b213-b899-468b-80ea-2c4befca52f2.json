@@ -1,0 +1,25 @@
+{
+  "id": "29b9b213-b899-468b-80ea-2c4befca52f2",
+  "taskId": "29b9b213-b899-468b-80ea-2c4befca52f2",
+  "sessionId": "m1yq8qb4varq",
+  "message": "Me explique como ele funciona",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47798adc-574c-4335-af9f-37beb7b6b9dd",
+  "bootId": "bf03cc16-a5ae-4069-824b-946d2717cdf8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T04:35:10.212Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T04:34:46.978Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T04:35:10.232Z",
+  "result": "HTML personalizado nas respostas funciona em duas frentes principais:\n\n### 1. Como o HTML e gerado e exibido\n* **Blocos e documentos HTML:** Quando uma resposta traz um bloco `html` ou um documento `<!doctype html>` / `<html>`, o agente pode promover esse conteudo para artefato (`createHtmlArtifactDirective` e `promoteInlineHtmlArtifacts` em `packages/agent/core/agent.js`), nomeando o arquivo pelo `<title>` ou por padroes como `index.html` e `interface-N.html`.\n* **Canvas e preview:** Em vez de despejar HTML, CSS e JavaScript longos direto no texto do chat, a interface pode abrir ou renderizar o conteudo em modo de preview ou Canvas (`canvasHtml` e `open:canvas` em `packages/agent/views/Home.svelte`, conforme as diretrizes em `packages/agent/prompts/capabilities/runtime.inflect`).\n* **Marcacao de resposta:** Na camada de texto da resposta, elementos e formatacoes seguem a renderizacao da interface e do parser da aplicacao.\n\n### 2. O que vem ao copiar\nComo a sua frase inicial parou em **\"Quando copio ele vem\"**, o resultado depende do ponto exato de onde voce copia:\n* **Fonte ou codigo do artefato:** vem o codigo-fonte em texto puro (HTML, CSS e JS), sem execucao de scripts.\n* **Selecao de texto visivel ou previa renderizada:** vem o conteudo selecionado naquela camada visual, sem o documento HTML completo original.\n* **Limitacao desta resposta:** nao foi possivel inspecionar neste turno o codigo exato do botao de copiar da interface para confirmar se ha algum tratamento extra no clipboard.\n\nO que exatamente acontece quando voce copia que voce queria entender ou ajustar?",
+  "completedAt": "2026-11-21T04:35:10.232Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "c21a47be-b22b-496f-9a3b-fca1554a4629",
+  "taskId": "c21a47be-b22b-496f-9a3b-fca1554a4629",
+  "sessionId": "orbit-lnlb1achseak",
+  "message": "Deu erros ÉoLeft | Editor de Vídeos. - Shorts\n205 vídeos · intervalo de 15 min\npreparing\n\n203 queued\n0 scheduled\n0 processing\n0 published\n2 failed\n\nEm todos a partir daí",
+  "maxIterations": null,
+  "status": "failed",
+  "ownerId": "0b2409de-e24f-4d82-b10f-649c17754547",
+  "bootId": "6b7e694b-40e7-49d1-b7e5-ee9f59db8f33",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "llm-started",
+    "iteration": 1,
+    "at": "2026-09-12T13:34:06.735Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T13:33:35.059Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T13:37:42.719Z",
+  "error": "Codex encerrou antes de concluir o turno (0): 2026-09-12T13:36:55.949773Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /root/code/ThinkIac/apps/thinkiac/packages/shorts-publisher/lib/media.js:\nexport async function downloadShort({ url, output, root }) {\n  await mkdir(dirname(output), { recursive: true })\n  const command = await downloaderCommand(root)\n  await run(command, ['--no-playlist', '--no-warnings', '--merge-output-format', 'mp4', '-f', 'bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b', '-o', output, url], { collect: false })\n  return output\n}\n",
+  "failedAt": "2026-09-12T13:37:42.719Z"
+}

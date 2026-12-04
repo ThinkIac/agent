@@ -1,0 +1,25 @@
+{
+  "id": "815b52cb-7188-44aa-a7ad-d2e1f1913e73",
+  "taskId": "815b52cb-7188-44aa-a7ad-d2e1f1913e73",
+  "sessionId": "orbit-wjcqeyad4ugx",
+  "message": "Mãos a obra, lembre-se sempre que os textos devem ficar em inglês",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T05:45:29.610Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T05:41:31.514Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T05:45:29.630Z",
+  "result": "Implementado.\n\n- Scriba agora interpreta e aplica `@unique` e `@@unique` como índices `UNIQUE` reais do SQLite.\n- Índices são parciais para registros ativos, permitindo reutilização após soft delete.\n- Duplicatas existentes bloqueiam a criação com erro explícito, e `inspectUniqueConflicts()` permite diagnosticá-las antes da migração.\n- `User.email` passou a ser único no schema Auth.\n- E-mails de Google OAuth e criação administrativa são normalizados para lowercase.\n- Cadastro retorna conflito `409` e mensagens em inglês para e-mail ou username já usados.\n\nArquivos principais: [Scriba.js](/root/code/ThinkIac/packages/scriba/src/Scriba.js), [Prisma.js](/root/code/ThinkIac/packages/scriba/src/parser/Prisma.js), [schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/auth/schema.prisma).\n\nValidação aprovada:\n\n- 13 testes do Scriba, incluindo campo único, composto, update e soft delete.\n- 4 testes do Google OAuth.\n- `git diff --check` aprovado para os arquivos alterados.\n\nLimitação: não há banco Auth local presente para executar a inspeção de duplicatas reais. O Runtime também não foi reiniciado. Um teste existente de configurações de registro falha por uma divergência prévia entre a mensagem esperada e a lógica de convites, sem relação com esta alteração.",
+  "completedAt": "2026-11-01T05:45:29.630Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ae4b23f5-0a26-43c3-ae0b-7cc4c87b47b2",
+  "taskId": "ae4b23f5-0a26-43c3-ae0b-7cc4c87b47b2",
+  "sessionId": "orbit-beky706i13cd",
+  "message": "A versão do OTA em apps/mobile está fraco, não roda direito quase nenhum pacote, terminal da erro de Crypt, outros de build \n\nPreciso de um revisão completa para uma versão 100% funcional. Os pacotes que temos hoje é mais ou menos o que quero levar na primeira versão, com excessões de alguns que são meus próprios, mas o mais básico sim.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:54:32.669Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:17:50.258Z",
+  "attempts": 3,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:54:32.681Z",
+  "recoveredAt": "2026-09-26T04:37:12.425Z",
+  "result": "A revisão avançou, mas a versão ainda não pode ser chamada de 100% funcional.\n\nCorrigido nesta rodada:\n\n- Falha de boot causada por excesso de watchers no Runtime OTA.\n- Pacote `usage`, que não carregava por importar um módulo `aurora` inexistente.\n- Validação do bundle agora verifica imports de todos os pacotes, não apenas da Agent.\n- Smoke test atualizado para o contrato atual do Provider.\n- Possível erro “Crypt” do Terminal: WebViews sem `crypto.randomUUID()` agora usam fallback compatível.\n- Três problemas do `flutter analyze` corrigidos.\n\nValidações aprovadas:\n\n- 65 testes Flutter.\n- 13 testes Node.\n- 5 testes específicos do Terminal.\n- `flutter analyze`: sem problemas.\n- Smoke completo do Runtime:\n  - Shell e assets carregados;\n  - views de Usage, Tasks e Package Manager compiladas;\n  - WebSocket conectado;\n  - Provider disponível;\n  - contrato de chat registrado.\n- APK release compilado:\n  - Versão: `1.0.37+42`\n  - Tamanho: 83.258.076 bytes\n  - SHA-256: `d552fe01f86e348fc6211a75f07884908d66af37d18b8014d21ab6f094ef17cf`\n  - Artefato: [app-release.apk](/root/code/ThinkIac/apps/mobile/build/app/outputs/flutter-apk/app-release.apk)\n\nArquivos centrais ajustados:\n\n- [server.cjs](/root/code/ThinkIac/apps/mobile/runtime-template/server.cjs)\n- [build_runtime_bundle.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/build_runtime_bundle.mjs)\n- [validate_runtime_smoke.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/validate_runtime_smoke.mjs)\n- [Terminal Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/terminal/views/Index.svelte)\n- [usage/index.js](/root/code/ThinkIac/apps/thinkiac/.legacy-disabled-packages/usage/index.js)\n\nBloqueio importante: o Terminal ainda não possui PTY Android funcional. O APK não contém `android-pty.node`, e o WebSocket do Terminal continua ligado ao backend Linux `node-pty`. A correção de `crypto` evita o crash inicial, mas não resolve a execução interativa. Também não há aparelho disponível no ADB, então o APK não f",
+  "completedAt": "2026-09-26T04:54:32.681Z"
+}

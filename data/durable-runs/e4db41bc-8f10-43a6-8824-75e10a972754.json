@@ -1,0 +1,26 @@
+{
+  "id": "e4db41bc-8f10-43a6-8824-75e10a972754",
+  "taskId": "e4db41bc-8f10-43a6-8824-75e10a972754",
+  "sessionId": "orbit-ln0syxsx8r2b",
+  "message": "Aperto em Config e ele abre a tela antiga? O preview ainda não flui. Revise, configure e faça funfar.\n\nA transmissão deve exibir a mesma coisa, sem duplicar.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b90f97fa-cde7-4427-bcc4-0e97349cb384",
+  "bootId": "92ce89a1-6696-4767-bb4c-9b1cd81d09be",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-28T00:52:22.459Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-28T00:49:41.901Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-28T00:52:22.551Z",
+  "recoveredAt": "2026-10-28T00:50:27.365Z",
+  "result": "Corrigi a separação entre as interfaces:\n\n- Configurações agora abre como painel dentro do Control OBS.\n- Preview, Program e Transmission usam o mesmo estado do Studio.\n- Transmission exibe somente o Program, sem criar uma composição paralela.\n- Alterações de avatar, nome e voz atualizam as fontes do Studio.\n- A montagem do TalkingHead aguarda o layout estar pronto, evitando o erro `controls.target`.\n- A interface antiga não é mais aberta pelos botões do Studio.\n\nValidação:\n\n- 67 testes gerais aprovados.\n- 4 testes específicos de Studio e Transmission aprovados.\n- SSR das duas views aprovado.\n- Diff sem erros de formatação.\n\nViews:\n\n- Control: `/view/tiktok-talking-host/Studio`\n- Transmission: `/view/tiktok-talking-host/Transmission`\n\nA mudança está local e testada. Não reiniciei o Runtime, portanto o processo ativo ainda pode precisar recarregar o pacote para servir esta versão.",
+  "completedAt": "2026-10-28T00:52:22.551Z"
+}

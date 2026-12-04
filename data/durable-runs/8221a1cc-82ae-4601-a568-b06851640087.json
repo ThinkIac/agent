@@ -1,0 +1,24 @@
+{
+  "id": "8221a1cc-82ae-4601-a568-b06851640087",
+  "taskId": "8221a1cc-82ae-4601-a568-b06851640087",
+  "sessionId": "orbit-4k3zw7tqccl5",
+  "message": "Dá pra fazer um Jev fallback útil para quando não tiver crédito no OpenRouter",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T16:50:34.760Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T16:49:22.812Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T16:50:36.834Z",
+  "result": "Dá, mas o Jev não pode substituir a Aurora sozinho. Ele também usa o OpenRouter e apenas escolhe entre alternativas tipadas, não gera respostas livres.\n\nO fallback útil seria híbrido:\n\n1. OpenRouter falha com `402`.\n2. Aurora tenta automaticamente os outros pools habilitados.\n3. O Ollama local assume a geração com `LFM 2.5 1.2B` ou `Qwen 2.5 3B`.\n4. Jev local reduz o espaço de decisão:\n   - identifica intenção;\n   - escolhe skill e primeira ferramenta;\n   - reutiliza decisões anteriores bem-sucedidas;\n   - restringe ferramentas disponíveis ao modelo pequeno.\n5. Se o modelo local não conseguir responder, entra um modo operacional determinístico para:\n   - abrir apps;\n   - consultar status;\n   - executar comandos explícitos;\n   - listar agenda, tarefas e arquivos;\n   - explicar que tarefas criativas ou complexas precisam de crédito.\n\nParte disso já existe:\n\n- O roteador da Aurora já trata `402` como falha fatal do slot e tenta outro pool.\n- O Ollama local está habilitado.\n- O Jev já possui fallback por histórico para seleção de ferramentas.\n- O que falta é ligar esses componentes como um modo explícito de degradação e impedir que o modelo local receba contexto e catálogo grandes demais.\n\nMinha proposta é criar o modo `local-survival`:\n\n```text\nOpenRouter 402\n  → Ollama local\n  → Jev/histórico seleciona poucas skills e tools\n  → Aurora executa normalmente\n  → resposta curta e transparente\n```\n\nIsso daria uma Aurora funcional sem saldo para tarefas concretas. Ela ficaria mais fraca em programação complexa, planejamento longo e texto sofisticado, mas não ficaria no `ZZZ` nem simplesmente desapareceria.",
+  "completedAt": "2026-09-21T16:50:36.833Z"
+}

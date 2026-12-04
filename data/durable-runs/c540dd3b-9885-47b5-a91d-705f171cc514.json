@@ -1,0 +1,25 @@
+{
+  "id": "c540dd3b-9885-47b5-a91d-705f171cc514",
+  "taskId": "c540dd3b-9885-47b5-a91d-705f171cc514",
+  "sessionId": "orbit-jd0a20eobqyt",
+  "message": "Não quero ter obs nem nada, quero que o pacote faça todo trabalho",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T20:51:44.099Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T20:50:38.915Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T20:51:44.117Z",
+  "result": "Perfeito. Então não será um overlay: será um aplicativo emissor completo, tipo um “TikTok Live Studio do Dragão”.\n\nO pacote faria sozinho:\n\n- Monta a cena da batalha em tempo real: dragão, HP, escudo, ranking, efeitos, TTS e áudio.\n- Captura sua câmera e microfone, se desejar.\n- Recebe likes, comentários, follows e gifts.\n- Processa a batalha e salva ranking/temporadas.\n- Renderiza e codifica o vídeo.\n- Envia a transmissão diretamente para a chave RTMP da sua conta TikTok.\n\nVocê só abriria o painel, conectaria a conta ou informaria a chave de transmissão, escolheria câmera/microfone e clicaria em “Iniciar batalha”. Sem OBS, navegador como overlay ou configuração manual de cenas.\n\nEu chamaria o pacote de `tiktok-dragon-live` e o dividiria assim:\n\n```text\ntiktok-dragon-live/\n  broadcast/       # câmera, microfone, composição e envio RTMP\n  battle-engine/   # dragão, rodadas, escudo, dano e progressão\n  tiktok-events/   # likes, gifts, chat, reconexão\n  studio/          # painel para configurar e iniciar a live\n  persistence/     # ranking, temporadas e histórico\n  assets/          # dragão, sons, vozes e efeitos\n```\n\nHá uma limitação real: iniciar e ler eventos de uma LIVE depende do acesso da conta às integrações liberadas pelo TikTok. A documentação oficial exige revisão para integrações de LIVE, sem prazo ou aprovação garantidos. [Diretrizes do TikTok para desenvolvedores](https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines?enter_method=left_navigation)\n\nMesmo assim, o produto pode funcionar sem OBS usando RTMP quando sua conta possuir chave de transmissão. A única decisão inicial necessária é: a live terá sua câmera aparecendo junto à batalha ou será 100% o jogo do dragão?",
+  "completedAt": "2026-10-15T20:51:44.117Z"
+}

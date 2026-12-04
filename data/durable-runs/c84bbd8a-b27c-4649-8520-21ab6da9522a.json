@@ -1,0 +1,23 @@
+{
+  "id": "c84bbd8a-b27c-4649-8520-21ab6da9522a",
+  "sessionId": "orbit-vfdgz081ei3z",
+  "message": "Implemente a próxima fase",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:31:45.784Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:27:33.624Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:31:46.783Z",
+  "result": "Fase 1 implementada no Cloud.\n\n- `ReleaseBundle` valida imagem por digest, manifesto versionado, fingerprint determinístico e imutabilidade após promoção.\n- `Deployment` e `DeploymentAttempt` registram estado, host, tenant, domínio, bundle, erros sanitizados e idempotência.\n- O fluxo atual `claim → create` foi preservado. A observabilidade é best-effort, portanto não bloqueia cadastro se o registro falhar.\n- Novas rotas de leitura:\n  - `/cloud/release-bundles`\n  - `/cloud/deployments?tenantId=...`\n  - `/cloud/deployments/:id`\n\nArquivos principais: [schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/cloud/schema.prisma), [release-bundle.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/release-bundle.js), [deployment.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/deployment.js), [deployment-routes.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/deployment-routes.js).\n\nValidação: `npm test --prefix packages/cloud` passou com 36 testes. A CLI do Prisma não está instalada no workspace, então não foi possível executar `prisma validate`.",
+  "completedAt": "2026-09-04T22:31:46.783Z"
+}

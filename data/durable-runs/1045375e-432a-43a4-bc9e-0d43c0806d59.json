@@ -1,0 +1,25 @@
+{
+  "id": "1045375e-432a-43a4-bc9e-0d43c0806d59",
+  "taskId": "1045375e-432a-43a4-bc9e-0d43c0806d59",
+  "sessionId": "0okif3dtjrv9",
+  "message": "O Widget de Workstation abre o primeiro aplicativo, no segundo ao clicar fica cinza e não abre Shell",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "70d447ac-b980-4358-8f8f-95779d5e291c",
+  "bootId": "2ec28d68-602a-47ca-a6f6-31686e16fc33",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T01:52:58.526Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T01:48:43.430Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T01:52:58.545Z",
+  "result": "Corrigi o travamento cinza ao trocar de aplicativo no Workstation.\n\nO carregador do iframe agora é liberado em três casos: `load`, erro e após 8 segundos caso o navegador perca o evento de carregamento. Também bloqueei seleção de IDs que já não existem.\n\nValidação:\n\n- 5 testes de SSR, persistência e ativação de sessão aprovados.\n- A suíte completa encontrou uma falha preexistente: falta `packages/desktop/package.json` no teste de contrato.",
+  "completedAt": "2026-11-04T01:52:58.545Z"
+}

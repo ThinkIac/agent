@@ -1,0 +1,24 @@
+{
+  "id": "94c418e7-6cfc-4d3b-b07e-329aff14e14b",
+  "taskId": "94c418e7-6cfc-4d3b-b07e-329aff14e14b",
+  "sessionId": "orbit-1hllke0rblqu",
+  "message": "Como app flutter instalado, e com permissões, quais coisas eu posso ouvir e consultar continuamente no celular em busca disso?\n\nA ideia é rodar local",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T08:53:34.748Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T08:52:58.528Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T08:53:36.066Z",
+  "result": "Para isso, Android é muito mais viável que iPhone. Um app Flutter pode manter um núcleo local que recebe eventos e roda regras ou um modelo pequeno no aparelho.\n\nNo Android, com permissões explícitas, ele pode consultar continuamente:\n\n| Sinal | Como ajuda |\n|---|---|\n| Notificações recebidas e atualizadas | Identificar cobranças, mensagens sem resposta, entregas, códigos, compromissos e urgências. |\n| App em primeiro plano e tempo de uso | Entender rotina, detectar distração, sugerir pausas ou atalhos conforme o contexto. |\n| Calendário, contatos e chamadas, se autorizado | Preparar respostas, lembrar retornos e antecipar deslocamentos ou reuniões. |\n| Localização, geofences e movimento | “Você chegou no mercado”, “está saindo do trabalho”, trânsito, rotina de lugares e lembretes contextuais. |\n| Bateria, carregamento, rede e Bluetooth | Prever falta de bateria, reconhecer carro/fones/casa, adaptar automações. |\n| Arquivos e fotos escolhidos ou sincronizados | Organizar documentos, extrair texto de recibos, encontrar informações locais. |\n| Dados de saúde, com Health Connect | Sono, passos e atividade, quando o usuário permitir e fizer sentido. |\n| Tela e elementos dos apps, via Acessibilidade | Ler contexto visível e, sob autorização especial, navegar e preencher ações. É poderoso, mas deve ficar restrito a comandos claros e ações auditáveis. |\n| Voz e ambiente pelo microfone | Detectar uma palavra de ativação local ou comandos. Gravação contínua exige serviço visível, indicador do sistema e consome bateria. Não usaria isso para “escutar conversas” ou inferir a vida alheia. |\n\nO mais interessante é combinar sinais, sem depender de nuvem:\n\n```text\nNotificação de cobrança\n+ calendário vazio hoje\n+ banco aberto recentemente\n+ vencimento amanhã\n= Aurora sugere pagar ou agendar, sem executar sozinha\n```\n\nPara o MVP local eu criaria estes módulos:\n\n1. Central de eventos: notificações, agenda, localização, bateria e uso de apps.\n2. Memória local criptografada: preferênci",
+  "completedAt": "2026-09-22T08:53:36.066Z"
+}

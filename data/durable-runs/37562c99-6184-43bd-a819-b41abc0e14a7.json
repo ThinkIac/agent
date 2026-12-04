@@ -1,0 +1,25 @@
+{
+  "id": "37562c99-6184-43bd-a819-b41abc0e14a7",
+  "taskId": "37562c99-6184-43bd-a819-b41abc0e14a7",
+  "sessionId": "orbit-v5emzmsocuxj",
+  "message": "Agora eu quero que os pacotes do runtime local possam declarar widget de Launcher, gostaria que nas configurações do Launcher, tivesse uma opção onde eu pudesse ativar os widgets existentes e uma configuração de slider auto e time, deve aparecer acima do Menu e deve ter um arrastavel em casa um para o próximo, os itens devem ser interativos com suporte a abrir o runtime em um lugar específico ou apenas exibir a ideia é que o fundo deles sejam transparente para parecer nativo.\n\nIsso é possível? O que recomenda, crie um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c16832e-4787-40b2-b730-e65e8ba22793",
+  "bootId": "d4a782e3-4242-4d40-8558-0055223f8102",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T20:31:19.012Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T20:29:49.190Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T20:31:19.041Z",
+  "result": "Sim, é possível e a base já existe: o catálogo local já repassa `manifest.widget` e o Launcher já detecta `widget.launcher`. Hoje, porém, ele aceita apenas o primeiro widget encontrado, sem seleção, carrossel ou preferências.\n\nRecomendo evoluir o mesmo contrato, sem criar pacote ou rota nova:\n\n```json\n{\n  \"manifest\": {\n    \"widget\": {\n      \"view\": \"LauncherWidget\",\n      \"launcher\": {\n        \"version\": 1,\n        \"label\": \"Resumo do dia\",\n        \"size\": \"medium\",\n        \"transparent\": true,\n        \"action\": {\n          \"type\": \"open\",\n          \"target\": \"/view/tasks/Index?section=today\"\n        }\n      }\n    }\n  }\n}\n```\n\nPlano:\n\n1. Contrato de declaração\n   - Manter `manifest.widget` como base já publicada pelo catálogo.\n   - Substituir o booleano simples `widget.launcher: true` por `widget.launcher` configurável.\n   - Validar `version`, tamanho, transparência, rótulo e ação.\n   - Preservar compatibilidade: `launcher: true` continua válido como widget médio, transparente e sem ação declarada.\n\n2. Catálogo e segurança\n   - O Launcher receberá todos os widgets elegíveis, com identificador estável do pacote e URL da view.\n   - Só aceitar destinos locais publicados pelo Runtime para `action.type: \"open\"`.\n   - Oferecer também `action.type: \"display\"`, que deixa o widget apenas como informação.\n   - Um toque no widget pode seguir a ação declarada ou eventos controlados da WebView, sem permitir URLs externas arbitrárias.\n\n3. Preferências do Launcher\n   - Criar uma seção “Widgets” em Personalizar.\n   - Exibir widgets descobertos com chave liga/desliga individual.\n   - Persistir seleção, ordem manual, rotação automática e intervalo em `SharedPreferences`.\n   - Defaults recomendados: todos desativados, rotação desligada, intervalo de 8 segundos.\n\n4. Área visual\n   - Colocar o carrossel acima da lista de apps, abaixo de horário e data.\n   - Fundo transparente real na WebView e sem cartão opaco imposto pelo Flutter.\n   - Um widget por vez, com indicador discreto de págin",
+  "completedAt": "2026-10-08T20:31:19.040Z"
+}

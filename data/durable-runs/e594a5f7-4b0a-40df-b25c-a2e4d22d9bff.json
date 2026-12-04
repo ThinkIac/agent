@@ -1,0 +1,25 @@
+{
+  "id": "e594a5f7-4b0a-40df-b25c-a2e4d22d9bff",
+  "taskId": "e594a5f7-4b0a-40df-b25c-a2e4d22d9bff",
+  "sessionId": "hh088qvlk5np",
+  "message": "Tem como usar agora esse javascript pra fazer um a/b né? como ficaria?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ada3ac7b-91c9-4874-8587-a3a2b437bb3a",
+  "bootId": "ec56a5c1-51c8-45b8-a4c3-1907d55144e5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-18T15:08:06.149Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T15:07:17.170Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T15:08:06.178Z",
+  "result": "Sim. Você pode colar este template no editor para variar a chamada pelo último dígito do telefone:\n\n```text\nOlá!\n\n{#if (telefone + \"\").trim().slice(-1) % 2 === 0}\nQuer receber uma proposta por aqui?\n{:else}\nPosso te mandar os preços e as condições por aqui?\n{/if}\n```\n\nUse o nome exato da coluna importada no lugar de `telefone`. Finais pares recebem A e ímpares recebem B. O mesmo contato cai sempre na mesma variante, então você pode selecionar um de cada grupo na prévia. A proporção depende da lista.\n\nSe quiser **controlar a divisão e medir as respostas por grupo**, embaralhe os contatos na planilha, marque metade como `A` e metade como `B` numa coluna `variante` e troque a condição por `{#if variante === \"A\"}`. A condição escolhe o texto. A comparação das taxas de resposta é feita à parte.\n\nValidei as duas regras no renderizador com exemplos de A e B.",
+  "completedAt": "2026-11-18T15:08:06.178Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "acee665d-7913-475c-9bd7-dbbe53eae35a",
+  "taskId": "acee665d-7913-475c-9bd7-dbbe53eae35a",
+  "sessionId": "orbit-5wkbcjiawxaf",
+  "message": "?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ff3560aa-7b6f-4c97-ab00-38b22c10a516",
+  "bootId": "2a041b5b-1f19-4dff-aa17-1a4d35ccb89a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-16T17:32:15.273Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-16T17:31:25.940Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-16T17:32:15.288Z",
+  "result": "Sim, conceitualmente o MARIA aceitaria Roku, mas não possui suporte pronto. Você criaria uma nova plataforma concreta e um gerador:\n\n```text\nMARIA AUI\n  → CUI Roku/TV\n    → SceneGraph XML + BrightScript\n```\n\nO MARIA já separa a interface abstrata, independente de dispositivo, da interface concreta, dependente de plataforma. Isso encaixa bem com Roku, cujo SceneGraph também usa uma árvore XML e BrightScript para comportamento. [MARIA, artigo original](https://giove.isti.cnr.it/attachments/publications/2009-A0-055.pdf) [Roku SceneGraph](https://developer.roku.com/dev/docs/core-concepts)\n\nMas eu não o usaria como base de implementação literal. É uma boa base acadêmica para aprender:\n\n- AUI: intenção, tarefas, interação e navegação.\n- CUI: especialização por dispositivo e modalidade.\n- Transformações: AUI → CUI → código nativo.\n\nPara Roku, a CUI teria de incluir coisas que os modelos clássicos tratam pouco ou de forma antiga: foco direcional explícito, controle remoto, trilhos horizontais, carregamento de mídia, desempenho de TV e estados de seleção.\n\nMinha recomendação: adotar a arquitetura do MARIA, não necessariamente seu XML, ferramentas ou schemas. Criar uma IR moderna própria, serializável em JSON/TypeScript, e fazer Roku como primeiro destino rigoroso.\n\n```ts\ncollection({\n  semanticRole: \"content-browser\",\n  input: [\"directional\", \"activate\", \"back\"],\n  variants: {\n    tv: { layout: \"horizontal-rail\", focus: \"scale-and-scroll\" },\n    phone: { layout: \"vertical-list\", interaction: \"touch\" }\n  }\n})\n```\n\nNo compilador Roku, isso vira `RowList` ou componentes SceneGraph próprios, com `onKeyEvent` e regras de foco. No celular, vira Compose/SwiftUI. Assim você preserva a ideia forte do MARIA sem herdar sua pilha mais acadêmica e envelhecida.",
+  "completedAt": "2026-10-16T17:32:15.288Z"
+}

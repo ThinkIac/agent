@@ -1,0 +1,24 @@
+{
+  "id": "8412910d-94f8-4ec7-9635-2768a86b94bc",
+  "taskId": "8412910d-94f8-4ec7-9635-2768a86b94bc",
+  "sessionId": "orbit-cjltm1uyrtgk",
+  "message": "Qual documentação de andar-sdk?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "58e000bf-7391-4b97-917e-7deb4ade7ec4",
+  "bootId": "849fc856-9b00-4489-a8f6-9dae8132ba44",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-14T07:13:25.931Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-14T07:09:46.688Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-14T07:13:27.541Z",
+  "result": "Hoje não existe um pacote chamado `andar-sdk`. O que existe é a documentação [docs/SDK.md](/root/code/ThinkIac/apps/thinkiac/packages/andar/docs/SDK.md), referente ao SDK de criação de experiências dentro de quartos.\n\nEle documenta:\n\n- criação de jogos com `export default (andar) => { ... }`;\n- mundo, jogadores, combate, NPCs e HUD;\n- inventário temporário da partida;\n- áreas, corridas, timers e eventos;\n- execução isolada em QuickJS;\n- limites e testes do sandbox.\n\nA implementação correspondente está em [experience-sdk.js](/root/code/ThinkIac/apps/thinkiac/packages/andar/lib/experience-sdk.js).\n\nEsse SDK atual não documenta nem implementa:\n\n- cidades federadas;\n- identidade Nostr;\n- portais entre servidores;\n- Lightning;\n- tokenização de itens;\n- verificação de propriedade Bitcoin;\n- transporte de inventário entre cidades.\n\nPara a visão descentralizada, eu separaria três contratos:\n\n1. `andar-sdk`: API para jogos e experiências locais, já existente.\n2. `andar-federation`: manifestos, login Nostr, descoberta e viagem entre cidades.\n3. `andar-assets`: identidade dos itens, emissão como NFT, prova de posse e regras de importação.\n\nAssim não misturamos programação de gameplay com identidade, federação e propriedade econômica. A documentação atual comprova apenas o primeiro contrato; os dois últimos ainda precisam ser projetados.",
+  "completedAt": "2026-09-14T07:13:27.541Z"
+}

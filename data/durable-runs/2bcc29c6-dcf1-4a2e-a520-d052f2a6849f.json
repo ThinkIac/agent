@@ -1,0 +1,25 @@
+{
+  "id": "2bcc29c6-dcf1-4a2e-a520-d052f2a6849f",
+  "taskId": "2bcc29c6-dcf1-4a2e-a520-d052f2a6849f",
+  "sessionId": "rdl5f4oc7haj",
+  "message": "Procure por MiroFish no Github, da pra criar um pacote similar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T18:32:30.385Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T18:31:10.954Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T18:32:30.429Z",
+  "result": "Sim, dá para criar um pacote similar dentro do ThinkIac. Eu recomendo criar uma implementação própria inspirada no conceito, não clonar o MiroFish.\n\nO projeto oficial é [666ghj/MiroFish](https://github.com/666ghj/MiroFish). Ele:\n\n- extrai entidades e relações de documentos;\n- monta um grafo de conhecimento;\n- cria agentes com personas e memória;\n- simula interações em ambientes sociais;\n- gera um relatório final e permite conversar com os agentes;\n- usa frontend Node, backend Python/Flask, Zep Cloud e OASIS. ([README oficial](https://raw.githubusercontent.com/666ghj/MiroFish/main/README.md))\n\nNo ThinkIac já existem blocos úteis para isso:\n\n- `agent`: sessões, execução de agentes e chamadas de LLM;\n- `memory`: grafo de entidades, relações e busca semântica;\n- `openai-bridge` e `ollama`: acesso a modelos;\n- `tasks`: execução de processos longos e acompanhamento.\n\nA arquitetura recomendada seria um pacote novo, por exemplo `scenario-lab`:\n\n1. upload de documento ou texto-base;\n2. extração de entidades, fatos e relações;\n3. criação de agentes sintéticos com perfis configuráveis;\n4. motor de rodadas e eventos;\n5. memória por agente;\n6. painel de evolução da simulação;\n7. relatório com cenários, divergências e incertezas;\n8. conversa individual com agentes simulados.\n\nEu começaria com um MVP sem tentar reproduzir imediatamente milhares de agentes ou as duas redes sociais do MiroFish. Um primeiro fluxo com 10 a 30 agentes, memória local e rodadas controladas já validaria o produto. Depois poderíamos adicionar paralelismo, grafo visual, simulação social e workers Python para integração com OASIS.\n\nPontos importantes:\n\n- MiroFish está sob AGPL-3.0; copiar ou modificar código e oferecer o resultado como serviço traz obrigações de disponibilização do código-fonte. ([licença](https://github.com/666ghj/MiroFish/blob/main/LICENSE))\n- “Previsão” deve ser tratada como exploração de cenários, não como previsão confiável do futuro.\n- O maior custo será LLM, especialmente em muitas ro",
+  "completedAt": "2026-11-15T18:32:30.429Z"
+}

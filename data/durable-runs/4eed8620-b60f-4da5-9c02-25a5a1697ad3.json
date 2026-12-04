@@ -1,0 +1,25 @@
+{
+  "id": "4eed8620-b60f-4da5-9c02-25a5a1697ad3",
+  "taskId": "4eed8620-b60f-4da5-9c02-25a5a1697ad3",
+  "sessionId": "xdbdfj6j9r7j",
+  "message": "Em que estado está o ajuste no LLM Detector?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af37fc4e-6c9b-4a30-aeed-03c59e01b679",
+  "bootId": "e255d48a-08b7-4097-8a78-a5bdb9bf7d37",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T19:55:57.461Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T19:55:13.660Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T19:55:57.528Z",
+  "result": "O ajuste está parcialmente concluído, mas o teste real com o Luna não foi executado nem registrado.\n\nEstado confirmado:\n\n- O backend foi atualizado às 19:15 UTC para usar o protocolo mais robusto: 8 células × 25 amostras, total de até 200 chamadas.\n- Há timeout de 10 minutos, concorrência limitada, diagnóstico por célula e bloqueio de rodadas duplicadas.\n- A segurança da renomeação está correta: exige `match`, estabilidade da rodada e protocolo compatível.\n- A tela mobile já recebeu o ajuste anterior, mas não teve nova alteração após a revisão lógica.\n- Não encontrei referência nem configuração explícita para “Luna” ou “MyTokensCata” dentro do pacote.\n- Não há evidência de uma rodada executada contra o Luna. Portanto, não posso informar resultado de classificação.\n\nPonto mais importante: o código atual reconhece que as 11 referências incluídas foram coletadas com protocolo diferente e, por isso, não permite identificar com segurança nem renomear um modelo local usando essas referências. Isso explica a baixa assertividade percebida.\n\nO próximo ajuste necessário é criar/importar uma referência do próprio Luna usando exatamente o mesmo protocolo da tela. Com isso, o detector passa a comparar Luna contra Luna e poderá retornar `match` de forma válida.",
+  "completedAt": "2026-11-16T19:55:57.528Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "3a715dc5-310a-4fa4-9273-4b5ed0a51953",
+  "taskId": "3a715dc5-310a-4fa4-9273-4b5ed0a51953",
+  "sessionId": "f32f36ie8lg7",
+  "message": "Use as tools de git",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7eccd08-ad68-4fd6-9614-ef569d24cf18",
+  "bootId": "2412fea7-211a-476d-98c2-46687f5c786e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 6,
+    "reason": "assistant-final",
+    "at": "2026-11-22T22:48:34.833Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T22:48:02.030Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T22:48:34.844Z",
+  "result": "# Análise da Issue #44: \"Quando um ReAct falha o agente não tem histórico do que já fez\"\n\n## Conteúdo da Issue\nA issue relata que, quando um ciclo ReAct falha, o agente perde o histórico do que já executou, o que causa perda de contexto entre mensagens — especialmente quando uma mensagem falha (crédito insuficiente ou outro motivo).\n\n**Pontos-chave da issue:**\n- Histórico do agente não persiste entre mensagens\n- Necessidade de histórico consultável das últimas X tools executadas\n- Preview dos parâmetros (especialmente `run_shell` com comandos longos)\n- Respostas das tools disponíveis para consulta\n- Suporte para consultar chamadas específicas por identificador\n- Verificar resultados completos em caso de falha\n\n## Análise Técnica\n\n### Problema Identificado\nA perda de histórico em ciclos ReAct cria um efeito \"amnésico\" onde:\n1. O agente não consegue recuperar o estado anterior após uma falha\n2. Ferramentas como `run_shell` com comandos longos perdem o rastro dos parâmetros\n3. A recuperação de contexto requer reinício manual ou reexecução de passos\n\n### Fatores Relevantes a Levantar\n\n1. **Persistência de Estado**: O modelo atual não mantém estado entre chamadas consecutivas. Cada mensagem é tratada isoladamente, sem memória do histórico de tools executadas.\n\n2. **Ferramentas Críticas**: `run_shell` é destacado como particularmente problemático devido a comandos longos e parâmetros complexos que precisam ser rastreados.\n\n3. **Recuperação de Falhas**: Quando uma tool falha (timeout, erro de execução, crédito insuficiente), não há como o agente \"voltar atrás\" e reexecutar com os parâmetros corretos sem perder o contexto.\n\n4. **Experiência do Usuário**: O usuário perde o rastro do que foi tentado, levando a tentativas repetidas ou confusão sobre o estado atual do sistema.\n\n5. **Arquitetura de Memória**: A solução exigiria um mecanismo de memória secundária ou cache de histórico que persista dentro da sessão atual, permitindo consulta \"X últimas tools\" com previews.\n\n### Su",
+  "completedAt": "2026-11-22T22:48:34.844Z"
+}

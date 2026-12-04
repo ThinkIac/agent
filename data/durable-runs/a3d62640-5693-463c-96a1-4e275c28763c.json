@@ -1,0 +1,25 @@
+{
+  "id": "a3d62640-5693-463c-96a1-4e275c28763c",
+  "taskId": "a3d62640-5693-463c-96a1-4e275c28763c",
+  "sessionId": "orbit-gpn3dctmirdc",
+  "message": "Em certas ocasiões os ReAct dão erro, até tem o Botão de Tentar de novo, mas eles começam do 0 perdendo todo contexto anterior",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0080f1f9-a2af-4795-be2f-2bb4ccdd8f3c",
+  "bootId": "af9e88c2-0a8d-48c3-8306-d14ff0c0d735",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-01T00:30:45.670Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-01T00:26:57.366Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-01T00:30:45.749Z",
+  "result": "Corrigi o retry dos ReAct para preservar contexto:\n\n- O pedido do usuário agora é salvo antes das etapas que podem falhar.\n- “Tentar novamente” reutiliza esse checkpoint na mesma sessão.\n- Evita duplicar a mensagem mesmo com passos ReAct parciais já salvos.\n- Aplicado nos endpoints `chat/send` e `chat/stream`.\n- Anexos continuam preservados.\n\nValidação: sintaxe aprovada e 12/12 testes focados passando. A alteração ainda está apenas local, sem reinicialização ou publicação do Runtime.",
+  "completedAt": "2026-10-01T00:30:45.749Z"
+}

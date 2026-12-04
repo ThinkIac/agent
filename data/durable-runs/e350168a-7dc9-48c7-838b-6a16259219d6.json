@@ -1,0 +1,23 @@
+{
+  "id": "e350168a-7dc9-48c7-838b-6a16259219d6",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "Feito, o que eu desejo agora é fazer um Widget para UI que ao adicionar ele libera um microfone, um círculo para apertar e liberar (pressiona fala e solta, tipo mandar audio do WhatsApp, deve ser a mesma mecanica)\n\nE aí ele vai lá no whisper online pra aproveitar velocidade, depois volta, passa em um agente especialista que a gente vai criar só pra ele ser o \"gestor do trafego\" ou seja, diferente de um chat normal, as respostas devem ser mais faladas, por exentenso e etc, mais curtas e também estapas como falar, tool, falar, tool e depois usar em primeiro momento o Pocket TTS quantizado com streaming para falar; Mas com visão clara para OpenRouter também se for o caso.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T04:05:20.298Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T04:03:54.617Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T04:05:20.685Z",
+  "result": "Encontrei base suficiente para montar isso sem mexer no shell Aurora:\n\n```text\nWidget de voz\n  → gravação pressionar/soltar\n  → rota privada de transcrição OpenRouter/Whisper\n  → especialista “Gestor de Voz”\n  → loop com tools permitidas\n  → Pocket TTS local em streaming\n  → fallback OpenRouter TTS configurável\n```\n\nBlueprint proposto:\n\n- Criar o pacote `voice-turn`, com widget declarativo Aurora. Ele terá botão circular, estados “segure para falar”, “gravando”, “transcrevendo”, “pensando”, “falando” e erro. A gravação usa `MediaRecorder`, inicia em pressionar e encerra em soltar, como WhatsApp.\n- A rota do pacote recebe o áudio em `multipart`, envia ao Whisper via OpenRouter no backend, sem expor chave ao navegador, e devolve a transcrição.\n- Criar o especialista persistente “Gestor de Voz”, com prompt próprio: português conversacional, frases breves e faláveis, sem Markdown, confirmação verbal antes de ações sensíveis, e allowlist explícita de ferramentas.\n- O orquestrador do pacote envia a transcrição ao especialista e preserva o ciclo de ferramentas. A primeira entrega toca a resposta final com Pocket TTS quantizado via endpoint de streaming já existente.\n- Incluir seletor interno de provedor de fala: Pocket local como padrão e OpenRouter TTS como fallback quando o serviço local estiver indisponível.\n- Cobrir com testes: botão não grava sem permissão, soltar encerra uma única vez, áudio inválido não chega ao STT, transcrição não vaza credencial, allowlist é respeitada, fallback só ocorre sob falha do Pocket, e a view renderiza em SSR.\n\nCompatibilidade: Pocket TTS, OpenRouter TTS e o chat normal continuam intactos. O widget entra pelo manifesto do pacote, sem editar `MessageList` ou substituir o microfone já existente no `InputBar`.\n\nHá um ponto de produto para confirmar: na primeira versão, o agente pode falar a resposta final em streaming, mas “falar antes e entre cada tool” exige expor eventos intermediários do loop da Aurora. Posso incluir isso já, com mensag",
+  "completedAt": "2026-09-06T04:05:20.685Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "b8399770-8bb0-41c2-912e-ef30f1c098fc",
+  "taskId": "b8399770-8bb0-41c2-912e-ef30f1c098fc",
+  "sessionId": "orbit-5wkbcjiawxaf",
+  "message": "**Qual direção visual combina melhor com o resultado?** (1/3)\n\nAinda não é sobre isso\n\n---\n\n**O que precisa melhorar primeiro?** (2/3)\n\nFuncionalidade\n\n---\n\n**Para quem é e qual sensação essa experiência deve passar?** (3/3)\n\nIgnore o briefing automático, quero estudar mais sobre como criar uma linguagem de interface global",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ff3560aa-7b6f-4c97-ab00-38b22c10a516",
+  "bootId": "2a041b5b-1f19-4dff-aa17-1a4d35ccb89a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-16T17:12:18.870Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-16T17:11:21.955Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-16T17:12:18.888Z",
+  "result": "Sim. O caminho é criar uma linguagem intermediária de interface, não tentar “converter telas” entre plataformas.\n\nEla descreveria intenção, estrutura e comportamento:\n\n```text\nTela\n  regiões\n  coleções\n  ações\n  navegação\n  foco\n  estado\n  capacidades exigidas\n```\n\nDepois, cada plataforma teria um compilador/renderizador:\n\n| Destino | Saída possível |\n|---|---|\n| Roku | BrightScript + SceneGraph |\n| Android | Jetpack Compose |\n| iOS | SwiftUI |\n| Web | HTML/CSS/TypeScript |\n| Desktop | Compose, Flutter, web ou renderer próprio |\n| TV | UI focada, controlável por setas e confirmação |\n| Terminal | uma apresentação textual da mesma semântica |\n\nO ponto crítico: a linguagem não pode ser baseada em pixels. Ela deve declarar algo como:\n\n```ts\nscreen({\n  title: \"Filmes\",\n  navigation: { back: \"pop\" },\n  body: collection({\n    items: movies,\n    item: movieCard,\n    action: \"openMovie\",\n    presentation: {\n      compact: \"list\",\n      large: \"grid\",\n      television: \"horizontalRail\"\n    }\n  })\n})\n```\n\nO compilador Roku transforma isso em uma `RowList` com foco e teclas. Android gera uma `LazyVerticalGrid` ou `LazyColumn`. iOS usa `LazyVGrid`. A web usa componentes semânticos e teclado. A intenção continua a mesma.\n\nEu separaria em quatro partes:\n\n```text\nUniversal UI Language\n        ↓\nInterface IR: árvore semântica independente de plataforma\n        ↓\nCapability Resolver: adapta para tela, entrada e recursos disponíveis\n        ↓\nRenderizadores nativos por alvo\n```\n\nA IR precisaria conhecer poucas primitivas universais:\n\n```text\nScreen, Region, Text, Image, Button, Input,\nCollection, Detail, Overlay, Dialog, Navigation,\nFocusScope, Action, Command, State\n```\n\nE ações universais:\n\n```text\nactivate\nback\nnavigate\nmove(up, down, left, right)\nsearch\ntextInput\ndismiss\nopenMenu\n```\n\nCada destino mapeia essas ações para seu meio:\n\n- Roku: setas, OK, Back e controle remoto.\n- Mobile: toque, gesto, teclado e voz.\n- Notebook: mouse, atalhos, tabulação e janelas.\n- TV: foco visível,",
+  "completedAt": "2026-10-16T17:12:18.888Z"
+}

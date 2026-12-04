@@ -1,0 +1,25 @@
+{
+  "id": "0822260f-b69e-4118-9b93-e606a8d41595",
+  "taskId": "0822260f-b69e-4118-9b93-e606a8d41595",
+  "sessionId": "ocsjbktvnr5l",
+  "message": "Alguma outra melhoria viável?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T01:10:44.248Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T01:08:50.998Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T01:10:44.256Z",
+  "result": "Sim. A `3.0.0` é uma boa base, mas o gate ainda é essencialmente lexical: sete listas fixas de palavras e afinidades por pacote. Eu priorizaria:\n\n1. Benchmark offline real\n\nUsar mensagens históricas, anonimizar e rotular ferramenta esperada. Medir:\n\n- recall top-1/top-3\n- ferramenta necessária ausente\n- excesso de ferramentas\n- taxa de abstenção\n- latência p50/p95\n- resultado por especialista\n\nHoje existem apenas três cenários funcionais no teste do MoE. O teste de 500 ferramentas comprova velocidade, não precisão.\n\n2. Especialistas declarativos por pacote\n\nCada pacote deveria publicar:\n\n- exemplos positivos e negativos\n- ferramentas atendidas\n- capacidades e pré-requisitos\n- sinais de exclusão\n- prioridade e versão\n\nIsso remove do `moe-router.js` a lista central fixa, que inevitavelmente ficará defasada quando surgirem novos pacotes.\n\n3. Gate híbrido lexical + embedding\n\nManter o gate atual como caminho rápido e acrescentar embeddings locais somente quando:\n\n- houver baixa confiança\n- dois especialistas estiverem empatados\n- a mensagem não tiver vocabulário conhecido\n\nAssim melhora paráfrases sem sacrificar os 150 ms. O encoder semântico já existe no pacote, mas ainda está em um caminho separado do novo gate.\n\n4. Calibração baseada em dados\n\nOs valores `0.35`, `0.08`, top-3 e limite 25 estão fixos e heurísticos. Devem ser calibrados no benchmark por domínio. A confiança atual mede ocorrência de palavras, não probabilidade de acerto.\n\n5. Crédito correto aos especialistas\n\nRegistrar qual especialista indicou cada ferramenta e atribuir resultado posteriormente. Hoje o evento registra especialistas e o feedback registra a ferramenta, mas não preserva claramente a relação:\n\n```text\nespecialista → ferramenta → execução → resultado final\n```\n\nSem isso, o sistema acumula histórico, mas o gate não aprende.\n\n6. Resultado no nível da tarefa\n\nUma tool retornar sem erro não significa que a solicitação foi concluída. O código atual sobrescreve o resultado da decisão a cada execu",
+  "completedAt": "2026-11-14T01:10:44.256Z"
+}

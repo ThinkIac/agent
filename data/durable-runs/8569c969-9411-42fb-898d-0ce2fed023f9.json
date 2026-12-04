@@ -1,0 +1,25 @@
+{
+  "id": "8569c969-9411-42fb-898d-0ce2fed023f9",
+  "taskId": "8569c969-9411-42fb-898d-0ce2fed023f9",
+  "sessionId": "08nzp5wlgxq5",
+  "message": "Verifique o novo lançamento do Harness² da Google e encontre os tesouros que podemos reaproveitar em ThinkIac como novos pacotes.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T00:24:21.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T00:22:56.444Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T00:24:21.228Z",
+  "result": "O tesouro real do Harness² não é “agente que se reescreve”. É um ciclo de melhoria baseado em evidências:\n\n```text\npropor ajuste → executar variantes isoladas → comparar evidências → promover só com recibo\n```\n\nEle otimiza o entorno do modelo, sem alterar pesos: prompt, guardrails, memória, ferramentas, subagentes, skills, scripts e plugins. O método é Propose, Probe, Compose, com exploração paralela ou refinamento sequencial. [Repositório oficial](https://github.com/google-research/harness2) e [paper](https://arxiv.org/abs/2610.14224).\n\nPara o ThinkIac, eu priorizaria estes novos pacotes:\n\n| Prioridade | Pacote | O que entrega |\n|---|---|---|\n| 1 | `harness-lab` | Laboratório isolado para propor, executar e comparar variantes de contexto, seleção de tools, especialista e estratégia de memória por tarefa. |\n| 2 | `replay-evaluator` | Reproduz uma tarefa com entradas fixadas, captura ferramentas, artefatos, testes, custo e tempo; compara baseline contra candidato. |\n| 3 | `skill-forge` | Converte um resultado comprovado em proposta versionada de skill, instrução de `AGENT.md` ou receita operacional, sempre aguardando revisão humana para promoção. |\n\nO encaixe é excelente porque o ThinkIac já tem as peças fundamentais:\n\n- `memory`: grafo persistente e consolidação de aprendizados.\n- `cognitive-governance`: confirmação vinculada, auditoria e bloqueios determinísticos.\n- `specialists`: composição de prompts, modelos e allowlists de tools.\n- `engineer`: manifesto de benchmark e evidências por capacidade.\n\nEu não criaria pacotes paralelos para memória, guardrails ou benchmark. O `harness-lab` deve apenas orquestrar esses contratos existentes.\n\nLimites essenciais para a primeira versão:\n\n- Variantes só em área temporária e declarativa, jamais alterando produção durante a execução.\n- Guardrails, permissões e allowlists de ferramentas ficam fixados pelo deployer.\n- Promoção exige evidência objetiva: testes, diff, artefato ou métrica comparável. Uma autoavaliação do modelo nã",
+  "completedAt": "2026-11-04T00:24:21.228Z"
+}

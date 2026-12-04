@@ -1,0 +1,24 @@
+{
+  "id": "a2e758de-1db5-409a-a176-2a12a98ace8f",
+  "taskId": "a2e758de-1db5-409a-a176-2a12a98ace8f",
+  "sessionId": "orbit-cdvdgysa1rfe",
+  "message": "não precisam ser editais abertos hoje, coloque uma média de dias. \nEx: o edital abriu no dia 01/09, mas será disputado no dia 03/10. Seguindo sua lógica atual, ele não identificará esse edital.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "590e48ff-5f60-497e-8e81-d5789cf514ae",
+  "bootId": "a6f18320-6d20-4ba4-b8e4-a07fac0e8918",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T15:08:43.508Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T15:05:21.369Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T15:08:43.529Z",
+  "result": "Ajustei a busca para considerar disputas futuras.\n\n- Padrão: próximos 60 dias, configurável de 1 a 180 dias.\n- Exemplo: edital publicado em 01/09 com proposta até 03/10 agora entra na busca.\n- O PNCP recebe `dataFinal = hoje + prazo`, em vez de sempre receber a data de hoje.\n- A tela exibe o novo campo “Disputa nos próximos dias” e explica o alcance.\n- Mantidos cache, cadência de 700 ms, leitura sem PDFs e todos os resultados qualificados.\n\nValidação: 13 testes passaram, incluindo o cenário de publicação em 01/09 e encerramento em 03/10; a view compilou em SSR.\n\nA mudança está local em `packages/licitacoes`. Não reiniciei nem publiquei o Runtime. O uso de `dataFinal` como limite do período segue o [manual da API de consultas do PNCP](https://www.gov.br/pncp/pt-br/central-de-conteudo/manuais/versoes-anteriores/ManualPNCPAPIConsultasVerso1.0.pdf).",
+  "completedAt": "2026-09-28T15:08:43.529Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "7912d4c5-eea7-40a4-8d7b-c2fa2d0971b1",
+  "taskId": "7912d4c5-eea7-40a4-8d7b-c2fa2d0971b1",
+  "sessionId": "orbit-ouxgv63e4gnb",
+  "message": "Crie uma plano para evoluir e suprir esses problemas, hoje temos o Laya disponível para decisões, faz sentido ele entrar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:46:53.117Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:45:41.577Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:46:53.157Z",
+  "result": "Sim, o Laya faz sentido, mas como decisor auxiliar. Ele não deve ser responsável por garantir que uma capacidade essencial exista no loop.\n\nA arquitetura recomendada é:\n\n```text\nPedido do usuário\n  ↓\nRegras determinísticas de capacidade\n  ├─ criar tarefa → garantir createTask / createTaskFromText\n  ├─ consultar tarefa → garantir listBoards / listTasks / getTask\n  └─ atualizar tarefa → garantir updateTask / moveTask / addTaskComment\n  ↓\nAllowlist e permissões do contexto\n  ↓\nLaya ou Jev ranqueia ferramentas opcionais\n  ↓\nLLM recebe o conjunto final\n  ↓\nGovernança autoriza, confirma ou bloqueia a execução\n  ↓\nResultado alimenta telemetria e reclassificação\n```\n\n## Correção do diagnóstico anterior\n\nA configuração reativa não está mais apontando para o caminho inexistente. O código atual lê [agent.config.json](/root/code/ThinkIac/apps/thinkiac/packages/agent/agent.config.json:1138), onde:\n\n- reclassificação reativa está habilitada;\n- há limite de duas decisões por turno;\n- Laya local está habilitado como fallback;\n- o modo atual é `shadow`.\n\nEm `shadow`, Laya e Jev apenas registram recomendações. Eles não alteram a seleção. Portanto, hoje o Laya pode estar decidindo corretamente e ainda assim não expor nenhuma tool adicional.\n\nHá também uma falha objetiva no Andar:\n\n- a coordenadora fixa `listBoards`, `listTasks`, `getTask`, `updateTask`, `moveTask` e `addTaskComment`;\n- não fixa `createTask` nem `createTaskFromText`;\n- em `toolMode: \"selected\"`, a allowlist é aplicada depois das obrigatórias e pode remover uma tool marcada como requerida.\n\nIsso está em [company.js](/root/code/ThinkIac/apps/thinkiac/packages/andar/lib/company.js:72) e [execution_policy.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/execution_policy.js:2).\n\n## Plano proposto\n\n### Fase 1: corrigir as garantias estruturais\n\nObjetivo: pedidos explícitos não dependerem do classificador probabilístico.\n\n1. Criar perfis de capacidade para Tasks:\n\n| Capacidade | Tools mínimas |\n|---|---|\n| `tasks.rea",
+  "completedAt": "2026-10-09T17:46:53.157Z"
+}

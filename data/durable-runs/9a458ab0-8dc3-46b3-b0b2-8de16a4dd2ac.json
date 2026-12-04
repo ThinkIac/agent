@@ -1,0 +1,25 @@
+{
+  "id": "9a458ab0-8dc3-46b3-b0b2-8de16a4dd2ac",
+  "taskId": "9a458ab0-8dc3-46b3-b0b2-8de16a4dd2ac",
+  "sessionId": "orbit-enj3lst1byt5",
+  "message": "por qual motivo não estão disponíveis para leitura?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a495761-5e3a-47af-8006-1c557fea09b2",
+  "bootId": "410d852a-465e-4f54-835a-8ce74a16d516",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-30T22:00:53.890Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-30T21:59:45.404Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-30T22:00:53.899Z",
+  "result": "Porque o sistema recebeu os registros das mensagens, mas não os arquivos binários dos concorrentes.\n\nA causa confirmada foi:\n\n- A sessão do Licitanet perdeu a autenticação e ficou como `aguardando_conexao`.\n- O sistema registrou explicitamente `autenticacao_necessaria` em 29/09.\n- Sem a sessão autenticada, os anexos privados não puderam ser baixados.\n- Os arquivos da CDC, NX e Império ficaram apenas como metadados/eventos, sem conteúdo persistido para leitura.\n- No banco da análise existem somente 2 documentos enviados manualmente: o edital e o termo de referência.\n\nPortanto, não é que os PDFs estejam ilegíveis. Eles não chegaram a ser baixados e armazenados. A análise anterior dos concorrentes foi parcial e não deve ser tratada como conferência integral.\n\nEvidências: [radar-jobs.json](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/data/radar-jobs.json:629) e [analyses.json](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/data/analyses.json:1).",
+  "completedAt": "2026-09-30T22:00:53.899Z"
+}

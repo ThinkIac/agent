@@ -1,0 +1,24 @@
+{
+  "id": "d1623852-1738-4ee5-a863-06f982c32009",
+  "taskId": "d1623852-1738-4ee5-a863-06f982c32009",
+  "sessionId": "orbit-iat8hrvcugpm",
+  "message": "YouTube e Instagram devem baixar com base no URL enviado, não em conta conectado (muito difícil)",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8aabed2a-484f-45bf-bb03-26f4d684bf41",
+  "bootId": "f350c2d7-3324-4e21-a5ae-bca1e44746f6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-13T19:51:17.609Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-13T19:50:48.548Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-13T19:51:18.872Z",
+  "result": "Sim. Os importadores podem trabalhar apenas com a URL enviada, sem conectar a conta de origem.\n\nA estrutura ideal fica assim:\n\n```text\nYouTube Downloader (URL) ──┐\n                           ├─ Media Library ── Media Studio ── Publisher ── Instagram\nInstagram Downloader (URL) ┘\n```\n\n- `youtube-downloader`: recebe URL de Short ou vídeo do YouTube e baixa.\n- `instagram-downloader`: recebe URL pública de Reel ou post do Instagram e baixa.\n- `media-library`: registra arquivo original, URL, plataforma, data, checksum e versões.\n- `media-studio`: logo, crop, legenda, áudio e renderização FFmpeg.\n- `publisher`: campanhas, agenda e destinos. Instagram é o primeiro conector.\n\nO código atual já valida bem essa separação parcial:\n\n- A obtenção de vídeo via `yt-dlp` está isolada em [media.js](/root/code/ThinkIac/apps/thinkiac/packages/shorts-publisher/lib/media.js).\n- A aplicação de logo com FFmpeg também está ali e deve migrar ao `media-studio`.\n- O agendamento e a publicação estão em [scheduler.js](/root/code/ThinkIac/apps/thinkiac/packages/shorts-publisher/lib/scheduler.js), e devem virar o `publisher`.\n- O `shorts-publisher` atual ainda mistura campanha, download, edição e publicação em [index.js](/root/code/ThinkIac/apps/thinkiac/packages/shorts-publisher/index.js).\n\nUm detalhe importante: para baixar por URL, cada downloader deve aceitar somente URLs públicas e tratar autenticação, bloqueio ou conteúdo privado como falha explícita. Já para publicar no Instagram, ainda será necessário conectar uma conta profissional de destino, pois a Meta exige autorização para postar.\n\nEu migraria primeiro a edição e o Publisher, preservando o Shorts Publisher como cliente do novo fluxo. Depois criaria os dois downloaders por URL, começando pelo YouTube, que já possui a base pronta.",
+  "completedAt": "2026-09-13T19:51:18.872Z"
+}

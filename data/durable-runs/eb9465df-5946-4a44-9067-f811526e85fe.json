@@ -1,0 +1,25 @@
+{
+  "id": "eb9465df-5946-4a44-9067-f811526e85fe",
+  "taskId": "eb9465df-5946-4a44-9067-f811526e85fe",
+  "sessionId": "b32f7w8thigh",
+  "message": "Agora funciona de ponta a ponta? Como usar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T19:51:56.529Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T19:47:36.997Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T19:51:56.591Z",
+  "result": "Funciona no fluxo do app: a rota de transcrição está ativa, FFmpeg e `faster-whisper` estão instalados, e a suíte do Creative Canvas passou com **51 testes**.\n\nComo usar:\n\n1. Abra ou crie um projeto no Creative Canvas.\n2. Adicione uma camada de áudio ou vídeo ao projeto.\n3. No cabeçalho, clique em **Analisar áudio**.\n4. Aguarde a análise. Ao terminar, o projeto guarda em `metadata.transcript`:\n   - palavra;\n   - início e fim em segundos;\n   - confiança;\n   - camada de origem.\n\nO resultado é salvo no próprio projeto, então permanece disponível ao salvar/reabrir.\n\nObservação importante: na primeira execução, se o modelo local `base` ainda não estiver em cache, o `faster-whisper` tentará baixá-lo. Depois disso, a transcrição roda localmente, sem API de STT externa. Ainda não executei uma inferência real com uma mídia do usuário, portanto esse primeiro download é o único ponto que falta confirmar em produção.",
+  "completedAt": "2026-11-08T19:51:56.591Z"
+}

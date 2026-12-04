@@ -1,0 +1,25 @@
+{
+  "id": "69654d05-1442-4d19-b22c-dd4c4d7f1fc9",
+  "taskId": "69654d05-1442-4d19-b22c-dd4c4d7f1fc9",
+  "sessionId": "orbit-3ddttav7qcwd",
+  "message": "Não consigo ver os modelos ainda sim, esse MiniLM local não pode ser reaproveitado?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T01:06:46.559Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T01:04:40.567Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T01:06:46.574Z",
+  "result": "Corrigi a causa de os modelos não aparecerem.\n\nO catálogo publicado contém o E5 com saída `embedding`. O APK rejeitava esse tipo e, por validar o catálogo inteiro de uma vez, escondia inclusive o MiniLM. Agora `embedding` é aceito, então devem voltar a aparecer em `Access > Models`:\n\n- Multilingual E5 Small\n- MiniLM NLI (Português)\n- Laya Local\n- LLMs locais\n\nValidação: 13 testes do manifesto e análise Flutter passaram.\n\nSobre reaproveitar o MiniLM: sim. Ele não gera texto, mas é útil como classificador local e já possui executor no APK. Eu manteria o Smart como autoridade para especialista, tools e modelo final, usando o MiniLM apenas como sinal local de baixo custo, por exemplo: “pedido simples”, “precisa Runtime” ou “precisa esclarecer”. Assim não duplicamos a lógica nem arriscamos esconder tools do Runtime.",
+  "completedAt": "2026-10-18T01:06:46.574Z"
+}

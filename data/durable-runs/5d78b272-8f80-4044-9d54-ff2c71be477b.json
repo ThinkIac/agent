@@ -1,0 +1,25 @@
+{
+  "id": "5d78b272-8f80-4044-9d54-ff2c71be477b",
+  "taskId": "5d78b272-8f80-4044-9d54-ff2c71be477b",
+  "sessionId": "cak6wxx55b4z",
+  "message": "Mantenha os modelos, mas dois de 698Mb? São duplicados? Se sim, ajuste.\nRemova os APKs duplicados.\n\nAgoraolhe para uploads e disabled-packages.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c98f1e09-a46a-4d34-9f38-f498415ca05c",
+  "bootId": "e2531f55-2b8b-4a2e-8ba1-7ad896c00847",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T22:30:50.399Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T22:29:29.896Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T22:30:50.442Z",
+  "result": "Os dois modelos LFM de 698 MB são diferentes:\n\n- `instruct`: hash `b1b3…b4f5`\n- `thinking`: hash `7223…1231`\n\nMantidos.\n\nRemovi o APK duplicado `public/android/thinkiac/thinkiac.apk` e mantive `thinkiac-1.0.73-2079.apk`. Ambos tinham o mesmo hash. Espaço liberado: **184 MB**.\n\nLevantamento:\n\n| Área | Peso | Principal conteúdo |\n|---|---:|---|\n| `uploads` | 1,0 GB | vídeos 362 MB, ZIPs 149 MB, e dois `node_modules` de 162 MB cada |\n| `.disabled-packages` | 3,4 GB | pacotes desativados, bancos, mídia, caches e dependências |\n\nEm `uploads`, os dois projetos `aurora-episodio-*` e `video-maker-aurora-*` têm cada um 162 MB de `node_modules`, incluindo Chromium compactado de 61 MB. Há também três ZIPs de 47 MB e versões/revisões de vídeos.\n\nEm `.disabled-packages`, as oportunidades mais claras são:\n\n- `cognitive-perception`: banco `.database` de **453 MB**\n- `video-automation`: **806 MB**, sobretudo `node_modules` e caches do Remotion/Webpack\n- `whatsapp-manager`: **886 MB**, principalmente mídias e banco\n- Três backups de `creative-canvas`: **131 MB cada**, com bancos de 46 MB e dependências repetidas\n- `sadtalker`: 143 MB, incluindo histórico Git interno de 68 MB\n\nNão removi nada dessas duas áreas, pois agora há dados e versões que podem ser úteis.",
+  "completedAt": "2026-11-30T22:30:50.442Z"
+}

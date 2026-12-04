@@ -1,0 +1,23 @@
+{
+  "id": "04ed925e-99de-4dbb-a458-81de82cae9fe",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "691\n/ 9742 days searched\n507\ndiscovered\n0\n/ 1 enriched\n1\nsaved\n1\nsaved without enrichment\n1\nwarnings\n\nPo ta tudo puando, n enriquece nada",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "86429457-201f-4e1f-aeae-5917cac7ed4f",
+  "bootId": "22c8cef2-52c0-4e14-9efc-3e1b3262f2ba",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T21:30:41.768Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T21:29:45.606Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T21:30:43.185Z",
+  "result": "Você está certo. Achei dois problemas concretos:\n\n1. A CNPJá está respondendo `402`, então não está disponível nesse plano.\n2. O timeout de 15s começa antes da espera do limitador. A ReceitaWS aguarda até 20s pela quota e chega à requisição já abortada.\n\nNo último job, o único CNPJ tentou ReceitaWS, CNPJá e fallbacks, todos abortados, e a execução foi cancelada.\n\nPlano de correção: timeout por requisição somente após a vez da fonte chegar, ReceitaWS como principal enquanto CNPJá retornar 402, e log explícito de quota/bloqueio. Confirmo e aplico?",
+  "completedAt": "2026-09-02T21:30:43.185Z"
+}

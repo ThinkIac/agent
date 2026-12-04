@@ -1,0 +1,25 @@
+{
+  "id": "dbdd72a9-82d5-45d4-a99f-e195593b87dd",
+  "taskId": "dbdd72a9-82d5-45d4-a99f-e195593b87dd",
+  "sessionId": "orbit-dl5b3hy0zhut",
+  "message": "O protocolo deve se estender a descoberta de views e Tools também",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T05:43:42.374Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T05:40:02.742Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T05:43:42.404Z",
+  "result": "Estendi o protocolo para a descoberta de views e tools.\n\n- `manifest.access.views` define a permission exigida por view.\n- `manifest.access.tools` define a permission exigida por tool.\n- O Shell remove views protegidas de `/shell/apps/list` quando o usuário não tem a permission.\n- O Agent remove tools protegidas de `/agent/tools`.\n- Declarações inválidas ou de outro pacote são ignoradas com segurança.\n- Itens sem declaração continuam visíveis, preservando compatibilidade durante a migração.\n\nO `auth` já usa o contrato para sua view `Index` com `auth.users.read`.\n\nDocumentação do contrato: [DISCOVERY_ACCESS.md](/root/code/ThinkIac/apps/thinkiac/packages/auth/DISCOVERY_ACCESS.md)\n\nValidação aprovada:\n\n- 5 testes do `auth`, incluindo resolução e rejeição de declarações inválidas.\n- Teste do filtro de views no Shell.\n- Checagem sintática de `runtime_bridge.js` e `agent/index.js`.\n- Descoberta real carregou 268 tools.\n\nLimitação observada: o teste amplo do Shell ainda falha em três expectativas porque `desktop-notes`, `ui-analytics` e `desta-casa` estão ausentes deste worktree. Isso já era externo à alteração.",
+  "completedAt": "2026-11-01T05:43:42.404Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "9a43b5b4-9dcc-4914-be6e-ec3b01d7047e",
+  "taskId": "9a43b5b4-9dcc-4914-be6e-ec3b01d7047e",
+  "sessionId": "orbit-j92lz6cixq28",
+  "message": "Quais outros pacotes tem de auth? Como ele interage com logos, é obrigatorio?\n\nE o que auth tem? Como funciona, tem view?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T02:47:39.323Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T02:46:36.026Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T02:47:39.355Z",
+  "result": "Hoje há três peças de autenticação:\n\n| Peça | Papel |\n|---|---|\n| `packages/auth` | Auth central do Runtime principal: usuários, sessões, permissões, login, Google OAuth, MCP, credenciais e administração. |\n| `tenant-packages/tenant-auth` | Auth isolado dentro de cada tenant publicado. Necessário porque cada tenant tem banco e sessão próprios. |\n| `packages/hermes` | Autenticação de aparelhos pareados por token, não de usuários web. |\n\nO `identity-runtime` não existe mais. A identidade canônica está em `auth/runtime/identity.js`.\n\nLógos não depende de `auth`. Ele tem apenas um mecanismo genérico opcional por rota, via `@auth`, usando bearer token ou o evento `auth:check`. Não cria usuários, sessões nem tela de login.\n\nNo bootstrap do ThinkIac, `auth` é carregado somente se `packages/auth/index.js` existir:\n\n- Com `auth`: instala `accessGate`, autenticação MCP e restrição do WebSocket.\n- Sem `auth`: esses adaptadores não são instalados e o Runtime fica público por padrão.\n\nO `auth` tem views, sim:\n\n- `Login.svelte`: login, cadastro, OAuth Google, recuperação de destino e onboarding.\n- `Login.public.svelte`: entrada pública.\n- `Index.svelte`: administração de usuários, convites, permissões, tenants e pacotes.\n- `LocalAccess.svelte`, `LocalHome.svelte`, `LocalCampaigns.svelte` e `ResourceApp.svelte`: fluxo de usuários locais e acesso a apps.\n\nAlém disso, ele concentra:\n\n- Sessão por cookie e resolução de `Principal`.\n- Usuários, papéis, grupos, grants e auditoria de permissões.\n- Verificação de e-mail e convite.\n- OAuth Google.\n- Credenciais para MCP, npm e proxy de tenant.\n- Provisionamento, SSO e administração de tenants.\n- Pareamento e autorização de notificações em aparelhos.\n\nA única duplicação intencional é `tenant-auth`: ele não deve importar o `auth` do host, pois roda em outra instância e precisa manter suas próprias sessões e usuários.",
+  "completedAt": "2026-11-01T02:47:39.355Z"
+}

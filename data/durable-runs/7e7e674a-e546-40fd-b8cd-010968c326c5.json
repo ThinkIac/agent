@@ -1,0 +1,25 @@
+{
+  "id": "7e7e674a-e546-40fd-b8cd-010968c326c5",
+  "taskId": "7e7e674a-e546-40fd-b8cd-010968c326c5",
+  "sessionId": "ocsjbktvnr5l",
+  "message": "Como o classificador funciona hoje? Ele me parece fraco, queria evoluir e deixar algo estilo MoE mesmo.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T00:30:00.426Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T00:28:30.842Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T00:30:00.461Z",
+  "result": "Sim, ele está fraco para a ambição de um MoE.\n\nHoje há dois caminhos separados:\n\n- Na seleção inicial, um LLM escolhe tools a partir de uma lista ranqueada por sobreposição lexical e truncada pelo nível de detalhe.\n- O roteador semântico com `multilingual-e5-small` só atua depois, dentro do loop ReAct. Se o encoder local não estiver disponível, cai para n-grams lexicais.\n- Só há uma contribuição declarativa real: o Engineer, com três frases para `run_shell`. Ou seja, quase não existe “especialização”.\n- Memória de decisões só reordena candidatos após evidência mínima e usa similaridade por palavras.\n- A política reativa vem desativada por padrão.\n\nIsso explica o comportamento inconsistente: o primeiro roteamento, que mais importa, não usa efetivamente o roteador semântico nem especialistas.\n\nTambém encontrei uma regressão atual: os testes de classificação têm 21 sucessos e 1 falha. O teste espera o pacote `artifacts` com a rota `create_artifact`, mas esse manifesto não existe mais. Isso sinaliza que o catálogo de classificação já está defasado.\n\nEu evoluiria para um MoE prático, não um “MoE de marketing”:\n\n```text\nMensagem\n  → gate leve: intenção, risco, idioma, tipo de ação\n  → top-2/3 especialistas por domínio\n       código | arquivos | browser | tarefas | comunicação | runtime | conversa\n  → cada especialista ranqueia somente suas tools\n  → árbitro agrega, permite abstenção e entrega shortlist ao agente\n  → resultado das tools atribui crédito ao especialista escolhido\n```\n\nA mudança incremental que recomendo:\n\n1. Unificar seleção inicial e ReAct em um único `Router`.\n2. Transformar `classification.examples` em especialistas por pacote, com exemplos positivos, negativos e limites de confiança.\n3. Usar embedding local para recuperar especialistas e LLM apenas para desempatar o top-k, nunca para escolher no catálogo inteiro.\n4. Adicionar `abstain`: baixa confiança mantém um conjunto seguro e amplo, em vez de uma escolha errada.\n5. Criar benchmark real com mensagens ",
+  "completedAt": "2026-11-14T00:30:00.461Z"
+}

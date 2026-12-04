@@ -1,0 +1,24 @@
+{
+  "id": "efcce620-7f86-47fd-b55c-2dff98e07352",
+  "taskId": "efcce620-7f86-47fd-b55c-2dff98e07352",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "Funciona brevemente, mas o problema continua sendo o erro na rota de conversar\n\nNão consigo interagir",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T18:14:59.013Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T18:09:47.730Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T18:14:59.845Z",
+  "result": "Ainda não está resolvido. Reproduzi o fluxo completo:\n\n- `/view/aurora/Home`: HTTP 200\n- `/aurora/chat/send`: registrado e respondendo\n- `/aurora/chat/stream`: inicia a conversa\n- Falha real: o gateway de IA retorna HTTP 502, “Service temporarily unavailable”\n\nPor isso a Aurora abre, mas não consegue responder. Não é mais uma rota inexistente no APK.\n\nTambém acrescentei ao processo de publicação uma verificação específica de `/aurora/chat/send`, usada pela sobreposição. Não publiquei outro APK porque ele continuaria sem conseguir conversar enquanto o gateway estiver indisponível.",
+  "completedAt": "2026-09-21T18:14:59.845Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "8bd42039-864f-4441-b76d-1626d21bff69",
+  "taskId": "8bd42039-864f-4441-b76d-1626d21bff69",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Perfeito, é isso, detalhe que ao retornar, ele também vai reduzir caso a resposta seja grande forçando ele a consultar completo (para evitar alto custo de erro)\n\nE também não queria categorizar agora as gavetas, elas apenas tem identificadores, títulos e descrição.\n\nA gente escolhe o modelo no Select e ele pega todo histórico da resposta naqueles X, entre usuário e agente e salva os relevantes para o prompt\n\nA opção de ativar deve ficar na sessão em settings, como os demais pacotes com ui-schema",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T00:05:18.363Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T00:04:58.685Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T00:05:18.374Z",
+  "result": "O plano do **`agent-evidence`** fica assim:\n\n1. **Configuração em Settings → Sessões.** O pacote registra uma seção via `ui-schema` com a opção de ativar a captura, o intervalo **X** e um **Select** para escolher o modelo que revisa as evidências.\n\n2. **Revisão a cada X mensagens do usuário.** O modelo selecionado recebe o histórico completo desse bloco, incluindo mensagens do usuário, respostas do Agent e chamadas e resultados de ferramentas. Ele identifica o que vale guardar para decisões futuras e aponta os trechos ou retornos originais. O pacote preserva o conteúdo selecionado, como a saída bruta da ferramenta que leu o protocolo do Creative Canvas.\n\n3. **Gavetas sem categorias.** Cada evidência aparece no índice com **identificador, título e descrição curta**. O conteúdo original fica disponível para consulta. Internamente, o pacote mantém a origem e os dados necessários para verificar escopo, acesso e validade.\n\n4. **Recuperação dinâmica antes de cada chamada ao modelo.** O pacote inclui as evidências mais relevantes dentro de um orçamento de contexto. Se uma evidência for grande, o Agent recebe uma entrada curta com o identificador e a indicação de que precisa **abrir o conteúdo integral antes de usá-lo para decidir ou agir**. Isso evita que um resumo de protocolo vire instrução operacional incompleta.\n\n5. **Consulta explícita e retomada.** O Agent pode buscar pelo título ou pela descrição e abrir o registro pelo identificador, inclusive quando ele ficou fora da seleção automática. Depois de uma compactação, o índice volta a partir das evidências persistidas da tarefa. Se uma evidência perdeu a validade, o Agent usa a origem registrada para atualizá-la.\n\n**Aceite principal.** O Agent lê o protocolo do Creative Canvas, e a revisão salva a saída original. Num turno posterior, inclusive após compactação, o Agent encontra **“Protocolo de Creative Canvas”**. Se a saída for longa, ele abre a gaveta antes de aplicar o contrato. Enquanto a evidência estiver válida, e",
+  "completedAt": "2026-11-30T00:05:18.374Z"
+}

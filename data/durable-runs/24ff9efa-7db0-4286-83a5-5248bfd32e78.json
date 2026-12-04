@@ -1,0 +1,25 @@
+{
+  "id": "24ff9efa-7db0-4286-83a5-5248bfd32e78",
+  "taskId": "24ff9efa-7db0-4286-83a5-5248bfd32e78",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Então faça isso.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "abe6143d-15df-4fbb-950b-6c07b3c32b48",
+  "bootId": "92435037-c336-448d-a48d-ab9d4c3bc31a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:21:04.094Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T18:18:11.129Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:21:16.176Z",
+  "result": "Preparei e validei os artefatos locais, mas **a geração nova ainda não foi ativada**. O 404 permanece na instância ativa, e o `openai-bridge` continua em operação.\n\nEmpacotei `openai`, `openai-vault`, `models`, o compilador LogosType e o kernel compatível. Os cinco artefatos passaram na verificação SHA-256. A suíte isolada passou **17 de 17 testes**, cobrindo as 25 rotas, os formulários do Settings, a persistência no Vault SQLCipher e chamadas simuladas dos dois adaptadores. [Artefatos locais](/tmp/think-openai-candidate.FbLclO)\n\nA instalação reproduzível pelo perfil e lock está bloqueada porque a integração do GitHub retornou que falta configurar o token em **Settings → GitHub**. Também verifiquei que o host não tem `secret-tool`, usado pelo Vault no Linux quando não há um provedor explícito de desbloqueio. O teste isolado usou uma chave de teste.\n\nAntes de retirar o bridge, ainda é preciso validar as chamadas autenticadas na geração ativa. O adaptador Codex atual inicia uma thread nova a cada chamada, então a retomada também precisa ser implementada e testada.",
+  "completedAt": "2026-12-01T18:21:16.176Z"
+}

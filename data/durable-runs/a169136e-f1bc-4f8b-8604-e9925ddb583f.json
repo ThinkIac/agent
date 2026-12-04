@@ -1,0 +1,25 @@
+{
+  "id": "a169136e-f1bc-4f8b-8604-e9925ddb583f",
+  "taskId": "a169136e-f1bc-4f8b-8604-e9925ddb583f",
+  "sessionId": "orbit-x0il0lu62pla",
+  "message": "A listagem de artifatos ficou branca o fundo, quebrou, o vídeo falou que é grande demais, pediu pra abrir bruto, tem como trabalhar nisso?\n\nAdiciona suporte para .glb e também ao abrir, no preview, se eu clicar no nome, ele copiar todo o Path do arquivo.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3f9aec24-6fde-493f-82ba-68b14934aa24",
+  "bootId": "9d7a10d1-e364-4054-920d-ab49800b6ede",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T15:17:07.296Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T15:13:25.388Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T15:17:07.333Z",
+  "result": "Corrigido localmente.\n\n- A lista de Artifacts agora define fundo escuro também no documento raiz, evitando a tela branca.\n- Vídeos são reconhecidos pela extensão mesmo com MIME genérico, então não caem mais no preview de texto com erro de arquivo grande.\n- `.glb` abre em preview interno próprio, valida o arquivo e mostra versão/tamanho sem abrir conteúdo bruto ou página externa.\n- Clicar no nome no cabeçalho de qualquer preview copia o caminho completo do arquivo no workspace.\n- O download continua explícito.\n\nValidação aprovada:\n\n- File Manager: 8 testes.\n- Artifacts: 10 testes.\n- Resolução confirmada: `.mp4` e `.mkv` usam `VideoView`; `.glb` usa `GlbView`.\n\nLimitação: o preview `.glb` ainda é informativo, não um renderizador 3D interativo.",
+  "completedAt": "2026-11-01T15:17:07.333Z"
+}

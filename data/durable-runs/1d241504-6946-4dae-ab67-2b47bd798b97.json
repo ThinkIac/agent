@@ -1,0 +1,25 @@
+{
+  "id": "1d241504-6946-4dae-ab67-2b47bd798b97",
+  "taskId": "1d241504-6946-4dae-ab67-2b47bd798b97",
+  "sessionId": "2gntwri8gfzl",
+  "message": "Existem alguns contratos no ThinkIac que não passam pelo lógos, como Widget Menu, Abas de Settings, Integrações e outros.\n\nEU queria pensar em algum módulo para lógos que cria um contrato universal para usar recursos de outros pacotes, como Views (importante nesse caso).\n\nA ideia é interessante para expandir por exemplo pacotes de integração, para que todos outros pacotes que possam usar a integração vejam ela, como Creative Canvas que tem pacotes dele em si, mas o protocolo deles é fora de lógos.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T18:41:03.613Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T18:39:50.074Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T18:41:03.724Z",
+  "result": "A ideia faz sentido, mas eu separaria em duas camadas:\n\n1. O Lógos deve definir um contrato universal de capacidade.\n2. Cada host, como Shell, Settings, Aurora ou Creative Canvas, interpreta a capacidade no seu contexto.\n\nHoje o Lógos já possui parte dessa base:\n\n- `@register_tool`, `@register_router` e `@register_hook` são contratos universais.\n- `runtime.provides.services` e `runtime.requires.services` já modelam capacidades backend versionadas.\n- Views são descobertas pelo pacote, mas `manifest.menu`, `settingsTab`, `widget` e `keysTab` ainda são interpretados diretamente pelos hosts.\n\nIsso aparece em [packages.md](/root/code/ThinkIac/packages/logos/docs/packages.md), [architecture.md](/root/code/ThinkIac/packages/logos/docs/architecture.md) e [integrations.md](/root/code/ThinkIac/apps/thinkiac/packages/engineer/docs/integrations.md).\n\n## Proposta\n\nCriar no Lógos um módulo de contratos de recursos, por exemplo:\n\n```text\nresource-contracts\n```\n\nou, mais semântico:\n\n```text\ncapabilities\n```\n\nEle registraria recursos declarativos de pacotes:\n\n```json\n{\n  \"id\": \"gmail.mailbox\",\n  \"version\": \"1.0\",\n  \"kind\": \"service\",\n  \"provider\": \"gmail-bridge\",\n  \"capabilities\": [\"messages.read\", \"messages.send\"],\n  \"entrypoints\": {\n    \"list\": \"tool:gmail-bridge/listMessages\",\n    \"send\": \"tool:gmail-bridge/sendMessage\"\n  },\n  \"schemas\": {\n    \"message\": \"gmail.message@1\"\n  },\n  \"permissions\": [\n    \"gmail.messages.read\",\n    \"gmail.messages.send\"\n  ]\n}\n```\n\nOutro pacote poderia pedir:\n\n```json\n{\n  \"requires\": {\n    \"gmail.mailbox\": \"^1.0\"\n  }\n}\n```\n\nO consumidor não precisaria conhecer diretamente o pacote `gmail-bridge`. O Lógos resolveria o provedor ativo, versão, permissões e ciclo de vida.\n\n## Para Views e UI\n\nEu não colocaria `menu`, `settingsTab` e `widget` diretamente no mesmo contrato de serviço. Eles são contribuições para superfícies específicas.\n\nO recurso poderia declarar contribuições:\n\n```json\n{\n  \"id\": \"gmail.mailbox\",\n  \"contributes\": [\n    {\n      \"surface\": \"sh",
+  "completedAt": "2026-11-15T18:41:03.724Z"
+}

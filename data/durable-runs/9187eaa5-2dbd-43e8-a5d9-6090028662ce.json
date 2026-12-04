@@ -1,0 +1,23 @@
+{
+  "id": "9187eaa5-2dbd-43e8-a5d9-6090028662ce",
+  "sessionId": "orbit-p87mt2ernlcp",
+  "message": "Porquê Breadboard está quebrado não usável?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5285ce2f-dc3b-408a-931d-725e5cd04534",
+  "bootId": "01837d80-dc83-4918-b8e9-fd8bab1b0c45",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T03:00:14.897Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T02:59:07.128Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T03:00:18.853Z",
+  "result": "Porque ele é, na prática, um protótipo visual incompleto.\n\nO que confirmei:\n\n- Os 8 testes passam, mas validam apenas SSR, motor de sinais e parsing básico.\n- Arrastar componentes está quebrado: o código só reage ao `mousedown`; não existe acompanhamento de `mousemove`/`pointermove`. O componente quase nunca sai do lugar.\n- O projeto abre sem uma placa no canvas, embora o firmware padrão escreva nos pinos de um Arduino invisível (`uno`).\n- “Simular Arduino/ESP32/Verilog” não compila nem executa firmware real. Ele só extrai, por regex, chamadas como `digitalWrite`, `delay` e `Serial.print`.\n- Não há simulação elétrica real de resistor, LED, botão, buzzer ou comportamento de placa. O LED só verifica se o ânodo recebeu `1`; resistor nem participa do cálculo.\n- Não existem rotas, tools, persistência de projeto no backend ou integração física. Tudo fica em `localStorage`.\n\nEntão ele não está falhando por erro de build: a view renderiza e o pacote passa nos testes. Está “não usável” porque a promessa do produto é muito maior que a implementação atual. O defeito imediato mais visível é o drag-and-drop quebrado; o problema estrutural é ser um mock de simulador, não um simulador funcional.",
+  "completedAt": "2026-09-02T03:00:18.853Z"
+}

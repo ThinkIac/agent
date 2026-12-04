@@ -1,0 +1,24 @@
+{
+  "id": "a3c34584-4321-41db-97de-3f360ee40fad",
+  "taskId": "a3c34584-4321-41db-97de-3f360ee40fad",
+  "sessionId": "orbit-pgkdsvtmwl2a",
+  "message": "Quero mapear a diferença entre esse e os demais, tô com medo de estoura token a doidado, estou cogitando em apagar eles e esse aqui ser a fotne principal de informação",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "51559ff7-b6e4-4f47-8a82-49b97ac0143a",
+  "bootId": "9744449b-2ab4-4a46-9666-cd56c14254a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:57:58.897Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:56:04.960Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:57:59.277Z",
+  "result": "Mapeamento concluído. A `master` pode ser a fonte principal, mas as branches remotas não são cópias dela.\n\n| Referência | Função aparente | Arquivos rastreados |\n|---|---|---:|\n| `master` | Linha atual, melhorias v1.0 | 3.266 |\n| `oss-origin/main` | Linha principal antiga, machine-agent e control plane | 3.534 |\n| `oss-origin/alpha-main` | Perfil self-hosted reduzido, 16 pacotes | 1.375 |\n| `oss-origin/google-login-design` | Variante alpha com desenho de login Google | 1.370 |\n\nDiferenças contra `master`:\n\n| Comparação | Iguais | Mesmo caminho, conteúdo diferente | Exclusivos da master | Exclusivos da remota |\n|---|---:|---:|---:|---:|\n| `master` x `oss-origin/main` | 732 | 249 | 2.285 | 2.553 |\n| `master` x `oss-origin/alpha-main` | 447 | 332 | 2.487 | 596 |\n| `master` x `oss-origin/google-login-design` | 446 | 327 | 2.493 | 597 |\n\nA `alpha-main` e a `google-login-design` são quase iguais entre si:\n\n- 1.367 caminhos em comum\n- 1.352 arquivos idênticos\n- Apenas 15 arquivos diferentes\n- A diferença principal é o trabalho de login Google\n\nPonto importante: as branches não têm ancestral Git comum com `master`. Portanto, não são branches atrasadas ou adiantadas; são árvores de projeto separadas.\n\nSobre tokens: branches Git não consomem tokens. O consumo vem da configuração ativa do Runtime, chamadas aos provedores e modelos selecionados. Apagar referências remotas não reduziria esse gasto.\n\nMinha recomendação:\n\n1. Manter `master` como fonte principal.\n2. Não apagar as remotas ainda, pois elas preservam alternativas úteis de alpha e login Google.\n3. Considerá-las linhas arquivadas, não fontes ativas.\n4. Revisar os 332 itens não rastreados antes de declarar a `master` como fonte completa. Eles estão fora do commit e incluem código, documentação e artefatos locais.\n5. Controlar o gasto de tokens diretamente na configuração de providers, limites, fallback e logs de uso.\n\nNenhuma branch remota foi alterada ou apagada.",
+  "completedAt": "2026-09-23T00:57:59.277Z"
+}

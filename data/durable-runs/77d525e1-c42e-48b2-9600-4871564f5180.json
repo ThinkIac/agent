@@ -1,0 +1,24 @@
+{
+  "id": "77d525e1-c42e-48b2-9600-4871564f5180",
+  "taskId": "77d525e1-c42e-48b2-9600-4871564f5180",
+  "sessionId": "orbit-21cnxguvpx7w",
+  "message": "Perfeito, implemente.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:23:16.618Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:19:16.163Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:23:16.787Z",
+  "result": "Implementado.\n\n- `variants` e `workloads` saíram do perfil obrigatório `public-base`.\n- Shell não lê mais `workloads/data/workloads.json` nem carrega Docker.\n- `workloads` agora registra o hook `aura:apps:list` e acrescenta seus apps públicos somente quando o pacote está ativo.\n- A validação de ownership, rótulos, estado público e disponibilidade da view ficou dentro de `workloads`.\n- Adicionados testes para workloads válidos, containers forjados e serviços indisponíveis.\n\nValidação aprovada: 55 testes de Shell e Workloads, `git diff --check` e teste direto do hook preservando o catálogo existente.\n\nSerá necessário reiniciar o Runtime para que a lista de pacotes e hooks seja reconstruída.",
+  "completedAt": "2026-09-23T03:23:16.787Z"
+}

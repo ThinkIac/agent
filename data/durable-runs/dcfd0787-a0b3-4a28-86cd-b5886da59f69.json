@@ -1,0 +1,23 @@
+{
+  "id": "dcfd0787-a0b3-4a28-86cd-b5886da59f69",
+  "sessionId": "orbit-e0nmsjijzf7g",
+  "message": "Agora Flow tem problemas de permissão do tipo: nó \"destaCasaSolicitarVisita\": CONFIRMAÇÃO NECESSÁRIA: Preset Read only: esta ação altera estado ou executa recursos e exige aprovação",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "73a596e3-9ace-46d6-a888-b6bc6eddf318",
+  "bootId": "f3821b82-78d1-44ac-9100-4d0986b6f33f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T05:04:39.769Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T05:03:48.203Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T05:04:40.533Z",
+  "result": "Encontrei a causa: cada execução do Flow cria uma sessão própria (`flow:<runId>`) com o preset padrão `Read only`. O nó `destaCasaSolicitarVisita` grava o pedido e dispara evento, então a governança exige confirmação.\n\nO problema real é que o Flow hoje trata essa confirmação como erro final. O nó `human_approval` é separado e não consome a aprovação vinculada da governança, portanto adicioná-lo antes da ferramenta não resolve.\n\nPlano proposto:\n\n1. Preservar o bloqueio seguro para ferramentas mutáveis.\n2. Quando houver confirmação necessária, pausar o run como `waiting_approval`, guardando a decisão e o nó.\n3. Exibir aprovar/negar no próprio Flow.\n4. Ao aprovar, consumir a decisão vinculada e retomar exatamente a chamada original, inclusive após reinício.\n5. Cobrir com testes de aprovação, negação, retomada e regressão das tools somente-leitura.\n\nConfirma que eu implemente esse fluxo de aprovação integrado?",
+  "completedAt": "2026-09-07T05:04:40.533Z"
+}

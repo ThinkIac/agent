@@ -1,0 +1,25 @@
+{
+  "id": "a1023d8b-2c43-4485-9c2a-1ae745564dff",
+  "taskId": "a1023d8b-2c43-4485-9c2a-1ae745564dff",
+  "sessionId": "dwpg89jwasyy",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cfa6922-41a6-4a81-a045-4fdde006c5d5",
+  "bootId": "2f5119c4-bc46-44bd-9e28-eaafe36bae04",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T22:49:51.627Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T22:48:04.792Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T22:49:51.636Z",
+  "result": "Ajustei o fluxo e validei os três modos em ambiente controlado, com o classificador e as respostas dos especialistas simulados. **Os 8 testes direcionados passaram.**\n\n| Modo | O que o Agent recebe e faz |\n|---|---|\n| **No prompt** · padrão | Recebe as instruções do especialista fixado como apêndice e executa a tarefa diretamente. |\n| **Sob demanda** | O Runtime classifica a relevância. O Agent começa sem apêndice nem evidências antecipadas e decide qual consulta delegar. O teste confirmou que ele pode consultar um perfil que ficou fora da seleção. |\n| **Automático** | O Runtime executa os perfis selecionados antes da primeira chamada do Agent. Cada especialista recebe instruções e ferramentas de leitura limitadas à sua parte e devolve fatos, referências, lacunas e bloqueios. O Agent usa essas evidências e conduz a tarefa completa. |\n\nNo cenário de publicação, confirmei que **Arquivos** pode entregar evidências a **GitHub** quando o destino depende do repositório local. Quando a triagem seleciona só **Arquivos**, o prompt do Agent recebe apenas a evidência desse perfil. [Testes dos modos](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/specialist_activation.test.js)\n\nA suíte ampliada passou em **31 de 35 testes**. Os quatro restantes dependem do perfil `pkg:desta-casa`, ausente no workspace. A validação cobre a montagem dos prompts e o fluxo com respostas simuladas. A execução integrada no Runtime com a OpenRouter autenticada segue pendente.",
+  "completedAt": "2026-11-29T22:49:51.636Z"
+}

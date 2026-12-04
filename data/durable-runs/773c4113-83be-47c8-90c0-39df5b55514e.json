@@ -1,0 +1,25 @@
+{
+  "id": "773c4113-83be-47c8-90c0-39df5b55514e",
+  "taskId": "773c4113-83be-47c8-90c0-39df5b55514e",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Lá ainda aparece Surface não suportada pelo renderer. agora em vários lugares e o provider de OpenAI com cli do terminal ja logado não aparece no InputBar.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7ac4cbd9-c15d-4975-bd9d-c230a761c73d",
+  "bootId": "8a5bfb6d-c670-44b3-8f33-7180fb8c998d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T20:01:51.452Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T19:57:41.788Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T20:02:03.567Z",
+  "result": "Corrigi duas causas em `my.thinkiac.cloud`. A versão instalada do renderer estava sem sete componentes usados no Settings. O InputBar também excluía o Codex CLI porque o provedor descobre seus modelos automaticamente. A correção inclui os modelos dos perfis Codex do Terminal no InputBar e mantém o Settings → Providers restrito aos modelos declarados em LogosType.\n\n**Validação:** os 34 testes passaram, e o adaptador instalado encontrou 12 modelos no perfil Codex do Terminal. Os arquivos corrigidos estão na geração ativa, mas o processo ainda devolve zero modelos no endpoint do InputBar. A renderização no navegador ainda precisa ser confirmada após o recarregamento.\n\nO Runtime detectou três sessões ativas em `terminal` e `android-shell`. Você autoriza reiniciar agora, sabendo que essas sessões podem ser encerradas?",
+  "completedAt": "2026-12-01T20:02:03.567Z"
+}

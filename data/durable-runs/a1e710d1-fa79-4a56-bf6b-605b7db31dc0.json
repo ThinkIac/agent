@@ -1,0 +1,23 @@
+{
+  "id": "a1e710d1-fa79-4a56-bf6b-605b7db31dc0",
+  "sessionId": "orbit-h51bxpr5b4fq",
+  "message": "Revise a integração da Meta API no WhatsApp não consigo mandar/receber mensagem direito no modo teste",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a68998b1-fba3-40dd-b375-94bda3b74264",
+  "bootId": "beefbbc3-3477-4d1c-acda-b171ae63a57a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T17:56:43.258Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T17:54:30.884Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T17:56:44.069Z",
+  "result": "Revisei e encontrei a causa principal: a WABA está com **0 apps inscritos**. Por isso o envio recebe `wamid` da Meta, mas o ThinkIac não recebe webhooks de mensagem recebida, entrega, leitura ou falha.\n\nO que está certo:\n\n- Credenciais e número de teste válidos na Meta.\n- Instância local `imobigs` corresponde ao `phone_number_id`.\n- Rota pública do webhook responde corretamente.\n- Testes do conector passaram: 10/10.\n\nO que falta configurar no Meta for Developers:\n\n1. Em Webhooks, usar `https://SEU_DOMINIO/whatsapp-manager/meta/webhook`.\n2. Informar o mesmo verify token configurado no ThinkIac.\n3. Assinar o campo `messages`.\n4. Em WhatsApp > API Setup, clicar em **Subscribe** para vincular este app à WABA.\n5. No modo teste, confirmar que o número destinatário está na lista de números de teste permitidos.\n\nHá três envios de hoje aceitos pela Meta, mas nenhum status posterior chegou ao sistema. Isso confirma o problema de assinatura/webhook, não de token ou de envio local.",
+  "completedAt": "2026-09-02T17:56:44.069Z"
+}

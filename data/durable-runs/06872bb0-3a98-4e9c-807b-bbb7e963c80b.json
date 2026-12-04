@@ -1,0 +1,25 @@
+{
+  "id": "06872bb0-3a98-4e9c-807b-bbb7e963c80b",
+  "taskId": "06872bb0-3a98-4e9c-807b-bbb7e963c80b",
+  "sessionId": "b32f7w8thigh",
+  "message": "Implemente uma alternativa local e independente.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T19:45:20.829Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T19:37:10.399Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T19:45:20.910Z",
+  "result": "Implementei a alternativa local no Creative Canvas.\n\n- Substituí o binário `whisper` por um adaptador próprio com `faster-whisper` em CPU, gerando timestamps por palavra.\n- Mantive FFmpeg apenas para extrair/normalizar áudio.\n- Não usa provider remoto nem a rota STT do Agent.\n- Suporta modelo local por `CREATIVE_CANVAS_STT_MODEL_DIR`; sem isso, o modelo `base` é baixado na primeira execução e fica em cache.\n- Preserva offsets da camada no timeline e retorna `engine: \"faster-whisper-local\"`.\n\nValidação:\n- `faster_whisper 1.2.1` e `ctranslate2 4.8.1` estão instalados neste Runtime.\n- Suíte completa: 50 testes aprovados.\n- Teste específico do fluxo local: 5 testes aprovados.\n\nArquivos principais: [transcript.js](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/lib/transcript.js) e [local-transcribe.py](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/lib/local-transcribe.py).",
+  "completedAt": "2026-11-08T19:45:20.910Z"
+}

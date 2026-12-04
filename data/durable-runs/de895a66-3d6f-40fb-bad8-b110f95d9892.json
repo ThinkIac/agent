@@ -1,0 +1,25 @@
+{
+  "id": "de895a66-3d6f-40fb-bad8-b110f95d9892",
+  "taskId": "de895a66-3d6f-40fb-bad8-b110f95d9892",
+  "sessionId": "orbit-9r1okvbb9ved",
+  "message": "Vamos revisar os modelos, apagar alguns e tal",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:22:39.680Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:20:51.964Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:22:39.707Z",
+  "result": "Revisei os modelos: são 8 modelos, em três cópias físicas separadas. Não são hard links, então uma remoção completa libera espaço real.\n\n| Modelo | Uso | Tamanho por cópia | Espaço ao remover por completo |\n|---|---|---:|---:|\n| Laya Multilingual | decisões em português | 1,29 GB | 3,87 GB |\n| Qwen 2.5 0.5B | geração leve | 398 MB | 1,19 GB |\n| Qwen 3 0.6B | geração leve | 484 MB | 1,45 GB |\n| Qwen 2.5 1.5B | geração | 986 MB | 2,96 GB |\n| LFM 2.5 350M | geração muito leve | 229 MB | 688 MB |\n| LFM 2.5 1.2B Instruct | geração | 731 MB | 2,19 GB |\n| LFM 2.5 1.2B Thinking | geração com raciocínio | 731 MB | 2,19 GB |\n| LFM 2.5 2.6B | geração maior | 1,67 GB | 5,02 GB |\n\nAs cópias estão em:\n\n- `apps/mobile/.local-models`\n- `apps/mobile/.local-runtime-dist/models`\n- `apps/thinkiac/public/android/thinkiac/runtime/models`\n\nA terceira é a versão pública usada para download pelo Android. Apagar um modelo corretamente exige removê-lo das três cópias e do catálogo, para ele deixar de ser oferecido no app.\n\nSugestão conservadora para manter variedade útil e liberar 8,66 GB:\n\n- Remover Qwen 2.5 0.5B\n- Remover Qwen 3 0.6B\n- Remover LFM 2.5 350M\n- Remover LFM 2.5 1.2B Thinking\n- Remover LFM 2.5 2.6B\n- Manter Laya, Qwen 2.5 1.5B e LFM 2.5 1.2B Instruct\n\nQuer seguir com essa seleção ou prefere indicar quais modelos ficam?",
+  "completedAt": "2026-10-09T17:22:39.707Z"
+}

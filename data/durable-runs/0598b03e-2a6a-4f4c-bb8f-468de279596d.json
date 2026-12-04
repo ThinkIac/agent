@@ -1,0 +1,25 @@
+{
+  "id": "0598b03e-2a6a-4f4c-bb8f-468de279596d",
+  "taskId": "0598b03e-2a6a-4f4c-bb8f-468de279596d",
+  "sessionId": "orbit-v5emzmsocuxj",
+  "message": "Agora lá na parte de modelos, quero reformar a casinha, colocar modelos por categoria, tipo, suporte a determinadas coisas como Tools, imagem, vídeo, audio \n\nGostaria de um catálogo mais organizado, o que sugere?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c16832e-4787-40b2-b730-e65e8ba22793",
+  "bootId": "d4a782e3-4242-4d40-8558-0055223f8102",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T18:06:50.959Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T18:05:46.112Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T18:06:50.985Z",
+  "result": "Sugiro transformar “Modelos” em um catálogo por capacidade, sem prometer suporte que o aparelho ainda não executa.\n\nHoje ele já possui `purpose`, formato, tamanho e `capabilities`, mas a interface mostra apenas uma lista linear. No Android, o catálogo atual valida: texto, tools, decisão, streaming, TTS e OCR. Imagem, áudio e vídeo ainda não têm suporte local implementado.\n\nProposta de organização:\n\n| Área | Conteúdo |\n|---|---|\n| Para conversar | Modelos de texto, como LFM Instruct |\n| Raciocínio | Modelos voltados a pensar, planejar e analisar |\n| Agentes e Tools | Modelos testados para chamadas de ferramentas |\n| Visão | OCR e futuros modelos que recebem imagem |\n| Voz | TTS, entrada de voz e áudio |\n| Criação | Geração de imagem, áudio e vídeo, inicialmente marcados como “em breve” se ainda não houver runtime compatível |\n| Sistema | Modelos de decisão leves, como o Laya ONNX |\n\nEm cada card eu colocaria chips claros:\n\n`Texto` `Tools` `Imagem` `Áudio` `Vídeo` `OCR` `Streaming` `Local`\n\nE informações práticas:\n\n- tamanho do download e espaço livre necessário\n- desempenho estimado: leve, equilibrado, potente\n- RAM recomendada\n- status: instalado, em uso, disponível ou incompatível com este aparelho\n- selo “Recomendado”\n- descrição curta do melhor uso\n- botão único conforme o estado: `Baixar`, `Usar`, `Em uso` ou `Remover`\n\nNo topo, manteria uma área “Modelo ativo”, com o LFM 2.5 1.2B Instruct destacado, e abaixo filtros horizontais por categoria. Isso separa bem a escolha do modelo principal da descoberta do catálogo.\n\nTambém recomendo evoluir o manifesto sem quebrar os modelos atuais, acrescentando campos opcionais como:\n\n```json\n{\n  \"category\": \"chat\",\n  \"modalities\": {\n    \"input\": [\"text\"],\n    \"output\": [\"text\"]\n  },\n  \"supports\": [\"streaming\", \"tools\"],\n  \"performance\": \"balanced\",\n  \"ramMb\": 1800,\n  \"status\": \"available\"\n}\n```\n\nA regra importante seria: o catálogo pode exibir tudo, mas só libera baixar e usar aquilo que o runtime local realmente suporta. Ass",
+  "completedAt": "2026-10-08T18:06:50.985Z"
+}

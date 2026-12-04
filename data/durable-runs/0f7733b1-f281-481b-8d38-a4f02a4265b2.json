@@ -1,0 +1,23 @@
+{
+  "id": "0f7733b1-f281-481b-8d38-a4f02a4265b2",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Sim!\n\nUm único adendo, ao usar o Codex como provider de Aurora, ele supostamente burla as tools no aspecto de dar um bash direto que não é classificado",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T19:52:25.027Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T19:48:08.772Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T19:52:25.303Z",
+  "result": "Implementado.\n\n- `runtime_bridge` agora bloqueia tools mutáveis sem `sessionId`; consultas read-only seguem permitidas.\n- `agentLoop` mantém a decisão já tomada ao encaminhar `run_runtime_tool`, sem gerar uma segunda confirmação.\n- Codex CLI no Aurora é sempre iniciado em sandbox `read-only`. Configurações de pool como `workspace-write` ou `danger-full-access` não têm mais efeito.\n- Alterações pelo Codex devem passar pelas tools MCP, com sessão vinculada e governança.\n\nValidação: 7 suítes focadas passaram, incluindo governança, bridge e Codex.",
+  "completedAt": "2026-09-05T19:52:25.303Z"
+}

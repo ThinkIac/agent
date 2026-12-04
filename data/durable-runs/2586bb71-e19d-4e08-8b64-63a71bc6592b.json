@@ -1,0 +1,24 @@
+{
+  "id": "2586bb71-e19d-4e08-8b64-63a71bc6592b",
+  "taskId": "2586bb71-e19d-4e08-8b64-63a71bc6592b",
+  "sessionId": "orbit-5v0r2vvhvdwa",
+  "message": "Ops, era ao contrário, todo pacote de update deve atualizar, mas antes fazer um backup , a parte de backup foi integrada?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T17:45:03.465Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T17:42:55.004Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T17:45:03.501Z",
+  "result": "Sim. Agora está integrado o backup completo antes da atualização.\n\n- Todo pacote presente no ZIP assinado é atualizado.\n- Pacotes que não vierem no ZIP não são removidos.\n- Antes da promoção do novo Runtime, é criado um snapshot completo e durável em `runtime/backups`.\n- O backup inclui código, dados e pacotes extras, com versões de origem/destino em `backup.json`.\n- O rollback rápido `.previous` continua existindo para falha de inicialização.\n\nValidação aprovada: 14 testes Flutter e análise estática sem erros.\n\nAlterações em [runtime_installer.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_installer.dart:55) e [runtime_recovery_test.dart](/root/code/ThinkIac/apps/mobile/test/runtime_recovery_test.dart:47).\n\nAinda não há interface de backup manual, agendamento ou política configurável de retenção. O mecanismo automático pré-atualização já está pronto para servir esses fluxos.",
+  "completedAt": "2026-09-23T17:45:03.501Z"
+}

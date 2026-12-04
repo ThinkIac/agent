@@ -1,0 +1,25 @@
+{
+  "id": "077550b2-656e-4b0d-a9a8-b527400bfd81",
+  "taskId": "077550b2-656e-4b0d-a9a8-b527400bfd81",
+  "sessionId": "wnco0a7lv47e",
+  "message": "Eu gostaria de escrever a disparidade da lógica usada EM ThinkIac vs os demais em relação a orquestração.\n\nA ideia é um artigo não promovendo ThinkIac ou falando sobre ele, apenas no final, mas Especialistas versus Orquestração de Agentes, baseado nas classificações onde há apenas um agente que se especializa no tema solicitado através de recursos extras como um MoE",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0b47bb9a-e418-4d44-add8-5b8039e5113c",
+  "bootId": "fcf9f7a2-f596-4110-8b5c-dd90078ede1d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 6,
+    "reason": "assistant-final",
+    "at": "2026-11-22T18:42:26.777Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T18:41:56.558Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T18:42:26.793Z",
+  "result": "Com base na análise do código do ThinkIac, aqui está o artigo proposto sobre a disparidade entre a lógica de orquestração do ThinkIac versus os demais sistemas:\n\n---\n\n# Especialistas versus Orquestração de Agentes\n\n## A diferença fundamental\n\nEnquanto a maioria dos sistemas de automação IA opta por **múltiplos agentes especializados operando em paralelo** — cada um com seu próprio conjunto de tools, memória e contexto — o ThinkIac adota uma abordagem **singular de classificação + MoE (Mixture of Experts)**.\n\n### O modelo ThinkIac\n\nNo ThinkIac, existe **um único agente** por sessão, mas sua orquestração não é estática. O sistema usa:\n\n1. **Classificação por turno**: A cada ciclo ReAct, tools são ranqueadas por relevância usando `@reach` directives (`auto`, `always`, `manual`). O catálogo muda dinamicamente.\n\n2. **Especialistas MoE opcionais**: Um pacote pode declarar `classification.experts` que votam sobre domínios usando cues, negative signals e utterances. Esses especialistas **reordenam candidatas existentes** — não criam schemas nem permissões novas.\n\n3. **Modos de operação**: `classification.moe.mode` pode ser `assist` (recomenda), `shadow` (apenas calibra sem mudar ranking) ou `off`.\n\n### O modelo \"outros sistemas\"\n\nSistemas convencionais típicos funcionam assim:\n\n| Característica | Sistemas Tradicionais | ThinkIac |\n|---|---|---|\n| **Agentes** | Múltiplos agentes especializados | Um agente único por sessão |\n| **Orquestração** | Round-robin ou routing fixo | Classificação dinâmica por turno |\n| **Tools por agente** | Conjunto fixo de tools | Tools selecionadas por relevância |\n| **Especialização** | Agentes separados por domínio | MoE dentro de um agente |\n| **Estado** | Persistente entre sessões | Reset de catálogo por turno |\n\n## O \"porquê\" dessa escolha\n\nA decisão de usar um agente único com classificação dinâmica surgiu de três necessidades práticas:\n\n1. **Consistência de contexto**: Um agente mantém compreensão contínua da sessão, ao contrário de alterna",
+  "completedAt": "2026-11-22T18:42:26.793Z"
+}

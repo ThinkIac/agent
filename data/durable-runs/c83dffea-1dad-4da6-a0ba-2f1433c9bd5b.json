@@ -1,0 +1,25 @@
+{
+  "id": "c83dffea-1dad-4da6-a0ba-2f1433c9bd5b",
+  "taskId": "c83dffea-1dad-4da6-a0ba-2f1433c9bd5b",
+  "sessionId": "myzfiwbfmp80",
+  "message": "",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 2,
+    "reason": "assistant-final",
+    "at": "2026-11-10T21:26:43.975Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T21:26:25.802Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T21:26:43.987Z",
+  "result": "Esse erro indica que o objeto usado no pareamento não possui o método `requestPairingCode`. Em geral ocorre por um destes motivos:\n\n- versão incompatível da biblioteca WhatsApp;\n- o método está sendo chamado no objeto errado;\n- a API foi renomeada/removida na versão instalada.\n\nSe estiver usando Baileys, confirme que a instância é o socket retornado por `makeWASocket` e que a versão instalada oferece suporte a esse método:\n\n```js\nconst sock = makeWASocket({ /* config */ })\n\nconst code = await sock.requestPairingCode('5511999999999')\n```\n\nTambém vale verificar se o módulo não está sendo importado/instanciado de forma diferente do esperado. Posso localizar a chamada no código e ajustar para a API realmente disponível.",
+  "completedAt": "2026-11-10T21:26:43.987Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fa5b8891-a9d8-4855-a5ff-9016a9fd7971",
+  "taskId": "fa5b8891-a9d8-4855-a5ff-9016a9fd7971",
+  "sessionId": "orbit-lmw7wf1z1fho",
+  "message": "Como está a parte de download dos editais?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5ba351c3-edba-4c5f-8294-b88c64ce0e5a",
+  "bootId": "7772b3ee-f8f2-45e4-bf91-ef8d3242f754",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T16:22:08.932Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T16:20:54.533Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T16:22:08.955Z",
+  "result": "A situação atual é:\n\n| Item | Estado |\n|---|---:|\n| Editais catalogados | 11.592 |\n| Documentos encontrados | 37.814 |\n| Documentos baixados | 600 |\n| Pendentes | 37.214 |\n| Falhas registradas | 0 |\n| Worker | parado |\n| Última execução | 03/10/2026 às 18:40, horário de Brasília |\n\nO progresso está em aproximadamente 1,6%. O banco ainda marca o worker como `executando`, mas não existe processo ativo nem lock, então esse estado ficou stale.\n\nHá outro detalhe importante: a rotina atual baixa o arquivo para extrair e analisar o texto, mas remove o binário depois do processamento. Os 600 documentos baixados somam cerca de 1,24 GB, porém todos estão sem arquivo permanente associado. Portanto, hoje o sistema preserva o texto analisado, não uma biblioteca completa de PDFs para download posterior.\n\nEstimativa: usando o ritmo sustentável anteriormente observado, cerca de 103 documentos por hora, os 37.214 pendentes levariam aproximadamente 15 dias depois que o worker for reiniciado. Não há uma ETA confiável enquanto ele permanecer parado.",
+  "completedAt": "2026-10-05T16:22:08.955Z"
+}

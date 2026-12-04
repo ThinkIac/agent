@@ -1,0 +1,24 @@
+{
+  "id": "1f3dfc23-452a-4561-90d4-d2bb244fc32a",
+  "taskId": "1f3dfc23-452a-4561-90d4-d2bb244fc32a",
+  "sessionId": "orbit-3jkn7ys68d9e",
+  "message": "Porquê Approval aparece só como semi?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T06:09:13.718Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T06:08:36.957Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T06:09:13.725Z",
+  "result": "O “Approval” aparece como **Semi** porque essa é a configuração padrão para sessões sem política salva.\n\nA evidência está em:\n\n- `DEFAULT_MODE = 'semi'` em [policy.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-engine/modules/governance/lib/policy.js:17)\n- A sessão atual `orbit-3jkn7ys68d9e` não possui entrada em `policies.json`\n- Portanto, `getPolicy()` cai no padrão `semi`\n\nNesse modo, a LLM classifica cada ação conforme a política, mas ações incertas ou falhas do classificador continuam exigindo aprovação manual.\n\nÉ possível mudar para **Auto** ou **Manual** no painel de Approval. A configuração é salva por sessão.",
+  "completedAt": "2026-09-23T06:09:13.725Z"
+}

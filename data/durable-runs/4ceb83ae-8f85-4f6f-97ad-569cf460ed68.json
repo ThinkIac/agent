@@ -1,0 +1,25 @@
+{
+  "id": "4ceb83ae-8f85-4f6f-97ad-569cf460ed68",
+  "taskId": "4ceb83ae-8f85-4f6f-97ad-569cf460ed68",
+  "sessionId": "orbit-u3dumttmzbz2",
+  "message": "Jonnes foi criada o usuário, jonnes@thinkiac.cloud mas não listou os apps, o Providers, parece ter o Shell antigo?!",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "265fef8d-699b-4ff0-9139-f27613e6c92c",
+  "bootId": "cbea30db-21e4-498e-b4cd-9042fe4f7226",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-04T00:03:30.856Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T23:59:10.032Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-04T00:03:30.873Z",
+  "result": "Você estava certo. Jonnes usa a imagem nova, mas os apps essenciais foram instalados invisíveis no menu.\n\nCausa confirmada: o Shell considera cada `manifest.menu` oculto se não receber `\"hidden\": false`. Pacotes, Especialistas, Providers e ThinkIac Provider não tinham essa marca.\n\nTambém confirmei que não é uma imagem antiga: o container dela está no digest novo `fdf3dfe…14b9743`. O Shell é a revisão atual dessa imagem.\n\nJá preparei a correção local e validei o contrato da imagem com 9 testes aprovados. A suíte do Shell confirmou o caso do menu; há 2 falhas legadas por pacotes removidos (`desktop-notes` e `ui-analytics`), fora desta alteração.\n\nPara concluir, preciso publicar uma nova imagem padrão e recriar somente o container da Jonnes, preservando o volume dela. Como o menu já foi salvo no navegador dela como oculto, será necessário também recarregar limpando os dados locais do site após entrar.\n\n```thinkiac\n[\n  {\n    \"type\": \"confirm\",\n    \"question\": \"Publicar a correção como padrão para novas contas e recriar somente o tenant da Jonnes, preservando seus dados?\",\n    \"confirmLabel\": \"Publicar e corrigir Jonnes\",\n    \"cancelLabel\": \"Manter como está\"\n  }\n]\n```",
+  "completedAt": "2026-10-04T00:03:30.873Z"
+}

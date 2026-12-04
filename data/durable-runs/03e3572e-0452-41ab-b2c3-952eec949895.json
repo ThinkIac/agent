@@ -1,0 +1,23 @@
+{
+  "id": "03e3572e-0452-41ab-b2c3-952eec949895",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Sim",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:37:32.071Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:32:48.538Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:37:33.144Z",
+  "result": "Implementado.\n\n- Agenda administrativa no painel do Desta Casa, protegida por autenticação.\n- Visitas persistidas em `data/visits.json`, com imóvel, início, duração, cliente e contato.\n- Tool de visita agora exige `dateTime` em `YYYY-MM-DDTHH:mm`, confirmação explícita e valida:\n  - janela semanal do imóvel;\n  - duração completa dentro da janela;\n  - ausência de sobreposição no mesmo imóvel.\n- Formato de janela no painel: `seg 09:00-12:00`, uma por linha.\n- Especialista orientado a responder em texto simples, sem Markdown.\n- Landing pública continua sem expor agendamentos ou dados pessoais.\n\nValidação aprovada: 41 testes do Desta Casa, 27 do Specialists e 45 do WhatsApp.\n\nAtenção: os horários atuais do catálogo ainda estão como `undefined`; configure as janelas reais no painel antes de o agente conseguir confirmar visitas.",
+  "completedAt": "2026-09-04T22:37:33.144Z"
+}

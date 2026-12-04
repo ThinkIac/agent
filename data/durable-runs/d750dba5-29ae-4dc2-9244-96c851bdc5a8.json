@@ -1,0 +1,26 @@
+{
+  "id": "d750dba5-29ae-4dc2-9244-96c851bdc5a8",
+  "taskId": "d750dba5-29ae-4dc2-9244-96c851bdc5a8",
+  "sessionId": "xf44ptnzm9px",
+  "message": "Então implemente a conexão via pacote do usuário, cada um configurar o seu.\n\nDepois tem como conectar a conta, tem que ser intuitivo e o agent.md deve ter um condicional para exibir tutorial de como conectar enquanto não tiver configurado, depois um agent promot para como usar os recursos.\n\nDeve ser simples e via UI-schema, se possível com link para as páginas onde pegar tal coisa.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2d69c558-f16e-4687-87ef-36971ae870ef",
+  "bootId": "530e6b97-5213-4b06-bb6a-0358ae63fb85",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T19:33:03.927Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T19:27:01.026Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T19:33:03.951Z",
+  "recoveredAt": "2026-11-13T19:27:55.121Z",
+  "result": "Implementado.\n\n- Configuração global do App Meta em Settings > Integrações > Instagram, via `ui-schema`.\n- Campos: App ID, App Secret, Verify Token opcional e versão da API.\n- Links diretos para Meta for Developers e guia oficial de Instagram Login.\n- Callback OAuth mostrado para copiar no painel Meta.\n- Botão “Conectar conta” abre a autorização oficial do Instagram.\n- Contas existentes continuam compatíveis; credenciais antigas por conta são reconhecidas como legado.\n- `AGENT.md` agora orienta conforme o estado:\n  - App não configurado: tutorial seguro de configuração.\n  - App configurado, sem conta: instrução para conectar.\n  - Conta conectada: prompt operacional das tools e recursos.\n- Segredos não retornam pela surface nem pelo contexto do agente.\n\nArquivos principais: [routes.js](/root/code/ThinkIac/apps/thinkiac/packages/instagram-suite/routes.js), [app-config-store.js](/root/code/ThinkIac/apps/thinkiac/packages/instagram-suite/lib/app-config-store.js), [AGENT.md](/root/code/ThinkIac/apps/thinkiac/packages/instagram-suite/AGENT.md), [InstagramIntegrationSurface.svelte](/root/code/ThinkIac/apps/thinkiac/packages/ui-schema/views/InstagramIntegrationSurface.svelte).\n\nValidação aprovada: 27 testes do Instagram Suite, 2 do ui-schema, 6 do Settings, compilação SSR das views e descoberta da nova `keysTab`. Não reiniciei o Runtime.",
+  "completedAt": "2026-11-13T19:33:03.950Z"
+}

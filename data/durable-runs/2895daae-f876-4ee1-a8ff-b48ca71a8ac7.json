@@ -1,0 +1,25 @@
+{
+  "id": "2895daae-f876-4ee1-a8ff-b48ca71a8ac7",
+  "taskId": "2895daae-f876-4ee1-a8ff-b48ca71a8ac7",
+  "sessionId": "ipna50xhh01p",
+  "message": "Me dê exemplos completos do que dá pra renderizar no shell",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47798adc-574c-4335-af9f-37beb7b6b9dd",
+  "bootId": "bf03cc16-a5ae-4069-824b-946d2717cdf8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T04:49:14.241Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T04:48:53.987Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T04:49:14.253Z",
+  "result": "No Shell, você pode combinar Markdown tradicional, componentes estruturados e formulários interativos dentro da mesma conversa. Cada formato serve a um papel específico: dados tabulares, fluxos passo a passo, linhas do tempo, widgets interativos, imagens e entradas estruturadas via bloco `thinkiac`.\n\n<Image alt=\"Captura de tela de terminal bash mostrando comandos e saida de texto\" caption=\"Saida classica de terminal e shell\" src=\"image_agent_tag_17766106789149488720\"/>\n\n---\n\n### 1. Tabelas e blocos de codigo no Markdown\n\nUse tabelas para comparar formatos ou capacidades e blocos de codigo com linguagem definida para exemplos reais.\n\n| Recurso | Quando usar | O que entrega ao usuario |\n| :--- | :--- | :--- |\n| Tabela Markdown | Comparacoes diretas de atributos | Leitura rapida lado a lado |\n| Bloco `thinkiac` | Decisoes, confirmacoes ou texto curto | Formulario interativo no chat |\n| `<Sequence>` | Tutoriais ou procedimentos em ordem | Etapas guiadas em sequencia |\n| `<Timeline>` | Marcos historicos ou roteiros com datas | Evolucao cronologica com marcos |\n| `<GenerateWidget component_placeholder_id=\"GenerateWidget_c_b158e3abdd70f3e6_r_fc321904f7c568f1_0\">` | Calculadoras, graficos e simulacoes | Widget interativo embutido |\n\n```json\n{\n  \"shell\": \"active\",\n  \"formats\": [\"markdown\", \"thinkiac\", \"sequence\", \"timeline\", \"widget\"]\n}\n```\n\n### 2. Sequencia guiada (`<Sequence>`)\n\nQuando o fluxo exige ordem, o componente `<Sequence>` organiza cada etapa com titulo e contexto operacional.\n\n<Sequence>\n  <Step title=\"Definir o objetivo da resposta\">\n    Escolha se o usuario precisa de explicacao, dados estruturados ou uma acao de confirmacao.\n  </Step>\n  <Step subtitle=\"Evite misturar mais de um objetivo por formulario\" title=\"Selecionar o formato adequado\">\n    Use Markdown para texto e tabelas, e reserve o bloco `thinkiac` para decisoes objetivas.\n  </Step>\n  <Step title=\"Validar rotulos e campos obrigatorios\">\n    Garanta JSON valido sem comentarios e rotulos de botao que ex",
+  "completedAt": "2026-11-21T04:49:14.253Z"
+}

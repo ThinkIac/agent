@@ -1,0 +1,25 @@
+{
+  "id": "285f0e71-1ff2-4381-b0ad-d90b51ec550a",
+  "taskId": "285f0e71-1ff2-4381-b0ad-d90b51ec550a",
+  "sessionId": "xdbdfj6j9r7j",
+  "message": "Notei que ele nunca identifica, quando eu rodo o lmfd no mesmo ele identifica, porquê?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af37fc4e-6c9b-4a30-aeed-03c59e01b679",
+  "bootId": "e255d48a-08b7-4097-8a78-a5bdb9bf7d37",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 8,
+    "reason": "assistant-final",
+    "at": "2026-11-16T17:06:49.478Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T17:04:07.002Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T17:06:49.516Z",
+  "result": "Encontrei duas causas prováveis no código, mas ainda não as confirmei com uma rodada real. Não alterei nenhum arquivo do pacote. Só criei dois scripts temporários em `/tmp` para medir.\n\n**1. A tela usa menos amostras que o `lmfd`.**\n- O pacote roda 8 células com 10 amostras cada. O padrão do `lmfd` é 8 células com 25 amostras, e o menor preset dele (`quick`) usa 4 células com 15.\n- O detector só conta uma célula se ela tiver pelo menos 10 respostas válidas (`MIN_VALID_SAMPLES_PER_CELL = 10`). Com 10 amostras, uma única recusa, resposta vazia ou erro de rede tira a célula da comparação.\n- Com menos de 4 células comparáveis, o veredito é `insufficient`, que a tela mostra como \"Dados insuficientes\".\n- Simulei respostas tiradas das próprias referências incluídas:\n\n| Amostras por célula | Respostas inválidas | Rodadas `insufficient` |\n|---|---|---|\n| 10 | 5% | 14% |\n| 25 | 5% | 0% |\n\n- Esse teste é otimista, porque não modela modelos de raciocínio nem recusas reais. Em modelos reais a perda tende a ser maior.\n\n**2. A tela só compara com as 11 referências incluídas.**\n- Essas referências foram coletadas em outro protocolo (`bruckner-zenodo-2026`). O fingerprint ao vivo usa `one-token/v1`.\n- Um modelo fora dessa lista nunca dá `match` na tela.\n- Se você rodou o `lmfd verify` com uma referência sua, salva com `fingerprint --out`, ele compara o mesmo modelo no mesmo protocolo. Isso explicaria por que lá identifica.\n\n**O que não sei.**\n- Não vi o resultado das suas rodadas na tela, porque o pacote não guarda esse histórico.\n- Também não consegui localizar o `lmfd` neste servidor. Presumi que seja o CLI `llm-fingerprint` do upstream.\n- A tela também esconde `errorCount`, as contagens de respostas válidas por célula e o adaptador de raciocínio. Hoje não dá para ver qual das duas causas se aplica.\n\n**Correção proposta.**\n- Passar para 25 amostras por célula, o padrão do `lmfd`. Isso faz cerca de 200 chamadas por rodada, contra 80 hoje.\n- Mostrar na tela as células comparáveis, a",
+  "completedAt": "2026-11-16T17:06:49.516Z"
+}

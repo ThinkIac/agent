@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-05T23-34-45-875Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/earn-coins/test/package-contract.test.mjs",
+  "timestamp": "2026-11-05T23:34:45.875Z",
+  "session_id": "2vs2bx718zhk",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { readFile } from 'node:fs/promises'\n\ntest('earn-coins declara um pacote Lógos com a view Index', async () => {\n  const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))\n  const view = await readFile(new URL('../views/Index.svelte', import.meta.url), 'utf8')\n  assert.equal(manifest.name, 'earn-coins')\n  assert.equal(manifest.manifest.menu.view, 'Index')\n  assert.match(view, /earn-coins:progress/)\n  assert.match(view, /Qual é seu banco principal/)\n  assert.match(view, /Receber/)\n  assert.match(view, /version: 3/)\n  assert.match(view, /function restore/)\n  assert.match(view, /function withdrawWithoutDeposit/)\n  assert.match(view, /https:\\/\\/arwf\\.org\\/4\\/6196bf198dde6159280e4088a7c2614f/)\n  assert.match(view, /https:\\/\\/bicea\\.org\\/14\\/581dd8ec1ae8adbc52518fccf0099164/)\n  assert.match(view, /Não foi possível concluir a solicitação\\./)\n  assert.match(view, /disabled=\\{withdrawalAttempted\\}/)\n})\n"
+}

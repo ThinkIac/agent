@@ -1,0 +1,25 @@
+{
+  "id": "4aba62c7-262e-4a31-9eb2-425ddefd6680",
+  "taskId": "4aba62c7-262e-4a31-9eb2-425ddefd6680",
+  "sessionId": "8budr4zikku3",
+  "message": "Precisamos analisar todos recursos atuais e migrar para  para modules, logos precisa ser apenas um lançador.\n\nCada um deve registrar uma forma de uso, a medida que os pacotes atuais continuem funcionando sob o mesmo protocolo.\n\nAlgum plano?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T23:59:47.485Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T23:58:11.650Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T23:59:47.550Z",
+  "result": "Sim. Eu seguiria uma migração incremental, com compatibilidade como critério de promoção.\n\nA inspeção confirma o acoplamento atual: `packages/logos/src/index.ts` importa e registra diretamente `env`, `credential`, `db`, `storage`, `http`, `ws`, `tools`, `mcp`, `commands`, `hooks`, `legacy-entry`, `views` e `repo`. A descoberta de módulos externos já existe, via `\"runtime\": { \"role\": \"module\" }`, mas ainda não há módulos externos ativos no workspace.\n\nO alvo deve ser este:\n\n```text\nlogos (kernel lançador)\n  ├─ descoberta, resolução e ciclo de vida\n  ├─ Event Bus\n  ├─ contratos, permissões e governança\n  ├─ health checks, isolamento, checkpoint e rollback\n  └─ carregamento de módulos\n\npackages/\n  ├─ logos-module-http\n  ├─ logos-module-ws\n  ├─ logos-module-tools\n  ├─ logos-module-mcp\n  ├─ logos-module-views\n  ├─ logos-module-storage\n  └─ ...\n```\n\nO kernel não deve fornecer HTTP, banco, views, MCP ou tools. Mas deve manter as fronteiras de segurança, contratos e reversão: um módulo não pode burlar permissões, isolamento ou rollback.\n\nCada módulo precisa declarar um contrato de manifesto, por exemplo:\n\n- `runtime.role: \"module\"`\n- identificador e versão do protocolo\n- capacidades oferecidas e requeridas\n- serviços e eventos públicos\n- permissões necessárias\n- schema de configuração\n- entrypoint e hooks de `boot`, `wire`, `stop` e health check\n- compatibilidade mínima/máxima do kernel\n- estratégia de estado e rollback\n\nApps continuam usando o mesmo protocolo. A transição ocorre por adaptadores: a API pública atual de `logos` permanece como fachada enquanto a implementação real passa a vir de módulos. Assim, um pacote existente que registra rota, tool, view ou evento não precisa ser reescrito na primeira etapa.\n\nPlano proposto:\n\n1. Inventário contratual  \n   Mapear cada módulo interno, seus exports, imports, estado, recursos externos, consumidores e testes existentes. O resultado será uma matriz “capacidade → contrato → apps dependentes → risco”.\n\n2. Definir o SDK de módul",
+  "completedAt": "2026-11-09T23:59:47.550Z"
+}

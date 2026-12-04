@@ -1,0 +1,25 @@
+{
+  "id": "6747000c-9fcb-4e70-8368-cd5b713ec84c",
+  "taskId": "6747000c-9fcb-4e70-8368-cd5b713ec84c",
+  "sessionId": "xxxj7nrm51ln",
+  "message": "Isso é relevante.\nGostei.\n\nAlém disso, queria um modo onde os bot entrassem como contexto refinado para a LLM na parte da ativação, assim como faz com especialistas, mas com Bot.\n\nImplemente isso.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2045d659-fe25-4d50-8e91-4cbc8a6a8c82",
+  "bootId": "b2c5ea3c-a431-4169-b3a5-c93b2885763b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T15:07:33.887Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T15:02:47.808Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T15:07:45.959Z",
+  "result": "Implementei o modo **Contexto refinado** em **Settings → Ativação de especialistas → Ativação de bots**. Ele vem desativado por padrão.\n\nQuando habilitado, o Agent seleciona até quatro trechos relevantes para o turno e os envia ao modelo selecionado, com o nome do bot, o pacote e a fonte. Uma pergunta sobre Lógos e xadrez pode reunir contribuições de **Grace** e **Garry** na mesma resposta. A seleção usa perguntas e assuntos declarados pelos pacotes, sem executar os bots nem fazer uma chamada adicional à LLM. [Contrato `bot-context`](/root/code/ThinkIac/apps/thinkiac/packages/pybot/README.md)\n\n**Validação local:** 81 testes passaram e a tela compilou para cliente e servidor. A descoberta dos recursos e o uso do contexto em um turno real ainda precisam ser confirmados no Runtime em execução. O registro do checkpoint no Bag retornou conflito de revisão.",
+  "completedAt": "2026-12-01T15:07:45.959Z"
+}

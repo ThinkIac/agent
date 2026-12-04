@@ -1,0 +1,25 @@
+{
+  "id": "6a87edaf-72e9-4ec7-b9ea-555f85a0a32a",
+  "taskId": "6a87edaf-72e9-4ec7-b9ea-555f85a0a32a",
+  "sessionId": "orbit-8gfd37w0ju94",
+  "message": "Eu quero na verdade em primeira mão analisar de fato o uso dos recursos vindo do TikTok, não consigo replicar os comentários via API ou coisa assim, esse é o maior desafio hoje",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8b0536c4-7bcf-4fb1-b104-c9c4ba9da142",
+  "bootId": "86887381-476a-4dd1-89e3-2182386ac226",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T17:32:12.009Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T17:31:33.621Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T17:32:12.028Z",
+  "result": "Entendi. O desafio não é simular comentários, é observar a live real da Urna.\n\nA boa notícia: o workspace já possui essa conexão. A `tiktok-live-bridge` usa `tiktok-live-connector` e recebe eventos reais de:\n\n- comentários;\n- likes;\n- presentes;\n- entradas;\n- follows;\n- compartilhamentos.\n\nEsses eventos são publicados como `tiktok-live:event`. A Urna já consome comentários, likes e presentes finalizados. Portanto, não precisamos replicar comentários pela API oficial para fazer a análise.\n\nA API oficial do TikTok oferece comentários de vídeos publicados, inclusive via Research API, mas não encontrei um endpoint oficial equivalente para capturar o chat em tempo real de uma LIVE. [Query Video Comments](https://developers.tiktok.com/docs/en/research-api-specs-query-video-comments), [Research Tools](https://developers.tiktok.com/docs/en/about-research-api)\n\nO caminho correto para a análise da Urna é criar um gravador de auditoria que registre, durante cada live:\n\n| Categoria | Dados |\n|---|---|\n| Eventos TikTok | horário, comentário, like, presente, follow e share |\n| Estado da Urna | tela exibida, candidato ativo, animação, transição |\n| Áudio | áudio disparado, duração, intervalo e se era voz gravada |\n| Texto | palavras na tela, OCR e frases faladas |\n| Atividade | tempo sem mudança visual ou sem interação |\n| Restrição | horário exato do aviso, queda ou encerramento |\n\nDepois conseguimos comparar, por exemplo:\n\n- restrição ocorrendo após sequência de áudios gravados;\n- muitos eventos de presente em pouco tempo;\n- repetição de “like”, “presente” ou “mande”;\n- longos períodos sem comentário ou mudança visual;\n- tela parada enquanto a Urna aguarda interação;\n- animação automática disparada várias vezes;\n- associação entre presente e resultado da Urna.\n\nImportante: a bridge atual é uma integração não oficial. O próprio código reconhece que ela pode falhar se o TikTok bloquear o IP ou alterar o protocolo. Ela também não informa qual sinal provocou a restrição. Ela apenas ",
+  "completedAt": "2026-10-25T17:32:12.028Z"
+}

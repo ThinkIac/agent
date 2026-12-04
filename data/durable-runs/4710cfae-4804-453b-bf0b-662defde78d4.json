@@ -1,0 +1,25 @@
+{
+  "id": "4710cfae-4804-453b-bf0b-662defde78d4",
+  "taskId": "4710cfae-4804-453b-bf0b-662defde78d4",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Então mãos a obra, vamos essa implementação e testes para garantir que estejamos apto a desligar o pacote antigo sem error",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4aa5acd8-473b-4ce8-80a1-456bc888fc0c",
+  "bootId": "5add4ab2-a1d1-4d0b-a554-1fd586eae954",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T17:27:51.375Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T17:25:18.519Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T17:28:03.870Z",
+  "result": "**O `openai-bridge` deve continuar ativo.** Implementei e testei a importação do histórico Codex para o `openai`. Ela preserva mensagens, modelo e workspace, pode ser repetida e mantém sessões que já existem no destino. A inspeção encontrou zero históricos nos dois diretórios locais. [Importador](/root/code/ThinkIac/apps/thinkiac/packages/openai/scripts/import-legacy-sessions.js)\n\n**Os 17 testes locais passaram** com o compilador LogosType da feature, incluindo descoberta e chamadas simuladas para OpenAI API e Codex CLI. O empacotamento também inclui o importador. A consulta ao Runtime ativo retornou zero ferramentas do `openai`, então a ativação do pacote segue sem confirmação.\n\n**A chave continua no fluxo legado.** Na versão conferida, o processo isolado consegue acessar o Vault, mas ainda precisa de acesso HTTPS mediado para usar a chave. Antes do desligamento, faltam implementar esse acesso, migrar a credencial e validar no Runtime ativo chamadas autenticadas pelos dois adaptadores e a retomada de uma thread Codex. [Contrato do Vault](/root/code/ThinkIac/packages/logos/docs/private-vault.md)",
+  "completedAt": "2026-12-01T17:28:03.870Z"
+}

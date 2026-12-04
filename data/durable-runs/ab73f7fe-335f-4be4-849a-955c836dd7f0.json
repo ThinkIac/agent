@@ -1,0 +1,24 @@
+{
+  "id": "ab73f7fe-335f-4be4-849a-955c836dd7f0",
+  "taskId": "ab73f7fe-335f-4be4-849a-955c836dd7f0",
+  "sessionId": "orbit-4jvn9q4w8sk9",
+  "message": "Está integrado com o Provider? Ele oferece via API com o token os modelos?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-27T21:32:14.638Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-27T21:31:40.804Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-27T21:32:14.669Z",
+  "result": "Sim. Está integrado ao `thinkiac-provider` e usa o mesmo token Bearer do Provider, com escopo `llm:invoke`.\n\nBase pública:\n\n```text\nhttps://<domínio>/thinkiac-provider/v1\n```\n\nEndpoints:\n\n```http\nGET /decision-models\nAuthorization: Bearer <TOKEN>\n```\n\nRetorna o catálogo de 17 modelos de decisão.\n\n```http\nPOST /decisions\nAuthorization: Bearer <TOKEN>\nContent-Type: application/json\n\n{\n  \"model\": \"laya:multilingual\",\n  \"state\": \"O cliente quer cancelar a assinatura\",\n  \"questions\": {\n    \"intent\": {\n      \"type\": \"choice\",\n      \"criteria\": [\"cancelamento\", \"suporte\", \"outro\"]\n    }\n  }\n}\n```\n\nTambém há o alias compatível com TypeSafe:\n\n```http\nPOST /systemone\nAuthorization: Bearer <TOKEN>\n```\n\nSe `model` for omitido, o Provider usa o modelo padrão escolhido na View do pacote Ollaya.\n\nUma distinção importante:\n\n- `GET /v1/models` lista modelos generativos, como `orbit`.\n- `GET /v1/decision-models` lista modelos de decisão.\n- O catálogo informa os modelos suportados, não confirma quais já foram baixados no daemon.\n- A API do pacote Ollaya/View consulta os modelos efetivamente instalados.\n\nO token público do cliente não é repassado ao Ollaya. O Provider autentica o cliente e, internamente, usa `OLLAYA_API_KEY`, caso configurada. Assim, a credencial privada do backend não é exposta. A integração está implementada e coberta por testes simulados; a inferência real ainda depende do daemon Ollaya estar ativo e do modelo solicitado estar baixado.",
+  "completedAt": "2026-09-27T21:32:14.669Z"
+}

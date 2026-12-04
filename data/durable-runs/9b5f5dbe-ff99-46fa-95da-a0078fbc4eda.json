@@ -1,0 +1,25 @@
+{
+  "id": "9b5f5dbe-ff99-46fa-95da-a0078fbc4eda",
+  "taskId": "9b5f5dbe-ff99-46fa-95da-a0078fbc4eda",
+  "sessionId": "wowmscesciwu",
+  "message": "Escreva um artigo para TabNews e para Dev Community: \"Você está levando gato por lebre\" ou algo assim.\n\nDeve ser um alerta sobre providers que oferecem supostos modelos mas entregam modelos muito menores, cite o artigo de 2026 do CCS sobre as Shadow APIs e o caso do GPT-5 que era GLM-4-9B (absurdamente menos).\n\nDepois apresente o artigo de arXiv de julho de 2026 que mostra que numeros aleatórios de 1 a 100 em modelos com padrões fixos possuem similaridade com baixa taxa de erro e depois fale sobre o FLIPS que fez fingerpirnt dos modelos com 96 por cento de acerto.\n\nDescreva a lógica simples e resumida de como isso funciona sem se estender e depois cite o LLM Fingerprint lmfp\n\nEscreva humanamente, não seja exagerado e pareça natural.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c69c9fe-90a2-48c4-bdc1-373a8901774b",
+  "bootId": "48f33f97-3deb-4f58-9bd8-f513792093d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T03:28:35.003Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T03:27:13.463Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T03:28:35.077Z",
+  "result": "Vou conferir as fontes e os números antes de redigir, porque há alegações específicas que podem precisar de correção ou ressalva. Depois entrego um texto natural, pronto para adaptar ao TabNews e ao Dev Community.## Você está pagando por um modelo e recebendo outro?\n\nUma API pode ter o nome certo, documentação caprichada e uma resposta convincente. Ainda assim, isso não prova que o modelo anunciado está respondendo.\n\nO risco aparece em serviços de terceiros que prometem acesso a modelos conhecidos por meio de suas próprias APIs, às vezes com preços menores ou menos restrições. Um estudo apresentado no CCS 2026 auditou esse mercado, chamado pelos autores de *shadow APIs*, e encontrou diferenças de desempenho, comportamento de segurança e identidade entre alguns desses serviços e as APIs oficiais. O estudo analisou um conjunto delimitado de provedores; não é uma acusação contra todo serviço intermediário. ([sigsac.org](https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html?utm_source=openai))\n\nUm resultado chama atenção: em dois endpoints analisados, um serviço anunciado como GPT-5 teve uma impressão digital comportamental compatível com GLM-4-9B-chat. É uma diferença de escala relevante, mas vale ser preciso: a técnica identifica semelhanças estatísticas, não inspeciona diretamente o servidor. O resultado é evidência de possível substituição naquele teste, não prova sobre toda chamada, todo provedor ou a intenção de quem opera o serviço. ([alphaxiv.org](https://www.alphaxiv.org/gu/abs/2603.01919?utm_source=openai))\n\nComo verificar algo que acontece dentro de uma API fechada? Uma pista inesperada é pedir números “aleatórios”.\n\nUm artigo publicado no arXiv em julho de 2026 testou pedidos simples, como escolher um número entre 1 e 100. O truque não é perguntar uma vez e concluir que o modelo é conhecido porque respondeu “42”. Os pesquisadores repetiram vários pedidos, em diferentes idiomas, e compararam as frequências das respostas. Os modelos tendem a repetir ",
+  "completedAt": "2026-11-16T03:28:35.077Z"
+}

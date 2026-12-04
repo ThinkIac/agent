@@ -1,0 +1,24 @@
+{
+  "id": "4b60351f-e767-4a72-8178-6216297dd5f8",
+  "taskId": "4b60351f-e767-4a72-8178-6216297dd5f8",
+  "sessionId": "orbit-1xxpl1r65ouq",
+  "message": "Isso é útil para portar localmente em fallback do Jev https://github.com/receptron/laya",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T17:41:18.222Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T17:39:56.147Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T17:41:21.294Z",
+  "result": "Sim. É praticamente o encaixe ideal para tornar o fallback do Jev realmente local.\n\nO `cognitive-engine` já envia exatamente o conceito usado pelo Laya: `state + questions`, com uma pergunta `choice`. Hoje isso vai para `/api/alpha/decisions` do OpenRouter. O Laya implementa essa interface em Node.js usando ONNX, sem Python e sem API externa.\n\nEu estruturaria assim:\n\n1. Jev remoto configurado e disponível.\n2. Laya local carregado, usado se o remoto falhar ou estiver ausente.\n3. Histórico heurístico atual como último fallback.\n4. Roteador normal continua sendo a autoridade final.\n\nA adaptação é pequena:\n\n```js\nconst result = await laya.systemOne(state, questions)\nconst answer = result.answers.primaryTool\n\nreturn {\n  choice: answer.choice,\n  confidence: answer.probabilities[answer.choice],\n  rawProvider: 'laya-local'\n}\n```\n\nPontos importantes:\n\n- Compatibilidade: muito alta. O próprio projeto declara compatibilidade com `system_one` do Jev.\n- Runtime: o ThinkIac usa Node 22, acima do mínimo Node 20.\n- Licença: código MIT e pesos Apache 2.0.\n- Privacidade: intenção e catálogo de tools não sairiam da máquina no fallback.\n- Custo: zero por decisão depois do download.\n- Peso: cerca de 1,7 GB em disco e aproximadamente 2 GB de RAM carregado.\n- Latência anunciada: cerca de 140 ms em Apple Silicon, com o modelo aquecido.\n- Limite: recomenda menos de 20 opções por escolha. Para skills já há shortlist de até 15; precisamos conferir o volume usado em tools.\n- Português: o bundle documentado é inglês. Existe opção `multilingual`, mas eu validaria a qualidade real antes de torná-la padrão.\n- Dependência: o workspace já possui `onnxruntime-node` 1.14 por outra dependência, enquanto Laya pede `^1.22.0`. O npm pode instalar uma versão própria, mas aumenta tamanho e merece teste de empacotamento.\n\nA melhor implementação não seria substituir o Jev. Seria adicionar um provider local persistente, carregado sob demanda e mantido aquecido, com configuração semelhante a:\n\n```json\n{\n  \"jevL",
+  "completedAt": "2026-09-21T17:41:21.294Z"
+}

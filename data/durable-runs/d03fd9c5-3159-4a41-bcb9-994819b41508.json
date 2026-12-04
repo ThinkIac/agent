@@ -1,0 +1,25 @@
+{
+  "id": "d03fd9c5-3159-4a41-bcb9-994819b41508",
+  "taskId": "d03fd9c5-3159-4a41-bcb9-994819b41508",
+  "sessionId": "orbit-hjsusrmr5xv0",
+  "message": "reative o worker então, preciso de preferencia em terminar esses downloads",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "74cb3b09-b9db-4fe5-a0cc-3ce562e352f4",
+  "bootId": "607b6106-0869-48c9-90bf-8b6d5dacca7a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-07T21:04:29.041Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-07T20:55:01.114Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-07T21:04:29.272Z",
+  "result": "Worker reativado com prioridade para downloads.\n\nEstado confirmado:\n\n- Processo `licitacoes-pncp-2026` online, PID `274579`\n- Supervisor PM2 persistido para recuperação após reboot\n- Monitoramento de arquivos desativado, evitando reinícios causados pelos próprios downloads\n- Lock obsoleto removido e recriado com o PID correto\n- Lotes ajustados para 1 página de catálogo seguida de até 500 downloads\n- 989 documentos de 2026 estão atualmente na fila\n- 21 GB livres, com reserva mínima de 2 GB\n- Conexões ativas com o PNCP foram observadas\n- Configuração e script passaram na verificação de sintaxe\n\nO primeiro lote ainda está processando a página do PNCP. Portanto, ainda não confirmei um novo arquivo de 2026 gravado após a reativação. Os 69 arquivos existentes são do acervo legado e não entram nessa contagem anual.\n\nAlterações:\n\n- [sync-pncp-until-complete.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/scripts/sync-pncp-until-complete.js)\n- [pncp-worker.config.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/pncp-worker.config.js)\n\nA configuração diária das 02:15 existe no pacote, mas a ativação dela no Runtime ainda não foi comprovada. Enquanto a carga histórica estiver em andamento, o worker contínuo permanecerá trabalhando sem depender dessa execução diária.",
+  "completedAt": "2026-10-07T21:04:29.272Z"
+}

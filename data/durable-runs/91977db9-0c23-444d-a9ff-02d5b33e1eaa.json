@@ -1,0 +1,25 @@
+{
+  "id": "91977db9-0c23-444d-a9ff-02d5b33e1eaa",
+  "taskId": "91977db9-0c23-444d-a9ff-02d5b33e1eaa",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "Precisamos extrair as estratégias usadas para adequar a nossa, como modelos usados, instruções e etc\n\nMas tem um detalhe, a gente tem Logos por trás, que é responsável pela mágica, enquanto ele está Full Flutter",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T14:17:35.861Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T14:15:22.127Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T14:17:35.875Z",
+  "result": "A leitura confirma que não devemos copiar o OpenDroid como arquitetura. Devemos extrair seu comportamento de produto e implementá-lo com o Lógos como cérebro e o Flutter como presença no aparelho.\n\nO OpenDroid concentra no APK Kotlin: loop de agente, planos, memória, providers, prompts, automação e UI. Ele usa um planner, opcionalmente roda planner e crítico em paralelo, mescla os dois planos e reavalia após cada passo. Também permite fallback apenas entre providers configurados e para ações de menor risco. [Código e arquitetura do OpenDroid](https://github.com/yashab-cyber/opendroid)\n\nNo ThinkIac, várias dessas peças já existem de forma mais forte:\n\n| Estratégia do OpenDroid | Equivalente ou direção ThinkIac |\n|---|---|\n| Plano JSON com passos | plano de execução no Agent, persistido e mostrado pelo Flutter |\n| Replanejamento após falha | nova iteração do Aurora com resultado real da tool, limitada e auditável |\n| Lista fixa de ações no prompt | catálogo vivo de tools do Lógos, filtrado por permissão, aparelho e contexto |\n| Automação Accessibility no APK | `android-device`: observação, seletores, receitas, compatibilidade e traces |\n| Memória em quatro níveis | sessão curta + grafo de memória + receitas aprendidas + segredos fora do prompt |\n| Vários providers no celular | Orbit roteando no servidor por capacidade, saúde, custo e latência |\n| Estado visual do agente | Flutter recebendo eventos de execução via Hermes |\n\nA principal decisão é esta:\n\n```text\nFlutter\n  voz, interface, permissões Android, visualização do plano\n  executa apenas comandos permitidos e confirma estado do aparelho\n        │ Hermes\nLógos\n  compõe contexto, escolhe tools e modelo, aplica autorização,\n  registra evidência, mantém memória, replaneja e faz rollback de pacotes\n        │\nAndroid Device / ferramentas\n  observa, abre app, navega, valida selector, executa receita\n```\n\nNão devemos levar chaves de providers, escolha de modelo, memória completa ou lógica de autorização para o Flutter. I",
+  "completedAt": "2026-10-18T14:17:35.875Z"
+}

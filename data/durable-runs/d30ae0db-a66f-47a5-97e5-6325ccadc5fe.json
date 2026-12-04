@@ -1,0 +1,25 @@
+{
+  "id": "d30ae0db-a66f-47a5-97e5-6325ccadc5fe",
+  "taskId": "d30ae0db-a66f-47a5-97e5-6325ccadc5fe",
+  "sessionId": "orbit-ln0syxsx8r2b",
+  "message": "Talking Host Precisa Ganhar mais maturidade.\n\nO TikTok deve ser apenas um canal de comunicação.\n\nPoderia chamar de Live Studio, um novo pacote que é um OBS, um protocolo simpes e funcional, feito para evitar duplicidade e ter um opção de Live Preview fullscreen.\n\nPassa a aceitar horizontal e vertical.\n\nCada robot, que vai ser outro pacote oferece um recurso para o Live Studio, que são os personagens pré configurados, falar, glb e etc.\n\nO pacote robot deve poder criar personagens, nomes, voz, meio de comunicação, prompt e etc.\n\nE aí no Live Studio (MiniOBS) deve ter adicionar ele como source, posicionar e tal.\nO enquadramento agora passa a ser algo do Live Studio.\n\nO Live Studio deve ter como clicar, arrastar, girar igual os sources do OBS.\n\nO pacote do tiktok-bridge deve fornecer um meio de comunicação que é o evento dentro do Live Studio que robot recebe, num protocolo.\n\nEntão deve pegar Talking Head de exemplo e em criar 3 pacotes\n\nLive Studio, o mini-obs, que tem um protocolo compatível com logos para receber source e etc\nRobots, onde eu crioa o mini-agent, prompt, interação, looping de ativação se pá.\nE o bridge, que oferece recursos para o Robot com os dados de comentários, presentes e tal, como ativação.\n\nCrie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b1c4acab-6766-4982-ad8b-9322e3b0e59a",
+  "bootId": "8bb65215-d9fb-4853-8f40-296edf5c0e6d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-28T01:09:21.245Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-28T01:07:57.900Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-28T01:09:21.282Z",
+  "result": "# Plano de evolução: Talking Host para Live Studio + Robots + TikTok Bridge\n\nA base atual já possui boa parte do MiniOBS dentro de `tiktok-talking-host`: protocolo revisionado, Preview e Program, cenas, sources, transformações, automações, renderer, mixer, persistência e Transmission. A evolução correta é extrair essas capacidades gradualmente, sem reescrever nem interromper o Talking Host atual.\n\n## Arquitetura proposta\n\n```text\nTikTok LIVE\n    │\n    ▼\ntiktok-live-bridge\n    │ eventos normalizados\n    ▼\nrobots\n    │ comandos e sources\n    ▼\nlive-studio\n    │\n    ├── Control OBS\n    ├── Preview\n    ├── Program\n    └── Live Preview fullscreen\n```\n\nResponsabilidades:\n\n| Pacote | Responsabilidade |\n|---|---|\n| `live-studio` | Composição visual, cenas, sources, enquadramento, áudio, transições, outputs e renderização |\n| `robots` | Criação e execução dos personagens, prompts, memória, voz, avatar, ações e ativações |\n| `tiktok-live-bridge` | Conexão com TikTok e publicação de eventos normalizados |\n| `tiktok-talking-host` | Adaptador temporário para compatibilidade e migração |\n\nO TikTok deixa de ser parte estrutural do personagem. Ele passa a ser somente um canal de entrada, assim como futuramente YouTube, Twitch, WhatsApp, microfone ou webhook.\n\n## 1. Protocolo compartilhado\n\nO protocolo atual `talking-host-studio` será promovido para:\n\n```json\n{\n  \"protocol\": \"live-studio\",\n  \"version\": 1,\n  \"commandId\": \"cliente-id-unico\",\n  \"type\": \"source.update\",\n  \"payload\": {}\n}\n```\n\nContratos principais:\n\n### Comandos do Studio\n\n- `project.*`\n- `scene.*`\n- `source.*`\n- `sceneItem.*`\n- `transition.*`\n- `audio.*`\n- `output.*`\n- `automation.*`\n\n### Eventos do Studio\n\n- `live-studio:state-changed`\n- `live-studio:preview-changed`\n- `live-studio:program-changed`\n- `live-studio:source-updated`\n- `live-studio:source-action`\n- `live-studio:output-state`\n- `live-studio:automation-triggered`\n\nCada evento público terá schema versionado no manifesto do Lógos. Os eventos antigos `studio:*` ",
+  "completedAt": "2026-10-28T01:09:21.282Z"
+}

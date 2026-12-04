@@ -1,0 +1,23 @@
+{
+  "id": "0956fc33-223b-4330-9749-66513579db97",
+  "sessionId": "orbit-thocnwv573t5",
+  "message": "O que dá pra fazer é isso ser ativável por flow.\nPorquê ai daria pra ativar dependendo do resultado esperado.\n\nMas pode também simplesmente deixar a merce do usuario de como lidar, podendo criar varias veis etal",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T19:46:17.992Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T19:46:04.512Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T19:46:18.856Z",
+  "result": "Sim. A durabilidade pode ser uma política ativada por Flow, não uma regra global.\n\nCada Flow escolheria, por exemplo:\n\n- `best-effort`: executa em memória; reset interrompe e não retoma.\n- `durable`: persiste cada etapa confirmada, esperas, tentativas e estado; após reinício continua do último ponto seguro.\n- `durable + idempotent`: além de retomar, protege efeitos externos como envio de e-mail contra duplicação.\n\nIsso deixa o autor decidir conforme o resultado esperado. Um fluxo simples e descartável permanece leve; um follow-up de 7 dias pode usar espera persistida e retentativas.\n\nTambém faz sentido um Flow durável criar outro agendamento ou iniciar outro Flow futuramente. Nesse caso, o agendamento é um efeito persistido e idempotente: se o primeiro Flow for retomado, ele não cria o mesmo follow-up duas vezes.\n\nEu deixaria o padrão como `best-effort`, com uma opção explícita de “execução durável” na configuração do Flow.",
+  "completedAt": "2026-09-02T19:46:18.856Z"
+}

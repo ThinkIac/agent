@@ -1,0 +1,25 @@
+{
+  "id": "9ce81f9c-72b2-41ba-afa5-195b7777553e",
+  "taskId": "9ce81f9c-72b2-41ba-afa5-195b7777553e",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Existe algum bug lá que as tools não estão sendo usadas adequadamente.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7ac4cbd9-c15d-4975-bd9d-c230a761c73d",
+  "bootId": "8a5bfb6d-c670-44b3-8f33-7180fb8c998d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T20:48:56.687Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T20:47:56.678Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T20:49:08.729Z",
+  "result": "Sim. Encontrei um bug no caminho usado pelo Agent de `my.thinkiac.cloud` ao selecionar OpenAI API ou Codex CLI pelo InputBar.\n\nO Agent reúne as ferramentas, mas os dois adaptadores recebem apenas um prompt de texto com as definições serializadas. Além disso, o Agent trata a resposta desses adaptadores sempre como texto final. Nesse caminho, o modelo pode ler o nome `list_runtime_tools`, mas não consegue chamá-la como ferramenta nativa. Confirmei que `engineer.read_file` está no catálogo do Runtime. [Integração do Agent](/var/lib/thinkiac-my/.thinkiac/default/generations/openai-candidate.qtinju/packages/agent/llm/declared_model.js) · [OpenAI API](/var/lib/thinkiac-my/.thinkiac/default/generations/openai-candidate.qtinju/packages/openai/adapter.type) · [Codex CLI](/var/lib/thinkiac-my/.thinkiac/default/generations/openai-candidate.qtinju/packages/openai/lib/codex-transport.type)\n\nIsso explica o sintoma **se o turno usou um desses adaptadores pelo seletor**. Ainda não confirmei qual modelo foi usado no turno que exibiu a mensagem. A correção é enviar as ferramentas no formato nativo de cada transporte e devolver as chamadas ao executor do Agent, que já aplica a governança. Nesta investigação, não alterei arquivos nem reiniciei a instância.",
+  "completedAt": "2026-12-01T20:49:08.729Z"
+}

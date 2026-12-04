@@ -1,0 +1,24 @@
+{
+  "id": "889998dc-c4dc-4a60-a661-a2e3d7307477",
+  "taskId": "889998dc-c4dc-4a60-a661-a2e3d7307477",
+  "sessionId": "orbit-iat8hrvcugpm",
+  "message": "Publique também, gostaria de separar apps de baixar insta e YouTube, a camada de edição e o publicar, para que os últimos dois sejam meio reaproveitável no futuro, como idealizar isso, olhe o código",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8aabed2a-484f-45bf-bb03-26f4d684bf41",
+  "bootId": "f350c2d7-3324-4e21-a5ae-bca1e44746f6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-13T19:42:35.919Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-13T19:41:28.941Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-13T19:42:37.573Z",
+  "result": "Sim. Eu idealizaria como quatro peças, não como dois apps monolíticos:\n\n```text\nYouTube Importer ──┐\n                   ├─ Biblioteca de mídia ── Media Studio ── Publisher ── Instagram\nInstagram Importer ┘\n```\n\n- **YouTube Importer**: lista e baixa Shorts autorizados.\n- **Instagram Importer**: lista e baixa Reels da conta profissional conectada e autorizada, usando o Instagram Suíte como origem de credenciais e permissões.\n- **Biblioteca de mídia**: guarda o original, autoria/origem, licença, checksum e versões derivadas.\n- **Media Studio**: aplica logo, cortes, legendas, formato e renderiza uma nova versão.\n- **Publisher**: monta campanhas, agenda e publica. Instagram será apenas o primeiro destino; depois pode ganhar YouTube Shorts, TikTok etc.\n\nO código atual já dá uma boa base, mas hoje o `shorts-publisher` une tudo: `yt-dlp`, FFmpeg, estado dos arquivos e publicação no Instagram estão em `index.js`, `lib/media.js` e `lib/scheduler.js`. Eu extrairia:\n\n- `applyLogo` e a renderização FFmpeg para o **Media Studio**.\n- `scheduler.js` para o **Publisher**.\n- A chamada `createReel → reelStatus → publishReel` permaneceria no **Instagram Suíte**, que já a implementa e audita.\n- O Shorts Publisher vira inicialmente um cliente do novo fluxo, preservando a tela e os lotes existentes.\n\nHá dois cuidados importantes no refactor:\n\n- O URL público usado pela Meta hoje usa token sem expiração no `shorts-publisher`. No Publisher novo, a URL temporária deve expirar depois da publicação.\n- Se a criação de um container na Meta falhar de forma incerta, o agendador atual pode tentar novamente e potencialmente criar duplicatas. O Publisher deve registrar estado `uncertain` e exigir conferência, não repetir escrita automaticamente.\n\nPara Instagram, eu não usaria scraping nem conteúdo de terceiros. O Importer trabalha apenas com conta profissional conectada e mídia permitida pela Graph API, registrando a origem antes de baixar.\n\nMinha ordem de implementação seria: Biblioteca de mídia + P",
+  "completedAt": "2026-09-13T19:42:37.573Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "52b6d33e-8151-4364-bab5-617e9defe92d",
+  "taskId": "52b6d33e-8151-4364-bab5-617e9defe92d",
+  "sessionId": "orbit-21cnxguvpx7w",
+  "message": "Variantes e workloads o que fazem?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:12:34.470Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:11:10.713Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:12:34.705Z",
+  "result": "Hoje são coisas bem diferentes:\n\n| Pacote | O que faz | É essencial? |\n|---|---|---|\n| `workloads` | Controla containers Docker de tenants em VPS via Portainer: cria, inicia, para, remove, lê logs e reconcilia estado. Aplica limites de CPU, memória, processos, rede e ownership. | Não, salvo se a instalação oferece hospedagem de apps/containers. |\n| `variants` | Seria o sistema de mudanças isoladas: criar worktree e branch, subir preview em porta própria, testar e só então promover. | Não. É recurso de desenvolvimento seguro, não de operação comum. |\n\nO estado atual revela dois pontos importantes:\n\n- `workloads` existe e funciona como pacote próprio, porém o Shell lê diretamente `workloads/data/workloads.json` para mostrar o catálogo. Isso é acoplamento indevido. O Shell deveria pedir os workloads por um contrato/evento, ou simplesmente não mostrar essa seção se o pacote não estiver instalado.\n- `variants` está tratado pela Agent como opcional, com retorno explícito de indisponibilidade quando ausente. Porém a pasta atual não contém a implementação esperada, apenas dados. Portanto, incluí-lo como obrigatório no `public-base.json` não faz sentido hoje.\n\nMinha recomendação:\n\n1. Tirar `variants` do perfil obrigatório agora.\n2. Tirar `workloads` do perfil obrigatório.\n3. Alterar o Shell para descobrir workloads por evento ou API registrada pelo pacote, sem ler seu arquivo interno.\n4. Manter `workloads` separado do Shell: ele controla Docker e VPS, uma fronteira operacional e de segurança que não deve virar lógica de interface.",
+  "completedAt": "2026-09-23T03:12:34.705Z"
+}

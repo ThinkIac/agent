@@ -1,0 +1,24 @@
+{
+  "id": "1959c672-1437-4197-8192-547c970fc2cb",
+  "taskId": "1959c672-1437-4197-8192-547c970fc2cb",
+  "sessionId": "orbit-y2dgmj60wj40",
+  "message": "Bad state: Não foi possível obter uma versão do Runtime para reparar ou atualizar.\n\nNa listagem de modelos também quebra",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:38:03.193Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:30:03.250Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:38:03.469Z",
+  "result": "Corrigido no servidor.\n\n- Manifesto do Runtime `0.1.24` republicado.\n- ZIP de 96,6 MB republicado.\n- Manifesto e ZIP respondem HTTP 200, sem redirecionar ao login.\n- SHA-256 validado: `ce7a5596879d4dbe70a3c12301a02395db253a68cab1b195312fec0fe841d2bd`\n- Reparar/atualizar o Runtime volta a funcionar no APK atual.\n- A listagem de modelos não quebra mais. Quando o catálogo estiver vazio, a interface agora informa isso e oferece “Recarregar”.\n- 14 testes Flutter passaram.\n- `flutter analyze` passou sem problemas.\n\nLimitações encontradas:\n\n- O catálogo publicado atualmente não possui modelos para baixar, portanto a lista aparecerá vazia.\n- Um novo Runtime não pôde ser gerado porque o fonte de `packages/tunnel` está ausente.\n- O smoke completo chegou ao provider, mas o turno real respondeu HTTP 503. Por segurança, restaurei a versão validada `0.1.24`, sem fingir uma versão nova.",
+  "completedAt": "2026-09-23T03:38:03.469Z"
+}

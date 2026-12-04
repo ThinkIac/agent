@@ -1,0 +1,25 @@
+{
+  "id": "98aa417f-524b-42b5-815a-ead885cd0700",
+  "taskId": "98aa417f-524b-42b5-815a-ead885cd0700",
+  "sessionId": "orbit-lmw7wf1z1fho",
+  "message": "Então, me diga a lógica atual que está sendo feita para analisar os editais e outros documentos baixados",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5e92ff6d-873c-47b2-b0d3-fe187d66cc57",
+  "bootId": "f03c5eb0-ad0a-4c35-b683-785794949610",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T03:31:48.524Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T03:30:26.672Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T03:31:48.549Z",
+  "result": "A lógica atual é híbrida, com OCR, regras determinísticas e uma etapa de LLM.\n\n## 1. Edital vindo do PNCP\n\nEm `core.analyze()`:\n\n1. Consulta os dados do edital, itens e documentos publicados.\n2. Baixa os anexos em paralelo, respeitando:\n   - limite de 12 MB por arquivo;\n   - timeout por requisição;\n   - orçamento total de tempo da análise.\n3. Extrai o conteúdo:\n   - PDF textual: `pdftotext`;\n   - PDF escaneado ou sem texto suficiente: converte páginas com `pdftoppm` e aplica `tesseract`;\n   - ZIP: percorre PDFs, TXT, CSV, HTML, DOCX e ZIPs internos.\n4. Mantém metadados:\n   - número da página;\n   - método de extração;\n   - confiança estimada;\n   - hash SHA-256;\n   - status `lido`, `sem_texto_extraivel`, `indisponivel` ou `pendente`.\n\nEssa parte está em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:664).\n\n## 2. Triagem determinística do edital\n\nDepois da extração, o código procura padrões textuais para identificar:\n\n- habilitação jurídica;\n- regularidade fiscal e trabalhista;\n- qualificação técnica;\n- qualificação econômico-financeira;\n- declarações;\n- amostra, catálogo, laudo ou ficha técnica.\n\nTambém busca regras sobre:\n\n- validade da proposta;\n- prazo de entrega;\n- garantia;\n- atestados;\n- pagamento;\n- reajuste;\n- multas e sanções;\n- critério de julgamento;\n- impugnações;\n- recursos;\n- consórcio;\n- subcontratação;\n- participação de ME/EPP.\n\nEssa etapa gera trechos de evidência, alertas e ações recomendadas. Ela ainda é baseada principalmente em expressões regulares, em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:816).\n\n## 3. Análise pela LLM\n\nO texto é separado por página e dividido em blocos de aproximadamente 18 mil caracteres. São analisados no máximo oito blocos.\n\nA LLM recebe:\n\n- objeto e número do edital;\n- itens do edital;\n- texto identificado por documento e página;\n- instrução para responder somente JSON.\n\nEla tenta extrair:\n\n- exigências;\n- prazos;\n- riscos;\n- critério de julgamento;\n- condiçõe",
+  "completedAt": "2026-10-03T03:31:48.549Z"
+}

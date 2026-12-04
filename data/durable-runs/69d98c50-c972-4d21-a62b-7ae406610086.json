@@ -1,0 +1,24 @@
+{
+  "id": "69d98c50-c972-4d21-a62b-7ae406610086",
+  "taskId": "69d98c50-c972-4d21-a62b-7ae406610086",
+  "sessionId": "orbit-2ecoy8r7seyh",
+  "message": "Mesmo depois de aceitar uma solicitação de governança ela reaparecer e não continua com o erro \"Confirmação já foi resolvida e não pode ser reutilizada\" ao tentar aprovar novamente",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5a8983eb-3c73-4976-942d-1e7fb769cb4a",
+  "bootId": "48071e47-ffc6-4ef0-b264-bb97b79f00ae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T01:35:40.592Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T01:32:28.519Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T01:35:40.623Z",
+  "result": "Corrigi o fluxo de confirmação de governança.\n\nCausa: ao reabrir a conversa, a UI reconstruía o card pelo histórico sem verificar se a decisão ainda estava pendente.\n\nAlterações:\n\n- Cards resolvidos são removidos imediatamente após a resposta.\n- Ao carregar uma sessão, a UI consulta as pendências e descarta cards antigos.\n- Repetir a mesma resposta tornou-se idempotente, sem executar novamente a ação.\n- Respostas conflitantes continuam bloqueadas.\n- Adicionado teste de regressão.\n\nArquivos principais:\n\n- [service.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-engine/modules/governance/service.js:249)\n- [service.test.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-governance/test/service.test.js:60)\n- [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/Home.svelte:198)\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte:235)\n\nValidação:\n\n- Governança: 41 testes aprovados.\n- Shell SSR: 1 teste aprovado.\n- `Home.svelte` e `Index.svelte`: compilação Svelte aprovada.\n- Nenhuma publicação ou reinicialização do Runtime foi executada.",
+  "completedAt": "2026-09-26T01:35:40.623Z"
+}

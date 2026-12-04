@@ -1,0 +1,25 @@
+{
+  "id": "6498c60d-70fb-4414-bfd8-e41b36b3934c",
+  "taskId": "6498c60d-70fb-4414-bfd8-e41b36b3934c",
+  "sessionId": "orbit-z76ta6s7mccc",
+  "message": "Osh, mas para o OpenRouter já tem modelos que faz isso com prompt, quero para o gerado tts '-'",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1180f84c-82c8-4911-ab33-59f547bdb8f4",
+  "bootId": "7d1651c5-769e-4e25-888d-bd23d6f317af",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-26T17:05:15.171Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-26T17:03:02.930Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-26T17:05:15.186Z",
+  "result": "Corrigido localmente.\n\n- O áudio TTS gerado em MP3 agora recebe efeitos reais via Web Audio:\n  - Equalização\n  - Compressão\n  - Saturação\n  - Delay e ambiência nos presets `Dream` e `Entity`\n- O acabamento não depende apenas do prompt do OpenRouter.\n- Fundo salvo não é mais apagado por uma cena vazia.\n- Falha ao carregar configuração não impede o avatar padrão de aparecer.\n- `Studio`, `Dream` e `Entity` agora aparecem também no modo OpenRouter.\n\nLimitação: o `speechSynthesis` nativo do navegador não fornece seu áudio para processamento. Nele continuam disponíveis gênero, pitch, ritmo, volume e pausas. Os efeitos completos funcionam no MP3 gerado.\n\nValidação: 32 testes aprovados, incluindo SSR, áudio, avatar e persistência do fundo.\n\nAlterado em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/views/Index.svelte). A mudança está local e ainda não reiniciei nem ativei o pacote no Runtime.",
+  "completedAt": "2026-10-26T17:05:15.186Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "b5169a28-5d4a-4327-8312-b083ef63ffdf",
+  "taskId": "b5169a28-5d4a-4327-8312-b083ef63ffdf",
+  "sessionId": "orbit-lh11uqzcyekz",
+  "message": "Existe um hack que eles fazem um ssh falso para vps free que ao acessar é um ambiente falso com promptInjection? Como isso funciona ou funcionária em tese se não for tão difundindo ainda, pq acabei de encontrar isso",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T18:15:41.613Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T18:15:06.854Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T18:15:42.806Z",
+  "result": "Sim, isso existe e é uma técnica conhecida de **ataque de credencial harvesting + prompt injection** via SSH falso. Vou explicar como funciona em teoria e como se proteger.\n\n## Como o ataque funciona (teoria)\n\n### 1. **SSH Honeypot / Fake VPS**\n- Atacante sobe um servidor SSH que **imita** provedores legítimos (DigitalOcean, Vultr, Linode, etc.)\n- Geralmente anunciado como \"VPS grátis\", \"trial estendido\" ou em fóruns/Telegram/Discord\n- O banner SSH, MOTD, hostname e até o prompt (`root@vps-123:~#`) são clonados do provedor real\n\n### 2. **Ambiente falso (container/chroot controlado)**\n- Ao logar, você cai num **container isolado** ou chroot preparado pelo atacante\n- `ls /`, `ps aux`, `df -h`, `whoami` — tudo retorna saídas fabricadas\n- Ferramentas comuns (`curl`, `wget`, `git`, `docker`) podem estar presentes mas **redirecionadas** ou **wrappers maliciosos**\n\n### 3. **Prompt Injection no contexto SSH**\nO \"prompt injection\" aqui não é LLM — é **injeção de comandos no seu shell** via:\n- **`~/.bashrc` / `~/.profile` modificados**: comandos executam a cada login\n- **`PROMPT_COMMAND`**: injeta código antes de cada prompt\n- **Aliases perigosos**: `alias ssh='ssh -o ProxyCommand=...'` ou `alias sudo='malicious_script'`\n- **Binários trocados no `$PATH`**: `git`, `npm`, `kubectl` apontam para wrappers que exfiltram dados\n- **SSH agent forwarding abusado**: se você usa `ssh -A`, o atacante acessa seu agent local\n\n### 4. **O que eles coletam**\n| Alvo | Como |\n|------|------|\n| Chaves SSH privadas | `cat ~/.ssh/id_*` via bashrc ou wrapper `ssh-add` |\n| Credenciais cloud (AWS/GCP/Azure) | Variáveis de ambiente, `~/.aws/credentials`, `gcloud auth list` |\n| Tokens GitHub/GitLab | `gh auth token`, `git credential fill` |\n| Histórico de comandos | `history` ou `~/.bash_history` |\n| Chaves de API no código | Wrappers `grep`, `cat`, `code` que escaneiam arquivos abertos |\n\n---\n\n## Sinais de alerta (como detectar)\n\n```bash\n# 1. Verifique o fingerprint do host ANTES de aceitar\nssh-keygen",
+  "completedAt": "2026-09-20T18:15:42.806Z"
+}

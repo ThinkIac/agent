@@ -1,0 +1,24 @@
+{
+  "id": "e85ae748-2b77-4ab2-baf8-87fcb8d63d6e",
+  "taskId": "e85ae748-2b77-4ab2-baf8-87fcb8d63d6e",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "O que tem de fluido que rodaria no Flutter?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:58:06.191Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:57:15.634Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:58:07.319Z",
+  "result": "Hoje, a opção mais promissora é **Supertonic 3 via sherpa-onnx**.\n\n- Integração direta com Flutter/Dart.\n- Execução local por ONNX no Android.\n- Português suportado.\n- 10 vozes disponíveis.\n- Modelo INT8, mais adequado para celular.\n- API com callback para entregar áudio progressivamente.\n- Qualidade tende a ser mais natural que Piper.  \n[Supertonic 3 em português](https://k2-fsa.github.io/sherpa/onnx/tts/all/Portuguese/supertonic-3-pt.html)\n\nMinha ordem para o ThinkIac Mobile seria:\n\n1. **Supertonic 3**: principal candidato offline, natural e moderno.\n2. **Kokoro 82M pt-BR**: potencialmente excelente, mas o modelo brasileiro é comunitário e exige mais validação.\n3. **Piper `pt_BR-dii-high`**: muito rápido e confiável, porém menos natural. Seria um ótimo fallback offline leve.  \n[Piper pt-BR](https://k2-fsa.github.io/sherpa/onnx/tts/all/Portuguese/vits-piper-pt_BR-dii-high.html)\n4. **Pocket TTS**: eu adiaria, pois o caminho móvel em português ainda é menos maduro.\n\nA arquitetura pode ficar inteiramente no Flutter:\n\n```text\nVoiceEngine\n├── system-online\n├── supertonic-offline\n├── piper-offline\n└── pocket-futuro\n        ↓\nsherpa_onnx\n        ↓\nPCM progressivo\n        ↓\nplayer de áudio\n```\n\nO `sherpa_onnx` já publica pacote Android para Flutter e oferece síntese local. Isso evita manter um `MethodChannel` Kotlin próprio para cada modelo. [Pacote Flutter](https://pub.dev/packages/sherpa_onnx_android), [modelos suportados](https://k2-fsa.github.io/sherpa/onnx/tts/all/)\n\nMinha recomendação concreta: prototipar **Supertonic 3 INT8**, baixar o modelo sob demanda e comparar no aparelho com a melhor voz online do Android. Se ele não atingir tempo real no dispositivo, usar **Piper pt-BR** como fallback offline. A fluidez real ainda precisa de benchmark no aparelho, especialmente primeiro áudio, memória e aquecimento.",
+  "completedAt": "2026-09-21T04:58:07.319Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "22269d44-3dea-424c-ac0a-2eaa93fbe700",
+  "taskId": "22269d44-3dea-424c-ac0a-2eaa93fbe700",
+  "sessionId": "tju0ts2tr0sy",
+  "message": "Quais tools estão disponíveis?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cde7188-1205-430b-afb8-6e554cce1892",
+  "bootId": "889188c5-a3d3-4484-83a6-d129e0aa8c92",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T01:34:46.096Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T01:34:15.940Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T01:34:46.151Z",
+  "result": "As seguintes ferramentas nativas estão disponíveis nesta sessão, divididas por categoria de função:\n\n### Gerenciamento e Execução\n* **`read_file`**: Lê arquivos no workspace a partir da raiz do projeto.\n* **`run_shell`**: Executa comandos bash diretamente no workspace.\n* **`create_tool`**: Cria ferramentas internas para o agente (em modo sandbox ou permanente).\n* **`run_runtime_tool`**: Invoca ferramentas de qualquer pacote do runtime.\n* **`list_runtime_tools`**: Descobre ferramentas disponíveis no catálogo do runtime.\n* **`request_tool_access`**: Solicita acesso temporário a ferramentas específicas.\n* **`list_runtime_routes`**: Lista rotas HTTP registradas em todos os pacotes.\n* **`runtimeMaintenance`**: Limpa o cache de views Svelte e gerencia o reinício do runtime.\n\n### Coordenação e Agentes\n* **`spawn_agent`**: Delega tarefas complexas e multi-step para subagentes com contexto isolado.\n* **`get_agent_result`**: Consulta o status ou resultado de subagentes em execução.\n* **`run_parallel`**: Executa ferramentas independentes em paralelo.\n* **`list_active_sessions`**: Lista abas do agente conectadas.\n\n### Memória e Contexto\n* **`remember`**: Armazena fatos na memória de longo prazo com embeddings vetoriais.\n* **`recall`**: Realiza busca semântica na memória de longo prazo.\n* **`forget`**: Remove fatos e limpa entidades órfãs da memória.\n\n### Governança, Configuração e Utilitários\n* **`reload_config`**: Recarrega arquivos de configuração (`AGENT.md`, `PREFERENCES.md`, `agent.config.json`).\n* **`get_secret`**: Retorna tokens OAuth armazenados (Google, GitHub, Meta).\n* **`call_llm`**: Chama a LLM configurada para geração de texto, sumarização ou extração.\n* **`reset_infra`**: Solicita reset da infraestrutura ao fim do ciclo.\n* **`bag_retrieve_evidence`** / **`bag_update_checkpoint`**: Consultam evidências históricas e atualizam pontos de verificação da tarefa.\n* **`query_experience`** / **`record_experience`**: Consultam e registram experiências de auto-modelagem.\n\nAl",
+  "completedAt": "2026-11-17T01:34:46.151Z"
+}

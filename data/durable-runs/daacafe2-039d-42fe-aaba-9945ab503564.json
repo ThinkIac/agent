@@ -1,0 +1,24 @@
+{
+  "id": "daacafe2-039d-42fe-aaba-9945ab503564",
+  "taskId": "daacafe2-039d-42fe-aaba-9945ab503564",
+  "sessionId": "orbit-nw1yrszc9cyn",
+  "message": "Quais são realmente core?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cec42850-228a-47e9-a507-8e9b352333da",
+  "bootId": "5275a695-5e49-422c-992c-70e2df2b531d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T04:20:17.635Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T04:19:34.211Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T04:20:17.746Z",
+  "result": "O core técnico, sem misturar “importante”, é bem menor:\n\n- `logos` e o bootstrap raiz (`index.js` e `lib/`): inicializam o Runtime, HTTP, WebSocket, MCP e descoberta dos pacotes.\n- `auth`: é o único pacote importado diretamente no bootstrap. Sem ele, o Runtime não sobe.\n- `main-site`: página pública configurada como entrada padrão.\n- `desktop` e `shell`: interface operacional padrão. Ambos são pré-carregados no boot.\n- `aurora`: não é estritamente necessário para o processo subir, mas é o core de produto. Sem Aurora existe Runtime, mas não existe o ThinkIac como agente conversacional.\n\nEntão eu definiria o núcleo real como:\n\n`runtime/logos` + `auth` + `main-site` + `desktop` + `shell` + `aurora`.\n\n`agent-runtime` e `identity-runtime` são contratos de arquitetura, não dependências obrigatórias do boot atual. `memory`, `terminal`, `tasks`, `artifacts`, `openrouter`, `pkgmgr` e `bridge` são módulos fundamentais para uma experiência completa, mas podem ser removidos ou desativados sem impedir a inicialização base.",
+  "completedAt": "2026-09-23T04:20:17.746Z"
+}

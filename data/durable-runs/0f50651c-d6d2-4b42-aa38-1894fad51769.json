@@ -1,0 +1,25 @@
+{
+  "id": "0f50651c-d6d2-4b42-aa38-1894fad51769",
+  "taskId": "0f50651c-d6d2-4b42-aa38-1894fad51769",
+  "sessionId": "ywcegzjujj88",
+  "message": "Investigue a transição model-selected → checkpointed usando o stack trace e os eventos do turno afetado. Identifique quem solicita o checkpoint e qual estado deveria precedê-lo.\n\nVerifique se falta registrar uma transição intermediária ou se o checkpoint está sendo solicitado na fase errada. Corrija a sequência conforme o ciclo real, preservando as validações da máquina de estados. Acrescente um teste de regressão para o caminho que produziu o erro.\n\nAtive a correção e valide um turno real com descoberta do catálogo e leitura de arquivo. Depois retome Apollo pelo checkpoint e conclua criação, reabertura e exportação do projeto.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e69da13f-05fd-48c5-8979-5c136a1541a7",
+  "bootId": "c4332280-9f8a-4f60-927c-1ebd1fa9db18",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T21:55:09.932Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T21:52:58.868Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T21:55:09.943Z",
+  "result": "Corrigi a sequência local e a recarga do pacote foi aceita (`agent swapped — 4 check(s) green`).\n\nCausa confirmada: a ferramenta MCP nativa é chamada ainda durante o streaming, com o turno em `model-selected`. Ela entrava direto em `governed`, o que falhava; o tratamento de erro então tentava `checkpointed`, mascarando a origem como `model-selected → checkpointed`.\n\nA correção agora registra:\n\n`model-selected → model-responded → parsed → governed → tool-executing → checkpointed`\n\nantes de retornar a `model-selected` para a resposta seguinte do gateway. Também incluí o teste de regressão; 4 testes passaram.\n\nA validação real ainda falha porque este turno já estava em execução com o callback antigo. O App Server/MCP atual foi criado antes da correção e mantém essa closure ativa, embora o pacote tenha recarregado. Para iniciar um turno novo com o callback corrigido e então validar catálogo, leitura e concluir Apollo, preciso reiniciar o Runtime novamente. Isso interromperá sessões e streams ativos. Autoriza esse reinício?",
+  "completedAt": "2026-11-29T21:55:09.943Z"
+}

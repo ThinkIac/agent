@@ -1,0 +1,23 @@
+{
+  "id": "82b5be56-9cf0-4e60-8865-93052f7dbba4",
+  "sessionId": "orbit-o7vz2acyhxun",
+  "message": "Quero fazer um Overload de Sigma carregando um pouco parecido com do Shell quando o Back-end estiver fora, tipo quando resetar ou algo assim.\n\nVamos criar um plano?\nEle pode também existir enquanto abre a primeira vez a tela se cria.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "0db20cfe-6703-4049-9017-c1ff2e0d97c0",
+  "bootId": "f691072b-5ca0-4a74-8362-d9c23c4e9404",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T05:00:20.843Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T04:59:46.783Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T05:00:22.336Z",
+  "result": "Plano proposto: criar um overlay fullscreen reutilizável com o `SigmaLoader`, exibido em dois casos:\n\n1. Primeiro carregamento da tela, até a hidratação e conexão inicial terminarem.\n2. Backend indisponível após reset ou queda, substituindo a tela por “Reconectando…” até o health check voltar.\n\nEle reaproveita o comportamento do Shell: detectar queda da conexão, testar o backend a cada 4 segundos, restaurar a tela quando responder e respeitar `prefers-reduced-motion`. Diferente do toast atual, o overlay deixa claro que a interface está aguardando o runtime, sem permitir interação em estado inconsistente.\n\nTambém adicionaria testes para:\n- abrir no primeiro boot;\n- aparecer na desconexão;\n- sumir apenas após resposta saudável do backend;\n- não acessar `window` durante SSR.\n\nConfirma que o alvo é a Aurora, em `packages/aurora/views/Home.svelte`, e que durante a indisponibilidade você prefere cobrir toda a tela, não apenas mostrar um aviso no topo?",
+  "completedAt": "2026-09-04T05:00:22.336Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "30b38a30-6e51-4a23-9e2f-0952ea53509c",
+  "sessionId": "orbit-u8txyslixwio",
+  "message": "Tenant smtp-server não encontrado (o pm2 já foi resetado)",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a9538e3a-0dec-4a87-900b-943348143839",
+  "bootId": "9165539d-4d02-43ab-b041-5281e42f1780",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T23:31:51.000Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T23:30:23.828Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T23:31:51.380Z",
+  "result": "Corrigido. O problema não era o PM2: faltava o schema do banco do `smtp-server`, então o tenant não era criado.\n\nAgora o Runtime registrou `Provider` e criou o tenant `smtp-server`. A rota `/smtp-server/providers` está ativa e protegida pelo login, retornando redirecionamento de autenticação, não mais “Tenant não encontrado”.\n\nValidação:\n\n- 4 testes do SMTP Server passaram.\n- 77 testes da Inbox passaram no runner nativo.\n- 3 testes restantes, que exigem Vitest, passaram.\n\nAtualize a página e abra o SMTP Server novamente.",
+  "completedAt": "2026-09-08T23:31:51.380Z"
+}

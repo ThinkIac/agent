@@ -1,0 +1,26 @@
+{
+  "id": "7e226f15-95b0-435d-9c27-a6757304db5a",
+  "taskId": "7e226f15-95b0-435d-9c27-a6757304db5a",
+  "sessionId": "orbit-rbi7nhw3lkgc",
+  "message": "Ainda não funcionou no local",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "74cb3b09-b9db-4fe5-a0cc-3ce562e352f4",
+  "bootId": "607b6106-0869-48c9-90bf-8b6d5dacca7a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-07T05:29:20.033Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-07T03:29:48.521Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-07T05:29:20.071Z",
+  "recoveredAt": "2026-10-07T03:38:42.458Z",
+  "result": "Corrigido e publicado no OTA `0.1.40`.\n\nCausa real: o Orbit era provisionado, mas a primeira pergunta quebrava no retry porque o slot chegava com `retry: null`.\n\nAgora:\n\n- `retry: null` usa a política padrão.\n- Diagnóstico exige provider local e Orbit provisionado.\n- Smoke do OTA sempre executa uma pergunta real pelo Orbit, mesmo sem modelo local baixado.\n- Cache Go do Terminal foi removido do empacotamento.\n\nManifesto atualizado:\n\n- Versão: `0.1.40`\n- SHA-256: `4d9c2fd7fe311fee78bb04e77ae7beb0271aa83b895534e40fb76778f549268f`\n\nUse “Atualizar ou reparar Runtime local”, abra uma conversa nova e envie uma pergunta simples.",
+  "completedAt": "2026-10-07T05:29:20.071Z"
+}

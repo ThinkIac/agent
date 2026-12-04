@@ -1,0 +1,24 @@
+{
+  "id": "66ea118e-95ec-4e7d-82cd-ca7ac628c4fb",
+  "taskId": "66ea118e-95ec-4e7d-82cd-ca7ac628c4fb",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Como ia fazer um conversa fluida com Flutter local?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee1eb958-c417-4a54-a8fe-24eccad40f07",
+  "bootId": "2c41a527-3136-496b-a218-122a6c7c8bbb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T22:14:59.570Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T22:14:34.123Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T22:15:01.427Z",
+  "result": "Para uma conversa realmente fluida, o Flutter precisa deixar de ser só o contêiner WebView do chat e assumir o “turno de voz” nativo. O servidor local continua sendo o cérebro, via WebSocket.\n\nO app atual já tem WebView, acesso ao microfone e link Hermes. A evolução seria:\n\n```text\nMicrofone Flutter\n   ↓ áudio em pequenos blocos\nSTT local ou servidor local\n   ↓ texto parcial\nUI Flutter mostra “Estou ouvindo…”\n   ↓ mensagem final\nWebSocket Hermes / Runtime\n   ↓ tokens de resposta em streaming\nUI Flutter renderiza resposta progressiva\n   ↓ frases segmentadas\nTTS local toca enquanto a resposta ainda chega\n```\n\nA chave é não esperar cada etapa terminar:\n\n- Transcrição parcial: mostrar o que a pessoa está dizendo enquanto fala.\n- Resposta por streaming: renderizar palavras ou blocos conforme o modelo produz.\n- TTS por frases: falar a primeira frase assim que estiver pronta, sem aguardar a resposta inteira.\n- Bararge-in: ao detectar que o usuário voltou a falar, parar TTS, cancelar a geração e iniciar o novo turno.\n- Estado explícito: `idle`, `listening`, `thinking`, `speaking`, `confirming`, `offline`.\n\nEu criaria uma tela Flutter nativa `AssistantScreen`, mantendo a WebView somente para o restante do ThinkIac. Ela teria uma conversa local, botão grande de falar, transcrição viva e um controle de interrupção.\n\nO contrato do WebSocket deveria ser baseado em eventos, não em uma requisição HTTP que espera a resposta inteira:\n\n```json\n{ \"type\": \"turn.start\", \"turnId\": \"uuid\" }\n{ \"type\": \"transcript.partial\", \"text\": \"me lembra de...\" }\n{ \"type\": \"user.message\", \"text\": \"me lembra de ligar para João às 18h\" }\n{ \"type\": \"assistant.delta\", \"text\": \"Claro. \" }\n{ \"type\": \"assistant.delta\", \"text\": \"Vou criar...\" }\n{ \"type\": \"action.proposed\", \"action\": \"reminders.create\", \"risk\": \"external\" }\n{ \"type\": \"turn.done\" }\n```\n\nPara ações, o assistente não executa silenciosamente. O Flutter troca para `confirming`, mostra algo como “Criar lembrete para 18h?”, e só envia `action.confirm`",
+  "completedAt": "2026-09-18T22:15:01.427Z"
+}

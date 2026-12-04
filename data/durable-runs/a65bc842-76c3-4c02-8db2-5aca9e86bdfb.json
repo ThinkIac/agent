@@ -1,0 +1,25 @@
+{
+  "id": "a65bc842-76c3-4c02-8db2-5aca9e86bdfb",
+  "taskId": "a65bc842-76c3-4c02-8db2-5aca9e86bdfb",
+  "sessionId": "538mk79lj9ct",
+  "message": "\n```\n// Path: /root/code/ThinkIac/apps/thinkiac/uploads/36f844d7-cae3-409f-8b81-85dc810164db.unkwn\nConclua apenas a prova visual do Apollo. Preserve os arquivos originais.\nUse cwd: packages/video-maker nas chamadas da CLI.\n\n1. Use o GLB Apollo cujo SHA-256 começa com\n   d5b39ee22e33bc0a28a1f63e6b416028.\n   Carregue environments.mjs e crie o terreno com createLandingSite().\n\n2. Inspecione as durações dos clipes realmente presentes no GLB e escolha\n   andar_regolito. Faça uma prévia de 8 s, 360×640, 4 fps. Repita o clipe\n   se necessário para cobrir os 8 s.\n\n3. Posicione e enquadre o astronauta para mostrar corpo inteiro, botas e\n   solo durante a caminhada. Gere quadros de frente, perfil e três\n   instantes da caminhada.\n\n4. Examine os quadros e a prévia em movimento. Registre se as pernas e\n   botas se deformam corretamente, se os pés deslizam ou atravessam o\n   terreno e se o ator continua no enquadramento. Se não estiver aprovado,\n   ajuste a câmera, a escala ou o início do clipe e gere outra prévia.\n\n5. Salve uma receita reproduzível com referências ao modelo, clipe,\n   ambiente, câmera, duração e FPS. Grave a prévia e os quadros num\n   caminho acessível para revisão. Não gere render final até a prévia\n   ser aprovada.\n\nRetorne os links, o hash do modelo, o clipe e sua duração, além de uma\navaliação breve dos pés, do movimento e do enquadramento.\n```\n",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9ba6d6e6-0fee-4274-9378-d792c0e773e2",
+  "bootId": "bacfb1c3-d4d5-4c9a-82cd-4b5fec597ff1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-28T19:43:00.854Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-28T19:40:57.563Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-28T19:43:00.866Z",
+  "result": "A prévia do Apollo está disponível para revisão:\n\n- [Assistir à caminhada de 8 segundos](/video-maker/apollo-preview-20261128-v2/preview.mp4)\n- [Vista de frente](/video-maker/apollo-preview-20261128-v2/front.png) e [vista de perfil](/video-maker/apollo-preview-20261128-v2/profile.png)\n- [Três instantes da caminhada](/video-maker/apollo-preview-20261128-v2/contact.png)\n\nO MP4 foi validado com **360 × 640 pixels, 4 fps e 32 quadros**. O clipe `andar_regolito`, carregado do GLB, dura **1,35 s** e foi repetido para preencher a prévia.\n\nNos quadros examinados, o corpo e as botas permanecem no enquadramento e as pernas mudam de pose. **A caminhada ainda não está aprovada:** a sombra aparece afastada dos pés, e os quadros não permitem confirmar contato consistente com o solo nem descartar deslizamento ou interpenetração. A altura foi ajustada para uma segunda prévia, mas não houve confirmação visual suficiente em movimento para encerrar essa avaliação.\n\nO modelo usado tem SHA-256 `d5b39ee22e33bc0a28a1f63e6b41602884795a3b3eaaebb04269eb9dd4581c49`. A [receita descritiva](/root/code/ThinkIac/apps/thinkiac/packages/video-maker/data/apollo-preview-20261128-v2/recipe.json) e o [script de reprodução](/root/code/ThinkIac/apps/thinkiac/packages/video-maker/data/apollo-preview-20261128/render-v2.mjs) foram salvos; os parâmetros estão no script, não são carregados do JSON. As fontes originais foram preservadas e nenhum render final foi produzido. O acesso externo aos links públicos não foi verificado.",
+  "completedAt": "2026-11-28T19:43:00.866Z"
+}

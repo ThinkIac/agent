@@ -1,0 +1,25 @@
+{
+  "id": "3382ea3b-d4cc-4432-a3c2-b28ad3590ecc",
+  "taskId": "3382ea3b-d4cc-4432-a3c2-b28ad3590ecc",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Agora sobre seguranca, como impedir que colocam uma BUs falsa e quebrem a pariedade que supostamente existe?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:53:49.385Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:52:41.892Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:53:49.403Z",
+  "result": "Dá para impedir que um BU falso altere a apuração. Não dá para impedir alguém de tentar enviá-lo. A diferença está em não deixar foto, OCR ou usuário definirem nenhum voto.\n\nA regra deve ser:\n\n> Cada linha da apuração independente nasce exclusivamente do conteúdo assinado do QR Code, após validação criptográfica. Uma identidade de BU só pode entrar uma vez.\n\nO TSE publica a especificação do QR, mecanismos de assinatura e hashes das chaves públicas de validação. [Manual técnico do QR Code do BU](https://www.tse.jus.br/eleicoes/eleicoes-2018/qr-code-no-boletim-de-urna-manual-para-criacao-de-aplicativos-de-leitura)\n\n| Ataque | Defesa |\n|---|---|\n| BU inteiramente inventado | Assinatura do QR não valida, rejeição automática |\n| IA altera só números no papel | A contagem usa QR, não OCR; divergência QR versus OCR marca a imagem como suspeita |\n| QR real colado sobre texto adulterado | Os dados canônicos vêm do QR; a imagem não altera a contagem e a comparação visual aponta inconsistência |\n| Mesmo BU enviado milhares de vezes | Chave única canônica do BU; entra uma vez, demais viram evidência adicional ou duplicata |\n| BU verdadeiro de outra seção enviado como se fosse local | Zona, seção, urna e pleito vêm do QR assinado, nunca de campos preenchidos pela pessoa |\n| QR de eleição, turno ou cargo diferente | Validação rígida de escopo antes de aceitar |\n| API oficial usada para preencher lacunas | Proibido no banco independente: seção sem BU comunitário continua sem apuração independente |\n\nA chave de unicidade não deve ser um hash da foto. Deve ser a identidade extraída do QR validado, por exemplo:\n\n```text\neleição + turno + UF + município + zona + seção + agregadas + identificação da urna\n```\n\nAntes de contabilizar, o sistema verifica que essa identidade ainda não existe na base independente. Se já existir:\n\n- mesmo conteúdo assinado: `duplicata_confirmatória`, não soma de novo;\n- conteúdo assinado diferente para a mesma identidade: `conflito_criptográfico`, congela a s",
+  "completedAt": "2026-10-05T21:53:49.403Z"
+}

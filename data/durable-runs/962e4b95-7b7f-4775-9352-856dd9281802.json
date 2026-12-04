@@ -1,0 +1,25 @@
+{
+  "id": "962e4b95-7b7f-4775-9352-856dd9281802",
+  "taskId": "962e4b95-7b7f-4775-9352-856dd9281802",
+  "sessionId": "kewrz5i6x208",
+  "message": "Preciso da sua confirmação para prosseguir.\n\nEssa mensagem deve ser configurável, o usuário pode usar mensagem fixa em inglês default, sem poder tocar ou marca para a IA gerar com base na Tool e pedido um pedido verbal \"Posso analisar XYZ\" ao ativar ele abre a seleção do modelo, em System na parte de Sessões",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f225de59-3776-446a-980e-feceaacb1300",
+  "bootId": "0acebd7a-cfda-4c78-b3ca-fbbec5a5fb1c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 0,
+    "reason": "native-tool-blocked",
+    "at": "2026-11-02T18:45:00.681Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T18:44:39.739Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T18:45:00.702Z",
+  "result": "Preciso da sua confirmação para prosseguir.\n\n```thinkiac\n[{\"type\":\"confirm\",\"question\":\"Confirmar: run_parallel? Preset Read only: esta ação altera estado ou executa recursos e exige aprovação.\",\"confirmLabel\":\"Aprovar ação\",\"cancelLabel\":\"Negar ação\",\"governanceDecisionId\":\"038475b3-6167-470b-aae8-a9c1fc7c3159\",\"submitEvent\":\"logos:cognitive-governance:resolve\",\"responseEvent\":\"structured-input:resolved\",\"command\":{\"tool\":\"run_parallel\",\"target\":null,\"command\":\"run_parallel\",\"params\":[{\"name\":\"tools\",\"value\":\"[\\n  {\\n    \\\"name\\\": \\\"query_experience\\\",\\n    \\\"input\\\": {\\n      \\\"sessionId\\\": \\\"kewrz5i6x208\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"run_shell\\\",\\n    \\\"input\\\": {\\n      \\\"command\\\": \\\"rg -n -i \\\\\\\"Preciso da sua confirmação|confirmação para prosseguir|confirmation|required confirmation|System|Sessões|Sessions\\\\\\\" apps --glob '!**/node_modules/**' --glob '!**/dist/**' | head -n 240\\\",\\n      \\\"cwd\\\": \\\"\\\",\\n      \\\"timeout\\\": 15000,\\n      \\\"sessionId\\\": \\\"kewrz5i6x208\\\"\\n    }\\n  }\\n]\"},{\"name\":\"sessionId\",\"value\":\"kewrz5i6x208\"}],\"signature\":\"run_parallel(tools=…, sessionId=kewrz5i6x208)\"}}]\n```",
+  "completedAt": "2026-11-02T18:45:00.702Z"
+}

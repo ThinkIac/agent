@@ -1,0 +1,24 @@
+{
+  "id": "0888751e-6e5c-4bf9-b81c-4fba01a185e2",
+  "taskId": "0888751e-6e5c-4bf9-b81c-4fba01a185e2",
+  "sessionId": "orbit-1z59yn3fedxe",
+  "message": "Os Flows precisam de um mecanismo de aceite de permissões automático, cada Flow deve poder configurar para ativar isso e não solicitar permissões de governança ao usar Tools.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "07f65de3-2cc1-4c3e-8ac6-49e30424cd17",
+  "bootId": "78c819b7-f62e-484e-bbb7-42a93a37c3c0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T00:05:12.322Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T00:01:54.415Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T00:05:15.790Z",
+  "result": "Implementado nos Flows.\n\n- Nova opção por Flow: **Aceitar permissões automaticamente**.\n- Tools fixas executam sem solicitar confirmação de governança.\n- Tools dinâmicas e bloqueios absolutos continuam protegidos.\n- Alterações no Flow são revalidadas antes da execução.\n- Cópias não herdam o aceite automático.\n- Execuções duráveis preservam a configuração original.\n- Auditoria identifica a origem como `flow:auto-approve`.\n- Tela de Autorizações exibe corretamente quando o modo automático está ativo.\n- Documentação atualizada.\n\nPrincipais arquivos: [authorization.mjs](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/authorization.mjs), [Editor.svelte](/root/code/ThinkIac/apps/thinkiac/packages/flows/views/Editor.svelte), [service.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-governance/service.js).\n\nValidação: suítes de Flows, governança, SSR, execução durável e editor passaram. O Runtime ainda precisa recarregar o pacote para disponibilizar a mudança na interface ativa.",
+  "completedAt": "2026-09-12T00:05:15.790Z"
+}

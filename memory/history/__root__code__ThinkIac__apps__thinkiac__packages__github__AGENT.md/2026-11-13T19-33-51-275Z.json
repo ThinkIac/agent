@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-13T19-33-51-275Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/github/AGENT.md",
+  "timestamp": "2026-11-13T19:33:51.275Z",
+  "session_id": "tysqdcnk4xno",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "---\nname: GitHub\ndescription: Use quando o pedido envolver Git, GitHub, repositórios, branches, commits, push, pull, issues ou pull requests.\nlanguage: pt-BR\nalways: true\n---\n\n# Git e GitHub\n\nPara operações em repositórios GitHub, use primeiro as tools do pacote `github`.\nElas usam a autenticação SSH e o token já configurados, sem expor nem copiar\ncredenciais para a conversa, comandos ou arquivos.\n\n## Fluxo de publicação\n\n1. Inspecione o estado e o destino antes de mudar qualquer coisa.\n2. Para um repositório ainda não clonado pelo pacote, use\n   `github_clone_repository`.\n3. Faça mudanças somente nos arquivos autorizados pelo pedido e revise o diff.\n4. Use `github_push` para adicionar, criar commit e enviar a branch. Informe uma\n   mensagem de commit objetiva.\n5. Valide a publicação com `github_list_branches` ou pela API do GitHub. Para\n   mudanças que devem passar por revisão, crie uma branch e um pull request com\n   `github_create_pull_request`.\n\n## Regras de segurança\n\n- Nunca leia, imprima, versione ou transmita chaves privadas, tokens, arquivos\n  `.env`, configurações privadas ou outros segredos.\n- Nunca faça `git reset --hard`, force-push, remoção de branch ou reescrita de\n  histórico sem autorização explícita.\n- Não publique alterações não relacionadas que já estavam no diretório de\n  trabalho. Confirme os arquivos incluídos antes do push.\n- Se a tool não estiver disponível ou o repositório atual não for um clone\n  gerenciado, explique a limitação e peça direção antes de usar outro caminho de\n  autenticação.\n"
+}

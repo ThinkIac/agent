@@ -1,0 +1,23 @@
+{
+  "id": "7ec0f244-7c77-4f66-ad5f-791cd347857e",
+  "sessionId": "orbit-tr9az4rx6cyq",
+  "message": "Logos precisa migrar todas features para modules e ser uma base enxuta, me ajuda mapear o que vai virar módule separado e descreva cada module.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T07:55:04.343Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T07:54:05.418Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T07:55:05.616Z",
+  "result": "Mapeamento pronto. O próprio Lógos já tem o destino arquitetural aprovado em [agnostic-launcher.md](/root/code/ThinkIac/packages/logos/docs/agnostic-launcher.md), mas `src/index.ts` ainda concentra o bootstrap e importa todas as capacidades.\n\nA separação recomendada é esta:\n\n| Módulo | Responsabilidade |\n|---|---|\n| `launcher` | Binário mínimo: lê o manifest de boot, resolve o host e o executa. Sem HTTP, banco, bus ou scanner. Continua sendo o pacote `logos`. |\n| `launcher-cli` | Comandos `logos`, `think` e chat de terminal. |\n| `host` | Composição explícita do runtime ThinkIac: escolhe módulos, ordem e políticas padrão. |\n| `host-config` | Leitura, validação e persistência da configuração do host. |\n| `contracts` | Tipos, manifestos, contratos de pacote, dependências, schemas de eventos e validação de wiring. |\n| `container` | Estado isolado por instância do runtime, scopes por pacote e serviços compartilhados. |\n| `events` | Event bus, pipelines, veto, subscriptions por owner e contratos de evento. |\n| `registry` | Descoberta, manifestos, estados e ciclo de vida de pacotes. |\n| `discovery` | Scanner de fontes, decorators, JSDoc e cache de scan. |\n| `lifecycle` | `EffectScope`, desmontagem ordenada, cancelamento e lifecycle reativo. |\n| `services` | Grafo de capabilities fornecidas e requeridas, versionamento e resolução de dependências. |\n| `authority` | Principal do pacote, grants, auditoria e bloqueio de operações não autorizadas. |\n| `policy` | Conditions e middleware declarativos. |\n| `observability` | Logs diagnósticos, erros, métricas e inventário de recursos. |\n| `cache` | Cache genérico de runtime, separado da descoberta. |\n| `templates` | Resolução de templates e interpolação. |\n| `environment` | `.env` por pacote e normalização de variáveis. |\n| `credentials` | Resolução de credenciais sem expor segredos ao pacote chamador. |\n| `http` | Express, decorators de rotas, upload, rotas públicas e handlers de erro. |\n| `websocket` | Hub WebSocket, streams e ses",
+  "completedAt": "2026-09-05T07:55:05.616Z"
+}

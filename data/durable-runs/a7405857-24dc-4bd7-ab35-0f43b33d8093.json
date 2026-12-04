@@ -1,0 +1,25 @@
+{
+  "id": "a7405857-24dc-4bd7-ab35-0f43b33d8093",
+  "taskId": "a7405857-24dc-4bd7-ab35-0f43b33d8093",
+  "sessionId": "cak6wxx55b4z",
+  "message": "O que tem de pesado em video-automation",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c98f1e09-a46a-4d34-9f38-f498415ca05c",
+  "bootId": "e2531f55-2b8b-4a2e-8ba1-7ad896c00847",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T22:48:28.826Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T22:48:01.142Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T22:48:28.860Z",
+  "result": "`video-automation` ocupa **806 MB**, quase todo em dependências e cache de compilação:\n\n| Área | Peso | Conteúdo |\n|---|---:|---|\n| `node_modules/` | 448 MB | dependências do pacote |\n| `.create-video-tiktok/` | 345 MB | projeto auxiliar com outro `node_modules` |\n| `assets/` | 14 MB | imagens e materiais visuais |\n| código, views e templates | < 1 MB | código próprio |\n\nDentro do `node_modules` principal:\n\n- `.remotion`: **236 MB**, principalmente Chromium headless usado para renderizar vídeo.\n- `.cache`: **212 MB**, cache Webpack/Remotion recriável.\n\nNo projeto auxiliar há dependências pesadas do Remotion/Rspack, mas só um vídeo de exemplo de **3,9 MB**. Não há renders finais grandes guardados ali.\n\nA maior limpeza possível sem apagar código ou assets é remover os caches e dependências, que podem ser instalados ou gerados novamente.",
+  "completedAt": "2026-11-30T22:48:28.860Z"
+}

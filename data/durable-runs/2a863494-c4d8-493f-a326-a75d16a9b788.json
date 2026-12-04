@@ -1,0 +1,25 @@
+{
+  "id": "2a863494-c4d8-493f-a326-a75d16a9b788",
+  "taskId": "2a863494-c4d8-493f-a326-a75d16a9b788",
+  "sessionId": "orbit-wa7gm1h0fo9f",
+  "message": "Dito isso posso inicar uma live e como testar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "04a6f5f9-88de-48dc-9bc3-5671c562108d",
+  "bootId": "7ec902e4-292c-47df-99d1-0df225df3858",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T06:12:21.280Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T06:10:49.307Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T06:12:21.294Z",
+  "result": "Pode iniciar uma live no TikTok agora. A bridge consegue confirmar que a sala do `@3rthings` está disponível.\n\n1. No ThinkIac, abra `/view/tiktok-live-bridge`.\n2. Cole uma chave EulerStream válida e salve a configuração.\n3. Inicie a live pelo aplicativo TikTok, na conta `@3rthings`.\n4. Na view, clique em “Iniciar”.\n\nResultado esperado: status `ready`, com o número da sala (`roomId`).\n\nImportante: a bridge atual descobre e valida a sala, mas ainda não lê comentários, likes e presentes diretamente da live. O SDK usado entrega a URL da transmissão, mas não decodifica os eventos do webcast.\n\nPara testar o contrato de eventos sem depender do relay, com a sessão em `ready`, envie um evento de teste autenticado ao Runtime:\n\n```bash\ncurl -X POST http://localhost:5040/tiktok-live-bridge/event \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"id\": \"teste-001\",\n    \"type\": \"comment\",\n    \"user\": { \"uniqueId\": \"viewer_teste\", \"nickname\": \"Viewer Teste\" },\n    \"comment\": \"Teste da live\"\n  }'\n```\n\nIsso deve aumentar o contador de eventos na bridge e publicar `tiktok-live:event` e `tiktok-live:comment`, que a Arena de Torcidas já pode consumir.\n\nEntão: teste de início da live, sim. Teste de interação real automática, ainda depende de implementar o relay WebSocket e o decodificador dos eventos TikTok.",
+  "completedAt": "2026-10-21T06:12:21.294Z"
+}

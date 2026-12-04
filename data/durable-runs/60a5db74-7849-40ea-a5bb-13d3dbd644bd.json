@@ -1,0 +1,25 @@
+{
+  "id": "60a5db74-7849-40ea-a5bb-13d3dbd644bd",
+  "taskId": "60a5db74-7849-40ea-a5bb-13d3dbd644bd",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Quais faltam?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T19:24:36.561Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T19:24:21.556Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T19:24:36.569Z",
+  "result": "Da lista de **25 módulos**, faltam **21** migrar para `.type` e publicar em repositórios próprios:\n\n| Ordem sugerida | Módulos |\n|---|---|\n| 1 | `runtime-compat` |\n| 2 | `env`, `credentials`, `hooks`, `commands` |\n| 3 | `tools`, `storage` |\n| 4 | `http`, `websocket`, `websocket-runtime` |\n| 5 | `mcp`, `svelte` |\n| 6 | `db`, `scriba-rooms` |\n| 7 | `proc`, `workers`, `isolated-runtime` |\n| 8 | `repo`, `stabilizer`, `supervisor` |\n| 9 | `legacy-entry` |\n\nOs quatro publicados são `annotations`, `mediated-io`, `process-bridge` e `task-runner`. **Ainda falta integrá-los ao runtime**, substituindo as cópias incorporadas.\n\nEssa contagem considera os módulos do levantamento anterior. **Lógos, Scriba, Inflect e os pacotes de aplicação** ficam fora desses 21.\n\nO próximo da sequência é **`runtime-compat`**, para tratar as dependências de caminhos internos antes de extrair seus consumidores.",
+  "completedAt": "2026-11-25T19:24:36.569Z"
+}

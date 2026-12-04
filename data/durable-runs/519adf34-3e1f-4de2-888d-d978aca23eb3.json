@@ -1,0 +1,25 @@
+{
+  "id": "519adf34-3e1f-4de2-888d-d978aca23eb3",
+  "taskId": "519adf34-3e1f-4de2-888d-d978aca23eb3",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Faz sentido pensar nos modelos de decisão aqui tipo Laya? E tem algum mais compatível hoje lançado ultimamente para Android mobile",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T04:57:23.768Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T04:56:20.788Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T04:57:23.780Z",
+  "result": "Sim. Um modelo de decisão como o Laya combina muito bem com esse ponto do fluxo, mas como uma camada de roteamento, não como substituto do MiniCPM.\n\nEle pode decidir, em uma única passagem e com confiança calibrada:\n\n- responder localmente;\n- pedir esclarecimento;\n- encaminhar ao Runtime;\n- bloquear ou priorizar uma ação sensível.\n\nIsso evita pedir JSON generativo ao MiniCPM só para decidir a rota. O Laya é especificamente um motor de decisões tipadas, não um modelo de conversa: ele não deve produzir a fala “vou verificar…”. [Documentação do Laya](https://github.com/NandhaKishorM/laya/blob/main/docs/use-cases.md)\n\nMas eu não o colocaria diretamente no APK agora. Nosso executor é `llama.cpp`/GGUF nativo; o Laya hoje é distribuído como stack própria, voltada a Python/serviço, e não encontrei uma entrega GGUF/JNI madura para Android. Integrá-lo significaria adicionar outro runtime, peso e manutenção.\n\nA arquitetura que eu recomendo:\n\n```text\nfala do usuário\n   ↓\ndecisor local, rápido e estruturado\n   ├─ resposta local → MiniCPM/LFM gera a resposta\n   ├─ esclarecer → MiniCPM/LFM pergunta de volta\n   └─ Runtime → frase de transição contextual + Runtime + TTS final literal\n```\n\nPara Android, a opção mais pragmática é manter o mesmo runtime e usar um modelo pequeno em modo “classificador JSON”, com categorias fixas e limiar de confiança. Isso entrega a ideia do Laya sem introduzir um segundo motor. Se a confiança for baixa, escala ao Runtime. Depois podemos trocar apenas o decisor por Laya caso exista uma versão móvel nativa confiável.\n\nQuanto a modelos recentes para testar:\n\n| Papel | Modelo | Avaliação |\n|---|---|---|\n| Decisão e fala muito rápidas | **LFM2 350M** | Melhor primeiro experimento. Família recente, desenhada para edge, leve e com modelos de 350M a 2.6B. Precisa testar bem o português. [Relatório LFM2](https://arxiv.org/abs/2511.23404) |\n| Decisão mais robusta | **Qwen3 0.6B** | Bom candidato para JSON estruturado e português; usar sem modo thinking. Já possu",
+  "completedAt": "2026-10-11T04:57:23.780Z"
+}

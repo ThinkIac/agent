@@ -1,0 +1,25 @@
+{
+  "id": "dd066f55-c01b-4c3f-9753-8c5686092ff0",
+  "taskId": "dd066f55-c01b-4c3f-9753-8c5686092ff0",
+  "sessionId": "orbit-lmw7wf1z1fho",
+  "message": "como esse portalsession está sendo apresentado no front-end do radar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "fbed7e4a-0424-425c-9d4d-9f2d86db4dbd",
+  "bootId": "3754cba2-b451-466c-82b9-45fb9016c834",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T19:17:07.321Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T19:15:56.867Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T19:17:07.335Z",
+  "result": "Hoje o `PortalSession` está apresentado no Radar de forma indireta, vinculado a cada oportunidade, e não como uma entidade visual própria.\n\n- Na aba **Disputas**, cada participação aparece em um cartão de **“Portais e autenticação”**.\n- O cartão mostra:\n  - portal;\n  - órgão e objeto;\n  - status: monitorando, autenticação necessária, aguardando conexão ou erro;\n  - última consulta;\n  - link oficial;\n  - ativação do monitoramento;\n  - botão **“Abrir sessão interna e fazer login”**;\n  - botão **“Testar monitor automático”**.\n\nA tela usa `participation.portal` e `monitorEstado`, não consulta nem exibe diretamente todos os campos da sessão. Isso está em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/views/Index.svelte:400).\n\nAo abrir a sessão:\n\n1. O front chama `POST /licitacoes/monitoramento/sessoes`.\n2. O backend cria o `PortalSession`.\n3. O Radar abre `/view/browser/Index` com o `sessionId`.\n4. O usuário faz login no navegador interno.\n5. O monitor confirma a leitura e muda o cartão para **Monitorando**.\n\nEsse fluxo está em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/views/Index.svelte:101) e [routes.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/routes.js:367).\n\nO ponto importante: apesar de o backend suportar os modos `attached` e `managed`, o front atualmente não envia `mode`. Portanto, as sessões abertas pelo Radar são criadas como `attached`, que é o padrão em [portal-sessions.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/portal-sessions.js:22).\n\nConclusão: a interface já apresenta o estado operacional da sessão, mas ainda não apresenta:\n\n- ID da sessão;\n- modo `attached` ou `managed`;\n- última leitura da sala;\n- quantidade de mensagens lidas;\n- botão explícito para reabrir uma sessão gerenciada;\n- configuração do navegador persistente por cliente.\n\nAssim, a parte “funcionar sem a aba aberta” existe no backend para sessões `managed`, mas ainda não está disponível como opção completa no fro",
+  "completedAt": "2026-10-03T19:17:07.335Z"
+}

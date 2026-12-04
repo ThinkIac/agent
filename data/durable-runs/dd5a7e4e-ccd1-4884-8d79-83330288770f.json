@@ -1,0 +1,25 @@
+{
+  "id": "dd5a7e4e-ccd1-4884-8d79-83330288770f",
+  "taskId": "dd5a7e4e-ccd1-4884-8d79-83330288770f",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Essas branch já tem pr e estão na main?\nEntão migre o novo OpenAI apenas para o de /code/think e garanta que funcione lá.\n\nEu vou testar lá",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "933406c0-972e-4d69-b504-9bfa99b97feb",
+  "bootId": "692c1a18-c401-484e-a6c0-3bb50eee8233",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:36:14.283Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T18:29:53.385Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:36:26.332Z",
+  "result": "Migrei o novo OpenAI para `/code/think`. O Supervisor e o `openai-bridge` seguem em operação.\n\n**PRs e `main`:** os commits novos do Think e do LogosType estão nas branches locais e não constam nas referências `origin/main` disponíveis. O Models também só tem branch local neste host. A consulta de PRs no GitHub pediu um token em **Settings → GitHub**, então o estado remoto segue sem confirmação.\n\nPara testar o Runtime local:\n\n```bash\ncd /code/think\nnode .logos/local-openai/start.mjs\n```\n\nAbra [Settings local](http://127.0.0.1:5041/view/settings/Index) e entre com sua conta. O servidor escuta apenas em `127.0.0.1` e usa uma chave local para desbloquear o Vault, armazenada com permissão `0600`.\n\n**Validação:** passaram os 17 testes, com 25 rotas montadas, persistência no Vault SQLCipher e os formulários **OpenAI API** e **Codex CLI** exercitados. O catálogo local encontrou 12 modelos Codex. A chamada real do Codex chegou ao adaptador, mas o perfil precisa de um novo login porque o token de renovação já foi usado. A chamada OpenAI com chave real ficou para o seu teste. O preview também registrou falhas em hooks do Agent fora das rotas do OpenAI.",
+  "completedAt": "2026-12-01T18:36:26.332Z"
+}

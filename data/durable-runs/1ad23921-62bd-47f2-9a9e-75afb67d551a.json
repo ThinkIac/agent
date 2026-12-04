@@ -1,0 +1,25 @@
+{
+  "id": "1ad23921-62bd-47f2-9a9e-75afb67d551a",
+  "taskId": "1ad23921-62bd-47f2-9a9e-75afb67d551a",
+  "sessionId": "5dklxv6dq0ub",
+  "message": "Na verdade, me dê 5 assuntos pra eu escolher um",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T21:02:00.252Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T21:00:32.356Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T21:02:00.267Z",
+  "result": "Cinco decisões de engenharia do ThinkIac que rendem um artigo para o DEV Community. Conferi as cinco no código de `/code/think`.\n\n1. **Quando um plugin pode impedir a aplicação de subir.** Pacotes ativos podem contribuir para a configuração antes de o runtime iniciar. Isso permite que cada instalação tenha integrações diferentes, mas coloca os plugins no caminho crítico da partida. O exemplo seria mostrar dois pacotes configurando o mesmo bucket e explicar por que um valor prevalece. [Código do bootstrap](https://github.com/ThinkIac/ThinkIac/blob/228d3cf284d7ab50da46aa83f76fcc3c94eb712e/lib/runtime-bootstrap-extensions.js)\n\n2. **Duas aprovações chegaram. Quantas vezes o agente deve retomar?** O ThinkIac serializa a retomada por sessão e pode agrupar várias aprovações na mesma execução. Isso evita retomadas concorrentes, mas exige tratar o que chega enquanto uma execução já está em curso. O exemplo seria uma linha do tempo com duas aprovações antes da retomada e uma terceira durante a execução. [Coordenador de retomadas](https://github.com/ThinkIac/ThinkIac/blob/228d3cf284d7ab50da46aa83f76fcc3c94eb712e/packages/agent/core/governance_resume.js)\n\n3. **A pasta que o usuário escolheu é a pasta que o agente pode abrir?** O servidor resolve o caminho real e verifica se ele pertence a uma raiz permitida. Isso mantém a seleção flexível dentro das raízes configuradas, mas adiciona consultas ao sistema de arquivos e exige lidar com diretórios removidos e links quebrados. O exemplo compararia uma pasta comum, um link interno e um link que aponta para fora da raiz. [Resolvedor de workspaces](https://github.com/ThinkIac/ThinkIac/blob/228d3cf284d7ab50da46aa83f76fcc3c94eb712e/packages/agent/core/workspace.js)\n\n4. **Como deixar plugins estenderem a interface com um manifesto.** Pacotes declaram uma contribuição acima da caixa de mensagem, e o shell monta a lista a partir dos metadados. Isso reduz a necessidade de editar a interface central a cada integração, mas limita os plugins ao",
+  "completedAt": "2026-11-27T21:02:00.267Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "05047b77-2e4c-4046-9484-cc539f79518b",
+  "taskId": "05047b77-2e4c-4046-9484-cc539f79518b",
+  "sessionId": "orbit-cfv8cfzgtt54",
+  "message": "Migre o necessário para o projeto principal em apps/mobile e remova de forma segura o Edge tanto arquivos, builds, caches (se não forem compartilhado) e também do Flutter Studio. O pro revisaremos depois.\n\nNem em público precisa, a versão nunca foi deistiruvida",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:26:43.734Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:21:04.227Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:26:47.466Z",
+  "result": "Migração e remoção do Edge POC concluídas com segurança.\n\n- Migrei o empacotador, smoke test e template do Runtime para `apps/mobile`.\n- O mobile não depende mais de `prototypes/thinkiac_edge`.\n- Removi o projeto `thinkiac-edge` e seu perfil/cache do Flutter Studio.\n- Apaguei o protótipo, builds, caches e releases públicos do Edge:\n  - `prototypes/thinkiac_edge` 5,6 GB\n  - `public/edge` 2,3 GB\n  - APKs e manifestos Edge legados\n- O Pro permaneceu intacto.\n- Mantive `thinkiac-edge-llm`, que é um projeto separado do POC migrado.\n\nValidação aprovada:\n\n- 20 testes do Flutter Studio.\n- 5 testes de Runtime Local do mobile.\n- Checagem sintática dos scripts migrados.\n- Nenhuma referência do mobile ao caminho antigo do Edge.\n\nO disco agora tem 16 GB livres. Não gerei APK nem publiquei uma release nova.",
+  "completedAt": "2026-09-23T00:26:47.466Z"
+}

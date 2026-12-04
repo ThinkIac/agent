@@ -1,0 +1,25 @@
+{
+  "id": "8219028b-578a-4b54-973d-7169e22f00d8",
+  "taskId": "8219028b-578a-4b54-973d-7169e22f00d8",
+  "sessionId": "xxxj7nrm51ln",
+  "message": "Certo, eu queria uma arquitetura pensada para o fallback \"treinar\" a Grace.\nNA verdade, eu quero fornecer um Provider cujo modelo fosse Both que une todos modelos para pegar as entradas e dar resposta.\n\nMas queria fazer uma escada deslizantes para cada bot responder uma parte de acordo com a relevancia.\n\nEntão se tivesse algo sobre Lógos, grace iria aparecer, mas se fosse sobre outra coisa, poderia aparecer outro dando resposta também.\n\nE aí cada bot de pacote declarado pudesse evoluir de forma versionada (considere eu depois atualizar um pacote via git e ter que trazer para um repositório que já foi mais treinado) conforma respostas da LLM, onde ele cria propostas de casos novo para o bot (ou algo assim).\n\nO que podemos fazer?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2045d659-fe25-4d50-8e91-4cbc8a6a8c82",
+  "bootId": "b2c5ea3c-a431-4169-b3a5-c93b2885763b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T14:59:45.159Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T14:58:58.443Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T14:59:45.187Z",
+  "result": "Eu faria o **Both como modelo selecionável no Shell**, com o PyBot coordenando os bots de cada pacote e o Agent resolvendo o modelo externo quando necessário. O usuário escolhe Both na sessão e recebe uma resposta única, com indicação de quais bots contribuíram nas partes relevantes.\n\n## A escada de relevância\n\nA unidade de roteamento seria **cada parte da pergunta**. Se alguém perguntar “O que é Lógos e como o Garry analisa uma partida?”, Grace pode responder a primeira parte e Garry, a segunda. O sistema mantém a autoria de cada trecho e recorre à LLM nas partes que ficaram abertas.\n\n| Situação | O que Both faz |\n|---|---|\n| Um bot reconhece o assunto e tem uma resposta aplicável | Usa a resposta do bot. |\n| Vários bots cobrem partes diferentes | Combina as contribuições, identificando a autoria de cada trecho. |\n| Dois bots cobrem a mesma parte | Escolhe com base na especificidade do caso e na evidência disponível. Se a diferença depender do que o usuário quis dizer, pede esclarecimento. |\n| Uma parte ficou sem resposta | Encaminha essa parte ao modelo externo efetivo da sessão, com o contexto relevante. |\n| Falta um provedor externo | Entrega as partes que conseguiu resolver e orienta a configuração em **Settings > Providers** para o restante. |\n\nBoth reúne os modelos disponíveis como destinos. Por padrão, eu chamaria **um modelo externo por turno**, agrupando as partes em aberto. Isso limita custo e latência. Como Both seria o modelo selecionado na conversa, seu destino de fallback precisa ser resolvido separadamente pelo Agent, com base na sessão e nas preferências já existentes. Esse contrato também precisa impedir ciclos como Both → Grace → Both. Hoje, pelo que foi observado na implementação anterior, Grace consulta a preferência global. Eu resolveria essa passagem da sessão antes de usar o fallback para gerar aprendizado.\n\nNa primeira versão da escada, usaria assuntos declarados, casos reconhecidos, fontes encontradas e o tema do turno anterior. Assim, **“E",
+  "completedAt": "2026-12-01T14:59:45.187Z"
+}

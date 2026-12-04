@@ -1,0 +1,25 @@
+{
+  "id": "175d8f3c-3084-43bb-ac1d-408086bc2bdc",
+  "taskId": "175d8f3c-3084-43bb-ac1d-408086bc2bdc",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Crie um pacote focado nisso, ele deve se um dashboard responsável com mapa e amostra completas sem viés, deve evitar o máximo de llm em si e usar matemática comprovavél com fórmulas públicas.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd2b06fc-f168-4860-aa5e-31f04b578bf6",
+  "bootId": "9519a031-58d2-4920-8855-28e633571a9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T20:27:32.227Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T20:20:36.836Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T20:27:32.254Z",
+  "result": "Criei o pacote [observatorio-eleitoral](/root/code/ThinkIac/apps/thinkiac/packages/observatorio-eleitoral).\n\nEle inclui:\n\n- Dashboard permanente no menu, com mapa de cobertura nacional, filtros, visão de totalização, coerência entre cargos e metodologia.\n- Estado explícito de base vazia. Não há números simulados nem cobertura parcial apresentada como nacional.\n- Motor determinístico, sem LLM, em [analysis.js](/root/code/ThinkIac/apps/thinkiac/packages/observatorio-eleitoral/analysis.js):\n  - proporção de votos;\n  - variação em pontos percentuais;\n  - erro-padrão e escore z;\n  - intervalos de Wilson;\n  - Benjamini-Hochberg para reduzir falsos positivos em muitas seções.\n- Rotas para expor metodologia, cobertura e calcular comparações a partir de pares de dados 2022 e 2026.\n- Fontes oficiais registradas: resultados por seção e BUs de 2022, além das especificações técnicas de 2026, pleito 3220 e eleição federal 6257. [Dados Abertos 2022](https://dadosabertos.tse.jus.br/dataset/resultados-2022) e [documentação 2026 do TSE](https://www.tse.jus.br/eleicoes/informacoes-tecnicas-sobre-a-divulgacao-de-resultados).\n\nValidação concluída: 4 testes matemáticos passaram, a view compilou em SSR e as rotas passaram no smoke test.\n\nLimitação atual: o painel está pronto, mas ainda não há importador persistente dos arquivos oficiais. Por isso o mapa permanece corretamente marcado como sem dados. A próxima etapa é implementar o conector que baixa, registra hash, valida totais e armazena os arquivos do TSE antes de liberar resultados reais.",
+  "completedAt": "2026-10-05T20:27:32.254Z"
+}

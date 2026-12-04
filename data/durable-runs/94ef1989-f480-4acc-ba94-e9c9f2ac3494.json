@@ -1,0 +1,25 @@
+{
+  "id": "94ef1989-f480-4acc-ba94-e9c9f2ac3494",
+  "taskId": "94ef1989-f480-4acc-ba94-e9c9f2ac3494",
+  "sessionId": "x1w6m2ajcgj9",
+  "message": "WhatsApp Manager precisa de ajustes, não deve ter Header e a interface deve ser mais inspirada em Shell e no visual padrão do projeto. O WhatsMeow também precisa apenas de suporte para QRCode e tirar o experimental. Deve ganhar um Readme no estilo do de Tasks e remover eventos na interface, traduzir tudo para inglês. Use palavras ou termos curtos. O readme de whatsapp-manager precisa citar o whatsmeow no futuro sera (ThinkIac/whatsapp-whatsmeow) no Github, pode citar no Readme do WHATSAPP mngdr que será ThinkIac/whatsapp-manager.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7d087133-93a8-4b93-90a1-88b4b8db1e48",
+  "bootId": "f8204041-fea4-4097-b3fa-056f73949b46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T03:39:50.119Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T03:29:35.771Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T03:39:50.127Z",
+  "result": "Implementei os ajustes principais.\n\n- Removi o cabeçalho do menu lateral.\n- Removi Eventos da interface, preservando a API para integrações.\n- Ajustei a UI principal para termos curtos em inglês.\n- Whatsmeow agora usa apenas QR code.\n- Removi o pareamento numérico do bridge, rota, cliente e sidecar.\n- Removi o status experimental do Whatsmeow.\n- Criei README em inglês para ambos os pacotes, no padrão de Tasks.\n- Os READMEs citam os futuros repositórios:\n  - `ThinkIac/whatsapp-manager`\n  - `ThinkIac/whatsapp-whatsmeow`\n\nValidação concluída:\n\n- `node --test packages/whatsapp-manager/test/view-ssr.test.js` passou: 10 testes.\n- `go test ./...` do sidecar Whatsmeow passou.\n- `git diff --check` passou nos dois pacotes.\n\nO repositório já tinha muitas mudanças locais não relacionadas; não as alterei.",
+  "completedAt": "2026-11-14T03:39:50.127Z"
+}

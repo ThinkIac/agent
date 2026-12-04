@@ -1,0 +1,25 @@
+{
+  "id": "a1fd450d-54f7-4e23-b6e8-dc7853562611",
+  "taskId": "a1fd450d-54f7-4e23-b6e8-dc7853562611",
+  "sessionId": "9ad5ict0lyus",
+  "message": "É isso, implemente essa arquitetura muito bem testada para Pybot e crie uma versão minima previsivel para testar o Chess já com casos simples.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "64f7d0f7-9f56-4e0a-a9be-6446f2ce9e12",
+  "bootId": "8f5b5d31-9b3b-47a9-847a-e9b6a6586dd5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T03:41:26.309Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T03:34:54.286Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T03:41:26.348Z",
+  "result": "Implementei o **Laboratório de Receitas do PyBot Studio**. Uma receita versionada combina componentes com entradas e saídas tipadas. Você pode editar a receita, fornecer dados brutos, escolher quais resultados quer e inspecionar o rastro da execução. A mesma receita com a mesma entrada produz o mesmo resultado, sem depender de um modelo de linguagem.\n\nO **Chess** já usa esse executor na revisão. A receita recebe a posição em FEN, o lance jogado e as linhas avaliadas pelo Stockfish. Ela pode devolver uma decisão com evidências, uma variante reproduzível, uma marcação para o tabuleiro e um comentário. Se a variante solicitada estiver ausente ou contiver um lance ilegal, a receita a omite.\n\nPara experimentar, abra **PyBot Studio → Laboratório de receitas → Revisão de xadrez**. Desmarque `comment` e execute o exemplo para ver a decisão, a variante e a seta em JSON. O preset **Bloqueios de projeto** usa o mesmo executor para priorizar pendências a partir de eventos.\n\n**Validação local:** 70 testes passaram, incluindo uma revisão com Stockfish real. O laboratório também foi exercitado no Chromium em 390 e 1280 px. Nesta versão, as edições de receitas são temporárias. A implementação ainda não foi publicada no Runtime ativo.",
+  "completedAt": "2026-12-01T03:41:26.348Z"
+}

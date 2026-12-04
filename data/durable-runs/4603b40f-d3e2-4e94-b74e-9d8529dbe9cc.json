@@ -1,0 +1,25 @@
+{
+  "id": "4603b40f-d3e2-4e94-b74e-9d8529dbe9cc",
+  "taskId": "4603b40f-d3e2-4e94-b74e-9d8529dbe9cc",
+  "sessionId": "nkyng8ifw9de",
+  "message": "O desktop alega Não foi possível verificar o acesso. Entre novamente.\nEntrar novamente",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af8f707d-9254-489d-aa15-1f1833333ad3",
+  "bootId": "f4165280-3fe9-4fd9-ad60-5d9023c1b4a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-03T00:50:22.083Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-03T00:46:37.096Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-03T00:50:22.100Z",
+  "result": "Corrigido o acesso do Desktop.\n\nA causa era uma chamada para `/auth/local/me`, rota que não existe mais. Ela retornava erro mesmo com sessão válida e disparava a mensagem de novo login.\n\nAlterado para `/auth/get`, com compatibilidade para os formatos antigo e atual de resposta. O Desktop agora redireciona apenas em caso real de sessão expirada ou sem permissão.\n\nValidação: teste de navegador do Desktop aprovado, incluindo abertura e revogação de aplicativo.",
+  "completedAt": "2026-11-03T00:50:22.100Z"
+}

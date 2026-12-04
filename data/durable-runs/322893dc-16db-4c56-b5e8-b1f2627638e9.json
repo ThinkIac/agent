@@ -1,0 +1,24 @@
+{
+  "id": "322893dc-16db-4c56-b5e8-b1f2627638e9",
+  "taskId": "322893dc-16db-4c56-b5e8-b1f2627638e9",
+  "sessionId": "orbit-3jkn7ys68d9e",
+  "message": "Não aparece na View para escolher as demais, nem para preencher a informação da LLM",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T06:12:51.071Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T06:11:08.180Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T06:12:51.097Z",
+  "result": "Corrigido.\n\nA View enviava mensagens com `source: \"aurora\"`, mas o `PackageWidget` do Agent ignorava essa origem. Por isso:\n\n- as opções do Approval não eram refletidas corretamente;\n- o resumo não mostrava a seleção;\n- o campo de política da LLM não atualizava.\n\nAgora `aurora` é aceita no widget do Agent e no Shell. Também adicionei teste de regressão.\n\nValidação: 11 testes passaram. Recarregue a View/InputBar para aplicar a correção.",
+  "completedAt": "2026-09-23T06:12:51.097Z"
+}

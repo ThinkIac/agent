@@ -1,0 +1,25 @@
+{
+  "id": "cafe9909-7521-426d-b134-cb652040f417",
+  "taskId": "cafe9909-7521-426d-b134-cb652040f417",
+  "sessionId": "orbit-lmw7wf1z1fho",
+  "message": "E como faço para implementar uma LLM que possa realmente entender?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5e92ff6d-873c-47b2-b0d3-fe187d66cc57",
+  "bootId": "f03c5eb0-ad0a-4c35-b683-785794949610",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T03:17:03.442Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T03:15:57.495Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T03:17:03.465Z",
+  "result": "Para o Radar realmente “entender” um edital, não basta trocar regex por uma LLM. O correto é criar uma análise híbrida, com evidências rastreáveis:\n\n1. Leitura completa do documento\n\n- Extrair texto do PDF.\n- Aplicar OCR quando o PDF for escaneado.\n- Separar por páginas, títulos, itens e cláusulas.\n- Preservar número da página e trecho original.\n\nHoje o Radar usa `pdftotext` em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:609) e marca PDFs escaneados como `sem_texto_extraivel`.\n\n2. LLM para extração estruturada\n\nA LLM deve receber o edital em partes e retornar JSON validado, por exemplo:\n\n```json\n{\n  \"exigencias\": [\n    {\n      \"tipo\": \"atestado_capacidade_tecnica\",\n      \"descricao\": \"Comprovar fornecimento anterior de material equivalente\",\n      \"obrigatorio\": true,\n      \"aplica_se\": \"todos os itens\",\n      \"prazo\": null,\n      \"evidencias\": [\n        {\n          \"pagina\": 24,\n          \"trecho\": \"...\"\n        }\n      ],\n      \"confianca\": 0.91\n    }\n  ],\n  \"prazos\": [],\n  \"riscos\": [],\n  \"criterio_julgamento\": {},\n  \"condicoes_entrega\": {},\n  \"documentos_exigidos\": []\n}\n```\n\nA integração já existe no ThinkIac pelo evento `llm:call`, documentado em [llm.md](/root/code/ThinkIac/apps/thinkiac/packages/engineer/docs/llm.md). O pacote de licitações pode usar esse contrato sem criar outro cliente de OpenRouter.\n\n3. Análise em várias passagens\n\nEu dividiria o processo assim:\n\n| Passagem | Objetivo |\n|---|---|\n| Classificação | Identificar edital, termo de referência, anexos, retificações e decisões |\n| Extração | Encontrar obrigações, prazos, documentos, itens e penalidades |\n| Interpretação | Relacionar cláusulas com os itens e com o objeto |\n| Cruzamento | Comparar cada exigência com os documentos da empresa |\n| Verificação | Conferir se toda conclusão possui trecho e página de origem |\n\n4. Comparação semântica com os documentos da empresa\n\nHoje o cruzamento considera principalmente categoria e validade, em `correlateRequirements()`.\n\n",
+  "completedAt": "2026-10-03T03:17:03.465Z"
+}

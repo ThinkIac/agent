@@ -1,0 +1,24 @@
+{
+  "id": "4aec218d-e194-48b3-b503-dc823d62cb6f",
+  "taskId": "4aec218d-e194-48b3-b503-dc823d62cb6f",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "Análise",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "10939824-6b28-430a-9138-95a513ab41ae",
+  "bootId": "32deeb4f-fe7b-4a02-bc2e-35f578b74704",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T01:00:13.856Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T00:58:47.519Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T01:00:15.811Z",
+  "result": "A falha está no runtime empacotado, não no seu aparelho.\n\nConfirmei no ZIP público `0.1.22`:\n\n- O bundle não contém `cognitive-engine`.\n- Aurora importa `cognitive-engine` diretamente.\n- Por isso `aurora/core/agent.js` e `aurora/routes/chat.js` falham ao carregar.\n- A rota `/aurora/chat/stream` retorna `404 Not Found`.\n- A Shell adiciona a mensagem temporariamente, recebe o erro e a remove. Esse é o “sumiço” observado.\n- O `thinkiac-provider` também não foi provisionado: `/thinkiac-provider/status` retornou `configured: false`.\n- A configuração permanece com `llm.pools: []`, portanto não existiria modelo disponível mesmo que a rota carregasse.\n\nHá ainda ruído secundário no bundle, como `aura-system/wireless` tentando carregar `node-wifi`, mas isso não é a causa direta da conversa quebrada.\n\nConclusão: os releases `0.1.21` e `0.1.22` estão incompletos. Incluir Scriba resolveu Tasks, mas Aurora continua sem dependências obrigatórias e sem garantia de provisionamento do provider.\n\nA correção precisa:\n\n1. Incluir `cognitive-engine` no conjunto obrigatório do bundle.\n2. Validar imports reais de Aurora durante o build, não apenas verificar se arquivos isolados existem.\n3. Executar e confirmar o provisionamento do `thinkiac-provider` antes de declarar o runtime pronto.\n4. Fazer um teste do ZIP final que inicialize o runtime e envie uma conversa real pela rota local.\n5. Não liberar o manifesto se `/aurora/chat/stream` não estiver registrado ou se não houver pool utilizável.\n\nNão alterei nem publiquei nada nesta análise.",
+  "completedAt": "2026-09-21T01:00:15.811Z"
+}

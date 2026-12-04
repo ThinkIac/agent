@@ -1,0 +1,25 @@
+{
+  "id": "a1d08ef4-3786-4dd3-a7e7-cb3cb9d862ad",
+  "taskId": "a1d08ef4-3786-4dd3-a7e7-cb3cb9d862ad",
+  "sessionId": "orbit-gjwortbbea0g",
+  "message": "me da uma visao geral agora de onde cada gb ta sendo usado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T22:57:04.343Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T22:54:33.466Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T22:57:04.402Z",
+  "result": "Uso atual: 73 GB de 96 GB, com 24 GB livres.\n\n| Área | Uso físico | O que ocupa |\n|---|---:|---|\n| `/root/.gradle` | 8,9 GB | Cache e distribuições Gradle. 7,3 GB são caches e 1,5 GB são wrappers baixados. Recriável. |\n| `apps/mobile` | 8,8 GB | Build intermediário ocupa 5,0 GB; modelos/runtime local ocupam cerca de 3,1 GB. |\n| `apps/thinkiac` | 8,0 GB | Pacotes do produto, terminal, dados e arquivos públicos. |\n| `var/lib/containerd` | 11 GB | Camadas de containers ativos e imagens. As 7 imagens estão em uso. |\n| `/usr` | 11 GB | Sistema, Node, Python, bibliotecas, ferramentas e Ollama. |\n| `/opt` | 8,7 GB | Android SDK 5,2 GB, Flutter 1,4 GB e ferramentas de desenvolvimento. |\n| `.git` do ThinkIac | 2,9 GB | Histórico real do repositório. |\n| `node_modules` raiz | 2,5 GB | Dependências JavaScript do workspace. |\n| `/var/lib/thinkiac` | 1,6 GB | Blobs do registry interno. |\n| `/root/.local` | 2,2 GB | Principalmente pnpm, 1,7 GB, e quarentena local, 456 MB. |\n\nDentro do app principal:\n\n| Item | Uso | Observação |\n|---|---:|---|\n| `packages/terminal` | 3,6 GB | Cache compartilhado: Pub 1,0 GB, Rust 862 MB, Go 459 MB; perfil Codex ainda 934 MB. |\n| Pacotes normais | 4,7 GB | Código, dependências e recursos ativos. |\n| Pacotes desativados | 880 MB | `cognitive-perception` 453 MB, `sadtalker` 143 MB, `flutter-studio` 87 MB, `observability` 57 MB. |\n| Base eleitoral pronta | 1,3 GB | NDJSON importado, após removermos os ZIPs-fonte. |\n| Android público | 368 MB | APKs e arquivos para distribuição. |\n\nNo mobile, os 5 GB de `build` são o maior item recriável. Há também 3,1 GB de runtime/modelos locais, mas os pesos já estão consolidados por hard links, então não representam cópias extras.\n\nHá ainda 3,24 GB de cache de build Docker totalmente recuperáveis. As imagens Docker ocupam 8,41 GB, mas todas estão ativas e não têm espaço recuperável indicado pelo Docker.\n\nAs maiores limpezas seguras restantes seriam:\n\n1. Cache Gradle: até 8,9 GB.\n2. Build mobile: 5,0 GB.\n3. Cache de",
+  "completedAt": "2026-10-06T22:57:04.402Z"
+}

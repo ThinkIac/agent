@@ -1,0 +1,23 @@
+{
+  "id": "fe191151-5550-4702-b050-76e588b75c16",
+  "sessionId": "orbit-5t2gf5v71oyv",
+  "message": "Sim, penso em os pacotes oferecerem grupos de permissões.\n\nJá tem algo nesse nível mepeado?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T13:17:56.264Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T13:17:06.955Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T13:17:56.920Z",
+  "result": "Sim, há uma base parcialmente mapeada no Auth.\n\n- Papéis atuais: apenas `admin` e `user`.\n- Grupos globais: `PermissionGroup`, membros e concessões diretas ou por grupo.\n- Permissões seguem o formato `pacote.recurso.ação`, por exemplo `email-manager.mailbox.read`.\n- Suporta escopo por recurso, como uma mailbox específica, e `deny` explícito prevalece.\n- Há rotas administrativas para criar grupos, membros e grants, com auditoria.\n- O `email-manager` e o `gmail-bridge` já aplicam essas permissões de fato.\n\nA lacuna é importante: os grupos ainda são globais e livres, não são “oferecidos” nem declarados pelos pacotes. Também o controle de acesso geral ainda é principalmente por entitlement de aplicativo, e não por ação interna.\n\nA evolução coerente seria cada pacote declarar um catálogo próprio, por exemplo `email-manager: operador`, `email-manager: gestor`, com as permissões que cada grupo concede. O Auth continuaria sendo a fonte central de usuários, vínculos, auditoria e decisão final.\n\nQuer que eu prepare o Blueprint para esse contrato de grupos declarados por pacote?",
+  "completedAt": "2026-09-06T13:17:56.920Z"
+}

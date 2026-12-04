@@ -1,0 +1,24 @@
+{
+  "id": "63fd261c-ec40-41d9-b4a7-ed937ae31541",
+  "taskId": "63fd261c-ec40-41d9-b4a7-ed937ae31541",
+  "sessionId": "orbit-r6dpkcb2cz61",
+  "message": "Com Flutter da pra fazer uma voz muito natural e stream? Ou teria que tirar algo como pocketM",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T22:16:19.655Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T22:15:53.747Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T22:16:26.170Z",
+  "result": "Dá, sim. Flutter cuida muito bem da interface e reprodução de áudio em streaming, mas a qualidade natural da voz vem do motor TTS, não do Flutter.\n\nO caminho ideal seria:\n\n- Flutter captura texto e toca chunks de áudio recebidos por WebSocket ou HTTP streaming.\n- Um backend gera os chunks progressivamente.\n- `pocket-tts` pode ser esse motor local: oferece streaming e evita depender de uma API de voz externa.\n- Para voz ainda mais natural, pode trocar o motor no backend por um serviço neural melhor, mantendo o Flutter igual.\n\nEntão não precisa “tirar” o Pocket TTS. Ele encaixa bem como TTS local com baixa latência. Flutter seria o app, Pocket TTS a voz.",
+  "completedAt": "2026-09-15T22:16:26.170Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "514f70c8-b1b1-436e-9e96-035b06aa17fc",
+  "taskId": "514f70c8-b1b1-436e-9e96-035b06aa17fc",
+  "sessionId": "orbit-5v0r2vvhvdwa",
+  "message": "Preciso revisar a listagem de modelos e download, não aparece Laya nem nenhum llm",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T17:57:22.715Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T17:52:13.718Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T17:57:22.724Z",
+  "result": "Diagnóstico confirmado: o manifesto público `0.1.26` não contém `models`, e não há arquivos Laya ou GGUF publicados. Por isso nenhum LLM aparecia.\n\nImplementei o fluxo de publicação de modelos:\n\n- O release gera hash, tamanho e URLs dos arquivos reais.\n- Laya incompleto ou GGUF inválido é recusado antes da publicação.\n- Artefatos são copiados para `runtime/models`.\n- O Access agora explica quando o release não publicou modelos, em vez de parecer falha genérica.\n\nArquivos principais: [model_catalog.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/model_catalog.mjs:61), [package_runtime_release.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/package_runtime_release.mjs:75), [ModelAccess](/root/code/ThinkIac/apps/mobile/lib/access/model_access.dart:51).\n\nValidação aprovada:\n\n- 2 testes do catálogo\n- 4 testes Flutter do manifesto\n- `flutter analyze` sem problemas\n\nAinda não publiquei Laya nem um LLM, pois os pesos e arquivos necessários não existem no workspace ou no endpoint público. Com os artefatos reais, o release usa `THINKIAC_MOBILE_MODEL_CATALOG=/caminho/catalog.json` para incluí-los com integridade verificada.",
+  "completedAt": "2026-09-23T17:57:22.724Z"
+}

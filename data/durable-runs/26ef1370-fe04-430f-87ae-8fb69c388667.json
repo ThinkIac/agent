@@ -1,0 +1,24 @@
+{
+  "id": "26ef1370-fe04-430f-87ae-8fb69c388667",
+  "taskId": "26ef1370-fe04-430f-87ae-8fb69c388667",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": ".",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "85983977-1ea5-4d01-9e04-bd57ecbfd439",
+  "bootId": "6a1252ee-fb30-4d8a-9754-f11c00598499",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:19:09.781Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:11:16.351Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:19:09.806Z",
+  "result": "Implementado e testado ponta a ponta.\n\n- Chave criada automaticamente no formato `tiac.*`.\n- Crédito inicial aplicado: US$ 5.\n- `/models` retornou somente `orbit`.\n- `/chat/completions` respondeu `AUTO_OK`.\n- Saldo foi efetivamente descontado após a chamada.\n- A chave fica armazenada somente como hash no servidor.\n- O provisionador migra chaves antigas `tiac.device.*`.\n- O provider automático agora configura:\n  - `thinkiac-default`\n  - `/thinkiac-provider/v1`\n  - modelo `orbit`\n  - um único pool gerenciado e habilitado\n\nValidação:\n\n- 24/24 testes aprovados.\n- Teste HTTP temporário: `OK`, com registros removidos depois.\n- Teste com a chave realmente autogerada desta instalação: `200`, resposta `AUTO_OK`.\n- O domínio público apresentou uma indisponibilidade HTML temporária durante uma tentativa, mas cadastro e autenticação pública funcionaram. O endpoint local completo foi validado.\n\nPrincipais arquivos:\n\n- [index.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/index.js)\n- [client.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/client.js)\n- [provision.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/provision.js)\n- [installation.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/installation.js)\n- [Auth](/root/code/ThinkIac/apps/thinkiac/packages/auth/index.js)\n\nAs alterações estão locais, e o Runtime local já está usando a configuração nova.",
+  "completedAt": "2026-09-26T04:19:09.805Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "3a6e44a5-11ea-40d9-9a5c-a7b33e49f21d",
+  "taskId": "3a6e44a5-11ea-40d9-9a5c-a7b33e49f21d",
+  "sessionId": "orbit-iauf98ao7ezm",
+  "message": "O Jev já está disponível na OpenRoutwr? Da pra criar uma versão caseira do Jev? Ou fazer ThinkIac aprender usar Jev dinamicamente?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T19:14:30.601Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T19:13:53.414Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T19:14:31.577Z",
+  "result": "Sim. O Jev já está no OpenRouter:\n\n- Fixo: `typesafe/jev-1.13`\n- Alias atualizável: `~typesafe/jev-latest`\n- 32k de contexto, US$ 0,042 por milhão de tokens de entrada e saída sem custo. [Modelo Jev 1.13](https://openrouter.ai/typesafe/jev-1.13/)\n\nEle usa uma API de decisões, não o chat completion comum: recebe `state` e perguntas tipadas como `choice`, `noul` e `score`, devolvendo probabilidades. Há exemplo oficial do endpoint `alpha.decisions.create`. [Exemplo OpenRouter](https://openrouter.ai/labs/jev/compile)\n\nDá para criar uma “versão caseira”, mas eu não tentaria copiar o modelo. Criaria uma camada neutra, por exemplo `decision-engine`, com este contrato:\n\n```ts\ndecide({ state, questions }) → { answers, confidence, provider, version }\n```\n\nProviders possíveis:\n\n1. `rules`: decisões determinísticas, zero custo.\n2. `local-llm`: modelo local com schema JSON, para fallback e privacidade.\n3. `jev`: provider remoto, rápido e probabilístico.\n4. `shadow`: compara providers sem afetar a execução.\n\nO ThinkIac pode “aprender a usar Jev” dinamicamente, mas com limites claros: aprender a selecionar e calibrar perguntas, não aprender a autorizar ações. O fluxo seria:\n\n- registrar decisões reais, candidatos, resultado e feedback;\n- medir acerto, latência e confiança por tipo de decisão;\n- ajustar thresholds e versões de perguntas em shadow mode;\n- promover uma versão somente após avaliação;\n- abaixo do threshold, delegar para Aurora ou regra segura.\n\nExemplo: a Aurora lista ferramentas elegíveis; o Jev escolhe `uma`, `nenhuma` ou `precisa de plano`, com confiança. A governança continua validando permissão, risco e confirmação. Jev jamais recebe poder para executar ou aprovar exclusões, pagamentos, publicação ou acesso a segredos.\n\nEu começaria pelo roteamento de intenção e ferramentas, pois é discreto, auditável e reversível. Depois, classificação de eventos no `cognitive-attention` e condições inteligentes no `flows`.",
+  "completedAt": "2026-09-20T19:14:31.577Z"
+}

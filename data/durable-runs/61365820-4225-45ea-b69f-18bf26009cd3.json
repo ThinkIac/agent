@@ -1,0 +1,24 @@
+{
+  "id": "61365820-4225-45ea-b69f-18bf26009cd3",
+  "taskId": "61365820-4225-45ea-b69f-18bf26009cd3",
+  "sessionId": "orbit-kpy9kzm31mp0",
+  "message": "O Provider adicionado automaticamente, em auto, ele não tem suporte a Tool, e deveria.\n\nO que temos que alterar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T20:01:42.693Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T20:00:19.909Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T20:01:42.722Z",
+  "result": "O `ThinkIac Auto` já está declarado com `tools.supported: true` no config local. Portanto, se a UI mostra o contrário, o problema não é o catálogo local, e sim o provider/gateway ou uma configuração empacotada desatualizada.\n\nPara o `auto` realmente suportar tools, precisamos garantir no gateway:\n\n1. Aceitar e repassar `tools`, `tool_choice` e `parallel_tool_calls`.\n2. Roteá-lo somente para modelos upstream que suportem function calling.\n3. Preservar `tool_calls` na resposta normal e nos deltas de streaming.\n4. Aceitar a continuação com mensagens `role: \"tool\"` até a resposta final.\n5. Declarar `tools.supported: true` no endpoint de modelos/provisionamento apenas após esse ciclo passar em teste.\n\nTambém há dois pools automáticos duplicados (`thinkiac-default` e `default`), ambos marcados com tools. Vale consolidar para um único pool provisionado, evitando a UI ou o resolvedor escolherem uma entrada antiga.\n\nO `model_catalog.js` apenas lê essa capacidade; não é onde o suporte real deve ser inventado. A alteração principal é no proxy ThinkIac que atende `/chat/completions`, com um teste ponta a ponta de tool call.",
+  "completedAt": "2026-09-23T20:01:42.722Z"
+}

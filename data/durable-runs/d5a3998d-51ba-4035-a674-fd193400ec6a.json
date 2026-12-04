@@ -1,0 +1,24 @@
+{
+  "id": "d5a3998d-51ba-4035-a674-fd193400ec6a",
+  "taskId": "d5a3998d-51ba-4035-a674-fd193400ec6a",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "A versão Android em apps/mobile poderia ter uma integração para gerar fala tts nativamente pelo flutter\n\nHoje sei que a versão Flutter tem o microfone e usa o stt do Flutter, como é feito? Como podemos criar um protocolo baseado em eventos ou algo assim para os pacotes de logo usar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:18:12.230Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:16:48.874Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:18:13.816Z",
+  "result": "Sim. A base já existe no Flutter, mas ainda está ligada diretamente ao fluxo do assistente local.\n\nHoje:\n\n- STT usa `speech_to_text`: chama o reconhecedor instalado no Android, escuta resultados parciais em `pt_BR` e, ao receber o resultado final, envia o texto para a Aurora.\n- TTS usa `flutter_tts`: chama a voz do sistema Android, em `pt-BR`, taxa `0.48`, aguardando o fim de cada frase.\n- A fala já é interrompível: iniciar uma nova escuta para TTS, cancela o turno e limpa a fila.\n- Durante o streaming, `AssistantVoice` separa a resposta por frases completas e as fala progressivamente.\n\nIsso está em [assistant_voice.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/assistant_voice.dart) e o transporte atual de conversa está em [turn_transport.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_transport.dart).\n\nPara pacotes Lógos usarem TTS nativo, eu não os ligaria diretamente ao Flutter nem transformaria o evento genérico `device:*` em protocolo de conversa. A melhor divisão é:\n\n```text\npacote Lógos\n  → voice-output / adaptador Runtime\n  → Hermes, dispositivo pareado específico\n  → Flutter TTS local\n  → recibo de execução ao Runtime\n```\n\nContrato sugerido, versão 1:\n\n```json\n{\n  \"event\": \"mobile.tts.speak\",\n  \"payload\": {\n    \"version\": 1,\n    \"requestId\": \"uuid\",\n    \"sessionId\": \"orbit-...\",\n    \"text\": \"A compilação terminou com sucesso.\",\n    \"locale\": \"pt-BR\",\n    \"rate\": 0.48,\n    \"queue\": \"replace\",\n    \"expiresAt\": \"2026-09-20T20:20:00Z\"\n  }\n}\n```\n\nO Flutter responde pelo Hermes:\n\n```json\n{\n  \"event\": \"device:tts.status\",\n  \"payload\": {\n    \"version\": 1,\n    \"requestId\": \"uuid\",\n    \"state\": \"started\"\n  }\n}\n```\n\nEstados: `started`, `completed`, `cancelled`, `rejected`, `error`.\n\nE para interromper:\n\n```json\n{\n  \"event\": \"mobile.tts.cancel\",\n  \"payload\": {\n    \"version\": 1,\n    \"requestId\": \"uuid\"\n  }\n}\n```\n\nPontos importantes:\n\n- Cada pedido precisa de `requestId`, expiração e alvo `appId` explícito.\n- O app só aceita texto, nunca instruções executá",
+  "completedAt": "2026-09-20T20:18:13.816Z"
+}

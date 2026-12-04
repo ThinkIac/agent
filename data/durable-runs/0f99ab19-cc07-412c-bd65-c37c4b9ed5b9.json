@@ -1,0 +1,24 @@
+{
+  "id": "0f99ab19-cc07-412c-bd65-c37c4b9ed5b9",
+  "taskId": "0f99ab19-cc07-412c-bd65-c37c4b9ed5b9",
+  "sessionId": "orbit-f42ysqc3kfrc",
+  "message": "E ele funcionária de forma invisível e automática? Crie o pacote \"coach\"",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:04:13.669Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:57:46.618Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:04:14.754Z",
+  "result": "Pacote `coach` criado com funcionamento automático e invisível.\n\nEle agora:\n\n- Captura cada turno concluído como candidato.\n- Registra modelo e provider realmente utilizados.\n- Remove tokens, chaves, senhas e identificadores de sessão.\n- Promove respostas somente após evidência forte, como um like.\n- Recupera até 3 exemplos relacionados.\n- Respeita orçamento padrão de 1.000 tokens.\n- Injeta os exemplos automaticamente via `agent:start`.\n- Exporta exemplos aprovados em JSONL para treinamento posterior.\n- Nunca armazena raciocínio privado.\n- Não inicia fine-tuning ou gera custos sozinho.\n\nConfiguração em [coach.config.json](/root/code/ThinkIac/apps/thinkiac/packages/coach/coach.config.json) e documentação em [README.md](/root/code/ThinkIac/apps/thinkiac/packages/coach/README.md).\n\nValidação:\n\n- 9 testes direcionados passaram.\n- Sintaxe e patches validados.\n- Integração de feedback, sessões e proveniência aprovada.\n- 1 teste amplo da Aurora continua falhando por alterações preexistentes na lista de dependências, sem relação com o `coach`.\n\nO pacote será descoberto automaticamente na próxima inicialização do Runtime. Não reiniciei o Runtime atual.",
+  "completedAt": "2026-09-23T00:04:14.754Z"
+}

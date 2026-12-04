@@ -1,0 +1,25 @@
+{
+  "id": "ac79173e-1ee5-4466-afbc-2079f367d696",
+  "taskId": "ac79173e-1ee5-4466-afbc-2079f367d696",
+  "sessionId": "orbit-6mqq32yexxcb",
+  "message": "Ditado nativo indisponível neste Android.\n\nIsso acontece na Web, deve ter sua versão Web também sem perder o Android",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T00:50:26.785Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T00:48:38.183Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T00:50:26.801Z",
+  "result": "Corrigido no [InputBar.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/InputBar.svelte).\n\nAgora o botão de ditado:\n\n- Prefere o reconhecimento nativo no APK Android quando a ponte Flutter existe.\n- Se a ponte não existir ou falhar ao iniciar, usa o ditado Web (`SpeechRecognition`).\n- Se o navegador não oferecer essa API, mantém o fallback existente: grava áudio e envia para transcrição pelo Runtime.\n\nAssim, uma WebView Android sem ponte nativa não fica mais bloqueada pela mensagem de indisponibilidade.\n\nValidação: compilação SSR do componente passou e o diff não tem erros de whitespace. A suíte Vitest não pôde iniciar porque a configuração global detecta dois workspaces `tiktok-talking-host` duplicados, fora desta alteração.",
+  "completedAt": "2026-11-01T00:50:26.801Z"
+}

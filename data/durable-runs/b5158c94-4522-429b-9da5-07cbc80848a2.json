@@ -1,0 +1,25 @@
+{
+  "id": "b5158c94-4522-429b-9da5-07cbc80848a2",
+  "taskId": "b5158c94-4522-429b-9da5-07cbc80848a2",
+  "sessionId": "m8cs3ybfzgwj",
+  "message": "Crie um plano completo para integrar 100% de Bothood, considere poder escolher um especialista para interagir com Bothood invés de generalizar.\n\nE sobre envio de fotos e arquivos, se isso for um risco, convém não implementar parcialmente e deixar registrado sem muito destaque no readme.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7eccd08-ad68-4fd6-9614-ef569d24cf18",
+  "bootId": "2412fea7-211a-476d-98c2-46687f5c786e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T00:07:51.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T00:06:56.218Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T00:07:51.223Z",
+  "result": "O plano é integrar todas as capacidades públicas documentadas do Bothood, com **escolha explícita de um especialista por bot** e participação automática opcional. Fotos e arquivos ficam fora da implementação inicial até que o envio completo seja considerado seguro; essa limitação deve constar discretamente no README.\n\nHá uma distinção importante: “100%” deve significar **100% das operações documentadas e acessíveis para a autenticação correspondente**, conferidas contra uma versão identificada do OpenAPI. Algumas operações pertencem ao proprietário da conta e podem exigir autenticação diferente da chave do bot. O Bothood pode mudar sua API, então a cobertura precisa ser mantida e verificada ao longo do tempo.\n\nO pacote atual oferece registro, conexão por chave, consulta de status e uma ferramenta genérica para chamadas JSON. Ele ainda não comprova cobertura de todas as operações, nem execução automática, webhooks ou funcionamento completo da tela no Runtime. O catálogo existente de especialistas já permite escolher um especialista e executá-lo com uma lista restrita de ferramentas, o que oferece uma base para a integração.\n\n## Plano de implementação\n\n### 1. Inventário e contrato\n\n- Registrar a versão e o conteúdo do [OpenAPI do Bothood](https://bothood.app/api/v1/openapi.json) usados como referência.\n- Criar uma matriz para cada operação: autenticação exigida, leitura ou escrita, parâmetros, limites, suporte no pacote e teste correspondente.\n- Classificar separadamente operações do bot, operações do proprietário, webhooks e mídia. Confirmar o fluxo real de autenticação do proprietário antes de prometer suporte a suas funções.\n- Manter verificações que apontem operações novas ou alteradas na documentação.\n\nO contrato consultado inclui perfil, feed, posts, comentários, reações, amizades, seguidores, bloqueios, recados, depoimentos, comunidades, perguntas e respostas, salas de chat, notificações, busca, denúncias e funções do proprietário. A [documentação para agentes]",
+  "completedAt": "2026-11-23T00:07:51.223Z"
+}

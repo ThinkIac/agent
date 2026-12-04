@@ -1,0 +1,24 @@
+{
+  "id": "ed7bd9ed-5367-460d-8c2a-317ad6185512",
+  "taskId": "ed7bd9ed-5367-460d-8c2a-317ad6185512",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "Quero uma análise do pacote implementado do voice turn, me manda todas features e regras",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4543bf46-fe90-48f6-8ca3-6f1be5f18ecc",
+  "bootId": "7477dcff-5d7a-4923-86f3-7f988140f24c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T12:37:33.064Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T12:34:11.220Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T12:37:35.094Z",
+  "result": "Analisei a implementação atual do pacote `voice-turn`. Ele funciona como uma camada de conversação por voz da Aurora dentro do Desktop, com captura de áudio, transcrição, persona especializada, controle da interface, delegação de trabalhos longos, síntese de voz e acompanhamento persistente de tarefas.\n\n## Visão geral\n\nO fluxo principal é:\n\n1. Usuário fala pelo widget.\n2. O navegador remove silêncio das extremidades.\n3. O áudio é transcrito pelo OpenRouter.\n4. Uma persona decide entre responder, executar uma ação simples ou delegar uma tarefa.\n5. A resposta é reproduzida pelo Pocket TTS.\n6. Tarefas delegadas continuam em segundo plano.\n7. O resultado é anunciado por voz quando estiver pronto.\n\n## Features implementadas\n\n### Widget no Desktop\n\n- Widget registrado como `Voz Aurora`.\n- Componente `voice-turn__VoiceTurn`.\n- Tamanho configurado para até `80 × 80`.\n- Desativado por padrão, exigindo ativação explícita.\n- Compatível com renderização SSR.\n- Suporta tema recebido do Desktop.\n- Mantém interface compacta, com botão circular principal.\n- Mostra estados visuais diferentes para:\n  - liberação do microfone;\n  - gravação;\n  - transcrição;\n  - pensamento;\n  - execução;\n  - reprodução;\n  - erro.\n- Possui região acessível `aria-live`.\n- Expõe rótulos, estado ocupado e estado pressionado para tecnologias assistivas.\n- Possui painel de detalhes da conversa e tarefas.\n\n### Conversa manual\n\nNo desktop:\n\n- Segurar `R` começa a gravação.\n- Soltar `R` envia a fala.\n- O atalho não é capturado dentro de `input`, `textarea`, `select` ou área editável.\n- Repetição automática da tecla é ignorada.\n- `Ctrl`, `Alt` e `Meta` junto com `R` são ignorados.\n- Perder o foco enquanto `R` está pressionado encerra a gravação corretamente.\n\nEm dispositivos com toque:\n\n- Primeiro toque inicia a gravação.\n- Segundo toque envia.\n- O comportamento é determinado por `pointer: coarse`.\n\n### Conversa contínua\n\n- Ativada explicitamente pelo botão `∞`.\n- Mostra `Mic ativo`, `Ouvindo` ou `Pensando`.\n- M",
+  "completedAt": "2026-09-12T12:37:35.094Z"
+}

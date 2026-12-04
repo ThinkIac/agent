@@ -1,0 +1,24 @@
+{
+  "id": "cd074a49-186e-4b04-ae6e-2c1ced92a189",
+  "taskId": "cd074a49-186e-4b04-ae6e-2c1ced92a189",
+  "sessionId": "orbit-18l4akk9k2mv",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "21a3aecf-c084-426d-832c-e2ee119a7d59",
+  "bootId": "72b5b2e3-7582-4368-b33d-aa8659d9d0e7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T01:36:44.992Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T01:35:05.496Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T01:36:46.341Z",
+  "result": "A correção deve ficar em `apps/mobile`, principalmente no `PrivilegedBridgeController.kt`. O pacote `android-device` só consome a ponte local pelo loopback e já evita SSH quando o token nativo existe.\n\nCausa mais provável do desconecta:\n\n- A porta ADB de conexão é efêmera.\n- O app salva essa porta e, se o mDNS falhar, tenta reutilizá-la em [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt:67).\n- Quando a Depuração sem fio reinicia, troca de rede ou entra em suspensão, essa porta pode fechar. O resultado é exatamente `ECONNREFUSED`.\n- O status então testa a porta salva e marca a ponte como desconectada em [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt:130).\n\nAjuste sugerido:\n\n1. Não usar a última porta salva como fallback automático após falha de descoberta. Exigir uma nova descoberta mDNS antes de declarar reconexão.\n2. Ao receber `ECONNREFUSED`, limpar somente a porta, preservar o pareamento e fazer uma redescoberta de `_adb-tls-connect._tcp.` com um retry controlado.\n3. Só gravar a porta como ativa depois de abrir sessão ADB e executar uma checagem curta com sucesso.\n4. Registrar no status `host`, `porta descoberta`, `porta anterior`, erro de socket e horário. Hoje o erro final perde esse contexto.\n5. Diferenciar na interface:\n   - `pareado, procurando endpoint`\n   - `endpoint expirado, reconectando`\n   - `depuração sem fio desligada`\n   - `pareamento revogado`\n\nO fluxo de pareamento está correto ao separar serviço de pareamento `_adb-tls-pairing._tcp.` em [WirelessAdbPairing.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/WirelessAdbPairing.kt:28) do serviço de conexão. O defeito está na recuperação da porta de conexão, não no SSH.\n\nO SSH para `10.10.1.5` ainda existe como fallback externo em [bridge.js](/root/code/Th",
+  "completedAt": "2026-09-21T01:36:46.341Z"
+}

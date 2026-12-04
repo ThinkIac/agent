@@ -1,0 +1,25 @@
+{
+  "id": "4ab0e92e-ac75-4fab-81e3-1ab0fafd1dd2",
+  "taskId": "4ab0e92e-ac75-4fab-81e3-1ab0fafd1dd2",
+  "sessionId": "berlgmbkasr5",
+  "message": "O models:picker é de onde? ele foi preservado como apendice",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b791b9d9-a00a-4348-acf7-638a7140ad99",
+  "bootId": "67f2fe1e-3b0a-49af-8e94-e0d7b39a3d11",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 12,
+    "reason": "assistant-final",
+    "at": "2026-12-02T16:41:02.233Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-02T16:33:05.569Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-02T16:41:02.363Z",
+  "result": "### De onde vem o `models:picker`\n\nO `models:picker` faz parte da ponte de **modelos declarados no barramento do host Lógos**, consumida pelo pacote `agent` via `eventCall` (`$`):\n\n- Antes da alteração, `sessionModelGet` em [index.js](file:///root/code/ThinkIac/apps/thinkiac/packages/agent/index.js#L108-L124) chamava `$('models:picker', {})`, convertia os itens retornados para IDs com prefixo `logos:<key>` e devolvia `catalog: { accesses, declaredOnly: true }`.\n- Esse formato conversa com [declared_model.js](file:///root/code/ThinkIac/apps/thinkiac/packages/agent/llm/declared_model.js#L1-L25), que interpreta overrides `logos:...` e dispara o evento `call:llm` no host com `fromPicker` e `declaredOnly`.\n- Na busca pelo código atual do workspace (`packages/` e módulos locais do Lógos), **nenhum pacote ativo registra hook para `models:picker`** (o pacote `providers`, por exemplo, usa `models:catalog` em [providers/index.js](file:///root/code/ThinkIac/apps/thinkiac/packages/providers/index.js#L35)). Por isso a chamada retornava vazio e deixava a Inputbar sem modelos.\n- Observação: como o diretório atual não possui histórico `.git` local, não é possível confirmar o commit exato que introduziu o `models:picker`, apenas o contrato presente no código.\n\n### Ele foi preservado como apêndice?\n\nDepende da camada:\n\n| Camada | Arquivo | Estado atual |\n| :--- | :--- | :--- |\n| Rota do seletor (`GET /agent/session/model`) | [index.js](file:///root/code/ThinkIac/apps/thinkiac/packages/agent/index.js#L108-L124) | **Não foi preservado.** A chamada a `$('models:picker', {})` foi substituída por `getFreshModelCatalog()`, sem mesclar entradas de `models:picker`. |\n| Despacho de execução (`logos:...`) | [agent.js](file:///root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js#L2296) e [declared_model.js](file:///root/code/ThinkIac/apps/thinkiac/packages/agent/llm/declared_model.js#L1-L25) | **Preservado.** Se uma sessão receber override `logos:...`, o desvio para `callDeclaredModel`",
+  "completedAt": "2026-12-02T16:41:02.363Z"
+}

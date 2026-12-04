@@ -1,0 +1,26 @@
+{
+  "id": "44fb05f1-4807-4ab5-9dca-dec2322a4e28",
+  "taskId": "44fb05f1-4807-4ab5-9dca-dec2322a4e28",
+  "sessionId": "orbit-h59ob7elzstl",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dc3b6df3-ba29-4ddd-94db-fdc136c196c1",
+  "bootId": "8a5d7c91-a786-4bb5-b585-b96c3266b5aa",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T05:12:51.156Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T05:09:29.113Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T05:12:51.183Z",
+  "recoveredAt": "2026-10-23T05:11:59.130Z",
+  "result": "Faz sentido. Eu trataria isso como “MCP Export”, com token de capacidade e governança declarativa.\n\nO token não carrega as tools em si. Ele é opaco e aponta para uma concessão no servidor:\n\n```text\n/mcp/export/{token}\n```\n\nCada concessão define:\n\n```json\n{\n  \"id\": \"grant_...\",\n  \"toolRefs\": [\n    \"package:tool\",\n    \"other-package:other_tool\"\n  ],\n  \"limits\": {\n    \"expiresAt\": \"2026-10-30T00:00:00Z\",\n    \"maxTotalUses\": 100,\n    \"maxUsesPerTool\": {\n      \"package:tool\": 20\n    }\n  },\n  \"policy\": {\n    \"allowDestructive\": false,\n    \"requireApproval\": true\n  },\n  \"status\": \"active\"\n}\n```\n\nA chave é gerada automaticamente com `crypto.randomBytes`, apresentada uma única vez, e persistida apenas como hash. Toda chamada resolve o token, valida expiração, revogação, limites globais e por tool, então executa a tool dentro das políticas normais do Runtime. Exportar não pode virar um bypass da governança.\n\nO protocolo pode ter quatro superfícies:\n\n- Endpoints: criar, consultar metadados, revogar, rotacionar e servir o MCP autenticado por token.\n- Eventos: `mcp.export.requested`, `created`, `used`, `denied`, `revoked`, `expired`.\n- API interna: outro pacote emite uma solicitação de concessão com tools, política e limites; o MCP decide se cria diretamente ou exige aprovação.\n- View: lista de exports, tools concedidas, consumo por tool, validade, logs e botão de revogar/rotacionar.\n\nPara não engessar validade, vale modelar limites como regras independentes, não campos rígidos:\n\n```json\n{\n  \"constraints\": [\n    { \"type\": \"time-window\", \"expiresAt\": \"...\" },\n    { \"type\": \"total-uses\", \"max\": 100 },\n    { \"type\": \"tool-uses\", \"tool\": \"pkg:tool\", \"max\": 20 }\n  ]\n}\n```\n\nDepois entram sem quebra: origem permitida, IP, janela de horário, orçamento, aprovação por chamada, escopo de argumentos etc.\n\nO ponto crítico de governança é separar três coisas:\n\n1. Quem pode criar/exportar a concessão.\n2. Quais tools podem ser delegadas por aquele criador.\n3. O que o portador do token pode exec",
+  "completedAt": "2026-10-23T05:12:51.183Z"
+}

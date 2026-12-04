@@ -1,0 +1,25 @@
+{
+  "id": "5a9236b5-dcc1-42c5-962b-d4983d90e4cf",
+  "taskId": "5a9236b5-dcc1-42c5-962b-d4983d90e4cf",
+  "sessionId": "orbit-reaiu7ux7769",
+  "message": "Revise o fluxo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4415b98e-4a70-4532-9c35-a28712c97502",
+  "bootId": "b00bc44f-46a7-4cf5-808e-94fc6df6b54b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:01:39.116Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T00:56:31.616Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:01:42.461Z",
+  "recoveredAt": "2026-09-12T00:59:07.802Z",
+  "result": "Confirmei o problema no fluxo do Aurora.\n\nCorrigi `packages/aurora/core/agent.js` para:\n\n- Exibir o resultado da tool na timeline assim que ela termina.\n- Manter o resultado completo no histórico para a próxima chamada do modelo.\n- Evitar que a UI mostre apenas “executando tool” e pule direto para “já”.\n\nValidação:\n\n- 9 testes do núcleo passaram.\n- Testes de streaming, Ollama, eventos e resultados passaram.\n- Sintaxe e `git diff --check` passaram.\n\nA alteração está local no workspace. Não reiniciei o Runtime.",
+  "completedAt": "2026-09-12T01:01:42.461Z"
+}

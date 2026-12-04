@@ -1,0 +1,24 @@
+{
+  "id": "09f53a58-0de0-41f2-99fe-a082d1e71dfd",
+  "taskId": "09f53a58-0de0-41f2-99fe-a082d1e71dfd",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Resetou e nada, preciso revisar porquê sempre \"via Http\" e não WebSocket que implementamos.\nOutra coisa é que os npcs parecem ter um \"caminho\" igual a ponto de andar um dentro do outro por exemplo.\n\nAlém de nenhum responder, eu gostaria de usar neles OpenRouter (e ver qual chave tem mais saldo pra usar como padrão) com modelos menores.\n\nAlém de tudo isso, ele tem que segurar por 60s um reconexão, então o usuário volta para o mesmo lugar, o avatar dele pode ficar \"zzz\" e cair só depois do time.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7d3d46cf-6b7c-4996-a5ce-b4876e393c6e",
+  "bootId": "b3900280-db76-4e06-b898-e38328c668c1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T12:53:13.361Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T12:41:21.261Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T12:53:13.851Z",
+  "result": "Corrigi localmente:\n\n- **WebSocket:** canal próprio do Andar, acessível a visitantes e isolado do administrativo.\n- **NPCs:** destinos variados, desvio de rotas ocupadas e prioridade para quem foi mencionado.\n- **IA:** OpenRouter com Gemini 2.5 Flash Lite, usando a chave com aproximadamente **US$ 4,664** disponíveis. Resposta real validada.\n- **Reconexão:** avatar com “zzz”, preservando posição por **60 segundos**. Recarregar a mesma aba retoma o personagem.\n\n**Validação:** 51 testes passaram. No navegador, confirmei movimento via WebSocket e posição preservada após recarregar. A suíte ampla ainda apresenta duas falhas anteriores, em munição e elevador.\n\n**Falta ativar no Runtime:** o núcleo foi compilado, mas a ponte administrativa recusou acesso com HTTP 403. Será necessário reiniciar pelo painel **Reboot** e recarregar o Andar.",
+  "completedAt": "2026-09-10T12:53:13.851Z"
+}

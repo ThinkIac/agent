@@ -1,0 +1,23 @@
+{
+  "id": "6ee8c7cc-21a5-4f89-ab91-49d3ef3b312c",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "A parte do consentimento explícito, não dá pra implementar nesse nível, não temos a base, o resto quero implementar",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:57:34.756Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:56:21.726Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:57:35.662Z",
+  "result": "Blueprint proposto, sem implementar consentimento prévio:\n\n- Opt-out local: detectar pedidos claros como “parar”, “não quero mais”, “sair” e pausar automaticamente o agente naquela conversa. O painel permitirá retomar manualmente.\n- Transferência humana: ação por conversa para pausar/retomar o agente, com estado visível. Quando o especialista pedir escalonamento, ele não continuará respondendo automaticamente.\n- Identidade e escalonamento: configuração por instância com nome do negócio e canal humano, como telefone, e-mail ou site. O agente recebe essas informações e se identifica corretamente.\n- Proteções de conteúdo: instruções obrigatórias ao especialista para não se passar por terceiros, não compartilhar dados entre contatos, nem atender solicitações proibidas pela política.\n- Templates: manter a regra atual de usar somente templates aprovados pela Meta fora da janela de 24 h, exibindo categoria e status no painel.\n- Qualidade e falhas: registrar erros de entrega Meta no painel e pausar o agente automaticamente diante de falha de política ou restrição retornada pela API. Não vou inventar uma “nota de qualidade”: ela só entra quando houver um endpoint Meta confiável configurado para consultá-la.\n- Compatibilidade: respostas imediatas e o fluxo de 24 h permanecem iguais para conversas sem pausa, opt-out ou escalonamento.\n\nVou adicionar campos à conversa e à instância, rotas de controle, painel e testes de regressão. Confirma este plano?",
+  "completedAt": "2026-09-04T22:57:35.662Z"
+}

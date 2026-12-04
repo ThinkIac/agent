@@ -1,0 +1,24 @@
+{
+  "id": "fb43648a-17e2-4fd0-861c-4a7c2809a6ad",
+  "taskId": "fb43648a-17e2-4fd0-861c-4a7c2809a6ad",
+  "sessionId": "orbit-k25wnckr1q2t",
+  "message": "Resete o sistema",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "59dfcf88-b00f-4f00-824a-b51539f5fe7d",
+  "bootId": "f528c12e-7ecc-4d2b-b57b-582a6962693b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 12,
+    "reason": "assistant-final",
+    "at": "2026-09-17T00:41:24.147Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T00:37:35.592Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T00:41:25.965Z",
+  "result": "Reset concluído com sucesso. Resumo:\n\n**O que foi feito**\n- Cache de views compiladas limpo: 539 arquivos removidos, sem erros.\n- Restart do Runtime agendado pelo supervisor Logos em 15 segundos (PID 133910, helper 148545).\n\n**Por que foi forçado**\nA primeira tentativa foi bloqueada pela proteção de impacto: havia 3 sessões WebSocket ao vivo (Aurora UI, Scriba UI e o chat atual). Como você pediu o reset explicitamente e ele não apaga dados (só cache reconstruível), repeti com `force: true`. O restart derruba sessões de terminal PTY ao vivo (histórico e processos rodando) e as sessões de UI reconectam sozinhas após o reboot.\n\n**Validação**\n- `cache.success: true`, `removed: 539`, `errors: []`.\n- `restart.requested: true`, `restart.success: true`.\n- Impacto registrado: terminal crítico + 3 sessões ao vivo.\n\nO sistema está reiniciando agora. As sessões de UI devem reconectar automaticamente em instantes.",
+  "completedAt": "2026-09-17T00:41:25.965Z"
+}

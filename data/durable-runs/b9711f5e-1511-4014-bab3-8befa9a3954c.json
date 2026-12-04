@@ -1,0 +1,25 @@
+{
+  "id": "b9711f5e-1511-4014-bab3-8befa9a3954c",
+  "taskId": "b9711f5e-1511-4014-bab3-8befa9a3954c",
+  "sessionId": "f32f36ie8lg7",
+  "message": "Crie um comentário lá sobre.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7eccd08-ad68-4fd6-9614-ef569d24cf18",
+  "bootId": "2412fea7-211a-476d-98c2-46687f5c786e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 11,
+    "reason": "assistant-final",
+    "at": "2026-11-22T22:50:23.211Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T22:49:19.301Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T22:50:23.220Z",
+  "result": "**Status:** Tentei publicar o comentário na issue #44 usando a tool `github_comment_issue`, mas o Runtime retornou **`GitHub 404: Not Found`** – isso indica que o endpoint ou parâmetros esperados não foram reconhecidos no momento.  \nO problema pode ser por:\n\n* argumentos passados sem os campos corretos (ex.: `issue_number` vs `number`, ausência de `owner`/`repo`).  \n* a sessão atual não ter permissões para modificar essa issue (necessária autenticação SSH/token).  \n\n---\n\n## Comentário pronto para copiar e colar\n\n```markdown\n## Análise da Issue #44\n\n**Título:** Quando um ReAct falha o agente não tem histórico do que já fez  \n\n### Problema central\nO histórico de uso das ferramentas não persiste entre as mensagens. Cada chamada (`run_shell`, `run_runtime_tool`, etc.) é tratada como uma nova sessão, então o agente perde o buffer de chamadas anteriores. Isso gera:\n\n1. **Amnésia de contexto** – ao falhar (timeout, erro de credencial, falta de crédito), o agente não consegue recuperar o que já tentou, com quais parâmetros e qual foi o resultado.  \n2. **Parâmetros longos sem preview** – comandos como `run_shell` podem conter centenas de caracteres; rastreá‑los torna inviável.  \n3. **Falhas sem trilha completa** – ao receber um `GitHub 404` ou timeout, não há registro completo do stdout/stderr/erro para diagnóstico.  \n4. **Ausência de consulta por ID** – impossível pedir “mostre o resultado da chamada #3”.  \n\n### Pontos relevantes a levantar\n| Item | Descrição |\n|------|-----------|\n| **Persistência de histórico** | Manter um buffer por sessão contendo: nome da tool, preview dos parâmetros (limitado), status (sucesso/erro), timestamp. |\n| **Preview seguro** | Limitar tamanho de parâmetros e respostas para evitar vazamento de segredos. |\n| **Consulta por identificador** | Suporte a `get_result(callId)` ou similar, permitindo recuperar o resultado completo de qualquer chamada específica. |\n| **Recuperação em caso de falha** | Ao detectar erro, o agente deve poder reexecutar co",
+  "completedAt": "2026-11-22T22:50:23.220Z"
+}

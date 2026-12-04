@@ -1,0 +1,23 @@
+{
+  "id": "8d4a77df-44af-4a0b-b05f-67c1699fbb13",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "Certo, agora a gente tem algum Whisper ou STT? Algo que dê pra rodar local? \nUma pergunta, esse Pocket TTS rodaria bem em um ambiente Termux ou nem?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T03:41:19.130Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T03:40:14.749Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T03:41:19.526Z",
+  "result": "Temos STT, mas hoje é remoto: a Aurora transcreve com `openai/whisper-large-v3-turbo` via OpenRouter. Não encontrei um Whisper/STT local instalado ainda.\n\nPara local, eu escolheria `whisper.cpp`: é leve, roda bem em CPU e tem suporte prático a ARM64/Android. Podemos integrar como serviço local semelhante ao Pocket TTS.\n\nE sim, o Pocket TTS pode rodar no Termux nativamente em ARM64, inclusive com desempenho suficiente para voz quase em tempo real em celulares modernos. Porém nosso instalador atual é voltado a Linux e não deve ser usado igual no Termux, pois fixa wheels CPU do PyTorch que não servem para Android. No Termux seria necessário usar `python-torch` do próprio Termux e ajustar a instalação do `sentencepiece`. Há uma implementação comunitária que mediu cerca de 1,88× tempo real em um Pixel 9 Pro XL. [Referência](https://github.com/Thr45hx/pocket-tts-termux-native/)\n\nO Pocket TTS oficial é CPU-first, tem cerca de 100M parâmetros e suporta português. [Documentação oficial](https://pypi.org/project/pocket-tts/)\n\nQuer que eu faça o plano para adicionar `whisper.cpp` local ao ThinkIac?",
+  "completedAt": "2026-09-06T03:41:19.526Z"
+}

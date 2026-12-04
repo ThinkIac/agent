@@ -1,0 +1,25 @@
+{
+  "id": "8e3ba50f-41c2-40fd-825b-f603cf6adfb4",
+  "taskId": "8e3ba50f-41c2-40fd-825b-f603cf6adfb4",
+  "sessionId": "orbit-d24l080sjnou",
+  "message": "Ele supõe que você entrega no final como plaintext type, confere?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a495761-5e3a-47af-8006-1c557fea09b2",
+  "bootId": "410d852a-465e-4f54-835a-8ce74a16d516",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-30T23:13:45.441Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-30T23:12:55.310Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-30T23:13:45.453Z",
+  "result": "Não. No Runtime, a entrega final é um evento JSON:\n\n```json\n{ \"type\": \"final\", \"text\": \"...\" }\n```\n\nO conteúdo fica em `text` como string, mas não existe `type: \"plaintext\"`. A UI pode renderizar essa string como texto/Markdown. Isso está em `agent/runtime/lib/executor.js`.",
+  "completedAt": "2026-09-30T23:13:45.452Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ae41355e-9784-420d-8624-3f42644c2a3c",
+  "taskId": "ae41355e-9784-420d-8624-3f42644c2a3c",
+  "sessionId": "orbit-f42ysqc3kfrc",
+  "message": "Poderia ter apenas um pacote que pega esse dado e treinar depois faz um few-shot?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:54:58.232Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:54:21.257Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:54:59.315Z",
+  "result": "Sim. Um único pacote pode cuidar do ciclo inteiro: coletar episódios, sanitizar, avaliar, selecionar exemplos e montar o few-shot. Eu criaria `packages/model-coach`.\n\n```text\nHistórico e feedback\n        ↓\n    model-coach\n        ├─ coleta e anonimiza episódios\n        ├─ atribui evidências e notas\n        ├─ gera exemplos com um professor\n        ├─ mantém dataset versionado\n        ├─ avalia modelos pequenos\n        └─ recupera 1 a 3 exemplos por pedido\n                         ↓\n                   Aurora/modelo pequeno\n```\n\nInterface sugerida:\n\n```js\nawait coach.capture(episode);\nawait coach.curate({ teacherModel });\nawait coach.evaluate({ studentModel });\nconst examples = await coach.fewShot({\n  request,\n  taskType,\n  limit: 3,\n  tokenBudget: 1000\n});\n```\n\nO pacote poderia expor estas tools:\n\n- `coach.capture`: registra dados de uma execução.\n- `coach.curate`: transforma candidatos em exemplos confiáveis.\n- `coach.train`: exporta JSONL e opcionalmente executa fine-tuning ou LoRA.\n- `coach.evaluate`: compara aluno, professor e verificadores.\n- `coach.few_shot`: recupera exemplos relevantes.\n- `coach.stats`: mostra qualidade, custo, cobertura e regressões.\n\nEu manteria dois modos independentes:\n\n1. `few-shot`, utilizável desde os primeiros exemplos aprovados.\n2. `train`, ativado somente quando houver dataset suficiente e um backend de treinamento configurado.\n\nAssim, “treinar” não vira requisito para começar. O pacote melhora os modelos pequenos imediatamente por recuperação de exemplos e, depois, usa o mesmo dataset para fine-tuning.\n\nA Aurora só precisaria de duas integrações:\n\n```js\n// Após uma execução\nmodelCoach.capture(inputTrace, result, feedback);\n\n// Antes de chamar um modelo pequeno\nprompt.examples = await modelCoach.fewShot(request);\n```\n\nMinha recomendação é armazenar exemplos em SQLite e usar embeddings já disponíveis no workspace. O pacote deve guardar apenas instruções, ações observáveis, resultados e evidências. Não deve armazenar raciocínio privad",
+  "completedAt": "2026-09-22T23:54:59.315Z"
+}

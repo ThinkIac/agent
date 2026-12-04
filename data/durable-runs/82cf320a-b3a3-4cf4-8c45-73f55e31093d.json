@@ -1,0 +1,25 @@
+{
+  "id": "82cf320a-b3a3-4cf4-8c45-73f55e31093d",
+  "taskId": "82cf320a-b3a3-4cf4-8c45-73f55e31093d",
+  "sessionId": "orbit-j92lz6cixq28",
+  "message": "Em tese, o tenant vai morrer, não vamos mais subir tenant cloud aqui",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T02:52:43.663Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T02:52:17.481Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T02:52:43.684Z",
+  "result": "Então não faz sentido manter `tenant-auth` nem o modo tenant dentro de `auth`.\n\nA direção fica mais simples:\n\n- `packages/auth` concentra usuários, sessões, papéis, permissões, OAuth, MCP e views de acesso do Runtime.\n- `tenant-packages/tenant-auth` deve ser descontinuado.\n- Fluxos de provisionamento, SSO, proxy e credenciais voltados a tenant cloud devem ser removidos ou isolados como legado temporário.\n- Lógos continua público por padrão e só aplica autenticação quando uma rota declarar essa exigência.\n\nA única decisão necessária antes de remover código é o destino de instalações já existentes de tenant: manter uma camada de compatibilidade apenas para migração, ou encerrar tudo de uma vez.",
+  "completedAt": "2026-11-01T02:52:43.684Z"
+}

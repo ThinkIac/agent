@@ -1,0 +1,25 @@
+{
+  "id": "356cdacc-98e3-4bf9-8141-0e40e4378383",
+  "taskId": "356cdacc-98e3-4bf9-8141-0e40e4378383",
+  "sessionId": "y9tmxecf23pf",
+  "message": "A mensagem agora lá em settings é Surface não suportada pelo renderer, ele deve preservar o codex e os terminais que já tem o comportamento.\n\nLá o InputBar lista agora somente os novos recursos declarados como model e o Settings Providers deve exibir só eles também, tirar completamente o vingulo com agent.config.json",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "933406c0-972e-4d69-b504-9bfa99b97feb",
+  "bootId": "692c1a18-c401-484e-a6c0-3bb50eee8233",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T19:08:32.960Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T19:03:37.241Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T19:08:45.015Z",
+  "result": "Corrigi o suporte a `settings-form`, usado pelas abas OpenAI API e Codex CLI. O seletor próprio do Codex e a integração com os perfis do Terminal foram preservados.\n\nO **Settings → Providers** e o **seletor de modelos do Agent** agora consultam o registro LogosType sem ler `agent.config.json`. Providers exibe os recursos `model` declarados, e o seletor oferece os que aceitam texto. A descoberta automática continua disponível pelo `call:llm`, e a opção **Auto** do Agent mantém o roteamento atual.\n\n**Validação:** passaram 18 testes. As views alteradas compilaram, e uma chamada de teste confirmou que a seleção explícita executa o recurso declarado.\n\n**Ativação pendente em `my.thinkiac.cloud`.** Gravei a correção na geração instalada e preservei uma cópia dos arquivos anteriores. As duas tentativas de recarregar o serviço retornaram HTTP 500 sem detalhes, e o processo manteve o PID anterior. Ainda falta confirmar o Settings e o InputBar em uma sessão autenticada após o recarregamento.",
+  "completedAt": "2026-12-01T19:08:45.015Z"
+}

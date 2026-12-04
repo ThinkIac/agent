@@ -1,0 +1,25 @@
+{
+  "id": "0d88b0a0-8512-4772-8e6c-665e9c28cef8",
+  "taskId": "0d88b0a0-8512-4772-8e6c-665e9c28cef8",
+  "sessionId": "orbit-sizpdfqqwzu4",
+  "message": "WhatsApp Manager precisa se emancipar de Agents e de Anti-Ban, eles devem virar WhatsApp Agents e WhatsApp Anti-Ban, eles devem falar com o protocolo agnostico do WhatsApp Manager que independe do provider, via eventos, e implementar novos pacotes com novas telas.\n\nEm Agents, em especial, o objetivo eh ele fornecer novas tools, que essencialmente seria ocultar por padrao para o agente, mas que fosse excepcional para automar via flow, que nem gb1 atualmente, tem muitos nos, o WhatsApp Agents poderia oferecer um abstracao facil e completa para o usuario atraves de tools e etc.\n\nWhatsApp AntiBar deve ter algo pra talvez analisar o envio e criar eventos no WhatsApp Manager antes de enviar que possam ser cancelados, ou ate melhor, enfileirados.\n\nCrie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T19:53:44.989Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T19:50:56.267Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T19:53:45.252Z",
+  "result": "## Plano: separar WhatsApp Manager, WhatsApp Agents e WhatsApp Anti-Ban\n\nO `whatsapp-manager` já tem uma boa fundação: instâncias multi-provider, histórico normalizado, eventos de mensagem e um protocolo de campanha. Hoje, porém, ainda contém código de especialista e anti-ban. A mudança central será criar um único pipeline de entrega no Manager, para que Agents, Anti-Ban, Campanhas e Flows se conectem por eventos, sem conhecer Meta, Baileys, Evolution ou Whatsmeow.\n\n```mermaid\nflowchart LR\n  P[Provider: Meta / Baileys / Evolution / Whatsmeow] --> M[WhatsApp Manager]\n  M --> I[whatsapp:message:received]\n  I --> A[WhatsApp Agents]\n  A --> Q[whatsapp:delivery:requested]\n  C[Campanhas e Flows] --> Q\n  Q --> B[WhatsApp Anti-Ban]\n  B --> D[decisão: aprovar, cancelar ou enfileirar]\n  D --> S[WhatsApp Manager envia pelo provider]\n  S --> E[eventos de status e auditoria]\n```\n\n### 1. Delimitar responsabilidades\n\n| Pacote | Passa a ser responsável por | Não deve conter |\n|---|---|---|\n| `whatsapp-manager` | Instâncias, contatos, conversas, mídia, templates, histórico, resolução do provider e despacho final | LLM, especialistas, regras de resposta, pontuação de risco, cadência anti-ban |\n| `whatsapp-agents` | Perfis de atendimento, agentes, conhecimento, handoff humano, regras de resposta e tools de WhatsApp | Acesso direto ao provider ou credenciais |\n| `whatsapp-antiban` | Políticas operacionais, análise de risco, consentimento, limites, janelas, fila, pausas e auditoria | Transporte/provider e lógica de IA |\n| `whatsapp-campaign` | Campanhas, destinatários, importação e progressão de campanha | Envio direto e controles específicos de provider |\n| `flows` | Automação visual e autorização explícita de tools | Estado interno de WhatsApp |\n\nO `whatsapp-manager` continuará sendo instalado e útil sozinho. Agents, Anti-Ban e Campaign serão extensões opcionais declaradas em `logosDependencies`.\n\n### 2. Criar o protocolo público e agnóstico\n\nFormalizar em `whatsapp-manager` uma espec",
+  "completedAt": "2026-10-06T19:53:45.252Z"
+}

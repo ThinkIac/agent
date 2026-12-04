@@ -1,0 +1,26 @@
+{
+  "id": "14bef591-c2f4-42c9-bc41-a307b3242192",
+  "taskId": "14bef591-c2f4-42c9-bc41-a307b3242192",
+  "sessionId": "orbit-jrawn458i2pc",
+  "message": "http://github.com/yashab-cyber/opendroid\n\nComo o wakeup deles funciona em relação ao nosos?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T16:25:45.913Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T16:16:06.598Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T16:25:45.936Z",
+  "recoveredAt": "2026-10-18T16:20:51.322Z",
+  "result": "O OpenDroid e o ThinkIac usam uma ideia parecida, mas o nosso fluxo está mais completo e mais controlado.\n\n| Ponto | OpenDroid | ThinkIac |\n|---|---|---|\n| Detecção | `SpeechRecognizer` contínuo | `SpeechRecognizer` contínuo |\n| Processamento | O README chama de offline, mas o código usa `createSpeechRecognizer()` comum | Exige reconhecimento local com `createOnDeviceSpeechRecognizer()` |\n| Palavra | Fixa: “OpenDroid” | Configurável pelo usuário |\n| Calibração | Não há gravação de amostras | Usuário repete o nome e o perfil registra a saúde da calibração |\n| Após detectar | Cancela o detector, fala “OpenDroid online” e inicia outra escuta | Cancela o detector, abre o Launcher e reutiliza o mesmo fluxo de voz do botão |\n| Execução em segundo plano | Foreground Service, `START_STICKY`, inicialização no boot | Foreground Service, reinício por `AlarmManager`, remoção da tarefa e boot opcional |\n| Interface | O serviço controla diretamente a conversa | A ativação encaminha para o Launcher, sem abrir um painel sobre o aplicativo atual |\n| Estado visível | Notificação persistente | Notificação persistente “ThinkIac ouvindo...” |\n| Proteção contra falso disparo | Cooldown implícito pela troca de recognizer | Normalização de acentos, correspondência por palavra inteira e cooldown de 8 segundos |\n\nO fluxo do OpenDroid é:\n\n```text\nmicrofone\n  → SpeechRecognizer\n  → procura “OpenDroid” nos resultados parciais/finais\n  → cancela a escuta contínua\n  → fala “OpenDroid online”\n  → inicia reconhecimento do comando\n  → processa no AgentLoop\n  → volta a escutar a palavra\n```\n\nIsso está implementado em `WakeWordDetector` e `OpenDroidService`. O próprio repositório documenta a combinação de wake word, reconhecimento de voz e serviço em foreground. [README do OpenDroid](https://github.com/yashab-cyber/opendroid#-voice-interface) [código do detector](https://github.com/yashab-cyber/opendroid/blob/main/app/src/main/java/com/opendroid/ai/core/voice/WakeWordDetector.kt)\n\nO nosso fluxo atual ",
+  "completedAt": "2026-10-18T16:25:45.936Z"
+}

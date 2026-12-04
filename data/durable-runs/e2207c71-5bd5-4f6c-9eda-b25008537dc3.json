@@ -1,0 +1,24 @@
+{
+  "id": "e2207c71-5bd5-4f6c-9eda-b25008537dc3",
+  "taskId": "e2207c71-5bd5-4f6c-9eda-b25008537dc3",
+  "sessionId": "orbit-kaq5erauh78m",
+  "message": "O runtime rodando não tem o logos supervisioner algo assim, que garante que após a queda ele reiniciei em seguida.\n\nPreciso analisar e criar uma solução compatível onde ele faça isso, além de implementar uma coisa melhor, supostamente tem uma opção pra ativar para o app inciar no boot, claramente não funciona, mas poderia, principalmente para assistente ou Launcher ativo.\n\nOutro fato, sobre Launcher, mesmo selecionado não entendo como ele é ativado, e também não aparece opções do que ele é permitidos ou não fazer, diferentes dos outros",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T04:24:36.995Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T04:18:03.251Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T04:24:37.194Z",
+  "result": "Implementei supervisão compatível para o Runtime Android.\n\n- O Runtime local agora pode ser configurado para retomar após reboot, mas somente se:\n  - foi iniciado pelo menos uma vez;\n  - a opção foi ativada;\n  - ThinkIac segue selecionado como Launcher ou Assistente.\n- A recuperação atual após crash foi preservada, com limite de tentativas. Falha de início no boot fica como diagnóstico, sem loop.\n- Separei “Runtime saudável agora” de “Launcher exposto ao Android”. Depois de um boot local válido, o Launcher pode continuar configurável mesmo com o Runtime parado.\n- O painel explica que Launcher só responde ao botão Home e não concede permissões extras. Há um toggle próprio para iniciar o Runtime no boot.\n- “Preparar ao ligar” da voz agora deixa explícito que inicia apenas a escuta por voz.\n\nArquivos principais: [RuntimeRestartReceiver.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/RuntimeRestartReceiver.kt), [MainActivity.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/MainActivity.kt), [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart).\n\nValidação:\n\n- `flutter test` passou: 27 testes.\n- `flutter analyze` passou sem problemas.\n- A compilação Kotlin não concluiu por cache de build debug já inconsistente: `NodeRuntime.class` ausente em `build/.../debug`, não por erro da alteração. Não reiniciei Runtime ou aparelho.\n\nLimitação real: Android recente pode bloquear ou adiar um foreground service disparado diretamente no boot. O app registra isso como estado `deferred`; ao abrir pelo Launcher após desbloquear, o fluxo normal inicia o Runtime.",
+  "completedAt": "2026-09-28T04:24:37.194Z"
+}

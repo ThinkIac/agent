@@ -1,0 +1,25 @@
+{
+  "id": "f6332b86-6cce-4c1f-a046-28edc38dae51",
+  "taskId": "f6332b86-6cce-4c1f-a046-28edc38dae51",
+  "sessionId": "orbit-h0dl3us11vny",
+  "message": "O preview ao escolher ação parece não estar 100%, será que poderiamos ter eventos para emitir ação (um pra consultar também os disponiveis, antes).\n\nE queria também se possivel oferecer algums posições do mixamo ou algo mais elaborado se puder implementar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "21730ac4-2fcc-424d-953f-79d825424556",
+  "bootId": "51666d14-b25e-426b-bdc9-49541ed6554d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T18:31:00.983Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T18:29:25.838Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T18:31:01.008Z",
+  "result": "Implementado no pacote [actors](/root/code/ThinkIac/apps/thinkiac/packages/actors).\n\nPrincipais mudanças:\n\n- Preview agora diferencia gestos, expressões e estado neutro.\n- A ação selecionada é reproduzida imediatamente no personagem.\n- Novo evento `actors:actions-requested` consulta ações disponíveis.\n- Novo evento `actors:action-requested` solicita a execução.\n- O evento resultante `actors:action` é consumido pelo Talking Host.\n- Novas tools: `actor_actions` e `actor_action`.\n- Rotas `GET /actors/actions` e `POST /actors/actions`.\n- Cada Actor expõe somente as ações habilitadas nele.\n- Ações inválidas são recusadas antes da emissão.\n\nO catálogo foi ampliado com gestos nativos documentados:\n\n- Levantar a mão\n- Apontar\n- OK\n- Aprovar e reprovar\n- Indicar ao lado\n- Dar de ombros\n- Expressões feliz, triste, bravo e assustado\n\nNão incluí arquivos FBX do Mixamo diretamente. O TalkingHead suporta `playPose` e `playAnimation`, mas a licença do Mixamo restringe redistribuição dos arquivos brutos. O contrato ficou preparado para receber poses e animações por URL autorizada posteriormente. [Documentação oficial do TalkingHead](https://github.com/met4citizen/TalkingHead)\n\nValidação:\n\n- Actors: 6 testes aprovados, incluindo SSR e emissão de ação.\n- Talking Host: 74 testes aprovados.\n- Integração específica de eventos: aprovada.\n- Verificação sintática dos backends: aprovada.\n- Nenhum serviço foi reiniciado.",
+  "completedAt": "2026-10-30T18:31:01.008Z"
+}

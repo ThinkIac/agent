@@ -1,0 +1,25 @@
+{
+  "id": "24e66ed7-a2ce-4ce2-b698-ff1170e9a5b5",
+  "taskId": "24e66ed7-a2ce-4ce2-b698-ff1170e9a5b5",
+  "sessionId": "orbit-lmukdnscit1f",
+  "message": "https://github.com/rferrari/boar-app há algo pra aproveitar desse projeto?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T18:15:06.839Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T18:12:55.623Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T18:15:06.897Z",
+  "result": "Sim. O BOAR tem bastante valor como referência, principalmente para o modo local e offline do ThinkIac Mobile.\n\nMelhores partes para aproveitar:\n\n1. Download seguro de modelos grandes\n   - SHA-256 incremental, limite de tamanho, staging e instalação atômica.\n   - O ThinkIac já valida checksum e só marca o modelo como instalado no fim em [`runtime_installer.dart`](/root/code/ThinkIac/apps/mobile/lib/runtime_installer.dart:278).\n   - Vale incorporar do BOAR: retomada de download interrompido, margem mínima de disco e mensagens de falha classificadas.\n\n2. RAG local com fontes\n   - Combina busca textual FTS5 com embeddings e descarta resultados pouco relevantes.\n   - É uma base boa para documentos locais e respostas com citações no modo offline.\n   - Deve ser portada para Dart/Flutter ou exposta por um módulo nativo. Não faz sentido importar o código React Native diretamente.\n\n3. Proteção de banco local durante reset\n   - O módulo `guardedDb.ts` evita fechar SQLite enquanto indexação ou consultas ainda estão em andamento.\n   - É especialmente útil se o ThinkIac ganhar base local de documentos, memória offline ou botão de apagar dados.\n\n4. Avaliação real de modelos no aparelho\n   - O projeto mede tempo até o primeiro token, tokens por segundo, RAM e resultados por conjunto de perguntas.\n   - Isso combina muito bem com a área de modelos já existente no ThinkIac, para recomendar modelos segundo o dispositivo, não só por metadados.\n\n5. Verificação baseada em evidências\n   - Em vez de uma segunda IA apenas “opinar” sobre a resposta, ele testa se as afirmações são sustentadas pelos trechos recuperados.\n   - É uma boa ideia para respostas do ThinkIac que usem arquivos, páginas ou conhecimento indexado.\n\nO que eu não reutilizaria diretamente:\n\n- Interface React Native/Expo, pois o ThinkIac Mobile é Flutter.\n- `llama.rn`, pois o ThinkIac já possui integração local própria por canais Android e GGUF.\n- O corpus, modelos e domínio de “pesquisa offline” do BOAR sem antes definir uma",
+  "completedAt": "2026-10-18T18:15:06.897Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "94867490-dbf7-40c4-8d6c-3e452aae39ab",
+  "taskId": "94867490-dbf7-40c4-8d6c-3e452aae39ab",
+  "sessionId": "wnco0a7lv47e",
+  "message": "Reescreva esse artigo sem falar especificamente sobre ThinkIac, busque a lógica e faz um \"papar\"/proposta e no final fala do ThinkIac",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0b47bb9a-e418-4d44-add8-5b8039e5113c",
+  "bootId": "fcf9f7a2-f596-4110-8b5c-dd90078ede1d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-22T18:51:27.682Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-22T18:50:52.323Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-22T18:51:27.698Z",
+  "result": "# Especialistas sem Fragmentação: uma proposta para orquestração de agentes\n\nA imagem mais comum de um sistema de agentes é uma equipe: um agente pesquisa, outro programa, outro revisa, e um orquestrador distribui tarefas entre eles. É uma analogia intuitiva, mas não necessariamente uma boa arquitetura.\n\nEsta proposta parte de outra hipótese: talvez especialização não exija múltiplos agentes autônomos. Talvez ela possa surgir da seleção dinâmica de capacidades e conhecimentos dentro de uma única linha contínua de raciocínio.\n\n## O problema da equipe de agentes\n\nArquiteturas multiagente prometem paralelismo e divisão de responsabilidades. Mas também introduzem custos difíceis de ignorar:\n\n- Contexto precisa ser repassado, resumido ou sincronizado.\n- Agentes podem interpretar a mesma tarefa de formas incompatíveis.\n- A decisão de qual agente chamar vira outra camada de orquestração.\n- Cada transferência aumenta latência, custo e risco de perda de informação.\n- Especialistas tendem a virar silos: sabem muito sobre seu domínio, mas pouco sobre o objetivo completo.\n\nO problema não é a existência de especialistas. É tratá-los como processos separados por padrão.\n\n## A proposta: um agente contínuo, especialistas como influência\n\nEm vez de distribuir a conversa entre várias entidades, o sistema mantém um agente principal responsável por compreender o objetivo, preservar o contexto e executar a tarefa.\n\nA especialização entra como um mecanismo de influência, não de substituição.\n\nPara cada turno, o sistema pode:\n\n1. Classificar a intenção e o domínio da solicitação.\n2. Selecionar ou reordenar as ferramentas relevantes.\n3. Aplicar sinais de especialistas do domínio, como regras, exemplos, vocabulário e restrições.\n4. Manter a decisão e a execução sob o mesmo contexto principal.\n\nEsse desenho se aproxima de uma Mixture of Experts, mas aplicada à orquestração. Os especialistas não precisam gerar uma nova conversa, possuir memória isolada ou receber controle total. Eles ajudam a",
+  "completedAt": "2026-11-22T18:51:27.698Z"
+}

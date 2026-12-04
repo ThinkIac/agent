@@ -1,0 +1,24 @@
+{
+  "id": "e7eee26c-3623-425b-8be4-c44a0b803e43",
+  "taskId": "e7eee26c-3623-425b-8be4-c44a0b803e43",
+  "sessionId": "orbit-7g7u8mxr47le",
+  "message": "Em MessageList as etapas de ReAct e o Reasoning somem, eles retornam ao zero apenas com uma sumarizacao do que está sendo feito",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T22:45:19.877Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T22:42:06.107Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T22:45:19.911Z",
+  "result": "Corrigi a perda das etapas ReAct e do Reasoning no `MessageList`.\n\nCausa: o endpoint de histórico removia mensagens `assistant` com `tool_calls` e conteúdo vazio. Ao reconciliar ou reabrir a sessão, a timeline era reconstruída com zero etapas e restava apenas a resposta sumarizada.\n\nAlterações:\n\n- Preservação das mensagens canônicas de `tool_calls` em [sessions.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/routes/sessions.js:135).\n- Teste de regressão em [chat_history_loading.test.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/test/chat_history_loading.test.js:43).\n\nValidação: 10 verificações passaram, incluindo histórico, reconexão e resumo das etapas. A correção está local; não reiniciei o pacote ou o Runtime.",
+  "completedAt": "2026-09-26T22:45:19.911Z"
+}

@@ -1,0 +1,393 @@
+{
+  "llm": {
+    "strategy": "fallback",
+    "max_retries": 10,
+    "timeout_ms": 30000,
+    "max_tokens": 8192,
+    "temperature": 0.25,
+    "pools": [
+      {
+        "id": "local",
+        "provider": "ollama",
+        "base_url": "http://localhost:11434",
+        "model": "qwen2.5:3b",
+        "models": [
+          {
+            "id": "qwen2.5:3b",
+            "name": "Qwen 2.5 3B",
+            "purpose": {
+              "name": "local-general",
+              "description": "Tarefas locais simples, privadas e de baixo custo."
+            }
+          }
+        ],
+        "embed_model": "nomic-embed-text",
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Provedor local nativo. Sem custo, sem latência de rede."
+      },
+      {
+        "id": "openrouter-primary",
+        "provider": "openrouter",
+        "api_keys": [
+          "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"
+        ],
+        "model": "deepseek/deepseek-v4-flash-0731",
+        "models": [
+          {
+            "id": "deepseek/deepseek-v4-flash-0731",
+            "name": "DeepSeek V4 Flash",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Conversas gerais, classificação e tarefas rápidas com tools."
+            }
+          },
+          {
+            "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+            "name": "Dolphin Mistral 24B Venice Edition",
+            "purpose": {
+              "name": "general-text",
+              "description": "Conversas e geração de texto sem suporte a tools."
+            }
+          }
+        ],
+        "embed_model": "openai/text-embedding-3-small",
+        "capabilities": {
+          "tools": {
+            "supported": true
+          }
+        },
+        "capabilities_model": "deepseek/deepseek-v4-flash-0731",
+        "weight": 0,
+        "enabled": true,
+        "_comment": "Pool com múltiplas chaves e rotação automática em caso de rate limit."
+      },
+      {
+        "id": "novita-primary",
+        "provider": "custom",
+        "api_keys": [
+          "sk_8lNieeYtWs2D6tUmCX9nZ2KIS92Q4WR7sFHPFXsfUYw"
+        ],
+        "model": "nex-agi/nex-n2-pro",
+        "models": [
+          {
+            "id": "nex-agi/nex-n2-pro",
+            "name": "Nex N2 Pro",
+            "purpose": {
+              "name": "general-reasoning",
+              "description": "Raciocínio e assistência geral via provider Novita."
+            }
+          }
+        ],
+        "embed_model": "openai/text-embedding-3-small",
+        "weight": 2,
+        "enabled": false,
+        "base_url": "https://api.novita.ai/openai",
+        "_comment": "Pool com múltiplas chaves e rotação automática em caso de rate limit."
+      },
+      {
+        "name": "pool-2",
+        "enabled": false,
+        "provider": "generic",
+        "base_url": "https://aiapiv2.pekpik.com/v1",
+        "api_keys": []
+      },
+      {
+        "name": "claude-engineer",
+        "provider": "claude-cli",
+        "model": "opus",
+        "models": [
+          {
+            "id": "opus",
+            "name": "Claude Opus",
+            "purpose": {
+              "name": "engineering",
+              "description": "Implementação, análise profunda e tarefas longas de engenharia."
+            }
+          }
+        ],
+        "enabled": false,
+        "cli": {
+          "mcp": true,
+          "timeout_ms": null,
+          "stream": true,
+          "permissions": "interactive",
+          "permission_policy": "auto",
+          "permission_fallback": "allow",
+          "accounts": []
+        },
+        "_comment": "Gerenciado pela tela Claude Accounts (packages/claude/views). Login manual: CLAUDE_CONFIG_DIR=<dir> claude auth login"
+      },
+      {
+        "name": "maritaca",
+        "provider": "maritaca",
+        "model": "sabia-4-thinking",
+        "models": [
+          {
+            "id": "sabia-4-thinking",
+            "name": "Sabiá 4 Thinking",
+            "purpose": {
+              "name": "portuguese-reasoning",
+              "description": "Raciocínio e produção de conteúdo em português."
+            }
+          }
+        ],
+        "api_keys": [
+          {
+            "key": "v1.MpF8AZWwnZz4vrAblK7sPRzUUUyx-SeKgHQsft3w2B_easDKvGE3kLTLeoSLVPZLRrG-TEXtmiQI4zP2y1lp268",
+            "cookie": "_gcl_gs=2.1.k1$i1784074433$u7383264; __stripe_mid=dbfd8c0c-badc-4247-8fbc-debdd6f0a375a4e24c; _gcl_au=1.1.1673559651.1784074437.973207993.1784218685.1784218684; _legacy_auth0.qBJrntH9D92AA5n0PR0ph1h54hSqP3C6.is.authenticated=true; auth0.qBJrntH9D92AA5n0PR0ph1h54hSqP3C6.is.authenticated=true; __stripe_sid=bf3a978e-888b-434c-99c7-a98df1db335fa08d20"
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Integração NÃO-oficial: usa a API interna do chat web (chat.maritaca.ai), não a API paga com function-calling, porque é o que dá acesso ao Sabiá 4 Thinking dentro do Plano Pro já assinado. 'key' é o JWT (Authorization: Auth <jwt>) e 'cookie' é o Cookie de sessão — ambos extraídos do DevTools. JWT expira em ~24h; ao expirar o slot se desabilita após 3 falhas e precisa de refresh manual. Gerenciado pelo app 'maritaca' (view Index). Ver aurora/llm/providers/maritaca.js.",
+        "benchmark_parallel": false
+      },
+      {
+        "name": "codex-engineer",
+        "provider": "codex-cli",
+        "model": "gpt-5.6-terra",
+        "models": [
+          {
+            "id": "gpt-5.6-terra",
+            "name": "GPT-5.6 Terra",
+            "purpose": {
+              "name": "engineering",
+              "description": "Padrão equilibrado para implementação, depuração e trabalho técnico geral."
+            }
+          },
+          {
+            "id": "gpt-5.6-sol",
+            "name": "GPT-5.6 Sol",
+            "purpose": {
+              "name": "advanced-engineering",
+              "description": "Problemas complexos de engenharia, revisão aprofundada e arquitetura."
+            }
+          }
+        ],
+        "capabilities": {
+          "modalities": {
+            "text": {
+              "input": true,
+              "output": true
+            },
+            "vision": {
+              "input": true
+            }
+          },
+          "tools": {
+            "supported": true,
+            "parallel": true,
+            "strictSchema": false
+          },
+          "reasoning": {
+            "supported": true,
+            "levels": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "structuredOutput": false,
+          "streaming": true
+        },
+        "enabled": true,
+        "cli": {
+          "timeout_ms": null,
+          "skip_permissions": false,
+          "sandbox": "workspace-write",
+          "network": true,
+          "add_dirs": [],
+          "accounts": []
+        },
+        "_comment": "Gerenciado pelo app Codex. Login manual: abra um perfil do Terminal e rode codex login."
+      },
+      {
+        "name": "anthropic-api",
+        "provider": "anthropic",
+        "model": "claude-opus-4-8",
+        "models": [
+          {
+            "id": "claude-opus-4-8",
+            "name": "Claude Opus 4.8",
+            "purpose": {
+              "name": "advanced-reasoning",
+              "description": "Análise complexa e respostas de alta qualidade via API Anthropic."
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Provider Anthropic via API key paga (sk-ant-…), Messages API. Caminho oficial suportado (ver aurora/llm/providers/anthropic.js). Gerenciado pela aba API Key do app claude. NÃO é o pool claude-cli (assinatura).",
+        "api_keys": []
+      },
+      {
+        "name": "openai-api",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "models": [
+          {
+            "id": "gpt-4o",
+            "name": "GPT-4o",
+            "purpose": {
+              "name": "general-multimodal",
+              "description": "Conversas gerais e tarefas multimodais via API OpenAI."
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Provider OpenAI via API key paga (sk-…), API OpenAI-compatible. Gerenciado pela aba API Key do app codex. NÃO é o pool codex-cli (assinatura ChatGPT).",
+        "api_keys": []
+      },
+      {
+        "name": "opencode-engineer",
+        "provider": "opencode-cli",
+        "model": null,
+        "enabled": false,
+        "cli": {
+          "mcp": true,
+          "timeout_ms": null,
+          "accounts": []
+        },
+        "_comment": "Managed by OpenCode app (packages/opencode/views). Login manual: opencode providers login"
+      },
+      {
+        "name": "opencode-api",
+        "provider": "openrouter",
+        "model": "openai/gpt-4o-mini",
+        "models": [
+          {
+            "id": "openai/gpt-4o-mini",
+            "name": "GPT-4o Mini",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Tarefas gerais rápidas e econômicas via OpenRouter."
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "api_keys": [
+          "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"
+        ],
+        "_comment": "Provider OpenCode — pode usar OpenAI ou OpenRouter (pool ou chave própria).",
+        "source": "custom:openrouter",
+        "base_url": "https://openrouter.ai/api/v1"
+      }
+    ],
+    "keys_updated_at": "2026-08-03T17:35:50.352Z",
+    "elm": {
+      "ada-thin": {
+        "tier": "thin",
+        "description": "ELM pequeno/barato: classificação, roteamento e tarefas triviais.",
+        "members": [
+          "google/gemma-3-12b-it",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-flash": {
+        "tier": "flash",
+        "description": "ELM médio: orquestração geral, multimodal leve e respostas rápidas.",
+        "members": [
+          "google/gemini-2.5-flash",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-think": {
+        "tier": "think",
+        "description": "ELM grande (reasoning): raciocínio, coding e planejamento.",
+        "members": [
+          "z-ai/glm-5.2",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-expanded": {
+        "tier": "expanded",
+        "description": "ELM top de linha: tarefas críticas / máxima qualidade.",
+        "members": [
+          "anthropic/claude-sonnet-4.5",
+          "claude-opus-4-8",
+          "deepseek/deepseekk-v4-pro"
+        ]
+      }
+    }
+  },
+  "scheduler": {
+    "enabled": true,
+    "tick_minutes": 1
+  },
+  "agent": {
+    "context_limit": 4000,
+    "max_iterations": 100
+  },
+  "mcp": {
+    "servers": [
+      {
+        "_comment": "Exemplo stdio ÔÇö Brave Search.",
+        "name": "brave",
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-brave-search"
+        ],
+        "env": {
+          "BRAVE_API_KEY": ""
+        },
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo stdio ÔÇö GitHub MCP.",
+        "name": "github",
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+        },
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo http ÔÇö Firecrawl.",
+        "name": "firecrawl",
+        "type": "http",
+        "url": "https://api.firecrawl.dev/v1",
+        "api_key": "",
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo SSE ÔÇö servidor MCP remoto.",
+        "name": "meu-mcp-remoto",
+        "type": "sse",
+        "url": "https://meu-servidor.com/mcp/sse",
+        "disabled": true
+      }
+    ]
+  },
+  "fixedinstructions": [
+    "No final da intera├º├úo nunca responda 'Conclu├¡do' ou similiar, descreva sempre o resultado final de forma clara e objetiva com as informa├º├Áes mais relevantes, a menos que seja solicitado especificamente para responder apenas 'Conclu├¡do' ou similar",
+    "SEMPRE use read_file antes de qualquer edi├º├úo",
+    "Para arquivos core (agent.js, builtin_tools.js, llm.js, memory.js, registry.js, sandbox.js, privileged.js, channels.js, config.js, history.js, llm_keys.js, metacognition.js, runtime_bridge.js, scheduler.js, telegram_handler.js, timezone.js, provider.js):",
+    "  - write_file nesses arquivos ├® BLOQUEADO pelo sistema",
+    "  - Use APENAS patch_file cir├║rgico",
+    "  - Chame reset_infra IMEDIATAMENTE ap├│s qualquer edi├º├úo core",
+    "NUNCA edite mais de um arquivo core por ciclo ReAct",
+    "Se um patch falhar com rollback autom├ítico, PARE completamente e reporte ÔÇö n├úo tente novamente sem entender a causa",
+    "Prefira criar novos packages a modificar arquivos core existentes",
+    "Em caso de d├║vida, N├âO edite, sempre pergunte primeiro",
+    "Para mem├│ria use sempre howUseMemory para obter instru├º├Áes atualizadas e melhores pr├íticas",
+    "Sempre use o Search para buscar um mem├│ria no Pal├ício da Mem├│ria",
+    "Proibido fazer chamadas a APIs LLM dentro de c├│digo sandbox (tool code)",
+    "Seja objetivo e direto ÔÇö sem pre├ómbulos desnecess├írios",
+    "Fuso hor├írio: America/Sao_Paulo"
+  ],
+  "sessions": {
+    "title": {
+      "every": 10
+    }
+  }
+}

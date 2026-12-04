@@ -1,0 +1,25 @@
+{
+  "id": "4d95eb70-c5b4-4f7e-9a3a-4bb306569d78",
+  "taskId": "4d95eb70-c5b4-4f7e-9a3a-4bb306569d78",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Veja ollaya e os modelos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T05:03:26.906Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T05:01:44.601Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T05:03:26.927Z",
+  "result": "Revisei o Ollaya e o catálogo atual.\n\nOllaya é o serviço de decisão tipada do servidor, em `127.0.0.1:11435`. Ele suporta Laya, Decider, Kev, NLI, Qwen3Guard e outros. Nesta máquina o daemon não está em execução, então não há modelo Ollaya disponível para testar agora. Os 6 testes do pacote passaram.\n\nNo Android, o cenário é diferente:\n\n- O Laya multilíngue já tem executor ONNX nativo no APK.\n- O bundle pesa 1,3 GB, mais pesado que MiniCPM (657 MB), Qwen 0.6B (462 MB) e LFM 350M (219 MB).\n- Ele está disponível para download e benchmark na tela de modelos, mas não participa do roteamento da conversa.\n- O roteamento atual chama o modelo generativo local para produzir JSON `local | runtime | clarify`. Portanto o MiniCPM está pagando o custo de gerar uma decisão antes de qualquer resposta ou chamada ao Runtime.\n\nO ponto principal: hoje o Laya existe no APK, mas está desconectado da decisão real. Isso explica por que usar MiniCPM como “cérebro de rota” continua lento.\n\nMinha recomendação:\n\n1. Não tornar Laya padrão obrigatório no celular. O download de 1,3 GB é grande demais para uma função de roteamento.\n2. Integrar Laya como decisor opcional de alta precisão, para quem o instalar.\n3. Sem Laya, usar regras rápidas para casos óbvios e um modelo leve, como LFM 350M ou Qwen 0.6B, somente nos casos ambíguos.\n4. Manter MiniCPM para conversa local, não para decidir todo turno.\n5. Corrigir o catálogo: ele anuncia `streaming` nos GGUFs, mas o executor nativo devolve todo o texto apenas ao fim, sem streaming token a token.\n\nModelos publicados no momento:\n\n| Modelo | Uso sugerido | Tamanho |\n|---|---|---:|\n| LFM 2.5 350M | rota/fala rápida | 219 MB |\n| Qwen 3 0.6B | decisão estruturada em português | 462 MB |\n| MiniCPM 5 1B | conversa local equilibrada | 657 MB |\n| LFM 2.5 1.2B Instruct | conversa melhor, mais lenta | 698 MB |\n| Qwen 2.5 1.5B | qualidade maior | 941 MB |\n| Laya multilíngue | decisão tipada especializada | 1,3 GB |\n\nA arquitetura boa aqui é: Laya, quando instalado",
+  "completedAt": "2026-10-11T05:03:26.927Z"
+}

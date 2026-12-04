@@ -1,0 +1,23 @@
+{
+  "id": "c3cb4fdd-12cd-46db-8c82-183cb1f99b48",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Perfeito, crie o plano para implementar",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T17:28:19.487Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T17:26:08.723Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T17:28:20.611Z",
+  "result": "## Blueprint: fechamento seguro do MCP\n\nA análise atualiza um ponto importante: o bypass por `tool:call` já foi corrigido no Lógos. Ele chama `toolToMcp(...).handler`, portanto passa por condições, `tool_before`, middlewares, autoridade e `tool_after`. O problema restante é a borda HTTP: ela aceita qualquer cliente e qualquer `sessionId` informado.\n\n### Arquitetura alvo\n\n```mermaid\nflowchart LR\n  C[Cliente MCP] --> B[127.0.0.1 por padrão]\n  C --> A[Bearer MCP]\n  A --> I[Auth: token, revogação, usuário, tenant e escopos]\n  I --> S[Sessão MCP emitida pelo servidor]\n  S --> V[Visibilidade e autorização por tool]\n  V --> E[toolToMcp: condições, governança, middleware]\n  E --> T[Tool]\n  E --> L[Auditoria redigida]\n```\n\n### Fase 1: contratos e configuração\n\n1. Estender o transporte HTTP em `logos/src/modules/mcp.ts`, mantendo o Lógos neutro:\n   - aceitar `host`, com padrão `127.0.0.1`;\n   - receber um adaptador de autenticação injetado pelo host ThinkIac;\n   - rejeitar sem Bearer antes de listar ou executar;\n   - não aceitar mais `sessionId` livre no corpo ou headers como prova de identidade.\n\n2. Configurar no [index.js](/root/code/ThinkIac/apps/thinkiac/index.js) o bind local explícito e a injeção do adaptador Auth.\n\n3. Criar no Auth uma credencial dedicada com escopos próprios, por exemplo:\n   - `mcp:connect`\n   - `mcp:tools:read`\n   - `mcp:tool:<pacote>.<tool>`\n   - `mcp:admin`, apenas quando realmente necessário\n\n   Não reutilizar tokens de LLM, billing ou npm. A credencial continua armazenada somente como hash, revogável e limitada por taxa.\n\n4. Emitir uma sessão MCP opaca no servidor, vinculada a `credentialId`, usuário, tenant e expiração. Cada execução exigirá essa sessão emitida pelo servidor, não um identificador fornecido livremente pelo cliente.\n\n### Fase 2: autorização e execução\n\n1. Extrair do Auth um resolvedor MCP reutilizável que:\n   - valida `Authorization: Bearer`;\n   - exige `mcp:connect`;\n   - resolve principal canônico, tenant e escopos;\n   - rejeita",
+  "completedAt": "2026-09-05T17:28:20.611Z"
+}

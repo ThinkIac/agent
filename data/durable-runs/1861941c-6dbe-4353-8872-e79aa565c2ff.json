@@ -1,0 +1,25 @@
+{
+  "id": "1861941c-6dbe-4353-8872-e79aa565c2ff",
+  "taskId": "1861941c-6dbe-4353-8872-e79aa565c2ff",
+  "sessionId": "5dklxv6dq0ub",
+  "message": "Vamos tentar escrever a 1.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T21:05:47.490Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T21:04:50.216Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T21:05:47.500Z",
+  "result": "# O que um agente precisa guardar para retomar uma tarefa amanhã?\n\n*Tags para o DEV Community* · `ai`, `architecture`, `devtools`, `opensource`\n\nÀs 18h, você pede a um agente para restaurar a ordem das colunas num relatório CSV. Ele altera o exportador, roda um teste e encontra um caso que ainda falha quando o relatório não tem linhas. Você encerra por ali. Na manhã seguinte, abre a sessão e escreve: “Pode continuar.”\n\nPara agir, o agente precisa saber qual ordem você pediu, onde está a alteração e qual teste falhou. Essas informações podem estar espalhadas entre mensagens, comandos e respostas de ferramentas. O histórico preserva o caminho até ali. Um **checkpoint de trabalho** deixa explícito de onde retomar.\n\n## O que cabe num checkpoint\n\nUm registro de retomada para esse exemplo poderia ser assim:\n\n```yaml\nobjetivo: Restaurar a ordem das colunas na exportação CSV.\ncriterio_de_aceite: O cabeçalho deve ser id,data,total, mesmo sem linhas.\nbranch: fix/csv-column-order\nalteracoes:\n  - src/reports/exportCsv.ts\n  - tests/reports/exportCsv.test.ts\nultima_verificacao:\n  comando: npm test -- tests/reports/exportCsv.test.ts\n  resultado: \"O caso de relatório vazio recebeu id,total,data.\"\nproxima_acao: Conferir como o exportador monta o cabeçalho quando não há linhas.\n```\n\nEsse YAML é um exemplo didático. Ele guarda o último resultado **observado** e deixa a ação seguinte explícita. O agente pode começar conferindo a branch e o diff. Se alguém mexeu nesses arquivos durante a noite, ele roda o teste de novo. Se o teste agora passa, a ação escrita ontem já pode ter perdido o sentido.\n\nO campo mais fácil de esquecer é o critério de aceite. “Restaurar a ordem” descreve a tarefa, mas só `id,data,total` permite verificar se ela foi cumprida. Se a informação que sumir obriga o agente a adivinhar o que conta como sucesso, ela merece espaço no checkpoint.\n\n## Como o ThinkIac guarda esse estado\n\nNo ThinkIac, essa decisão aparece na **mochila da sessão**. Quando a captura está habilit",
+  "completedAt": "2026-11-27T21:05:47.500Z"
+}

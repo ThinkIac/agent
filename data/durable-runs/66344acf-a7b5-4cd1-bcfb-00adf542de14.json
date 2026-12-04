@@ -1,0 +1,24 @@
+{
+  "id": "66344acf-a7b5-4cd1-bcfb-00adf542de14",
+  "taskId": "66344acf-a7b5-4cd1-bcfb-00adf542de14",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Então a gente pode, durante a ação gerar uma lista de iterações e depois usar LLm para reaproveitar algumas partes? Quiça baseado em Variável também.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T17:13:25.423Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T17:12:50.451Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T17:13:26.616Z",
+  "result": "Sim. Podemos **registrar os passos durante a execução e depois usar uma LLM para transformar os trechos bem-sucedidos em receitas reutilizáveis, com variáveis**.\n\nPor exemplo, ao consultar seguidores:\n\n1. Registrar cada ação, estado observado, resultado e duração.\n2. Identificar o trecho que conseguiu abrir o aplicativo.\n3. Transformar esse trecho em `abrir_app(deviceId, packageName)`.\n4. Guardar as condições necessárias e como confirmar que funcionou.\n5. Reutilizar em pedidos futuros, se as condições forem compatíveis.\n\nAs variáveis podem representar:\n\n| Variável | Exemplo |\n|---|---|\n| Aparelho | `deviceId` |\n| Aplicativo | `com.instagram.android` |\n| Perfil | `22jovic` |\n| Informação desejada | `seguidores` |\n| Estado esperado | `perfil_aberto` |\n\n**A LLM propõe a receita; a execução confirma se ela funciona.** Uma sequência que deu certo uma vez começa como candidata. Ganha confiança com novas execuções e precisa ser revista quando falhar ou o aplicativo mudar.\n\nTambém podemos reaproveitar só partes: abrir o Instagram pode continuar funcionando mesmo quando a navegação até o perfil mudar. Nesse caso, o agente usa o trecho válido e resolve o restante, registrando a nova solução.\n\nO cuidado principal é distinguir **procedimento reutilizável de informação que precisa ser atualizada**. Podemos reutilizar como chegar ao perfil, mas consultar novamente o número de seguidores.\n\nEu começaria com um registro estruturado de execução e extração de receitas ao final. Assim, a análise da LLM não acrescenta espera a cada toque. Isso é uma proposta de arquitetura, ainda sem alteração no código.",
+  "completedAt": "2026-09-15T17:13:26.616Z"
+}

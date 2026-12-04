@@ -1,0 +1,116 @@
+{
+  "index": 3,
+  "slots": {
+    "codex-engineer[terminal:claude]": {
+      "failures": 3,
+      "disabled": true,
+      "disabled_until": null,
+      "last_reason": "auth",
+      "last_error": "Your access token could not be refreshed. Please log out and sign in again.",
+      "last_failure": "2026-10-02T23:51:12.326Z"
+    },
+    "codex-engineer[terminal:codex]": {
+      "failures": 0,
+      "disabled": false,
+      "disabled_until": null,
+      "last_success": "2026-10-06T19:34:42.524Z",
+      "last_reason": null,
+      "last_error": "write EPIPE",
+      "last_failure": "2026-10-03T13:06:31.911Z"
+    },
+    "thinkiac-default[0]": {
+      "failures": 9,
+      "disabled": true,
+      "disabled_until": null,
+      "last_success": "2026-10-06T19:23:49.073Z",
+      "last_reason": null,
+      "last_error": "[thinkiac-default] HTTP 502: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Temporary Outage | ThinkIac</title>\n    <style>\n      :root {\n        color-scheme: dark;\n        --bg: #111111;\n        --surface: #181818;\n        --line: rgba(255, 255, 255, .11);\n        --text: #f5f5f5;\n        --muted: #9a9a9a;\n        --soft: #c5a4e8;\n      }\n\n      * { box-sizing: border-box; }\n      html, body { min-height: 100%; }\n      body {\n        margin: 0;\n        min-height: 100vh;\n        display: grid;\n        place-items: center;\n        overflow: hidden;\n        background: var(--bg);\n        color: var(--text);\n        font-family: Ubuntu, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n      }\n\n      .ambient {\n        position: fixed;\n        width: 42rem;\n        height: 42rem;\n        border-radius: 50%;\n        background: radial-gradient(circle, rgba(197, 164, 232, .11), transparent 67%);\n        top: -24rem;\n        right: -17rem;\n        pointer-events: none;\n      }\n\n      main { width: min(100% - 2rem, 680px); padding: 4rem 1.5rem; }\n      .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1rem; font-weight: 700; letter-spacing: -.03em; }\n      .brand .code { font-weight: 500; color: var(--muted); }\n      h1 { max-width: 11ch; margin: 1.25rem 0 .85rem; font-size: clamp(2rem, 7vw, 3.55rem); line-height: 1; letter-spacing: -.065em; }\n      p { max-width: 52ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }\n      .contact { margin-top: 2.5rem; color: #5e5e5e; font-size: .78rem; }\n      .contact a { color: inherit; }\n      .checking { display: inline-flex; align-items: center; gap: .45rem; margin-top: 2.5rem; color: #4a4a4a; font-size: .72rem; }\n      .checking .dot { width: .35rem; height: .35rem; border-radius: 50%; background: var(--text); animation: pulse 1.6s ease-in-out infinite; }\n      @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }\n\n      @media (max-width: 480px) { body { overflow: auto; } main { width: min(100% - 1.25rem, 680px); } }\n    </style>\n  </head>\n  <body>\n    <div class=\"ambient\" aria-hidden=\"true\"></div>\n    <main>\n      <div class=\"brand\" aria-label=\"ThinkIac\">\n        <span>ThinkIac</span>\n        <span class=\"code\">#502</span>\n      </div>\n      <h1 id=\"error-title\">Service temporarily unavailable.</h1>\n      <p>Services are likely being restarted or updated and will be back to normal soon, in a few minutes.<br><br>Don't worry!</p>\n      <p style=\"color: var(--text);\">Take a breather and try again later.</p>\n      <div class=\"checking\" id=\"checking\"><span class=\"dot\"></span>Checking connection…</div>\n      <p class=\"contact\">If this persists, report to <a href=\"mailto:contact@thinkiac.cloud\">contact@thinkiac.cloud</a></p>\n    </main>\n\n    <script>\n      (function () {\n        var delays = [10, 20, 40, 60, 60, 60]; // segundos: 6 tentativas ao todo\n        var attempt = 0;\n        var nextCheckAt = null;\n        var timer = null;\n        var checkingEl = document.getElementById('checking');\n\n        function stopIndicator() {\n          if (checkingEl) checkingEl.style.display = 'none';\n        }\n\n        function scheduleNext() {\n          if (attempt >= delays.length) {\n            stopIndicator();\n            return;\n          }\n          var delayMs = delays[attempt] * 1000;\n          nextCheckAt = Date.now() + delayMs;\n          clearTimeout(timer);\n          timer = setTimeout(runCheck, delayMs);\n        }\n\n        function runCheck() {\n          attempt++;\n          if (!navigator.onLine) {\n            // sem internet: não gasta requisição, espera o evento 'online'\n            return;\n          }\n          var controller = new AbortController();\n          var abortTimer = setTimeout(function () { controller.abort(); }, 5000);\n\n          fetch(location.href, { method: 'HEAD', cache: 'no-store', signal: controller.signal })\n            .then(function (res) {\n              clearTimeout(abortTimer);\n              if (res.ok) {\n                location.reload();\n              } else {\n                scheduleNext();\n              }\n            })\n            .catch(function () {\n              clearTimeout(abortTimer);\n              scheduleNext();\n            });\n        }\n\n        // Se a aba voltou do background e o horário da próxima checagem já\n        // passou (timers de aba oculta são throttlados), checa na hora.\n        document.addEventListener('visibilitychange', function () {\n          if (document.visibilityState === 'visible' && nextCheckAt && Date.now() >= nextCheckAt) {\n            clearTimeout(timer);\n            runCheck();\n          }\n        });\n\n        // Assim que a conexão volta, tenta na hora em vez de esperar o timer.\n        window.addEventListener('online', function () {\n          if (attempt < delays.length) {\n            clearTimeout(timer);\n            runCheck();\n          }\n        });\n\n        scheduleNext();\n      })();\n    </script>\n  </body>\n</html>",
+      "last_failure": "2026-10-06T19:36:19.901Z"
+    },
+    "Pekpik[0]": {
+      "failures": 5,
+      "disabled": true,
+      "disabled_until": null,
+      "last_success": "2026-10-06T19:35:19.344Z",
+      "last_reason": null,
+      "last_error": "[Pekpik] HTTP 400: {\"error\":{\"message\":\"System message must be at the beginning.\",\"type\":\"BadRequestError\",\"param\":\"\",\"code\":400}}",
+      "last_failure": "2026-10-06T19:36:19.872Z"
+    },
+    "codex-engineer[terminal:day0sant]": {
+      "failures": 0,
+      "disabled": false,
+      "disabled_until": null,
+      "last_success": "2026-10-06T19:24:55.074Z",
+      "last_reason": null,
+      "last_error": "Codex cancelado.",
+      "last_failure": "2026-10-06T02:47:11.684Z"
+    },
+    "openrouter-primary[0]": {
+      "failures": 14,
+      "disabled": true,
+      "disabled_until": null,
+      "last_reason": null,
+      "last_error": "[openrouter-primary] HTTP 404: {\"error\":{\"message\":\"No endpoints found for stealth/space-bunny-alpha.\",\"code\":404},\"user_id\":\"user_3AAOgFuC8RohDigGHkGqaVu4KUr\"}",
+      "last_failure": "2026-10-06T19:06:53.203Z"
+    },
+    "openrouter-primary[1]": {
+      "failures": 14,
+      "disabled": true,
+      "disabled_until": null,
+      "last_reason": null,
+      "last_error": "[openrouter-primary] HTTP 404: {\"error\":{\"message\":\"No endpoints found for stealth/space-bunny-alpha.\",\"code\":404},\"user_id\":\"user_3GLCfnlxuHYhOKAastkRhIp9yu3\"}",
+      "last_failure": "2026-10-06T19:06:53.286Z"
+    },
+    "openai-compatible-api[0]": {
+      "failures": 0,
+      "disabled": false,
+      "disabled_until": null,
+      "last_success": "2026-10-06T19:18:13.365Z",
+      "last_reason": null,
+      "last_error": "[openai-compatible-api] HTTP 503: {\"error\":{\"message\":\"当前模型在此分组暂不可用，请检查所选模型或联系站点管理员。\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":\"service_unavailable\"}}",
+      "last_failure": "2026-10-06T19:06:53.048Z"
+    },
+    "codex-engineer[terminal:default]": {
+      "failures": 1,
+      "disabled": true,
+      "disabled_until": "2026-10-07T14:22:59.530Z",
+      "last_reason": "credit",
+      "last_error": "You've hit your usage limit. Upgrade to Plus to continue using Codex (https://chatgpt.com/explore/plus), or try again at Oct 22nd, 2026 4:29 PM.",
+      "last_failure": "2026-10-06T14:22:59.530Z"
+    },
+    "codex-engineer[terminal:ggmax]": {
+      "failures": 0,
+      "disabled": false,
+      "disabled_until": null,
+      "last_reason": null,
+      "last_error": "Input exceeds the maximum length of 1048576 characters.",
+      "last_failure": "2026-10-03T04:00:21.030Z",
+      "last_success": "2026-10-06T14:43:06.328Z"
+    },
+    "codex-engineer[terminal:ggmax2]": {
+      "failures": 3,
+      "disabled": true,
+      "disabled_until": null,
+      "last_reason": "auth",
+      "last_error": "Your access token could not be refreshed because your refresh token was revoked. Please log out and sign in again.",
+      "last_failure": "2026-10-06T14:47:45.905Z",
+      "last_success": "2026-10-05T21:48:36.927Z"
+    },
+    "codex-engineer[terminal:openai]": {
+      "failures": 1,
+      "disabled": true,
+      "disabled_until": "2026-10-07T14:29:07.918Z",
+      "last_reason": "credit",
+      "last_error": "You've hit your usage limit. Upgrade to Plus to continue using Codex (https://chatgpt.com/explore/plus), or try again at Oct 19th, 2026 3:19 PM.",
+      "last_failure": "2026-10-06T14:29:07.918Z"
+    },
+    "codex-engineer[terminal:secodary]": {
+      "failures": 1,
+      "disabled": true,
+      "disabled_until": "2026-10-07T14:29:14.887Z",
+      "last_reason": "credit",
+      "last_error": "You've hit your usage limit. Upgrade to Plus to continue using Codex (https://chatgpt.com/explore/plus), or try again at Oct 11th, 2026 8:42 PM.",
+      "last_failure": "2026-10-06T14:29:14.887Z"
+    }
+  }
+}

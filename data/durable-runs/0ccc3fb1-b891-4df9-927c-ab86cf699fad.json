@@ -1,0 +1,27 @@
+{
+  "id": "0ccc3fb1-b891-4df9-927c-ab86cf699fad",
+  "taskId": "0ccc3fb1-b891-4df9-927c-ab86cf699fad",
+  "sessionId": "orbit-nmqa2ynn708d",
+  "message": "O Desktop está dando 500, corrige ele e reseta o pacote dele",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8cfacafe-60f1-4c19-81e7-13630671e2a7",
+  "bootId": "ae2171c4-7645-433a-820d-f8cde99262de",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T18:51:27.898Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T18:42:53.037Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T18:51:27.923Z",
+  "recoveredAt": "2026-09-28T18:46:14.577Z",
+  "error": "This operation was aborted",
+  "failedAt": "2026-09-28T18:46:17.550Z",
+  "result": "Corrigido e resetado de forma isolada.\n\n- Causa: o pacote `desktop-control` estava completamente excluído, quebrando três imports do Desktop e gerando o 500 durante o SSR.\n- Restaurei os 15 arquivos removidos sem alterar as 11 modificações locais existentes no Desktop.\n- Desktop: 382/382 testes aprovados, incluindo renderização SSR.\n- Rotas de acesso: 11/12 testes aprovados. A falha restante é um caminho duplicado no próprio teste de browser, sem relação com o 500.\n- Reset isolado concluído pelo Stabilizer.\n- Runtime confirmou o candidato do `desktop` como `stable` e `activated`, com 4 tools, 4 hooks e 8 rotas validadas.\n- Nenhum reinício global foi realizado.",
+  "completedAt": "2026-09-28T18:51:27.923Z"
+}

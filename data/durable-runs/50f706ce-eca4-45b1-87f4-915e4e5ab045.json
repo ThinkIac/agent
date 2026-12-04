@@ -1,0 +1,25 @@
+{
+  "id": "50f706ce-eca4-45b1-87f4-915e4e5ab045",
+  "taskId": "50f706ce-eca4-45b1-87f4-915e4e5ab045",
+  "sessionId": "orbit-3ddttav7qcwd",
+  "message": "Questão é que precisa sim suporte a coordenadas, mas quando?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T22:01:51.706Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T22:00:59.660Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T22:01:51.723Z",
+  "result": "Sim: coordenadas são necessárias quando não há um seletor semântico disponível.\n\nIsso ocorre sobretudo ao gravar ações em apps externos, onde ADB pode ver o toque, mas não fornece `resource-id`, texto ou árvore de acessibilidade confiável. Nesses casos, a rotina deve criar uma etapa `tapCoordinate`.\n\nA regra adequada é:\n\n- Preferir `resource-id`, texto ou accessibility node quando existirem.\n- Usar coordenadas como fallback ao gravar um toque sem alvo identificável.\n- Salvar a coordenada proporcional à área útil da tela, não só em pixels absolutos.\n- Antes de executar, conferir orientação, resolução, app em primeiro plano e, se possível, uma captura ou marcador visual.\n- Mostrar na edição algo como `Toque em (72%, 41%)`, com opção de ajustar no preview.\n\nEntão, para a gravação sequencial real que você descreveu, coordenadas devem entrar já na captura de toques sem seletor. Elas não devem ser proibidas, apenas marcadas como etapa menos resiliente que uma ação semântica.",
+  "completedAt": "2026-10-17T22:01:51.723Z"
+}

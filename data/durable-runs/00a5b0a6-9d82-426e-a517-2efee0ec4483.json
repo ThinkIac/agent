@@ -1,0 +1,23 @@
+{
+  "id": "00a5b0a6-9d82-426e-a517-2efee0ec4483",
+  "sessionId": "orbit-85u6kvz6hcak",
+  "message": "não tipo um bash, rodando direto, como vai validar isso?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T07:48:07.623Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T07:47:47.728Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T07:48:08.479Z",
+  "result": "Não dá para validar um `bash` direto de forma confiável só lendo o `exit 0`. Ele pode editar arquivos, iniciar algo em background ou quebrar uma view depois de responder.\n\nA garantia vem de tirar o poder de publicação do Bash:\n\n```text\nbash do agente\n  -> altera apenas workspace/candidato isolado\n  -> watcher detecta mudança\n  -> validação obrigatória\n  -> promoção atômica pelo Runtime\n  -> healthcheck da versão ativa\n```\n\nO processo em produção executa somente um release imutável, montado como leitura. Portanto:\n\n- `bash` pode criar ou alterar código, mas não muda o runtime ativo;\n- o watcher marca o release como “sujo” e impede que ele seja considerado saudável;\n- só um comando controlado de promoção pode apontar o runtime para o candidato;\n- essa promoção compila, testa e verifica Shell, rota de agente e WebSocket;\n- se falhar, continua rodando a última versão saudável;\n- se o agente executar Bash fora desse ambiente, ele até pode falhar, mas não consegue derrubar o plano crítico.\n\nEm outras palavras: não tentamos adivinhar se o Bash fez algo correto. Fazemos com que ele seja incapaz de modificar diretamente aquilo que mantém o Lógos vivo.",
+  "completedAt": "2026-09-05T07:48:08.479Z"
+}

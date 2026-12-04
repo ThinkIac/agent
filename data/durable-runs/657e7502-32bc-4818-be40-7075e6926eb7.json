@@ -1,0 +1,25 @@
+{
+  "id": "657e7502-32bc-4818-be40-7075e6926eb7",
+  "taskId": "657e7502-32bc-4818-be40-7075e6926eb7",
+  "sessionId": "orbit-qedwsn9nhxz0",
+  "message": "Como testar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "95514478-9ef0-49a4-948d-7f84fbe1e28d",
+  "bootId": "64826d37-fb96-40cd-9730-b8a98414e0d1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T00:17:49.300Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T00:16:48.799Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T00:17:49.340Z",
+  "result": "Para testar no Android:\n\n1. Abra as configurações do Launcher.\n2. Em “Destino do botão Home”, escolha `Navegador · GeckoView`.\n3. Toque em Home.\n4. Na barra de endereço, abra `https://example.com` ou faça uma busca.\n5. Verifique voltar, avançar e recarregar.\n6. Feche e reabra o app para confirmar que a preferência foi persistida.\n\nNo terminal:\n\n```bash\ncd apps/mobile\nflutter test test/gecko_browser_test.dart test/home_navigation_test.dart test/link_test.dart\nflutter analyze lib/gecko_browser.dart lib/launcher_preferences.dart lib/main.dart\n```\n\nO APK completo pode continuar falhando pela dependência existente do `flutter_webrtc`, independente do GeckoView.",
+  "completedAt": "2026-10-21T00:17:49.340Z"
+}

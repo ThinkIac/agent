@@ -1,0 +1,24 @@
+{
+  "id": "894e2f86-ae8d-416f-97fe-498c94ef1724",
+  "taskId": "894e2f86-ae8d-416f-97fe-498c94ef1724",
+  "sessionId": "orbit-so3w32gdgypm",
+  "message": "Quero criar um pacote focado em criar vídeos virais que usa a meta para buscar virais, gera um scrpit, pega imagens publicas e cria um vídeo narrado e tal tipo esses criadores.\n\nDeve ser um pacote independente que gera vídeo e torna ele temporariamente publicos via thinkiac para depois pegar o link e postar em quaqleur lugar.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a91f7695-a3ec-4a8d-ad1f-c7ce58c04aec",
+  "bootId": "fd7227ef-e24f-47ee-802c-a804d78ce258",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T00:52:30.608Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T00:45:35.149Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T00:52:33.791Z",
+  "result": "Criei o pacote independente [viral-studio](/root/code/ThinkIac/apps/thinkiac/packages/viral-studio).\n\nEle inclui:\n\n- Configuração própria da conta Meta e consulta de mídias da conta autorizada, ordenadas por interações.\n- Roteiro curto editável, com cenas e narração em português.\n- Busca de imagens públicas no Wikimedia Commons, com atribuição registrada.\n- Narração pelo Pocket TTS e render vertical 1080×1920 local com `ffmpeg`.\n- Link público temporário com token, expiração configurável de 1 hora a 7 dias.\n- Interface no tema Dark/White e tool `viral_studio_create_script`.\n\nValidação concluída: 2 testes passaram, checagem de sintaxe e `git diff --check` sem erros.\n\nLimitações importantes: a Meta não disponibiliza uma busca oficial pelos “virais globais”; o pacote usa sinais reais da conta Meta configurada. Para o vídeo ser narrado, o Pocket TTS precisa estar disponível. Para o link funcionar fora do ThinkIac, configure `APP_URL` no runtime.",
+  "completedAt": "2026-09-11T00:52:33.791Z"
+}

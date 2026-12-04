@@ -1,0 +1,24 @@
+{
+  "id": "d03f7dcb-5be9-48dd-84ac-038561d5ab9b",
+  "taskId": "d03f7dcb-5be9-48dd-84ac-038561d5ab9b",
+  "sessionId": "orbit-di4ajxscqwfb",
+  "message": "Como é a classificação e descoberta, daria pra melhorar?\n\nPensei em um sistema de palavra chave declarada pela Tool que insere a Tool automaticamente, quiçá o Prompt também do Agent.md",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "84f100aa-3687-4a58-a8ff-756254da9c97",
+  "bootId": "6d08b377-a58d-4b46-92e0-7df7a3dfff5f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-14T19:27:18.054Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-14T19:26:42.696Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-14T19:27:20.300Z",
+  "result": "Sim. A ideia é boa, mas eu evitaria inserir tools automaticamente apenas por palavra-chave. Isso cria colisões, aumenta contexto e pode expor ações inadequadas.\n\nEu usaria uma descoberta híbrida:\n\n| Camada | Função |\n|---|---|\n| Manifesto da tool | `keywords`, descrições curtas, domínio, risco, exemplos e permissões |\n| Agent.md | declara domínios preferidos, tools fixas e políticas de seleção |\n| Roteador | combina palavras-chave, similaridade semântica e contexto da tarefa |\n| Resultado | injeta só as 3–8 tools mais relevantes, com justificativa e nível de risco |\n\nExemplo declarativo:\n\n```json\n{\n  \"name\": \"inbox_send_message\",\n  \"domains\": [\"comunicação\", \"notificações\"],\n  \"keywords\": [\"inbox\", \"avisar usuário\", \"mensagem interna\"],\n  \"risk\": \"external_write\",\n  \"when_to_use\": \"Quando houver conclusão relevante, bloqueio ou decisão necessária.\",\n  \"examples\": [\"Envie um aviso ao usuário no Inbox\"]\n}\n```\n\nE no `AGENT.md`:\n\n```yaml\ntool_routing:\n  preferred_domains: [filesystem, runtime, comunicação]\n  always_available: [list_runtime_tools]\n  max_injected_tools: 6\n  require_confirmation_for: [external_write, destructive]\n```\n\nO ganho é que a keyword vira um sinal, não uma regra cega. O roteador pode priorizar “inbox” quando o pedido menciona aviso, mas só disponibiliza a tool se a intenção também indicar comunicação com o usuário.\n\nEu acrescentaria:\n\n- sinônimos e termos em PT/EN;\n- pontuação por relevância, risco e custo;\n- feedback pós-uso para elevar ou reduzir o ranking;\n- rastreabilidade: “tool X entrou por keyword Y + domínio Z”;\n- fallback de descoberta explícita quando a confiança for baixa.\n\nIsso deixaria as 407 tools navegáveis sem despejar todas no prompt, e permitiria que cada agente tenha um “perfil operacional” próprio.",
+  "completedAt": "2026-09-14T19:27:20.299Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bc30552b-7f1c-443e-8469-fe9a069a7023",
+  "taskId": "bc30552b-7f1c-443e-8469-fe9a069a7023",
+  "sessionId": "orbit-5m9fpyer7g16",
+  "message": "O que daria pra realismar baseado no hardware atual?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c88c3b04-5161-4547-8e7b-ca4b4bc1163d",
+  "bootId": "47b3c452-9e35-474e-8442-f03c64dd6b6c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-26T00:56:06.480Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-26T00:54:20.346Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-26T00:56:06.504Z",
+  "result": "Com o hardware atual do servidor, dá para melhorar bastante o Talking Host, mas sem IA neural por frame.\n\nO que confirmei:\n\n- 2 vCPUs AMD EPYC\n- 8 GB de RAM\n- nenhuma GPU exposta\n- avatar renderizado no navegador com TalkingHead 1.8.2\n- modelo GLB genérico\n- lip-sync apenas aproximado quando não há endpoint TTS\n\n| Melhoria | Viável agora | Ganho percebido |\n|---|---:|---:|\n| Lip-sync fonético preciso | Sim | 20% a 40% |\n| Avatar GLB com pele, olhos e cabelo melhores | Sim | 20% a 35% |\n| Iluminação de estúdio e fundo profissional | Sim | 10% a 25% |\n| Expressões, piscadas e movimentos naturais | Sim | 15% a 30% |\n| Enquadramento vertical otimizado | Sim | 5% a 15% |\n| Antialiasing, sombras e ajuste de cores | Depende da GPU do navegador | 5% a 15% |\n| IA neural processando cada frame | Não neste servidor | Potencial de 10% a 25% adicionais |\n\nAs melhorias não somam linearmente. No conjunto, eu estimaria um salto de aproximadamente 40% a 70% sobre a aparência atual, principalmente porque hoje os maiores limitadores são o GLB genérico e a boca aproximada, não a falta de DLSS.\n\nMinha ordem recomendada seria:\n\n1. Ativar TTS com fonemas e lip-sync preciso.\n2. Substituir o avatar atual por um GLB de alta qualidade.\n3. Criar iluminação própria para pele, olhos e cabelo.\n4. Adicionar expressões faciais e microanimações sincronizadas com a fala.\n5. Ajustar câmera, fundo e cores para a compressão do TikTok.\n6. Depois medir FPS no dispositivo que realmente transmite.\n\nO ponto importante é que o 3D roda no navegador. Portanto, a GPU do computador ou celular que abre o Talking Host define a qualidade visual real. O servidor atual consegue coordenar comentários, respostas e áudio, mas não consegue executar um filtro neural pesado nem renderizar a live com qualidade elevada por conta própria.",
+  "completedAt": "2026-10-26T00:56:06.504Z"
+}

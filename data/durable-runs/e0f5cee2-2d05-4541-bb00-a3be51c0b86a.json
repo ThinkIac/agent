@@ -1,0 +1,25 @@
+{
+  "id": "e0f5cee2-2d05-4541-bb00-a3be51c0b86a",
+  "taskId": "e0f5cee2-2d05-4541-bb00-a3be51c0b86a",
+  "sessionId": "orbit-ezvh3vvr04pt",
+  "message": "Crie um plano para que os modelos locais rodem de forma estável no runtime",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "95514478-9ef0-49a4-948d-7f84fbe1e28d",
+  "bootId": "64826d37-fb96-40cd-9730-b8a98414e0d1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T00:30:14.239Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T00:28:53.370Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T00:30:14.272Z",
+  "result": "O plano deve atacar primeiro o falso sucesso `Concluido.`, depois compatibilidade entre modelos e, por fim, estabilidade prolongada no Android.\n\nA investigação foi somente leitura. Nenhum arquivo foi alterado, nenhum APK foi instalado e nenhum processo foi reiniciado.\n\n## Diagnóstico confirmado\n\nO fluxo atual é:\n\n```text\nRuntime :5040\n  -> middleware OpenAI\n  -> servidor nativo :5042\n  -> llama.cpp\n  -> resposta OpenAI\n  -> Agent\n  -> fallback \"Concluido.\" quando o texto final está vazio\n```\n\nProblemas concretos encontrados:\n\n- O motor retorna somente uma `String`. Não informa se terminou por EOS, limite de tokens, cancelamento, erro de decode ou geração vazia.\n- O gateway sempre anuncia `finish_reason: \"stop\"`, mesmo quando a geração pode ter atingido o limite de tokens.\n- Streaming descarta o evento nativo `done`, inclusive seu conteúdo e possíveis metadados.\n- O endpoint de saúde confirma apenas que o processo responde. Ele não prova que o modelo carregado consegue gerar texto.\n- O catálogo aceita qualquer GGUF estruturalmente íntegro, mas não valida chat template, arquitetura suportada, contexto, memória necessária nem geração mínima.\n- O caminho direto do Flutter monta prompts ChatML manualmente. O caminho do Runtime usa o chat template embutido no GGUF. Portanto, o mesmo modelo pode se comportar de forma diferente nos dois caminhos.\n- Os limites variam entre 64, 96, 160, 256 e 512 tokens.\n- O Agent converte uma resposta final vazia em `Concluido.`, escondendo a falha real.\n- Os testes atuais verificam principalmente presença de código e formato do gateway. Ainda não exercitam GGUF reais nem os motivos de término.\n\nArquivos centrais:\n\n- [llama-runtime.cpp](/root/code/ThinkIac/apps/mobile/android/app/src/main/cpp/llama-runtime.cpp)\n- [LocalInferenceServer.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/LocalInferenceServer.kt)\n- [middleware.cjs](/root/code/ThinkIac/apps/mobile/runtime-template/local-llm/middleware.cjs",
+  "completedAt": "2026-10-21T00:30:14.271Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "e3d735d1-e8d0-4a64-ae04-7b03ddb4207a",
+  "taskId": "e3d735d1-e8d0-4a64-ae04-7b03ddb4207a",
+  "sessionId": "vh9kwv694s9n",
+  "message": "O próximo passo então é disponibilizar recursos para Tools e oferecer como Providers tanto no InputBar quanto na lista de modelos como Provider Pybot para cada criado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "61d0ec2d-6ddd-4813-a2d9-d701911389de",
+  "bootId": "4531a92c-59e6-4183-9fc1-2a2c36cba5a1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T06:26:42.782Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T06:22:47.023Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T06:26:54.827Z",
+  "result": "Implementei a integração local do PyBot como Provider do ThinkIac.\n\n- Cada definição criada no Studio vira automaticamente um modelo do Provider **PyBot**.\n- InputBar e Specialists já consomem o catálogo do Agent, então exibem esses modelos sem criar uma UI paralela.\n- Adicionei endpoints OpenAI-compatible de modelos e chat.\n- Regras podem gerar `tool_calls`; a execução continua no Agent, respeitando allowlist, governança e confirmação.\n- Resultados aceitam templates opcionais `tool.response` e `tool.error`.\n- O Provider é reconstruído dinamicamente a partir de `definitions.json`, sem persistir credenciais ou duplicar configurações.\n- Adicionei testes para catálogo, conversa e rejeição de streaming/modelos inválidos.\n\nArquivos principais:\n\n- [config.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/utils/config.js)\n- [index.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/index.js)\n- [definition.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/lib/definition.js)\n- [provider.test.js](/root/code/ThinkIac/apps/thinkiac/packages/pybot/test/provider.test.js)\n- [README.md](/root/code/ThinkIac/apps/thinkiac/packages/pybot/README.md)\n\nA validação executável ficou bloqueada: `run_shell` continua falhando com `spawn /bin/bash ENOENT`. Portanto, as alterações foram conferidas por leitura, mas a suíte, o scanner de rotas e a integração visual ainda não foram executados. Também não houve ativação ou aceite do Runtime. O checkpoint do Bag sofreu três conflitos consecutivos de revisão.",
+  "completedAt": "2026-11-30T06:26:54.827Z"
+}

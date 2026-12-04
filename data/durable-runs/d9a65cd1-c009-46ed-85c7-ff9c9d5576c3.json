@@ -1,0 +1,25 @@
+{
+  "id": "d9a65cd1-c009-46ed-85c7-ff9c9d5576c3",
+  "taskId": "d9a65cd1-c009-46ed-85c7-ff9c9d5576c3",
+  "sessionId": "6q71gdb2ewjf",
+  "message": "Todas gerações acabam em: Falha no Code Cinema (HTTP 504).\n\nNenhuma gera, até agora nenhum teste funcionou.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1bff2c0a-ef13-40c2-85da-6521d67a58ca",
+  "bootId": "bfb0f68b-5974-47fa-a3d8-854618ebae63",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:45:18.443Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T01:40:36.509Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:45:18.476Z",
+  "result": "Corrigi a causa do HTTP 504 no Code Cinema. A requisição esperava o modelo escrever o roteiro e o código de todas as tomadas. Agora ela devolve o ID do job assim que entra na fila. O formulário acompanha a autoria e o render em segundo plano. Se o provedor falhar, o erro aparece com a etapa em que ocorreu.\n\n**Validação:** 14 testes passaram, incluindo render real em Docker. Em um teste de ponta a ponta com provedor e banco simulados, o fluxo gerou um MP4 real de 3 segundos e retornou um projeto com vídeo e legenda na timeline.\n\nSolicitei a recarga dos pacotes no Runtime. Ainda falta confirmar a geração no navegador com o seu modelo.",
+  "completedAt": "2026-11-23T01:45:18.476Z"
+}

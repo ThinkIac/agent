@@ -1,0 +1,24 @@
+{
+  "id": "53c50023-b2b2-4efc-8c3a-ae14a956f00e",
+  "taskId": "53c50023-b2b2-4efc-8c3a-ae14a956f00e",
+  "sessionId": "orbit-t2ml36uynbdm",
+  "message": "O radar de Licitações usa muito LLM para funcionar? Qual Provider está usando?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "590e48ff-5f60-497e-8e81-d5789cf514ae",
+  "bootId": "a6f18320-6d20-4ba4-b8e4-a07fac0e8918",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T16:28:53.398Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T16:27:55.732Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T16:28:53.435Z",
+  "result": "Não. O Radar de Licitações atualmente usa **zero chamadas de LLM** no funcionamento próprio.\n\nEle opera com:\n\n- APIs públicas do PNCP e Compras.gov.br;\n- filtros determinísticos por termos, UF, valor e situação;\n- expressões regulares para identificar exigências documentais;\n- `pdftotext` local para ler PDFs;\n- cálculos locais para valores e margem.\n\nPortanto, **não há provider nem modelo configurado para o pacote `licitacoes`**. Até a execução diária chama diretamente a ferramenta `licitacoes_executar_alertas`, sem LLM.\n\nA única exceção indireta é quando você pede algo pelo chat: o agente geral usa um LLM para interpretar sua mensagem e escolher a ferramenta. Mas a busca, triagem automática, leitura de editais e alertas continuam sem consumo de tokens. O custo operacional principal é tráfego HTTP e processamento de PDFs, não IA.",
+  "completedAt": "2026-09-28T16:28:53.435Z"
+}

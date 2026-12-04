@@ -1,0 +1,25 @@
+{
+  "id": "1c46fc5c-8a74-4e71-8b05-5544d487edea",
+  "taskId": "1c46fc5c-8a74-4e71-8b05-5544d487edea",
+  "sessionId": "orbit-ik7g3qwxj5a4",
+  "message": "Crie um plano que oferece uma interface/protocolo para os pacotes do Runtime local terem acesso a permissões extras e recursos, tipo giroscópio, bluetooth e tal? Idealize um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T03:31:00.685Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T03:29:09.821Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T03:31:00.737Z",
+  "result": "Proponho uma camada central chamada `device-capabilities`: um corretor de permissões e recursos físicos. Pacotes não acessam Bluetooth, sensores ou câmera diretamente; solicitam operações declaradas ao corretor, que aplica autorização, consentimento, escopo e auditoria.\n\nA base existente já favorece isso:\n\n- `hermes` oferece um link autenticado Runtime ↔ aparelho e eventos bidirecionais.\n- `android-device` já possui identidade por aparelho, serialização por device e bridge com ações enumeradas.\n- `auth` já tem catálogo e auditoria de permissões para usuários e grupos.\n- Eventos do Lógos têm namespace e hooks, adequados para telemetria e mudanças de estado.\n\nNão colocaria a política dentro do Hermes: ele deve continuar sendo transporte autenticado. O novo pacote central decide; drivers traduzem pedidos para Android, desktop, navegador ou outro host.\n\n## Arquitetura-alvo\n\n```text\nPacote Runtime\n  -> SDK device-capabilities\n  -> corretor: política + consentimento + lease + auditoria\n  -> driver compatível (android / browser / desktop / BLE gateway)\n  -> Hermes ou bridge local\n  -> aparelho e recurso físico\n```\n\n### Capacidades iniciais\n\n| Capacidade | Operações inicialmente permitidas |\n|---|---|\n| `sensors.motion` | `read`, `subscribe` de acelerômetro, giroscópio e orientação |\n| `bluetooth.scan` | descoberta limitada, com filtro de serviço opcional |\n| `bluetooth.connect` | conexão a dispositivo previamente selecionado |\n| `bluetooth.gatt` | leitura, escrita e assinatura somente de serviços/características autorizados |\n| `location.coarse` | posição aproximada sob consentimento explícito |\n| `camera.capture` | captura pontual, sem stream persistente |\n| `notifications.local` | notificação no aparelho, aproveitando Hermes |\n| `device.info` | modelo, bateria, conectividade e capacidades sem dados sensíveis |\n\nMicrofone, câmera contínua, localização precisa, USB/serial, NFC e execução em segundo plano ficam fora da primeira versão. São classes de maior risco e devem ent",
+  "completedAt": "2026-10-11T03:31:00.737Z"
+}

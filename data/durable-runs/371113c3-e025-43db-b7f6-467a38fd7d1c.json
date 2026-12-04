@@ -1,0 +1,24 @@
+{
+  "id": "371113c3-e025-43db-b7f6-467a38fd7d1c",
+  "taskId": "371113c3-e025-43db-b7f6-467a38fd7d1c",
+  "sessionId": "orbit-elpwse07i8fs",
+  "message": "Erroneamente parece que todo pacote que tem View vira um Widget, ou, tem vários Widgets que não deveria que abre o Index, e outros que tem Index ou home que abre como app, mas não deveria.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "10939824-6b28-430a-9138-95a513ab41ae",
+  "bootId": "32deeb4f-fe7b-4a02-bc2e-35f578b74704",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T23:44:17.497Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T23:38:24.447Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T23:44:18.863Z",
+  "result": "Corrigido o catálogo de apps.\n\n- Views auxiliares como `Widget`, `MessageWidget`, `Local`, previews e editores não viram mais apps.\n- `Index` e `Home` seguem como páginas principais por compatibilidade.\n- Páginas extras só entram no launcher via `manifest.page`.\n- `manifest.launch: false` permite manter um `Index` como UI interna, sem aparecer como app.\n- Marquei `cognitive-governance` e `system-monitor` como UI-only, preservando InputBar, menu e Work Canvas.\n\nValidação: 19 testes passaram em `aura-system/apps/desktop_widgets.test.js`.\n\nArquivos alterados: [descoberta de apps](/root/code/ThinkIac/apps/thinkiac/packages/aura-system/apps/index.js), [manifests](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-governance/package.json) e [System Monitor](/root/code/ThinkIac/apps/thinkiac/packages/system-monitor/package.json).",
+  "completedAt": "2026-09-20T23:44:18.863Z"
+}

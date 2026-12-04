@@ -1,0 +1,24 @@
+{
+  "id": "0044b21f-dcb3-4404-bf8e-1fdd667c039e",
+  "taskId": "0044b21f-dcb3-4404-bf8e-1fdd667c039e",
+  "sessionId": "orbit-4jvn9q4w8sk9",
+  "message": "Implemente isso.\n\nEle deve servir esses mesmo modelos de decisão no Provider do gatway, o que é like OpenAI e oferece orbit, ele deve ter uma lista para modelos de decisão",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-27T21:15:11.907Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-27T21:12:49.766Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-27T21:15:11.921Z",
+  "result": "Implementado no `thinkiac-provider`.\n\nPrincipais mudanças:\n\n- Catálogo com 21 modelos de decisão Ollaya em [decisions.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/decisions.js), incluindo Laya, Decider, Kev, Qwen3Guard, NLI, GLiClass, Von e Winnow.\n- Novos endpoints autenticados:\n  - `GET /v1/decision-models`\n  - `POST /v1/decisions`\n  - `POST /v1/systemone`\n- Proxy TypeSafe-compatible para um daemon Ollaya configurado por:\n  - `OLLAYA_BASE_URL`, padrão `http://127.0.0.1:11435`\n  - `OLLAYA_API_KEY`, opcional\n- Validação local impede uso de modelos fora do catálogo.\n- Erros, status HTTP e `x-typesafe-request-id` do Ollaya são preservados.\n- Orbit e `/v1/models` continuam exclusivos para modelos generativos, evitando quebrar clientes OpenAI.\n- A documentação visual do Provider agora apresenta os endpoints de decisão.\n\nValidação:\n\n- 15 testes passaram.\n- Componentes Svelte compilaram.\n- `index.js` e `decisions.js` passaram na verificação sintática.\n- `git diff --check` não apontou problemas.\n- O daemon Ollaya não está ativo nesta máquina: a conexão com `127.0.0.1:11435` foi recusada. Portanto, o proxy foi validado com backend simulado, mas não houve inferência real nem publicação/reinicialização do Runtime.\n\nA implementação segue o contrato de rotas da skill Engineer e a API oficial [Ollaya TypeSafe-compatible](https://ollaya.dev/docs/typesafe-compatibility).",
+  "completedAt": "2026-09-27T21:15:11.921Z"
+}

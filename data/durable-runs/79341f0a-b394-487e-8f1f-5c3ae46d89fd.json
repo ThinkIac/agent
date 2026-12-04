@@ -1,0 +1,24 @@
+{
+  "id": "79341f0a-b394-487e-8f1f-5c3ae46d89fd",
+  "taskId": "79341f0a-b394-487e-8f1f-5c3ae46d89fd",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Ótimo, notei que Provider lida com Orbit de forma particular, a ideia era poder criar novos modelos no gatway escolhendo os modelos e pool já configurados.\n\nTambém não acho que essa interface tinha que estar junto dos providers em si, não sei, penso que ela é um administrador para o Provider ThinkIac em particular e o Providers é o cliente apenas, crie um plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T20:53:46.806Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T20:52:07.700Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T20:53:46.822Z",
+  "result": "Sua leitura está correta: **Providers deve administrar conexões e catálogos**, enquanto o **ThinkIac Provider deve administrar os modelos públicos expostos pelo gateway**.\n\nHoje a implementação mistura essas responsabilidades e só permite configurar quais pools alimentam o modelo fixo `orbit`.\n\n## Arquitetura proposta\n\n```text\nProviders\n  └─ pools, credenciais, endpoints e catálogo de modelos\n                         ↓\nThinkIac Provider Admin\n  └─ modelos públicos do gateway\n       ├─ orbit\n       │   ├─ pool: codex-engineer / modelo: gpt-5.6-terra\n       │   └─ pool: openrouter / modelo: anthropic/claude-...\n       └─ fast\n           └─ pool: openai-compatible-api / modelo: gpt-5.6-luna\n                         ↓\nAPI OpenAI-compatible\n  GET  /v1/models\n  POST /v1/chat/completions\n```\n\n## Plano\n\n### 1. Separar as responsabilidades\n\nNo pacote `providers`:\n\n- Remover a aba **Gateway Orbit**.\n- Preservar o gerenciamento atual de:\n  - pools;\n  - endpoints;\n  - credenciais e slots;\n  - modelos disponíveis em cada pool;\n  - capacidades, custos, latência e retry.\n- Remover da interface genérica conceitos específicos como “serve Orbit”.\n- Manter temporariamente os campos `remote_api` existentes para compatibilidade durante a migração.\n\nNo pacote `thinkiac-provider`:\n\n- Criar uma view administrativa própria, separada da tela de conta/chaves.\n- Essa view será o **Gateway Manager**.\n- O acesso administrativo deverá usar o mecanismo de autorização já existente no Runtime, a ser confirmado antes da implementação.\n\n### 2. Criar o conceito de modelo público do gateway\n\nCada modelo público terá uma definição semelhante a:\n\n```js\n{\n  id: 'orbit',\n  name: 'Orbit',\n  description: 'Roteamento automático geral',\n  enabled: true,\n  routes: [\n    {\n      poolId: 'codex-engineer',\n      modelId: 'gpt-5.6-terra',\n      enabled: true,\n      priority: 100\n    },\n    {\n      poolId: 'openai-compatible-api',\n      modelId: 'gpt-5.6-luna',\n      enabled: true,\n      priority: 50\n    }\n  ]\n}\n```\n",
+  "completedAt": "2026-09-26T20:53:46.822Z"
+}

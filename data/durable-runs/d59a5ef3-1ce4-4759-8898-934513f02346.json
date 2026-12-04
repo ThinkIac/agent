@@ -1,0 +1,24 @@
+{
+  "id": "d59a5ef3-1ce4-4759-8898-934513f02346",
+  "taskId": "d59a5ef3-1ce4-4759-8898-934513f02346",
+  "sessionId": "orbit-cmldi0dw89sk",
+  "message": "É, na verdade precisamos filtrar por cidade/estado também, além na natureza, inicialmente só isso",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T22:49:46.906Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T22:49:23.441Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T22:49:46.921Z",
+  "result": "Perfeito. O pré-set inicial fica mais simples:\n\n- Natureza jurídica\n- Estado (UF)\n- Cidade, opcional e dependente da UF\n- Apenas empresas ativas\n- Datas de abertura no mesmo dia dos últimos 10 anos\n\nExemplo para 24/09/2026:\n\n```text\nNatureza: Sociedade Empresária Limitada\nUF: SP\nCidade: Campinas\nDatas: 24/09/2026 até 24/09/2017, no mesmo dia/mês\n```\n\nA cidade deve ser armazenada com seu código IBGE, além do nome exibido, para evitar ambiguidade entre municípios de nomes iguais. Se nenhuma cidade for selecionada, a busca abrange todo o estado. Se nenhuma UF for definida, o Flow não roda, pois o scraper precisa de uma área geográfica explícita.\n\nO restante permanece: às 07:00 o Flow usa o pré-set salvo, raspa, aguarda a conclusão vinculada ao `jobId` e cria ou lança a campanha conforme o modo configurado. Alterações no pré-set passam a valer somente na próxima execução diária.",
+  "completedAt": "2026-09-24T22:49:46.921Z"
+}

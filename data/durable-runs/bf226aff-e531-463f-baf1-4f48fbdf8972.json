@@ -1,0 +1,25 @@
+{
+  "id": "bf226aff-e531-463f-baf1-4f48fbdf8972",
+  "taskId": "bf226aff-e531-463f-baf1-4f48fbdf8972",
+  "sessionId": "0gas8cz74ih3",
+  "message": "Como o Motion funciona? Ele parece falho hoje",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-11T16:06:07.372Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-11T16:05:17.531Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-11T16:06:07.390Z",
+  "result": "Sim, há limitações concretas que explicam por que o Motion parece falho hoje. O nome sugere a liberdade do Motion Canvas, mas a implementação atual é um **adaptador com quatro animações predefinidas em SVG**. Ela não executa cenas criadas com a biblioteca Motion Canvas.\n\nO fluxo atual é este:\n\n1. O gerador cria um roteiro e divide o vídeo em cenas. Para cada cena, adiciona uma camada de composição ao Creative Canvas.\n2. Cada camada usa um dos quatro templates: gráfico de linha, gráfico de barras, fluxo ou destaque de código.\n3. Um worker recebe os parâmetros e o tempo do vídeo e gera um SVG. O Creative Canvas combina esse resultado com as outras camadas e exporta os quadros para vídeo.\n\nOs principais problemas que encontrei no código são:\n\n- **A IA não desenha uma cena livre.** Ela preenche templates fixos. Em [creative-project.js](/root/code/ThinkIac/apps/thinkiac/packages/canvas-generator/lib/creative-project.js:24), o gerador passa título e etapas genéricas, como “Ideia” e “Resultado”. Não fornece valores para gráficos nem código para o template de código; nesses casos, o renderizador usa exemplos padrão.\n- **O tempo interno da animação usa o tempo total do vídeo.** Em [index.js](/root/code/ThinkIac/apps/thinkiac/packages/motion-canvas/index.js:39), o progresso é calculado com `time / duration` do documento, sem considerar o início e a duração próprios da camada. Assim, uma cena que começa mais tarde pode aparecer já parcialmente animada.\n- **Há pouca variedade e controle visual.** Os quatro desenhos e suas animações estão codificados no pacote. Por exemplo, o gráfico de linha desenha o traço progressivamente, mas não mostra os rótulos fornecidos no exemplo da documentação.\n- **O preview e a exportação merecem comparação específica.** O código resolve camadas por caminhos diferentes para imagem e vídeo; ainda não validei visualmente se produzem o mesmo resultado em todas as posições da timeline.\n\nExecutei os dois testes existentes de Motion: ambos passaram, inclu",
+  "completedAt": "2026-11-11T16:06:07.390Z"
+}

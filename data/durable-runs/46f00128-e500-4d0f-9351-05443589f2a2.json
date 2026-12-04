@@ -1,0 +1,25 @@
+{
+  "id": "46f00128-e500-4d0f-9351-05443589f2a2",
+  "taskId": "46f00128-e500-4d0f-9351-05443589f2a2",
+  "sessionId": "z3eklakaz3pf",
+  "message": "?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af37fc4e-6c9b-4a30-aeed-03c59e01b679",
+  "bootId": "e255d48a-08b7-4097-8a78-a5bdb9bf7d37",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T17:04:04.280Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T17:02:46.059Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T17:04:04.441Z",
+  "result": "Vou explicar o conceito de **Test-time Compute** (Computação em Tempo de Inferência) no contexto de modelos de linguagem e inteligência artificial.\n\n### O que é Test-time Compute?\n\n**Test-time Compute** refere-se ao esforço computacional (poder de processamento, tokens gerados, passos de raciocínio, buscas em árvore ou iterações) despendido por um modelo de IA **durante a inferência** (ou seja, quando o usuário faz uma pergunta e o modelo está gerando a resposta), em contraste com o **treinamento** (o momento em que os pesos da rede neural foram aprendidos).\n\nTradicionalmente, a inferência em LLMs era baseada em um fluxo direto e rápido (\"system-1 thinking\"): o usuário enviava um prompt e o modelo gerava a resposta token por token de forma linear.\n\nCom a evolução dos modelos de raciocínio (como o OpenAI o1/o3, modelos baseados em Tree-of-Thoughts, busca em árvore, verificação e auto-correção), o paradigma mudou para **\"system-2 thinking\"**, onde a computação em tempo de teste é drasticamente aumentada para resolver problemas complexos (matemática, programação, lógica).\n\n---\n\n### Principais Mecanismos de Test-time Compute\n\n1. **Cadeia de Pensamento Longa (Long Chain of Thought):** O modelo gera milhares de tokens de raciocínio interno invisíveis ou visíveis antes de emitir a resposta final, explorando hipóteses, testando caminhos e corrigindo erros de raciocínio.\n2. **Best-of-N Sampling (Múltiplas Amostras):** O sistema gera $N$ respostas diferentes para o mesmo prompt em paralelo e usa um modelo julgador (verifier) ou heurística para escolher a melhor ou fazer uma síntese.\n3. **Busca em Árvore (Tree-of-Thoughts / Monte Carlo Tree Search):** O modelo ramifica múltiplos caminhos de raciocínio passo a passo, avalia quais são promissores e poda os incorretos antes de prosseguir.\n4. **Refl_ex_ão e Auto-correção (Self-Correction):** O modelo gera uma solução, revisa criticamente o próprio código ou texto gerado, identifica falhas lógicas e reescreve até atingir um critéri",
+  "completedAt": "2026-11-16T17:04:04.441Z"
+}

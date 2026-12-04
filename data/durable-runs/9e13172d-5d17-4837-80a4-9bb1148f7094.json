@@ -1,0 +1,37 @@
+{
+  "id": "9e13172d-5d17-4837-80a4-9bb1148f7094",
+  "taskId": "9e13172d-5d17-4837-80a4-9bb1148f7094",
+  "sessionId": "vdt9472sxwio",
+  "message": "Implemente e abra o pr",
+  "maxIterations": null,
+  "origin": null,
+  "status": "recovering",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": 1795711635370,
+  "checkpoint": {
+    "phase": "llm-started",
+    "iteration": 1,
+    "at": "2026-11-26T16:46:45.370Z"
+  },
+  "inFlightTool": {
+    "id": "mcp-b219f59c-90c6-4436-83e0-934f9fc699d4",
+    "name": "run_shell",
+    "input": {
+      "command": "set -e\ncd /tmp/thinkiac-42-48-impl\nverify_dir=$(mktemp -d /tmp/thinkiac-51-ci.XXXXXX)\ngit archive HEAD | tar -x -C \"$verify_dir\"\ncp package-lock.json \"$verify_dir\"\ncp vendor/packages/logos/package.json \"$verify_dir/vendor/packages/logos\"\ngit diff -- .github docs profiles vendor/packages/logos/src | git -C \"$verify_dir\" apply --no-index\ncp vendor/packages/logos/tests/scriba-primary-key.test.ts \"$verify_dir/vendor/packages/logos/tests\"\ncd \"$verify_dir\"\nnpm ci --legacy-peer-deps --no-audit --no-fund > /tmp/thinkiac-51-ci-install.log 2>&1\nnpm test > /tmp/thinkiac-51-ci-launcher.log 2>&1\nnode launcher/kernel-smoke.cjs\ncd vendor/packages/logos\nnpm test -- tests/scriba-primary-key.test.ts > /tmp/thinkiac-51-ci-host.log 2>&1\ntail -15 /tmp/thinkiac-51-ci-launcher.log\ntail -15 /tmp/thinkiac-51-ci-host.log\n",
+      "sessionId": "vdt9472sxwio"
+    },
+    "status": "unknown",
+    "startedAt": "2026-11-26T16:44:31.358Z",
+    "operationId": "4b1dfd38-319d-4bdb-919b-a491a72c7155",
+    "recoveryPolicy": "reconcile",
+    "reconcileTool": null
+  },
+  "createdAt": "2026-11-26T16:37:05.432Z",
+  "attempts": 3,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-26T16:46:45.370Z",
+  "recoveredAt": "2026-11-26T16:46:41.567Z",
+  "error": "Transição inválida do turno: parsed -> model-responded",
+  "lastRecoveryErrorAt": "2026-11-26T16:45:48.055Z"
+}

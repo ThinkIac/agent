@@ -1,0 +1,27 @@
+{
+  "id": "a241ebf4-dacb-484b-bb2c-0893895b8159",
+  "taskId": "a241ebf4-dacb-484b-bb2c-0893895b8159",
+  "sessionId": "orbit-51pnzlvyirzq",
+  "message": "Exemplo aí agora, não resolveu",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6b515551-7d0b-4c9c-ad04-4fb7af947f9a",
+  "bootId": "9e628ecc-ef77-453b-93dc-c2384ad14de9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:37:57.568Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:31:28.334Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:37:59.791Z",
+  "recoveredAt": "2026-09-12T01:35:30.043Z",
+  "error": "Codex encerrou antes de concluir o turno (0): ",
+  "lastRecoveryErrorAt": "2026-09-12T01:35:21.001Z",
+  "result": "Ajuste aplicado em `packages/aurora/core/agent.js`.\n\nAgora, se uma `read_file`, `search_code` ou outra operação segura for interrompida:\n\n- a Aurora retoma a mesma chamada antes de consultar o modelo;\n- preserva a ordem exigida por OpenAI e OpenRouter;\n- não transforma leitura pendente em uma falsa conclusão;\n- se não houver resultado verificável, impede respostas como “já” ou “feito” e informa o estado desconhecido.\n\nValidação: sintaxe aprovada e 14 testes passaram.\n\nLimitação: os registros mostram que o Runtime está sendo interrompido externamente durante as tools. O ajuste torna a recuperação correta e honesta, mas não elimina essa causa de interrupção. É necessário recarregar o pacote Aurora para aplicar o código em execução.",
+  "completedAt": "2026-09-12T01:37:59.791Z"
+}

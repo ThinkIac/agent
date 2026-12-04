@@ -1,0 +1,24 @@
+{
+  "id": "932c6a06-45b9-4987-ae91-097f67f39251",
+  "taskId": "932c6a06-45b9-4987-ae91-097f67f39251",
+  "sessionId": "orbit-3xe9t93uusq4",
+  "message": "VoiceInteractionService pode ser o caminho, com 5 amostras da pra fazer algo? Do outro lado estamos instalando o supertonic será que faz sentido multiplicar as vozes artificialmente para treinar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T05:11:53.241Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T05:10:47.094Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T05:11:54.057Z",
+  "result": "Sim, `VoiceInteractionService` é o caminho certo para o modo “assistente do aparelho”. Quando o usuário seleciona o ThinkIac como assistente padrão, o sistema mantém esse serviço ativo para cenários como hotword, sem depender do app ficar aberto. Ainda assim, o detector da palavra é nossa responsabilidade e o acesso ao DSP de baixo consumo do fabricante não é portátil para qualquer app. [Android: VoiceInteractionService](https://developer.android.com/reference/android/service/voice/VoiceInteractionService)\n\nCom 5 amostras, dá para fazer um MVP de cadastro, mas não “treinar uma voz” confiável:\n\n- Use as 5 para criar um perfil inicial e testar o fluxo.\n- Não treine um modelo neural do zero nelas.\n- Espere falsos positivos e falhas em ambientes diferentes.\n- Para algo utilizável, eu pediria 20 a 30 gravações curtas, em volumes, distâncias e ruídos diferentes, mais exemplos de frases parecidas que não devem ativar.\n\nA boa solução inicial é detector de palavra local pré-treinado + adaptação ao usuário por similaridade/limiar. Pode ainda exigir a combinação “palavra correta + assinatura vocal aproximada”, reduzindo disparos por gravação ou outra pessoa. Isso não é autenticação forte.\n\nSobre o Supertonic: ele é excelente para o outro lado da conversa, TTS local de baixa latência. Mas eu não usaria voz sintética dele para multiplicar as 5 amostras e treinar o wake word. Áudios gerados repetem os padrões e artefatos do sintetizador, não criam a variação acústica real que o detector precisa. [Supertonic](https://github.com/supertone-inc/supertonic)\n\nPara ampliar poucas amostras, faz mais sentido augmentação acústica dos áudios reais:\n\n- ruído de rua, casa e carro em volume baixo;\n- reverberação de cômodo;\n- ganho, distância simulada e cortes;\n- variação muito pequena de velocidade e tom.\n\nEu faria assim:\n\n1. Agora: `VoiceInteractionService` + flag que abre o app alvo e mostra o flutuante.\n2. Cadastro experimental com 5 amostras e aviso de “sensibilidade em teste”.\n3. Motor lo",
+  "completedAt": "2026-09-21T05:11:54.057Z"
+}

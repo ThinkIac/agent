@@ -1,0 +1,25 @@
+{
+  "id": "2f807ea2-4b04-469d-8c44-371eaa8c6e43",
+  "taskId": "2f807ea2-4b04-469d-8c44-371eaa8c6e43",
+  "sessionId": "m0x1yx7487yc",
+  "message": "Specialist pode ser migrado para uma Aba do Settings também?\n\nUsando schema-ui, como ficaria?\n\nE também queria tirar dele a parte de eventos que não funciona muito bem.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T01:19:39.900Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T01:13:18.632Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T01:19:39.924Z",
+  "result": "Migrado para Settings com schema-ui.\n\n- `Especialistas` agora é uma aba declarativa de Settings.\n- O launcher antigo foi desativado para o pacote.\n- Nova surface `specialists-catalog` permite criar, editar, pré-visualizar e remover especialistas.\n- Mantidos: instruções, composição com `AGENT.md`, allowlist de ferramentas, provider, modelo e fallback.\n- Removidos: observador, polling, painel, rotas e configuração de gatilhos por eventos.\n- A view legada também não exibe mais eventos.\n\nValidação aprovada:\n\n- 5 testes de Settings\n- 2 testes de contrato do schema-ui\n- Compilação Svelte das três surfaces\n- `git diff --check` limpo nos arquivos alterados\n\nOs testes completos de Specialists têm 4 falhas pré-existentes porque o fixture `pkg:desta-casa` está ausente no workspace.",
+  "completedAt": "2026-11-04T01:19:39.924Z"
+}

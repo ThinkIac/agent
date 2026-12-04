@@ -1,0 +1,24 @@
+{
+  "id": "2baed85c-6126-423e-9ba4-b1a7317e2bcb",
+  "taskId": "2baed85c-6126-423e-9ba4-b1a7317e2bcb",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Quero eovluir o evento call:llm para usar LogosType como recursos em /code/think\n\nPensei em cada provedor ser declado in-code dentro da pasta, então algo como:\n\nprovider openAi(): void ->\n     @title - Open AI\n     @description - OpenAI Models via API Offical\n     @target - https://openai.com/api\n     @adapter - OpenAI (ou openai, OpEnAI, no caso, normaliza tudo para minúsculo).\n     @models - auto (ou manual, também normalizado)\n\nNo caso @models auto lista sempre os da API /models, o adapter por padrão pode ser openai, mas quero que ele tenha suporte para oturos tipos, tipo o Claude se for diferente da Antrhopic.\nEm alguns casos, o adapter pode ser \"codex\" então pense nisso, o target pode ser um cli por exemplo e também o pybot.\n\nQuando models - manual, aparece apenas os declaraods como:\n\nmodel sol6_2(input: RequestObject): string ->\n     @...\n      await agent.call { input }\n\nAlém da mudança, precisamos avançar em capability, o modelo precisa declarar o que o modelo aceita, \n\ntext, listener, speak, vision e os demais se esqueci.\nE também o mesmo model declarado deve aceitar modelos como de decisão one, como o Jev e similares.\n\nEntão 'decision' também deve envolver.\n\n---\n\nCria um plano para /code/think para criar o module/type em LogosType.\nA ideia agora é criar o módulo e depois declarar (no futuro) os modelos já adapas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "failed",
+  "ownerId": "a3639dab-96c3-4374-8db5-ea50cf9e2e7d",
+  "bootId": "ca35ee07-834d-4260-a6dc-190356633f2b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "llm-started",
+    "iteration": 1,
+    "at": "2026-12-01T15:48:29.742Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T15:48:13.857Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T15:51:52.704Z",
+  "error": "Codex cancelado.",
+  "failedAt": "2026-12-01T15:51:52.704Z"
+}

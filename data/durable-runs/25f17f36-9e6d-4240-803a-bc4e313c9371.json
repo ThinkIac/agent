@@ -1,0 +1,25 @@
+{
+  "id": "25f17f36-9e6d-4240-803a-bc4e313c9371",
+  "taskId": "25f17f36-9e6d-4240-803a-bc4e313c9371",
+  "sessionId": "orbit-9xyr12k9urqk",
+  "message": "baixei o conector, adicione, mas mesmo assim não funciona",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a495761-5e3a-47af-8006-1c557fea09b2",
+  "bootId": "410d852a-465e-4f54-835a-8ce74a16d516",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-30T14:25:06.102Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-30T14:18:44.718Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-30T14:25:06.121Z",
+  "result": "Corrigi a causa principal e publiquei o conector versão 1.1.0:\n\n[Baixar conector corrigido v1.1.0](https://thinkiac.cloud/downloads/thinkiac-licitacoes-connector.zip?v=1.1.0)\n\nO problema era o redirecionamento do Licitanet pelo domínio `licita-sso`, que fazia a extensão perder a associação com a sala.\n\nPara atualizar:\n\n1. Extraia o novo ZIP.\n2. Abra `chrome://extensions`.\n3. Remova o conector antigo ou clique em **Remover**.\n4. Clique em **Carregar sem compactação**.\n5. Selecione a nova pasta extraída.\n6. Confirme que aparece a versão **1.1.0**.\n7. Recarregue o ThinkIac, entre no Licitanet e abra a sala.\n\nValidação realizada:\n\n- Link público: HTTP 200.\n- ZIP íntegro com os quatro arquivos.\n- 19/19 testes aprovados.\n- Compatibilidade adicionada para redirecionamentos SSO.\n\nA recarga isolada do backend não pôde ser concluída porque a rota administrativa redirecionou para o login. Portanto, ainda não afirmo que o Runtime aceitou essa parte da correção.",
+  "completedAt": "2026-09-30T14:25:06.121Z"
+}

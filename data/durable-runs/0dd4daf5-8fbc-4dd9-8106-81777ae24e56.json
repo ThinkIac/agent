@@ -1,0 +1,25 @@
+{
+  "id": "0dd4daf5-8fbc-4dd9-8106-81777ae24e56",
+  "taskId": "0dd4daf5-8fbc-4dd9-8106-81777ae24e56",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Mãos a obra\n\nLembrando que tudo deve começar de\nmodule, antes de implementar, me diz como ficaria a declaração de módulos/types",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T04:34:53.334Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T04:34:26.276Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T04:34:53.343Z",
+  "result": "Sim. **Tudo começa por um provedor declarado com `module`**. `type` continua sendo alias de `module`, com o mesmo contrato e ciclo de vida.\n\nEu proponho esta declaração no LógosType:\n\n```coffee\nmodule tool = (resource) ->\n  @description \"Publica funções como ferramentas\"\n\n  # Contrato dos metadados aceitos nos recursos.\n  @tag {ParamDeclaration[]} [params]\n  @tag {TypeExpression} returns\n  @tag {string} [description]\n\n  {\n    prepare: ->\n      # Prepara a ferramenta usando:\n      # resource.params\n      # resource.returns\n      # resource.metadata\n      # resource.handler\n\n    commit: ->\n      # Publica a ferramenta preparada.\n\n    rollback: ->\n      # Desfaz a preparação ou publicação.\n\n    dispose: ->\n      # Remove a ferramenta e libera seus recursos.\n  }\n```\n\n**Esse é o formato proposto, ainda não implementado.** O compilador transforma `module tool` no registro declarativo do provedor, sem exigir `exports` nem importar uma API de registro do Lógos.\n\nA assinatura dos consumidores fornece os parâmetros e o retorno:\n\n```coffee\ntool getUser = (ID: User.ID): User? ->\n  @description \"Busca um usuário\"\n\n  User[ID]\n```\n\nO compilador entrega ao provedor `tool` uma declaração equivalente a:\n\n```text\ntipo: tool\nnome: getUser\nparâmetros:\n  ID:\n    tipo: Int\n    descrição: Identificador do Usuário\nretorno: User?\nmetadados:\n  description: Busca um usuário\nhandler: função compilada\n```\n\n`ParamDeclaration` e `TypeExpression` seriam estruturas do protocolo de declarações, não modelos de banco. A assinatura gera essas informações; o consumidor não precisa escrever `@params` ou `@returns` novamente.\n\nPara um agendador, o provedor define outro contrato:\n\n```coffee\nmodule task = (resource) ->\n  @description \"Executa funções periodicamente\"\n  @tag {number} interval\n\n  timer = null\n\n  {\n    prepare: ->\n      unless resource.metadata.interval > 0\n        throw new Error \"interval deve ser positivo\"\n\n    commit: ->\n      timer = setInterval resource.handler,\n        resource.metadata.i",
+  "completedAt": "2026-11-25T04:34:53.343Z"
+}

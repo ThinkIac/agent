@@ -1,0 +1,25 @@
+{
+  "id": "e34251ff-273b-4aaf-b2a6-e24304961b06",
+  "taskId": "e34251ff-273b-4aaf-b2a6-e24304961b06",
+  "sessionId": "orbit-i62eluz59r2q",
+  "message": "Ao ativar notificações no Android ele realmente notifica a resposta, mas com um delay\n\nDescubra e crie um plano para ajustar, tambem quero suporte ao clicar abrir o runtime na conversa e a opção de responder direto na notificação",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T03:03:12.563Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T02:59:44.556Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T03:03:12.650Z",
+  "result": "Descobri três pontos distintos.\n\n1. O atraso não é intencional no Agent. A notificação é emitida junto do evento final `done`, sem temporizador intermediário.\n2. O atraso provável está na conexão móvel:\n   - o serviço inicia o SSE legado antes do Hermes;\n   - essa conexão SSE não tem timeout explícito;\n   - quando o Hermes cai, o backoff chega a 120 segundos;\n   - o watchdog só verifica a saúde a cada 60 segundos;\n   - notificações acumuladas só aparecem quando o aparelho autentica novamente.\n3. Abrir e responder estão incompletos:\n   - o Agent já envia `click` com a sessão, mas usa uma URL relativa;\n   - se a WebView do Runtime não estiver montada, o toque pode não fazer nada;\n   - o Flutter ignora `interaction`;\n   - nenhum consumidor transforma `device:response` em nova mensagem da conversa.\n\nNão consegui medir a latência real: `adb devices` não encontrou aparelho conectado nesta sessão.\n\n## Plano proposto\n\n### 1. Medir e eliminar o atraso\n\n- Registrar timestamps em quatro etapas:\n  `agent:response-published → Hermes sent → Flutter received → Android shown`.\n- Expor RTT real no diagnóstico Hermes usando o `ack`.\n- Iniciar Hermes e SSE em paralelo, sem deixar o fallback bloquear o canal principal.\n- Aplicar timeout ao estabelecimento do SSE.\n- Reconectar Hermes imediatamente ao retornar rede, desbloquear o aparelho ou trocar Local/Cloud.\n- Reduzir o backoff enquanto houver notificação pendente, mantendo limite para não consumir bateria.\n- Adicionar validade às respostas de chat para não exibir notificações antigas depois de uma reconexão.\n- Meta de aceite: com o serviço ativo e Hermes online, notificação exibida em até 1 segundo após a resposta final.\n\n### 2. Toque abrindo a conversa correta\n\n- Fazer o Agent publicar um deep-link absoluto, vinculado ao Runtime que originou a conversa.\n- No Flutter, transformar o toque em navegação de aplicação:\n  1. abrir ou trazer o ThinkIac ao primeiro plano;\n  2. escolher Runtime Local ou Cloud;\n  3. criar/reutilizar a WebView;",
+  "completedAt": "2026-10-11T03:03:12.650Z"
+}

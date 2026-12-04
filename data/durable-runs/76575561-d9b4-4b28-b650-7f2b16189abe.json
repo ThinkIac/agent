@@ -1,0 +1,23 @@
+{
+  "id": "76575561-d9b4-4b28-b650-7f2b16189abe",
+  "sessionId": "orbit-85u6kvz6hcak",
+  "message": "mas como vai saber, tu mesmo sempre lança um shell da vida",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T07:47:17.470Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T07:46:57.116Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T07:47:18.290Z",
+  "result": "Exato. Um `shell` sozinho não resolve: ele executa, devolve saída e o agente pode interpretar errado ou perder a mudança de estado depois.\n\nA solução é o Lógos envolver qualquer alteração em uma operação rastreada, não deixá-la ser apenas um comando solto.\n\n```text\nagente pede mudança\n  -> Runtime cria operação com ID\n  -> valida, aplica ou rejeita\n  -> Runtime grava resultado durável\n  -> próximo turno recebe recibo obrigatório\n  -> agente só conclui após confirmar versão ativa\n```\n\nExemplo do contexto injetado no próprio agente:\n\n```json\n{\n  \"operation\": \"op_42\",\n  \"status\": \"rejected\",\n  \"reason\": \"Svelte compilation failed\",\n  \"affectedFiles\": [\"packages/aurora/views/Chat.svelte\"],\n  \"activeRelease\": \"release_120\",\n  \"lastHealthyRelease\": \"release_120\",\n  \"candidateRelease\": \"release_121\"\n}\n```\n\nEntão a regra deixa de ser “o agente rodou um shell e viu `exit 0`”. Passa a ser:\n\n- `shell` pode preparar ou solicitar uma mudança;\n- o Runtime decide e registra se ela foi aceita;\n- o agente recebe o estado real, inclusive se a decisão ocorrer depois;\n- sem recibo `applied` e verificação da versão ativa, ele não pode dizer que terminou;\n- se a própria view cair, esse recibo continua disponível no shell operacional e na rota mínima.\n\nO ponto essencial é transformar ações do agente em transações observáveis pelo Runtime. Caso contrário, sim, ele sempre pode lançar um comando e ficar cego para o que aconteceu depois.",
+  "completedAt": "2026-09-05T07:47:18.290Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "fd30670d-d5ed-4a7b-a793-6f35b2ff855e",
+  "taskId": "fd30670d-d5ed-4a7b-a793-6f35b2ff855e",
+  "sessionId": "orbit-s1hrpx548l1r",
+  "message": "Pegue o nosso histórico e análise, veja o que falta implementar, aparentemente nada foi feito no flutter Certo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T19:17:49.944Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T19:14:57.069Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T19:17:51.053Z",
+  "result": "Não é correto dizer que nada foi feito em `apps/mobile`: há mais de 1.200 linhas alteradas em Flutter/Kotlin, incluindo Runtime local, ponte ADB, Launcher, assistente, área segura e overlay flutuante.\n\nMas sua conclusão sobre a entrega está correta: isso está majoritariamente sem commit e sem uma publicação rastreável no APK atual.\n\nEvidências:\n\n- O manifesto público presente aponta para APK `1.0.7` código `11`, não para `1.0.22`.\n- O Runtime público é `0.1.19`.\n- As mudanças de `apps/mobile` estão modificadas ou não rastreadas no Git.\n- `flutter test` passou com 32 testes. Eles validam contratos e UI isolada, não o aparelho real.\n\nOs problemas ainda pendentes são:\n\n1. Aurora Flutter pode ficar em “pensando” sem prazo de conexão no stream. O transporte para `/aurora/chat/stream` não usa timeout na abertura da requisição. Isso é compatível com “demora e some sem erro”.\n\n2. O módulo Android mistura fluxos. A tela ainda preserva conexão remota por SSH, enquanto o modo local usa a ponte em `127.0.0.1:5041`. O botão de pareamento fácil usa a ponte Flutter, mas status, conexão e mensagens não foram unificados como um fluxo local único.\n\n3. O estado “conectado” não é comprovado por uma operação ADB real. O controlador lê `enabled` das preferências e pode informar ativo mesmo se a sessão Wireless ADB tiver caído. Precisa validar conexão a cada status e mostrar motivo de reconexão.\n\n4. Não existe validação E2E em Android real para:\n   - boot e reinício do Node;\n   - `node:crypto` no APK release;\n   - API local na porta 5041;\n   - pareamento mDNS;\n   - status do módulo Android;\n   - envio real da Aurora usando a credencial provisionada;\n   - overlay após sair do aplicativo.\n\n5. O APK e o ZIP precisam ter versionamento e recibos coerentes. Hoje o fonte, o manifest público e o histórico de versões não batem entre si.\n\nMinha leitura: o Flutter foi bastante alterado, mas a implementação ainda está em estado de integração local, não de produto validado e entregue. O próximo trabal",
+  "completedAt": "2026-09-20T19:17:51.053Z"
+}

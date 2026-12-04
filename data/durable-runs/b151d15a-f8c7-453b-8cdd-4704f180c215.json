@@ -1,0 +1,24 @@
+{
+  "id": "b151d15a-f8c7-453b-8cdd-4704f180c215",
+  "taskId": "b151d15a-f8c7-453b-8cdd-4704f180c215",
+  "sessionId": "orbit-6anngd78fojk",
+  "message": "Legal, agora ele dividiu a chat em dois, provavelmente por causa do nome diferente.\nPreciso que ele sempre considere manter o mesmo chat.\n\nE que o reenviar do template, reenvie como template\nE que o template em si apareça com a variavel preenchida como a mensagem foi enviada originalmente sem [Template].",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e45e6a84-5415-40c8-bec3-be1d3d8538b9",
+  "bootId": "cd1e1636-1425-4f05-834a-3f16041c65ca",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T21:27:04.191Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T21:25:09.893Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T21:27:06.046Z",
+  "result": "Implementado no WhatsApp Manager.\n\n- A conversa Meta agora normaliza o `wa_id` recebido antes de localizar o chat. Nome de perfil não participa da identidade, evitando divisão por variação de nome ou formatação do telefone.\n- Templates novos passam a aparecer como conteúdo real já interpolado, por exemplo `Olá Ana, seu código é 8391.`, sem `[Template: welcome]`.\n- Nome, idioma e componentes do template continuam salvos separadamente. Assim, “tentar novamente” reenvia como template oficial da Meta, não como texto livre.\n\nValidação: 70 testes aprovados e `git diff --check` sem erros.",
+  "completedAt": "2026-09-10T21:27:06.046Z"
+}

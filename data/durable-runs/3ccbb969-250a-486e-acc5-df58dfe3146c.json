@@ -1,0 +1,25 @@
+{
+  "id": "3ccbb969-250a-486e-acc5-df58dfe3146c",
+  "taskId": "3ccbb969-250a-486e-acc5-df58dfe3146c",
+  "sessionId": "orbit-3ddttav7qcwd",
+  "message": "Como a classificação Smart funciona? E porque os modelos que eu vejo no APK em access nao aparece o minilm, LLM, classificação",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T01:02:15.257Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T01:00:52.981Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T01:02:15.276Z",
+  "result": "A classificação Smart acontece no Runtime, em camadas:\n\n1. O Launcher envia o pedido inteiro ao Runtime, sem tentar decidir localmente.\n2. O Runtime usa uma classificação de ferramentas para reduzir o catálogo às tools relevantes.\n3. Em paralelo, roteia `AGENT.md` por relevância. Se uma skill selecionada declara tools necessárias, elas entram no turno, ainda respeitando catálogo e permissões.\n4. O modelo principal recebe contexto, skills e tools selecionadas e decide o que fazer. Reclassificação pode ocorrer se uma tool falhar ou não houver progresso.\n\nO MiniLM não é o classificador Smart do Runtime. Ele é um modelo Android local, específico e não gerador: decide entre:\n\n- responder localmente\n- encaminhar ao Runtime\n- pedir esclarecimento\n\nPorém, na mudança recente, o Launcher passou a encaminhar tudo diretamente ao Smart. Portanto o MiniLM está catalogado e testável, mas não participa mais do fluxo normal de voz e chat do Launcher.\n\nSobre o Access: o catálogo público atual contém estes modelos Android:\n\n| Tipo | Modelo | Onde deveria aparecer |\n|---|---|---|\n| Classificação semântica | Multilingual E5 Small | `Sistema` |\n| Decisão local | MiniLM NLI (Português) | `Sistema` |\n| Decisão local alternativa | Laya Local | `Sistema` |\n| LLM local | Qwen, LFM etc. | `Conversar` |\n\nO `Access > Models` busca esse catálogo remoto com atualização forçada e deveria mostrar todos na aba `Todos`. O MiniLM aparece como “MiniLM NLI (Português)”, com chips “Decisão” e “Classificador”, não como um LLM de conversa.\n\nEntão há duas distinções importantes:\n\n- “LLM” é uma categoria de modelos geradores, como Qwen e LFM.\n- “classificação” é uma capacidade interna de roteamento, e o Smart não depende do MiniLM no APK.\n\nSe no seu APK nem a aba `Sistema` mostra E5, MiniLM e Laya, isso indica falha de carregamento/renderização do catálogo no aparelho, não ausência deles no catálogo publicado.",
+  "completedAt": "2026-10-18T01:02:15.276Z"
+}

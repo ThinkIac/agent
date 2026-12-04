@@ -1,0 +1,24 @@
+{
+  "id": "3007fe3f-7e3d-4559-9d2a-bf2c637467f0",
+  "taskId": "3007fe3f-7e3d-4559-9d2a-bf2c637467f0",
+  "sessionId": "orbit-ociw9kbeetai",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6a3de69e-afec-4892-b904-2d212c73fe9a",
+  "bootId": "7225ec7c-f06f-4c8e-80c9-0ee3c55ec904",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T08:25:51.089Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T08:21:41.495Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T08:25:52.979Z",
+  "result": "Sim. A causa é a reconciliação entre previsão local e servidor: o cliente anda a cada quadro, mas o servidor confirma em blocos. Perto de colisões ou com rede instável, a diferença acumula e a correção vira teleporte.\n\nPara ficar fluido, o movimento deve usar:\n\n- previsão local a 60 FPS;\n- servidor autoritativo a 20 a 30 Hz;\n- colisão idêntica nos dois lados;\n- correção suave e limitada, nunca salto direto;\n- descarte de pacotes de direção atrasados por sequência;\n- ajuste imediato apenas para mudanças reais, como trocar de sala.\n\nO código já possui previsão local, sequência e colisão compartilhada. O ponto que precisa ser ajustado é a reconciliação: hoje uma divergência grande reposiciona o avatar diretamente. Vou substituir isso por correção progressiva e sincronizar altura/agachamento na previsão, que é especialmente importante perto de móveis e plataformas.",
+  "completedAt": "2026-09-10T08:25:52.979Z"
+}

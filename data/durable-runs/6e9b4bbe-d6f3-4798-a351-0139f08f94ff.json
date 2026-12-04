@@ -1,0 +1,25 @@
+{
+  "id": "6e9b4bbe-d6f3-4798-a351-0139f08f94ff",
+  "taskId": "6e9b4bbe-d6f3-4798-a351-0139f08f94ff",
+  "sessionId": "3445kxthor84",
+  "message": "Notei que parece não ter contexto das Tools executadas, pelo visto, ele fala que está na primeira iteração sem relevância no que fala mesmo 10 passos depois.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d1d9024-d4f1-452b-bf34-b53b8863ec33",
+  "bootId": "6c9c3336-847c-413d-9f0e-e9fe2c0ccd67",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T21:44:28.560Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T21:40:37.255Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T21:44:28.572Z",
+  "result": "Confirmei a causa: os resultados só chegavam ao resumo na próxima iteração. O Codex pode executar muitas ferramentas dentro da mesma iteração, deixando o resumo desatualizado.\n\nCorrigi localmente o Agent e o `agent-progress` para enviar cada resultado assim que chegar, com conteúdo limitado e proteção de privacidade.\n\n**Validação:** 11 testes passaram, incluindo dez resultados na mesma iteração. Sintaxe do Agent validada.\n\nAinda falta validar com provedor real e confirmar a recarga no Runtime. Esta correção ainda não foi publicada em PR.",
+  "completedAt": "2026-11-27T21:44:28.572Z"
+}

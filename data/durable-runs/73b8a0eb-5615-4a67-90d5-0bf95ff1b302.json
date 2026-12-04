@@ -1,0 +1,25 @@
+{
+  "id": "73b8a0eb-5615-4a67-90d5-0bf95ff1b302",
+  "taskId": "73b8a0eb-5615-4a67-90d5-0bf95ff1b302",
+  "sessionId": "xpv2b8vrmgjz",
+  "message": "Tem alguma Tool ou forma de conhecer todos pacotes que entaram no Creative Canvas?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c92dceb2-f428-4545-8b15-3e45895e6ba4",
+  "bootId": "736e2836-648c-4e85-93b1-1d9499666829",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T04:57:56.685Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T04:57:27.225Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T04:57:56.716Z",
+  "result": "Sim. Há formas de identificar as integrações, mas **não encontrei uma tool que reúna todos os pacotes integrados ao Creative Canvas em uma lista única**.\n\nO que consegui verificar:\n\n- **Fontes de áudio:** o Creative Canvas possui a rota `GET /creative-canvas/api/sources`, que retorna as fontes descobertas. No código local, o pacote `myinstants` declara esse protocolo.\n- **Formatos externos:** o pacote `ada-studio` declara um formato no manifesto. O editor também consulta diretamente `canvas-generator`, `remotion`, `supoclip`, `ada-studio` e `creative-code`.\n- **Registro no navegador:** formatos também podem ser registrados enquanto o editor está aberto, por chamada JavaScript ou evento. Por isso, uma busca apenas nos manifestos pode deixar integrações de fora.\n\nEsses nomes são **integrações identificadas no código**, não uma lista validada dos pacotes ativos agora. Também encontrei uma rota de ações do cabeçalho, o que indica outra categoria de integração que precisa ser considerada.\n\nPara conhecer o estado atual com mais segurança, seria necessário consultar as rotas de fontes e ações, verificar as respostas dos pacotes consultados pelo editor e observar os registros feitos no navegador. Isso ainda não produziria necessariamente um histórico de todos os pacotes que já passaram pelo Canvas.",
+  "completedAt": "2026-11-30T04:57:56.716Z"
+}

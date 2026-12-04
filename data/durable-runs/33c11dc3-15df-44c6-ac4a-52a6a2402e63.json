@@ -1,0 +1,25 @@
+{
+  "id": "33c11dc3-15df-44c6-ac4a-52a6a2402e63",
+  "taskId": "33c11dc3-15df-44c6-ac4a-52a6a2402e63",
+  "sessionId": "0yn4cfzm15g7",
+  "message": "Algum pacote usa hoje isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "19631b56-188c-40a0-843c-90fb85f56f83",
+  "bootId": "53872226-5433-47ad-bfe3-2778b9601e34",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T00:31:21.819Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T00:28:02.841Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T00:31:21.913Z",
+  "result": "Sim. Atualmente há dois consumidores diretos:\n\n- `ui-schema`: importa `Dialogs` e `askConfirm` para confirmar a desconexão do Cloudflare ([CloudflareIntegrationSurface.svelte](/root/code/ThinkIac/apps/thinkiac/packages/ui-schema/views/CloudflareIntegrationSurface.svelte:3)).\n- `shell`: importa `Dialogs` e `ModalSheet` ([Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte:4)) e monta `<Dialogs host={true} />` ([Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte:3500)).\n\nAlém disso, `ui-dialogs` é incluído como pacote-base no Runtime ([runtime-packages.server.json](/root/code/ThinkIac/apps/thinkiac/docker/runtime-packages.server.json:4)) e no perfil `alpha` ([alpha.json](/root/code/ThinkIac/apps/thinkiac/profiles/alpha.json:10)).\n\nA tela de `auth` possui um `Dialogs.svelte` próprio; isso não é um consumidor do pacote `ui-dialogs`.",
+  "completedAt": "2026-11-17T00:31:21.913Z"
+}

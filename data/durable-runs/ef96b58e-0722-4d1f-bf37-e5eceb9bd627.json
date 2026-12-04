@@ -1,0 +1,23 @@
+{
+  "id": "ef96b58e-0722-4d1f-bf37-e5eceb9bd627",
+  "sessionId": "orbit-abax4nyyneay",
+  "message": "Vamos com essas ideias? Pensar em algo escalável e usando parte da implementação que já tem no WhatsApp tipo Key? Ou nem precisa? Óbvio que não precisa ter nada com ele, se chamará Instagram Suíte",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T17:07:57.504Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T17:07:20.016Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T17:07:58.692Z",
+  "result": "Sim. Criaria o `instagram-suite` como pacote independente, mas inspirado na separação já funcional do WhatsApp:\n\n```text\nCredenciais por conta\n  → webhook validado\n  → normalizador Instagram\n  → evento público no Runtime\n  → Flow\n  → tool do Instagram Suíte\n  → Graph API\n```\n\nNão reutilizaria chaves nem código de WhatsApp. O que vale reaproveitar é o padrão: credenciais isoladas, cliente HTTP, validação de assinatura, normalização de payload, auditoria e emissão no event bus.\n\nCada conexão do Instagram teria seus próprios dados: token de acesso, App Secret, Verify Token e identificadores da conta profissional. Poderá usar o mesmo app Meta configurado para WhatsApp, se você quiser, mas isso não deve ser uma dependência do pacote.\n\nEscopo inicial escalável:\n\n- Eventos: comentário criado, resposta a comentário, DM recebida, reação a DM, menção em Story e falha de webhook.\n- Tools de ação: enviar DM, responder comentário, resposta privada a comentário, marcar conversa como vista.\n- Tools de moderação: ocultar, reexibir, excluir e curtir comentário.\n- Tools de contexto: consultar perfil, consultar conversa, consultar mídia e listar comentários da mídia.\n- Sem automações próprias: o pacote só integra, normaliza e age quando um Flow ou agente chamar uma tool.\n\nCompatibilidade: o WhatsApp permanece totalmente separado; o Instagram Suíte terá seu próprio namespace, como `instagram:message.received` e `instagram_send_message`.\n\nConfirma este Blueprint para eu partir para os testes e implementação do pacote `instagram-suite`?",
+  "completedAt": "2026-09-05T17:07:58.692Z"
+}

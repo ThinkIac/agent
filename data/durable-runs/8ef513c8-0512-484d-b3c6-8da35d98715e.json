@@ -1,0 +1,25 @@
+{
+  "id": "8ef513c8-0512-484d-b3c6-8da35d98715e",
+  "taskId": "8ef513c8-0512-484d-b3c6-8da35d98715e",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Me envie o readme",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-24T15:49:35.268Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-24T15:48:53.991Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-24T15:49:35.277Z",
+  "result": "Segue o [README.md completo do Lógos](/code/think/vendor/packages/logos/README.md), conferido no arquivo atual:\n\n# Lógos\n\nLógos é o launcher e o protocolo de composição do ThinkIac. O kernel coordena catálogo, dependências, declarações, autoridade e ciclo de vida. Recursos concretos são fornecidos pelos módulos selecionados pelo host.\n\nO pacote não declara dependências de execução obrigatórias nem opcionais. A distribuição empacotada pode iniciar sem HTTP, banco, Svelte, workers, estabilizador ou diretório de módulos adjacente. Há fachadas de compatibilidade; isso não significa que todos os consumidores já usem snapshots transacionais.\n\n## Começar sem capacidades\n\n```js\nconst { bootstrap } = require('logos');\n\nasync function main() {\n  const runtime = await bootstrap({\n    workspace: '/caminho/absoluto/packages',\n    externalModules: [],\n    modules: [],\n  });\n  try {\n    console.log(runtime.workspace); // app/server/stabilizer/mcp/workers são null\n  } finally {\n    await runtime.close();\n  }\n}\nmain().catch(error => { console.error(error); process.exitCode = 1; });\n```\n\n`externalModules: []` desativa a descoberta de capacidades adjacentes. O workspace continua sendo descoberto, inclusive seus module-packages. Para um boot realmente vazio, use um workspace vazio. Omitir `externalModules` mantém a descoberta legada. Configurar `http`, `views` ou `workers` não instala seus provedores.\n\n## Compor um host\n\nO host instala as dependências de cada capacidade e seleciona caminhos relativos ao workspace (`./arithmetic`), caminhos absolutos ou nomes npm em `externalModules`. O ponto de entrada nativo exporta `register(context)`:\n\n```js\n// arithmetic/index.cjs\nexports.register = context => context.register({\n  name: 'arithmetic', version: '1.0.0', phase: 'wire',\n  resources: {\n    arithmetic: resource => context.state.set(resource.declaration.name, resource.handler),\n  },\n  install(ctx) { ctx.log('instalado'); },\n  close() { context.state.clear(); },\n});\n```\n\nO módulo define a ",
+  "completedAt": "2026-11-24T15:49:35.277Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "51290373-5609-4a82-b574-9f1f6383cb82",
+  "taskId": "51290373-5609-4a82-b574-9f1f6383cb82",
+  "sessionId": "orbit-hi409j0rs1lc",
+  "message": "As matérias que gera voz de elenlaba devem ficar salvas, sem estar selecionado não deve aparecer nenhuma notícia, as notícias selecionadas são salvas no local para caso mude a lista elas permanecem.\n\nEla deve poder ser reproduzida na fila normalmente sem gerar tudo de novo.\n\n\nNão sei o que rola dos e é cache mas a foto ainda não apareceu pra mim",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "680330ec-2648-4038-a378-3bd6bfa32e4b",
+  "bootId": "362ec7b9-b4cb-4316-ae04-7a1fb5026932",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T04:41:00.945Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T04:38:50.502Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T04:41:00.983Z",
+  "result": "Implementado no Jornal:\n\n- Sem notícias aprovadas, nenhuma matéria aparece.\n- Notícias aprovadas permanecem salvas mesmo quando saem do feed atualizado.\n- O looping reproduz somente as aprovadas.\n- Áudios do ElevenLabs ficam armazenados localmente no navegador via IndexedDB.\n- A mesma combinação de notícia, texto e voz reutiliza o áudio, sem gerar novamente.\n- Alterar texto ou voz gera uma nova versão.\n- Foto principal agora fica separada sobre o fundo ampliado e desfocado.\n- O proxy de imagens recebeu nova versão para evitar cache antigo.\n\nValidação: 61 testes aprovados, incluindo SSR, persistência após mudança do feed e looping sem notícias não selecionadas.\n\nAlteração local. Não reiniciei nem publiquei o Runtime. O cache de áudio vale para este navegador e dispositivo.",
+  "completedAt": "2026-10-30T04:41:00.983Z"
+}

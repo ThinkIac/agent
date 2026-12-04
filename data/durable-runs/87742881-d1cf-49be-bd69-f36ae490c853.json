@@ -1,0 +1,24 @@
+{
+  "id": "87742881-d1cf-49be-bd69-f36ae490c853",
+  "taskId": "87742881-d1cf-49be-bd69-f36ae490c853",
+  "sessionId": "orbit-n8nwbpb2t3bq",
+  "message": "Crie o plano dessa camada da Task, com suporte futuro para OCR e com suporte ao TTS que já tem, rodando Laya como decisão e um LLM com tool compatível, como uma espécie de startesd packages.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:04:40.657Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:02:08.328Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:04:41.273Z",
+  "result": "## Plano da camada de modelos\n\nA arquitetura deve separar decisão, execução e capacidades multimodais. Laya escolhe o caminho, mas somente um LLM comprovadamente compatível com tools executa o ciclo do agente.\n\n```text\nEntrada da Task\n      |\n      v\nNormalização de contexto\n  texto agora\n  OCR futuramente\n      |\n      v\nLaya local\n  decide domínio, pacote ou primeira tool\n      |\n      v\nLLM com tools\n  cria argumentos\n  chama ferramentas\n  recebe resultados\n  continua o ciclo\n      |\n      v\nResposta final\n      |\n      v\nTTS existente\n```\n\n### 1. Conceito: Starter Packs\n\nCriar pacotes instaláveis que agrupam modelos e motores compatíveis:\n\n| Starter Pack | Conteúdo | Obrigatório |\n|---|---|---:|\n| `task-core` | Laya + LLM com tools | Sim |\n| `task-voice` | Supertonic 3 INT8 e vozes existentes | Opcional |\n| `task-vision` | OCR local futuro | Opcional |\n| `task-complete` | Core + voz + OCR | Futuro |\n\nO `task-core` deve ser o mínimo funcional. Um modelo apenas conversacional não pode satisfazer esse pacote.\n\n### 2. Responsabilidades\n\n#### Laya\n\n- Escolher o domínio, especialista ou melhor primeira ferramenta.\n- Reduzir o catálogo enviado ao LLM.\n- Rodar localmente no Node e Android.\n- Manter o modelo aquecido.\n- Nunca criar argumentos de ferramentas.\n- Nunca autorizar ações sensíveis.\n- Nunca substituir o LLM executor.\n\n#### LLM com tools\n\n- Receber somente as ferramentas permitidas para a Task.\n- Produzir `tool_calls` estruturados.\n- Respeitar JSON Schema.\n- Continuar após receber o resultado da ferramenta.\n- Executar múltiplas etapas quando necessário.\n- Encerrar com uma resposta curta e própria para fala.\n- Usar somente fallback que também tenha tools validadas.\n\n#### Runtime\n\n- Aplicar permissões e governança.\n- Validar nome e argumentos de cada tool.\n- Controlar limite de iterações, timeout e cancelamento.\n- Registrar decisões, chamadas e resultados.\n- Impedir que Laya ou o LLM ampliem permissões.\n\n### 3. Contrato comum de modelos\n\nGeneralizar o manifesto at",
+  "completedAt": "2026-09-23T00:04:41.273Z"
+}

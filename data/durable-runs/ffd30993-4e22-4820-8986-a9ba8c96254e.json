@@ -1,0 +1,24 @@
+{
+  "id": "ffd30993-4e22-4820-8986-a9ba8c96254e",
+  "taskId": "ffd30993-4e22-4820-8986-a9ba8c96254e",
+  "sessionId": "orbit-30e0s82h3xo0",
+  "message": "O nó de Agente no Flow deve ter uma integração com Specialists, quando ele estiver instalado para replicar a configurações no Agent de hoje, podendo escolher um Speaclist e mudar as configurações ali depois, não deve estritamente o specialist ou precisar mudar ele, mas eles devem em si ter o mesmo protocolo, specialiste é visto como pacote padrão, eles devem se conhecer por protocolo\n\nE outra solução é que toda Tool, que for escolhida ou não, deve aparecer mais de um nó\n\nOu seja, o Agente tem 3 Tools, ele vai ser uma nova saída de tools com essas Tools visualmente, a ideia é que o usuário possa ou deixar sem preencher nada, oh pré preencher algo e deixar o resto para a IA gerar os parâmetros. Nesse caso, pode ser simples até, sinalizar isso, claro, mas quando input associado ao agente não tiver o input preenchido, a IA preenche (e opcionalmente também), se o cara abriu a Tool e preencheu, tipo o messageId que deveria, ele prevalece.\n\nCrie um bluesprint",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T21:49:28.736Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T21:46:58.698Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T21:49:28.758Z",
+  "result": "Blueprint criado em [flows-agent-specialists-tool-nodes.md](/root/code/ThinkIac/apps/thinkiac/docs/blueprints/flows-agent-specialists-tool-nodes.md).\n\nPrincipais decisões:\n\n- Specialist funciona como preset copiável, sem vínculo rígido.\n- Integração opcional por protocolo neutro `AgentProfileV1`.\n- Cada tool associada aparece como um Tool Binding conectado à porta `tools`.\n- Parâmetros usam modos explícitos `IA` ou `Fixo`.\n- Valores fixados pelo usuário sempre prevalecem sobre os gerados pela IA.\n- `autoTools` aparece como agrupamento dinâmico, sem modificar o Flow durante o run.\n- Workflows antigos com `toolNames` continuam compatíveis.\n- Implementação dividida em quatro fases, com critérios e 14 testes de aceitação.\n\nTambém diferenciei claramente Tool Binding, usado internamente pelo Agent, do nó `tool` tradicional, que continua sendo uma etapa determinística do grafo. O documento passou em `git diff --check`; nenhuma implementação foi alterada.",
+  "completedAt": "2026-09-24T21:49:28.758Z"
+}

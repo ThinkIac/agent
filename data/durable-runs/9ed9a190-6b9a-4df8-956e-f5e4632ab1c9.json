@@ -1,0 +1,25 @@
+{
+  "id": "9ed9a190-6b9a-4df8-956e-f5e4632ab1c9",
+  "taskId": "9ed9a190-6b9a-4df8-956e-f5e4632ab1c9",
+  "sessionId": "ocsjbktvnr5l",
+  "message": "Siga",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T00:52:48.309Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T00:50:09.755Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T00:52:48.321Z",
+  "result": "Implementei a versão estável `classification@3.0.0`.\n\nPrincipais mudanças:\n\n- Gate MoE local com 7 especialistas: código, web, comunicação, planejamento, runtime, mídia e conversa.\n- Seleção top-3 de especialistas.\n- Árbitro agrega rankings e entrega shortlist ao LLM.\n- Abstenção segura: baixa confiança preserva até 25 ferramentas, evitando um roteamento excessivamente estreito.\n- Métricas de especialistas, confiança, abstenção e latência no evento `classification:done`.\n- Remoção do teste obsoleto do pacote `artifacts`.\n\nArquivos principais:\n\n- [moe-router.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/moe-router.js)\n- [hook.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/hook.js)\n- [package.json](/root/code/ThinkIac/apps/thinkiac/packages/classification/package.json)\n- [moe-router.test.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/moe-router.test.js)\n\nValidação:\n\n- 38 testes aprovados, nenhuma falha.\n- Gate com catálogo sintético de 500 ferramentas: cerca de 6,4 ms.\n- Sintaxe e `git diff --check` aprovados.\n- Limite de 150 ms atendido com ampla margem.\n\nA versão está implementada e validada localmente. Não publiquei nem reiniciei o Runtime. O workspace possui muitas alterações anteriores não relacionadas, que preservei.",
+  "completedAt": "2026-11-14T00:52:48.321Z"
+}

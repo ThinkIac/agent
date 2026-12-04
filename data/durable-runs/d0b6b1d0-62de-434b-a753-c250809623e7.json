@@ -1,0 +1,24 @@
+{
+  "id": "d0b6b1d0-62de-434b-a753-c250809623e7",
+  "taskId": "d0b6b1d0-62de-434b-a753-c250809623e7",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Qual próxima etapa?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee1eb958-c417-4a54-a8fe-24eccad40f07",
+  "bootId": "2c41a527-3136-496b-a218-122a6c7c8bbb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T22:55:18.591Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T22:55:05.882Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T22:55:20.346Z",
+  "result": "A próxima etapa é voz nativa, antes do overlay real:\n\n1. Captura de microfone no Flutter com estado “ouvindo”.\n2. STT com transcrição parcial e envio do texto final para a Aurora local.\n3. TTS da resposta, segmentado por frases.\n4. Interrupção natural: se você falar de novo, o app para a fala e cancela o turno no Runtime.\n5. Confirmação nativa para ações, começando por `reminders.create`.\n\nDepois disso, implementar o overlay acionado pelo Assistente Android, validando o Runtime local antes de exibir qualquer interface. Só quando a conversa por voz estiver sólida vale habilitar o fluxo de segurar Home via `ROLE_ASSISTANT`.\n\nEu faria a próxima entrega como: “falar, transcrever ao vivo, receber resposta em streaming e ouvir a resposta”, ainda dentro da tela Flutter atual.",
+  "completedAt": "2026-09-18T22:55:20.346Z"
+}

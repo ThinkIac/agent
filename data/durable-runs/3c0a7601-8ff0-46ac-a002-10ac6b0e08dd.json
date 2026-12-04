@@ -1,0 +1,23 @@
+{
+  "id": "3c0a7601-8ff0-46ac-a002-10ac6b0e08dd",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Feito, vamos criar um protocolo melhor para specialist baseado em mover o agente e a implementação de desta casa para isso, ou seja, obter imoveis e etc deve ser uma tool e usada no specialist.\n\nDepois na parte do WhatsApp que só é o gerenciador do trafego.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T21:35:38.090Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T21:34:38.871Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T21:35:38.971Z",
+  "result": "Sim. O desenho correto é transformar o Desta Casa em um especialista executável, com ferramentas próprias, e deixar o WhatsApp responsável só pelo tráfego e pelas regras do canal.\n\nBlueprint proposto:\n\n1. `desta-casa` preserva catálogo, imóveis, geolocalização e visitas, mas expõe isso como tools seguras, como buscar imóveis, detalhar imóvel e registrar pedido de visita.\n\n2. `specialists` ganha um executor reutilizável de especialista para canais externos: resolve persona, modelo, prompt, allowlist e histórico, e permite uso das tools do Desta Casa.\n\n3. Criamos o especialista “Desta Casa” com prompt de atendimento imobiliário e allowlist apenas das tools necessárias. O modelo deixa de depender da chave OpenRouter no `catalog.json`.\n\n4. O chat público do Desta Casa passa a chamar esse executor, preservando a rota `/desta-casa/chat`, o formato de resposta, o contato humano e o evento de visita já existentes.\n\n5. `whatsapp-manager` ganha configuração por instância para vincular um `specialistId`. Ao receber mensagem Meta, ele verifica o opt-in e se a última mensagem do contato está dentro de 24 horas, executa o especialista com o histórico da conversa e envia a resposta como `authorType: agent`.\n\n6. Fora da janela, sem opt-in, em instâncias não Meta ou em falha do agente, nada é enviado automaticamente. O envio humano, templates e campanhas permanecem intactos.\n\nTestes cobrirão tools do Desta Casa, execução do especialista, compatibilidade do chat público, vínculo por instância, janela Meta válida e expirada, opt-in desligado e persistência da mensagem automática.\n\nConfirma esse blueprint para eu entrar na fase de testes e implementação?",
+  "completedAt": "2026-09-04T21:35:38.971Z"
+}

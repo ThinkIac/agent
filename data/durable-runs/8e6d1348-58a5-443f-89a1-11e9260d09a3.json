@@ -1,0 +1,25 @@
+{
+  "id": "8e6d1348-58a5-443f-89a1-11e9260d09a3",
+  "taskId": "8e6d1348-58a5-443f-89a1-11e9260d09a3",
+  "sessionId": "orbit-u0zuidjgjhgj",
+  "message": "https://github.com/secondly-com/OpenPhone\n\nO que aprender com isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-19T00:26:50.997Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-19T00:25:36.153Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-19T00:26:51.022Z",
+  "result": "O OpenPhone confirma uma direção forte para o ThinkIac: o agente deve ser uma camada operacional do sistema, não apenas um chat que tenta controlar apps.\n\nO que vale aprender e incorporar:\n\n1. Autoridade explícita por capacidade  \n   Em vez de o agente ter acesso amplo ao Android, cada ação recebe uma capacidade: ler tela, abrir app, tocar, enviar mensagem, mudar configuração, rodar em segundo plano. Ações de risco alto pedem confirmação contextual. Isso reduz automações perigosas e torna o comportamento previsível. [Capability Model](https://github.com/secondly-com/OpenPhone/blob/main/docs/CAPABILITIES.md)\n\n2. Separar raciocínio, execução e consentimento  \n   O modelo decide a intenção. O sistema local valida a ferramenta, aplica política, solicita aprovação se preciso e executa. O agente nunca deve ser a autoridade final para enviar mensagens, apagar dados ou alterar configurações. [Architecture](https://github.com/secondly-com/OpenPhone/blob/main/docs/ARCHITECTURE.md)\n\n3. Sessões duráveis e ações auditáveis  \n   Cada tarefa deve ter sessão, origem, contexto, permissões, ações feitas e resultado. Isso melhora retomada de tarefas, depuração e confiança do usuário. O OpenPhone ainda exporta trajetórias, screenshots e eventos para validação.\n\n4. Contexto estruturado, não só screenshot  \n   O sistema entrega app em primeiro plano, árvore de UI, notificações, conectividade, bateria e estado de tarefas. Para o ThinkIac, o caminho mais útil é amadurecer o contexto do Launcher e do Android bridge em dados semânticos, preservando a classificação de sensibilidade.\n\n5. Proatividade precisa ser limitada e visível  \n   Heartbeats, observadores e tarefas agendadas são poderosos, mas só funcionam bem com uma tela clara de: “o que está rodando”, “por que começou”, “o que fez” e “o que aguarda sua revisão”. O modelo de jobs em segundo plano do OpenPhone bloqueia alterações de estado sem fluxo de aprovação em primeiro plano. [Runtime Agent Protocol](https://github.com/secondly-com/",
+  "completedAt": "2026-10-19T00:26:51.022Z"
+}

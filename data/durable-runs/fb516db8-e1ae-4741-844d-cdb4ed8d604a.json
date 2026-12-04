@@ -1,0 +1,25 @@
+{
+  "id": "fb516db8-e1ae-4741-844d-cdb4ed8d604a",
+  "taskId": "fb516db8-e1ae-4741-844d-cdb4ed8d604a",
+  "sessionId": "fnrl8sd45flo",
+  "message": "Documentação\nInfiniGate\nOpen Menu\nCriar depósito (PIX ou USDT)\nv1.0.0\nOpenAPI 3.1.0\nInfiniGate — API de Integração\nIntrodução\nIntegração de pagamentos (depósitos) e saques PIX para lojas/e-commerces e corretoras/plataformas.\n\nBase URL: https://api.infini-gate.com — use este host para POST /deposit, POST /withdraw e demais rotas da API. O painel web fica em https://infini-gate.com (não use o domínio do painel como base da API).\n\nSuas chaves\nObtenha no painel do cliente, em Webhooks & APIs:\n\ndeposit — autentica depósitos · withdraw — autentica saques · webhook — verifica a assinatura dos webhooks que enviamos a você.\nIdentificação do cliente\nA identificação dos seus clientes é inteiramente sua, via:\n\nexternalId — seu identificador livre (pedido/conta/usuário); devolvido intacto no webhook.\nmetadata — objeto JSON livre (≤ 4 KB); também devolvido intacto no webhook.\nVocê correlaciona o pagamento ao seu usuário pelo externalId/metadata que enviou.\n\nSaques USDT\nSaques em USDT não podem ser automatizados via API — por segurança, são solicitados diretamente pelo painel do usuário.\n\nJá os saques PIX podem ser automatizados pela API de saque (POST /withdraw).\n\nServer\nServer:\nhttps://api.infini-gate.com\nAPI pública de integração\n\nClient Libraries\nShell Curl\nPagamentos Copy link\nDepósitos e saques PIX.\n\nPagamentosOperations\npost\n/deposit\npost\n/withdraw\nCriar depósito (PIX ou USDT)Copy link\nCria uma cobrança. Escolha o tipo pelo campo gateway:\n\npix (padrão) → retorna um PIX copia-e-cola (qrCode).\ncrypto → retorna um endereço de depósito USDT (rede Polygon).\nEm ambos, a confirmação chega pelo webhook deposit_update (status: paid). Não confie em polling — confie no webhook.\n\nBody\n·DepositRequest\nrequired\napplication/json\namountCopy link to amount\nType:number\nrequired\nArredondado a 2 casas, sempre para baixo.\n\nkeyCopy link to key\nType:string\nrequired\ndeposit key\n\ndocumentCopy link to document\nType:string\nCPF do pagador (obrigatório para PIX).\n\nemailCopy link to email\nType:string\nexternalIdCopy link to externalId\nType:string\nmax length:  \n255\nOpcional. Seu identificador livre (pedido/conta/usuário), é enviado de volta no webhook.\n\ngatewayCopy link to gateway\nType:string\nenum\nDefault\nTipo de cobrança: pix (padrão) ou crypto (USDT/Polygon).\n\nvalues\npix\ncrypto\nmetadataCopy link to metadata\nType:object\nOpcional (≤ 4 KB). Objeto JSON livre, é enviado de volta no webhook.\n\nShow Child Attributesfor metadata\nnameCopy link to name\nType:string\nwebhookUrlCopy link to webhookUrl\nType:string\nOpcional se já configurado no painel. Se não estiver configurado, é obrigatório.\n\nResponses\n\n200\nCobrança criada. id é o identificador interno da transação na InfiniGate.\n\napplication/json\n400\nCampos obrigatórios: key, amount\n\n-\ncurl https://api.infini-gate.com/deposit \\\n  --request POST \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"key\": \"<deposit key>\",\n  \"amount\": 50,\n  \"gateway\": \"pix\",\n  \"document\": \"12345678901\",\n  \"name\": \"Fulano de Tal\",\n  \"email\": \"fulano@email.com\",\n  \"externalId\": \"order-123\",\n  \"metadata\": {\n    \"accountId\": 42\n  },\n  \"webhookUrl\": \"https://voce.com/webhooks/infinigate\"\n}'\n\n--\n\n{\n  \"id\": \"a1b2c3d4-...\",\n  \"success\": true,\n  \"status\": \"pending\",\n  \"amount\": 50,\n  \"qrCode\": \"00020126...\",\n  \"qrCodeImage\": \"data:image/png;base64,...\",\n  \"externalId\": \"order-123\"\n}",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-11T23:26:59.889Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-11T23:26:04.752Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-11T23:26:59.908Z",
+  "result": "A documentação confirma que o campo correto é `qrCode`, e a rota já o lê diretamente.\n\nValidação: os 11 testes do pacote passaram, inclusive com a resposta documentada da InfiniGate.\n\nO 502 indica que a resposta efetiva recebida pelo Runtime não contém `qrCode` preenchido, ou que o Runtime ainda está usando uma versão anterior do pacote. Não gerei uma cobrança real para investigar, pois isso criaria uma transação. Para seguir, preciso da resposta real da API sem a chave de depósito.",
+  "completedAt": "2026-11-11T23:26:59.908Z"
+}

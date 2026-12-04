@@ -1,0 +1,25 @@
+{
+  "id": "2e3dca25-2cf2-4101-a8a2-9dc0a839947c",
+  "taskId": "2e3dca25-2cf2-4101-a8a2-9dc0a839947c",
+  "sessionId": "06jot1eajk58",
+  "message": "O Shell tem um histórico no Header, mas ao apertar para voltar no sistema (no Android por exemplo) ele volta para a tela inicial e a usabilidade fica ruim.\n\nTem como a gente fazer um retorno saudável sem sair do site?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T15:37:08.992Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T15:30:53.804Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T15:37:09.014Z",
+  "result": "Implementei o retorno interno saudável no Shell mobile.\n\n- Trocas entre chats e apps agora entram no histórico nativo do navegador/WebView.\n- O botão Voltar físico do Android restaura a aba anterior sem recarregar nem sair do Shell.\n- Voltar/avançar do Header permanecem sincronizados após usar o botão físico.\n- Corrigi também um uso de `history` que podia conflitar com o histórico da conversa.\n\nAlterações em [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte) e no novo helper [mobile_browser_history.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/lib/mobile_browser_history.js).\n\nValidação: compilação SSR e checagem de sintaxe passaram; o `npm test` completo não rodou porque `vitest` não está instalado no ambiente. O teste novo foi incluído na suíte do pacote.",
+  "completedAt": "2026-11-10T15:37:09.014Z"
+}

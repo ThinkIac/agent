@@ -1,0 +1,25 @@
+{
+  "id": "e075c6db-3073-4003-8344-aec6a1b8c90d",
+  "taskId": "e075c6db-3073-4003-8344-aec6a1b8c90d",
+  "sessionId": "orbit-18l4akk9k2mv",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "802b1f7b-588b-4ef1-9bbe-d53ab223b341",
+  "bootId": "8e73b05f-fd07-4b3e-84a2-30acfbef04e5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T05:28:56.846Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T05:19:24.679Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T05:29:07.334Z",
+  "recoveredAt": "2026-09-21T05:22:49.304Z",
+  "result": "Corrigi localmente o fluxo do Aurora no modo Local.\n\nCausa confirmada: o aplicativo usa o `Shell`, mas a proteção contra mensagens desaparecendo existia apenas no `Aurora/Home.svelte`.\n\nAjustes:\n\n- Preserva a mensagem otimista durante reconexões WebSocket.\n- Aguarda confirmação `user_message` antes de substituir o cache.\n- Só considera o envio concluído com `accepted`, `queued` ou `forwarded`.\n- Mantém a mensagem visível e mostra o erro quando o servidor rejeita o envio.\n\nArquivos:\n\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte:1312)\n- [contract.test.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/test/contract.test.js:167)\n\nValidação:\n\n- Contrato do Shell: 19 testes aprovados.\n- Contrato do Aurora: 4 testes aprovados.\n- Transporte Flutter SSE: 3 testes aprovados.\n- Compilação SSR do Shell concluída.\n- A suíte SSR completa travou no runner e foi interrompida, portanto não a considero aprovada.\n\nNão gerei APK nem publiquei Runtime OTA. O aparelho ainda está usando o `0.1.23`, que não contém esse ajuste.",
+  "completedAt": "2026-09-21T05:29:07.334Z"
+}

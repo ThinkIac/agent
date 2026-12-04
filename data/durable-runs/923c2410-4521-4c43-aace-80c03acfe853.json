@@ -1,0 +1,24 @@
+{
+  "id": "923c2410-4521-4c43-aace-80c03acfe853",
+  "taskId": "923c2410-4521-4c43-aace-80c03acfe853",
+  "sessionId": "orbit-n8nwbpb2t3bq",
+  "message": "Faça um estudo completo, esqueci de citar, mas também deveríamos ter um OCR como modelo baixavel que é usável pelos pacotes por cima do padrão,, preferência sempre hardware padrão \n\nCrie um plano para a implementação inicial",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8826aa8e-9f46-4c82-a5f9-9c0ebed70ab8",
+  "bootId": "65c087ef-1a64-41ac-94d6-52b6b459bec8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:42:43.325Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:38:52.423Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:42:45.482Z",
+  "result": "## Conclusão\n\nA implementação inicial deve criar uma camada única de modelos locais no aplicativo Android, em vez de adicionar um quarto gerenciador separado para OCR.\n\nA direção recomendada é:\n\n- CPU como execução padrão.\n- GPU, NNAPI ou NPU somente após benchmark no aparelho.\n- Pesos baixáveis, mas motores nativos entregues pelo APK.\n- Um catálogo comum para LLM, decisão, fala e OCR.\n- Contratos estáveis para que os pacotes consumam capacidades, sem conhecer arquivos, ONNX, GGUF ou diretórios internos.\n- OCR baseado inicialmente em PP-OCRv5 Mobile, com português e inglês.\n- Tesseract preservado como fallback no servidor.\n\nNenhum código ou task foi alterado nesta etapa.\n\n## Diagnóstico da base atual\n\n| Capacidade | Estado observado | Problema |\n|---|---|---|\n| Decisão | Laya ONNX já pode ser baixado, verificado e executado no Android | O manifesto aceita exclusivamente `decision` e `onnx-bundle` |\n| Fala | Supertonic 3 INT8 já possui download próprio e inferência com `sherpa_onnx` | Mantém catálogo, hashes, diretório e instalador separados |\n| LLM | POC com GGUF, llama.cpp JNI e API local compatível com parte da API OpenAI | Ainda não é um provider completo, não suporta tools e falta validação real no Android |\n| OCR | Pacote compartilhado já existe e atende imagens, PDF e Office | Depende de Tesseract, Poppler e LibreOffice instalados no host |\n| Modelos Android | Tela Access já lista, instala, testa e remove Laya | UI e testes estão codificados especificamente para Laya |\n\nO bloqueio principal está em [runtime_manifest.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_manifest.dart:70): ele rejeita qualquer modelo que não seja `purpose: decision` e `format: onnx-bundle`.\n\nA tela [model_access.dart](/root/code/ThinkIac/apps/mobile/lib/access/model_access.dart:86) também sempre testa o modelo como Laya e descreve todos os artefatos como fallback de decisão.\n\nO modelo de fala já tem download com SHA-256 e execução offline, mas fora do catálogo central, em [local_voi",
+  "completedAt": "2026-09-22T23:42:45.482Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a6f92cc9-0b4f-4a69-8074-cf8e46498019",
+  "taskId": "a6f92cc9-0b4f-4a69-8074-cf8e46498019",
+  "sessionId": "y9tmxecf23pf",
+  "message": "lógos pode evoluir para declarar tipo a tipagem interna das ações do provider-adapter? invés de ifs list e call ele ser obrigado a implementar determinados recursos com opcionais e obrigatório, tipo call obrigatório, list opcional?\n\nComo isso ficaria no LogosType? ao declarar um type/module/recurso ele poderia definir um psuedo classe de saida? ou o que faz sentido aqui?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "a3639dab-96c3-4374-8db5-ea50cf9e2e7d",
+  "bootId": "ca35ee07-834d-4260-a6dc-190356633f2b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T16:23:29.215Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T16:23:03.857Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T16:23:29.249Z",
+  "result": "Sim. Eu faria `provider-adapter` declarar um **contrato de operações tipadas**. Cada adaptador implementa `call` e pode implementar `list`. O Lógos valida as assinaturas, e o Runtime invoca a operação pelo nome. Assim, o adaptador deixa de receber um `request.operation` para decidir o que executar.\n\n### Como ficaria no LogosType\n\nA sintaxe abaixo é uma proposta. Eu usaria `operations` no `type` ou `module` para declarar os membros que cada recurso pode implementar.\n\n```text\ntype provider-adapter ->\n  operations:\n    call(target: string, request: Models.CallRequest): Models.CallResult\n    list?(target: string): Models.ModelDescriptor[]\n```\n\nUm pacote de transporte poderia exportar esta implementação:\n\n```text\nprovider-adapter openai ->\n  call(target: string, request: Models.CallRequest): Models.CallResult ->\n    return await callOpenAI(target, request)\n\n  list(target: string): Models.ModelDescriptor[] ->\n    return await listOpenAIModels(target)\n```\n\nO provedor continua declarando `@adapter - transports.openai`. Cada `model` vinculado a ele usa esse adaptador e mantém sua assinatura pública, como `model openaiText(input: Agent.RequestObject): string`. O Lógos valida a entrada pelo tipo do modelo, e o Runtime valida o resultado entregue ao chamador pelo tipo de retorno do modelo. `Models.CallRequest` e `Models.CallResult` formam o contrato comum do transporte. `CallResult` pode representar tanto texto quanto uma decisão estruturada, e `decision` continua sendo uma capacidade do modelo.\n\n### Onde validar\n\n| Momento | Regra |\n| --- | --- |\n| Compilação do adaptador | `call` precisa existir. Quando `list` estiver presente, sua assinatura precisa corresponder ao contrato. |\n| Vinculação do provedor | `@models - auto` exige um adaptador com `list`. `@models - manual` aceita um adaptador com apenas `call`. |\n| Execução | O Runtime chama `call` para executar um modelo e `list` para descobrir modelos em `auto`. Em `manual`, o catálogo vem dos recursos `model`. |\n\nA ideia da p",
+  "completedAt": "2026-12-01T16:23:29.249Z"
+}

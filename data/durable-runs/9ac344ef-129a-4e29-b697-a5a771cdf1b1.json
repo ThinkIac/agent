@@ -1,0 +1,25 @@
+{
+  "id": "9ac344ef-129a-4e29-b697-a5a771cdf1b1",
+  "taskId": "9ac344ef-129a-4e29-b697-a5a771cdf1b1",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Deu certo, você consegue analisar o PyBot e entender se ele consegue oferecer mais recursos aos bot via código por exemplo ou algo assim, além do JSON tradicional?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "42d02784-d001-4be5-af6b-1cd842666814",
+  "bootId": "33d4edf2-0634-45e5-bbaa-ad216650577d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T16:50:56.497Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T16:49:49.380Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T16:51:06.350Z",
+  "result": "Sim. O PyBot original é, essencialmente, uma plataforma de comportamento por código: cada módulo Python pode analisar a conversa, consultar memória/conhecimento e propor uma resposta; o árbitro escolhe a vencedora. Ele não é limitado a um JSON de regras. [README do PyBot](https://github.com/huggingface/pybot)\n\nPara o nosso PyBot JS, o melhor desenho é híbrido:\n\n- JSON para regras editáveis no Studio: condições, padrões, respostas, memória, prioridades, conhecimento e ações.\n- Módulos JS para comportamentos que não cabem bem em condições declarativas.\n- Um módulo de resposta registrado pode tratar intenção, resultado de Tool, erro ou continuidade de contexto.\n\nExemplo de extensão por código:\n\n```js\nregisterResponse({\n  id: \"consultar-pedido\",\n  intent: \"pedido_status\",\n  tools: [\"orders.get\"]\n}, ({ memory, entities }) => {\n  const orderId = entities.orderId ?? memory.get(\"pendingOrderId\");\n\n  if (!orderId) {\n    return {\n      kind: \"text\",\n      content: \"Qual é o número do pedido?\"\n    };\n  }\n\n  return {\n    kind: \"tool_call\",\n    tool: \"orders.get\",\n    arguments: { orderId }\n  };\n});\n```\n\nE uma resposta específica após a Tool:\n\n```js\nregisterResponse({\n  id: \"resultado-pedido\",\n  receives: \"tool_result\",\n  tool: \"orders.get\"\n}, ({ toolResult }) => ({\n  kind: \"text\",\n  content: `Seu pedido está ${toolResult.status}.`\n}));\n```\n\nIsso permite criar especialistas com capacidades que JSON puro não descreve bem:\n\n- cálculo, validação e parsing próprios;\n- integração com formatos ou APIs específicas;\n- políticas de decisão complexas;\n- leitores de memória especializados;\n- adaptadores de conhecimento externo;\n- composição de respostas de domínio;\n- fluxos de várias Tools;\n- regras reutilizáveis distribuídas como pacote.\n\nA distinção importante é:\n\n| Camada | Para quê |\n|---|---|\n| JSON | Configuração, regras de negócio, conteúdo e comportamento que o Studio deve editar |\n| Código JS | Nova capacidade, algoritmo ou integração |\n| Tools do ThinkIac | Efeito externo governa",
+  "completedAt": "2026-11-30T16:51:06.350Z"
+}

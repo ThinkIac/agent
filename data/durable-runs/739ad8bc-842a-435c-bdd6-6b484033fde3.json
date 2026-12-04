@@ -1,0 +1,25 @@
+{
+  "id": "739ad8bc-842a-435c-bdd6-6b484033fde3",
+  "taskId": "739ad8bc-842a-435c-bdd6-6b484033fde3",
+  "sessionId": "orbit-kcv3k6vu7a0m",
+  "message": "A versão mobile tem a tradução automático, queria idelizar um pacote de lib sync que usa um protocolo da tradução mobile e faz lip sync da boca da camera e do audio para traduzir",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T16:50:59.346Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T16:50:11.239Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T16:50:59.361Z",
+  "result": "A base já existe, mas ainda não entrega lip sync: a tradução é local via ML Kit, só retorna texto após a fala; a voz é reproduzida por TTS e a câmera ainda não fornece quadros faciais ao tradutor.\n\nEu idealizaria um pacote separado, `thinkiac_lip_sync`, acoplado à tradução por eventos, não diretamente à tela.\n\n```text\nMicrofone → STT → Tradução → TTS com PCM\n                ↓                 ↓\nCâmera → rastreador facial → compositor de boca sincronizado → preview/gravação/WebRTC\n```\n\nProtocolo interno sugerido, `thinkiac.media.sync/v1`:\n\n```json\n{\n  \"type\": \"speech.segment.ready\",\n  \"version\": 1,\n  \"sessionId\": \"uuid\",\n  \"segmentId\": \"uuid\",\n  \"source\": { \"text\": \"Olá\", \"language\": \"pt-BR\" },\n  \"translation\": { \"text\": \"Hello\", \"language\": \"en-US\" },\n  \"audio\": {\n    \"format\": \"pcm_s16le\",\n    \"sampleRate\": 24000,\n    \"channels\": 1,\n    \"startAtUs\": 0\n  },\n  \"mouth\": {\n    \"mode\": \"viseme\",\n    \"frames\": [\n      { \"atUs\": 0, \"viseme\": \"sil\", \"weight\": 1 },\n      { \"atUs\": 82000, \"viseme\": \"HH\", \"weight\": 0.8 },\n      { \"atUs\": 155000, \"viseme\": \"EH\", \"weight\": 0.9 }\n    ]\n  }\n}\n```\n\nO pacote teria quatro módulos:\n\n- `TranslationAdapter`: adapta o `TranslationService` atual e emite segmentos traduzidos.\n- `SpeechRenderer`: produz PCM e marcas temporais. O `LocalVoiceEngine` já produz PCM continuamente, então é a melhor base. O TTS padrão do Android continua como fallback sem sincronismo fino.\n- `FaceTracker`: câmera frontal, detecção de rosto e landmarks de boca, com falha segura quando não há rosto, iluminação ou permissão.\n- `LipComposer`: aplica os visemas na região da boca e entrega o vídeo para preview, gravação ou WebRTC.\n\nHá duas formas de renderizar a boca:\n\n| Modo | Resultado | Custo e viabilidade |\n|---|---|---|\n| `avatar` | Avatar 2D/3D fala com a voz traduzida | Melhor opção inicial. Mais estável e viável em tempo real no aparelho. |\n| `face-reenactment` | Altera a boca real da pessoa filmada | É o efeito de dublagem visual, mas exige modelo neural de víd",
+  "completedAt": "2026-10-18T16:50:59.361Z"
+}

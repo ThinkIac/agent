@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-10T21-28-36-848Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/test/bridge-registry.test.js",
+  "timestamp": "2026-11-10T21:28:36.848Z",
+  "session_id": "myzfiwbfmp80",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { bridgeFor, listProviderBridges } from '../core/bridgeRegistry.js';\n\ntest('optional protocol bridges expose the manager provider contract', async () => {\n  const bridges = await listProviderBridges();\n  // Bridges são extensões opcionais. O teste não presume pacotes ausentes no\n  // workspace, apenas valida o contrato dos que foram carregados.\n  assert.ok(bridges.some((bridge) => bridge.id === 'whatsmeow'));\n  const whatsmeow = await bridgeFor('whatsmeow');\n  assert.equal(whatsmeow.manifest.features.media, true);\n  assert.equal(whatsmeow.manifest.features.groupManagement, true);\n  assert.equal(typeof whatsmeow.createGroup, 'function');\n  assert.equal(whatsmeow.manifest.connection, 'qr');\n  const evolution = await bridgeFor('evolution');\n  assert.equal(evolution, null);\n});\n"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "87cfac18-8f60-49ac-9bfc-6c098c6620f5",
+  "taskId": "87cfac18-8f60-49ac-9bfc-6c098c6620f5",
+  "sessionId": "vh9kwv694s9n",
+  "message": "As tentativas de Shell continuam oferecendo:\n\nO modelo selecionado \"elisa\" falhou no pool \"pybot\"; não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool.\n\nE ele limitou agora a 200 regras, aumente esse limite para 10 mil regras.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "221a5268-48f3-4766-b492-61d1a4534ab1",
+  "bootId": "4021c99d-3b88-412b-b16f-4b0b07d4e216",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T16:35:22.546Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T16:33:37.874Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T16:35:34.595Z",
+  "result": "Corrigi os dois pontos no código local:\n\n- Limite elevado de 200 para 10.000 regras, com teste para aceitar 10.000 e rejeitar 10.001.\n- Falha do Shell corrigida na origem: ele envia `stream: true`, mas o Provider PyBot respondia HTTP 400. O endpoint agora retorna streaming SSE compatível, incluindo `tool_calls`.\n\nA leitura confirmou as alterações. Não consegui executar a suíte porque o executor continua falhando com `spawn /bin/bash ENOENT`.\n\nO Runtime precisa reiniciar para carregar as correções.\n\n```thinkiac\n[{\"type\":\"confirm\",\"question\":\"Reiniciar o Runtime agora para ativar e testar Elisa no Shell?\"}]\n```",
+  "completedAt": "2026-11-30T16:35:34.595Z"
+}

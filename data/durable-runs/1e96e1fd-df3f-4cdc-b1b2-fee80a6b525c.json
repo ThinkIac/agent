@@ -1,0 +1,25 @@
+{
+  "id": "1e96e1fd-df3f-4cdc-b1b2-fee80a6b525c",
+  "taskId": "1e96e1fd-df3f-4cdc-b1b2-fee80a6b525c",
+  "sessionId": "gph7g9voe0lv",
+  "message": "Ao clicar em Artifact no Dropdown de Shell no Chat deve abrir um modal-ui no protocolo exibindo os artefatos da sessão id e ao clicar deve abrir uma aba nova com preview de file manager",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ee62e2dc-2963-482c-baaa-2fe8398945be",
+  "bootId": "81464660-891e-4dda-88a8-a23dba9221a3",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T22:45:18.563Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T22:42:22.858Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T22:45:18.587Z",
+  "result": "Implementado.\n\n- “Artifacts” no dropdown agora emite `modal-ui` com a sessão ativa.\n- O modal abre a view auxiliar [SessionArtifacts.svelte](/root/code/ThinkIac/apps/thinkiac/packages/artifacts/views/SessionArtifacts.svelte), filtrada pelo `sessionId`.\n- Cada artefato abre uma nova aba interna com o preview do File Manager pelo protocolo `file-manager:preview`.\n- Removida a antiga biblioteca local da Shell, que listava todas as sessões.\n\nValidação aprovada:\n\n- `node packages/file-manager/test/preview.test.js`: 12 testes passaram.\n- `node --test packages/artifacts/test/*.test.mjs`: 13 testes passaram.\n- Contrato da Shell: 36 de 37 passaram. A falha restante é preexistente: falta `packages/desktop/package.json`.",
+  "completedAt": "2026-11-01T22:45:18.587Z"
+}

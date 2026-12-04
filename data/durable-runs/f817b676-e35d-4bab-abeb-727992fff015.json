@@ -1,0 +1,25 @@
+{
+  "id": "f817b676-e35d-4bab-abeb-727992fff015",
+  "taskId": "f817b676-e35d-4bab-abeb-727992fff015",
+  "sessionId": "91edfvcfh4gl",
+  "message": "Prossiga",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0fe37aeb-0250-4ffb-9f91-beb4aadffc0a",
+  "bootId": "ca6e3453-0bfc-4e64-a58e-e4ade41c28b8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T02:15:00.985Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T02:11:32.452Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T02:15:01.042Z",
+  "result": "Não há hoje um pacote local que faça 100% do SupoClip. O mais próximo é a composição de:\n\n- [`canvas-generator`](/root/code/ThinkIac/apps/thinkiac/packages/canvas-generator) para render MP4 vertical, legendas, Pexels, narração e jobs.\n- [`creative-canvas`](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas) para editor, mídia, exportação e transcrição local com `faster-whisper`.\n- [`remotion`](/root/code/ThinkIac/apps/thinkiac/packages/remotion) para vídeos gerados a partir de roteiro, não para recorte de vídeos longos.\n\nO SupoClip recebe vídeo longo, transcreve com timestamps por palavra, usa LLM para escolher trechos e pontuá-los, recorta para 9:16 seguindo rostos, aplica legendas/B-roll, permite edição e publica/mede desempenho. [Repositório](https://github.com/FujiwaraChoki/supoclip) e [arquitetura](https://github.com/FujiwaraChoki/supoclip/blob/main/docs/architecture.md).\n\n| Recurso | Base local atual | Estado |\n|---|---|---|\n| Render vertical e MP4 | Canvas Generator + FFmpeg | Existe |\n| Legendas | Canvas Generator / Creative Canvas | Existe |\n| Transcrição local com palavras cronometradas | Creative Canvas + faster-whisper | Existe, depende do motor instalado |\n| Editor visual | Creative Canvas | Existe |\n| Pexels/B-roll | Canvas Generator | Existe |\n| Upload de vídeo longo | Parcial | Falta pipeline dedicado |\n| YouTube/Twitch/Kick | Não existe | Falta |\n| Seleção IA de trechos | Não existe | Falta |\n| Score de viralidade | Não existe | Falta |\n| Crop orientado por rosto | Apenas crop central | Falta rastreador facial |\n| Fila robusta e retomável | Parcial | Falta worker próprio |\n| Publicar em TikTok, YouTube e Instagram | Não completo | Falta integrações OAuth e agendamento |\n| Feedback de performance | Não existe | Falta |\n\nMinha recomendação é criar o pacote local `supoclip`, reutilizando os três acima e sem duplicar o que já funciona. Ele precisaria de seis módulos:\n\n1. `ingest`: upload e importação com `yt-dlp`.\n2. `transcription`: `faster-whi",
+  "completedAt": "2026-11-15T02:15:01.042Z"
+}

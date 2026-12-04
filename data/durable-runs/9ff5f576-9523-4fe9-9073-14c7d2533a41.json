@@ -1,0 +1,24 @@
+{
+  "id": "9ff5f576-9523-4fe9-9073-14c7d2533a41",
+  "taskId": "9ff5f576-9523-4fe9-9073-14c7d2533a41",
+  "sessionId": "orbit-8n4bbu13iv3l",
+  "message": "Sim, certo, mas esse Shadow Git como funciona?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f0b39dc-228b-4fa8-941f-4d7bcc9c5b76",
+  "bootId": "4a9e895d-50ba-43a2-aac8-3f70cac91e5b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 2,
+    "reason": "assistant-final",
+    "at": "2026-09-17T22:02:31.036Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T22:01:16.294Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T22:02:34.757Z",
+  "result": "**O Shadow Git é um histórico automático de recuperação do Logos.** Ele usa Git de verdade, mas guarda os commits em um repositório separado do Git que você usa para desenvolver.\n\nPelo `CheckpointStore` que li, funciona assim:\n\n### 1. Cria um repositório interno\n\nNa inicialização, o Logos verifica se Git está disponível. Se estiver, prepara:\n\n```text\npackages/\n  andar/\n  aurora/\n  ...\n  .logos/\n    shadow.git/        ← histórico interno\n    checkpoints.json   ← referência estável de cada pacote\n```\n\nO `shadow.git` guarda os objetos e commits. **Os arquivos monitorados são os próprios arquivos do workspace, não uma cópia isolada.**\n\nO Logos aponta explicitamente para esse repositório usando `--git-dir` e para o workspace usando `--work-tree`. Assim, não usa o índice, as branches ou os commits do seu `.git` principal.\n\n### 2. Registra checkpoints\n\nQuando `commitStable()` é chamado, ele:\n\n1. Adiciona as alterações com `git add -A`.\n2. Cria um commit interno, com mensagem como `stable(andar): explicit`.\n3. Obtém o hash desse commit.\n4. Salva em `checkpoints.json` a referência associada ao pacote, com data e modo.\n\n**Um detalhe importante:** o `git add -A` captura o workspace inteiro, respeitando exclusões, mesmo quando o checkpoint recebe o nome de um pacote. O registro por pacote indica qual commit usar para restaurá-lo; não significa que todos os outros pacotes daquele commit tenham sido validados.\n\n### 3. Restaura arquivos quando necessário\n\nPara recuperar um pacote, ele consulta sua referência estável e faz, no repositório interno:\n\n```text\ngit checkout <commit-estável> -- <pacote>\n```\n\nIsso escreve a versão salva **diretamente sobre os arquivos atuais daquele pacote**. Também existe recuperação do workspace inteiro.\n\nPortanto, ele não mexe no histórico do seu Git principal, mas **mexe nos arquivos compartilhados com ele**. Uma restauração pode aparecer como alteração no seu `git status`.\n\n### 4. Trata bancos separadamente\n\nA implementação exclui diversos bancos e c",
+  "completedAt": "2026-09-17T22:02:34.757Z"
+}

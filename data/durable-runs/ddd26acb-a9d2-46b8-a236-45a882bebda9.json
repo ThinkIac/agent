@@ -1,0 +1,25 @@
+{
+  "id": "ddd26acb-a9d2-46b8-a236-45a882bebda9",
+  "taskId": "ddd26acb-a9d2-46b8-a236-45a882bebda9",
+  "sessionId": "wcr1xvgm6zpy",
+  "message": "Upload de Files no FilePicker tento upar um vídeo de 100mb+ ele fica travado no início, tipo 5%.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "89c1be37-6f52-4c3d-8c38-cdac2779e82f",
+  "bootId": "9f21ecc1-34ae-4120-8224-df60cb6955eb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T17:37:48.444Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T17:35:06.571Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T17:37:48.459Z",
+  "result": "Corrigi o upload de vídeos grandes no FilePicker.\n\nAlterações em:\n\n- `packages/file-manager/index.js`\n  - Troca de `memory` para `disk` no endpoint de upload.\n  - Arquivos temporários são movidos ao destino sem manter o vídeo inteiro na RAM.\n  - Mantido fallback para uploads em memória.\n\n- `packages/file-manager/test/preview.test.js`\n  - Teste atualizado para o armazenamento em disco.\n\nValidação:\n\n- Sintaxe JavaScript aprovada.\n- Teste específico de upload passou.\n- Suíte completa: 18 testes passam; 1 falha por arquivo ausente preexistente em `packages/artifacts/views/Index.svelte`.",
+  "completedAt": "2026-11-15T17:37:48.459Z"
+}

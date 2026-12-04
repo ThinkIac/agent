@@ -1,0 +1,23 @@
+{
+  "id": "794b6b33-fb94-4937-8cff-1b9a52d3df17",
+  "sessionId": "orbit-s66m1a9v5b6e",
+  "message": "Perfeito, mas os UI padrão devem manter, a princpipio.\n\nE esses apps em si devem ter um ícone na janela, ou seja, ao abrir um Flow ele vai ter \"Abrir Workspace\" ou seja, até então, a lista inicial vai ser sempre um app, ou não, dependendo do pacote implementado.\n\nMas a ideia iniccial é ter um botão de abrir workspace (e as vezes codicional, por ter quer ter uma tela aberta e etc).\n\nE aí ao abrir, ele já declara.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T20:04:13.019Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T20:03:55.443Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T20:04:15.840Z",
+  "result": "Perfeito. O app mantém sua UI padrão como entrada, e só oferece “Abrir Workspace” quando suportar esse modo.\n\nAo abrir, ele declara sua instância e capacidades no canvas compartilhado: ícone, UI embarcada, estado, ações e, futuramente, portas de conexão com outros apps.\n\n```markmap\n# Single Workspace\n## App padrão\n- tela normal do pacote\n- botão condicional \"Abrir Workspace\"\n## Ao abrir\n- cria instância no workspace\n- ícone do app é o ponto visual inicial\n- app declara adaptador e capacidades\n## Canvas\n- UI do app diretamente no canvas\n- sem janela flutuante\n- pan, zoom, seleção e persistência comuns\n## Apps\n- Flow: nós e editor no canvas\n- Breadboard: componentes próprios no canvas\n- demais: adotam o protocolo quando fizer sentido\n```\n\nA declaração pode ser um manifesto simples por pacote, algo como `singleWorkspace`, com `createInstance`, `serialize`, `render`, `actions` e conexões opcionais.\n\nConfirma que o primeiro passo deve ser criar essa infraestrutura reutilizável no Desktop/Shell e integrar o `flows` como primeiro app compatível?",
+  "completedAt": "2026-09-03T20:04:15.840Z"
+}

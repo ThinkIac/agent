@@ -1,0 +1,24 @@
+{
+  "id": "df2c9e52-418b-4611-be73-e43e6b43f3fb",
+  "taskId": "df2c9e52-418b-4611-be73-e43e6b43f3fb",
+  "sessionId": "orbit-tbi98r2681ab",
+  "message": "me explique toda lógica atual de busca de oportunidades, triagem, valores, analise de documentos e recurso",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "590e48ff-5f60-497e-8e81-d5789cf514ae",
+  "bootId": "a6f18320-6d20-4ba4-b8e4-a07fac0e8918",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T15:19:07.479Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T15:17:48.629Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T15:19:07.495Z",
+  "result": "A lógica atual do Radar é esta:\n\n1. Busca de oportunidades\n\n- Consulta PNCP e Compras.gov.br, por padrão.\n- Busca editais de proposta aberta, em todas as páginas retornadas pelas fontes, 50 por página.\n- Filtra por UF, modalidade, situação e prazo de disputa. O prazo padrão é 60 dias, com máximo de 180.\n- Remove editais encerrados, cancelados, revogados, anulados, concluídos ou suspensos.\n- Deduplica o mesmo edital vindo das duas fontes.\n- Lê os itens publicados no PNCP de cada edital ativo antes de decidir se ele é uma oportunidade. O texto resumido do objeto do edital só prioriza a ordem de leitura, não descarta resultados.\n\n2. Termos e triagem\n\nOs termos são digitados em texto livre, separados por vírgula, ponto e vírgula ou linha.\n\n- Normaliza maiúsculas, acentos e plural.\n- Termos de vestuário expandem para uma família relacionada: camisa, camiseta, polo, uniforme, tecido, roupa, fardamento, luva, EPI etc.\n- “Malha”, “algodão” e “poliéster” não bastam isoladamente, para evitar falsos positivos como próteses médicas.\n- Um edital entra se houver pelo menos um item com termo compatível e, se definido, que também atinja o valor mínimo.\n- Resultados são ordenados pelo maior valor do item compatível.\n\nOs editais excluídos ficam disponíveis com motivos, por exemplo: nenhum item compatível, valor abaixo do mínimo, ausência de itens no PNCP ou falha ao consultar itens.\n\n3. Valores\n\nO valor de cada item é:\n\n`quantidade × valor unitário estimado`\n\nExemplo: 500 camisas × R$ 200 = R$ 100.000.\n\n- Quando quantidade ou unitário não vierem da fonte, usa `valorTotal` publicado como fallback daquele item.\n- O valor mínimo configurado é comparado ao item compatível, nunca ao valor total do edital.\n- O valor de referência exibido para a oportunidade é o maior valor entre seus itens compatíveis.\n- Na análise detalhada, “total dos itens” é a soma dos valores calculados de todos os itens.\n\nNão há fallback para o valor global estimado do edital quando o PNCP não retorna nenhum item dur",
+  "completedAt": "2026-09-28T15:19:07.495Z"
+}

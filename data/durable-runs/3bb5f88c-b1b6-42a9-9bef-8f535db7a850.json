@@ -1,0 +1,24 @@
+{
+  "id": "3bb5f88c-b1b6-42a9-9bef-8f535db7a850",
+  "taskId": "3bb5f88c-b1b6-42a9-9bef-8f535db7a850",
+  "sessionId": "orbit-8w5y6il0vsrf",
+  "message": "Estou falando dos modelos grátis em:\n\nhttps://aiapiv2.pekpik.com/ nenhum tem tools?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:25:26.558Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:23:45.591Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:25:27.648Z",
+  "result": "Não. Hoje o feed gratuito do PekPik tem:\n\n- `gemini-2.5-flash`\n- `smart-chat`\n- `text-embedding-3-small`\n\nO Gemini suporta tools nativamente no ecossistema Google, mas o gateway gratuito do PekPik não entrega isso de forma confiável. Testei agora `gemini-2.5-flash` com `tools` e `tool_choice: \"required\"`: respondeu HTTP 200, mas terminou por limite de saída sem retornar nenhum `tool_call`.\n\n`smart-chat` é roteamento automático, sem contrato de tools. O modelo de embedding não serve para chat nem tools.\n\nPortanto, a configuração atual está correta: nenhum modelo gratuito do PekPik deve ser elegível como provider confiável do Shell da Aurora. O Gemini pode servir para chat experimental, mas não para executar ferramentas até o PekPik passar um teste real de chamada e retorno de tool.",
+  "completedAt": "2026-09-22T23:25:27.648Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c625d843-451a-42c1-a3c6-eb76aa42073e",
+  "taskId": "c625d843-451a-42c1-a3c6-eb76aa42073e",
+  "sessionId": "3mxncho08mhx",
+  "message": "Engine cognitiva é dependência obrigatória? O que faz? Posso apagar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f85c486f-4366-4df6-a9a9-2e797d2d862f",
+  "bootId": "ba2be83c-a2cc-454f-a64e-6de92103a96e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T21:55:48.658Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T21:52:45.606Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T21:55:48.686Z",
+  "result": "Sim, no ThinkIac atual ele é uma dependência obrigatória do Runtime.\n\nEle centraliza:\n\n- Roteamento e recomposição de skills do Agent.\n- Decisões auxiliares Jev, sempre opcionais e com fallback.\n- Controles de módulos cognitivos, como percepção, contexto e aprendizado.\n- A ponte da governança de permissões, confirmações e auditoria.\n\nVocê pode desligar quase tudo pela tela Cognição ou em `data/modules.json`. Isso preserva histórico e dados. A governança não pode ser desativada por configuração, para não remover as proteções de ações.\n\nNão apague a pasta diretamente. Há imports estáticos em `agent`, `classification`, `cognitive-governance` e `flows`; o perfil público e o Runtime Android também a classificam como pacote core. Removê-la agora tende a impedir o Agent de iniciar e pode quebrar governança e classificação.\n\nPara removê-la de verdade, seria necessário refatorar essas dependências, mover ou substituir os contratos de skills, recomposição e governança, atualizar perfis e manifestos, e validar o boot.",
+  "completedAt": "2026-11-01T21:55:48.686Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "905dce2c-304a-4e72-bdac-3029fe03ba68",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "A gente pode ter uma método CNPJá + ReceitaWS em conjunto? para 8/minuto?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T21:01:10.875Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T21:00:15.345Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T21:01:15.089Z",
+  "result": "Sim. Os limites somam 8 consultas/minuto: 5 da CNPJá e 3 da ReceitaWS. Isso já está protegido no código, mas hoje a ReceitaWS só entra quando a CNPJá falha, então a velocidade normal fica em 5/minuto.\n\nProponho mudar para filas paralelas por fonte:\n\n- 5 CNPJs/minuto pela CNPJá, prioridade por ser mais atual.\n- 3 CNPJs/minuto pela ReceitaWS, em CNPJs diferentes.\n- Se uma fonte não encontrar ou falhar após retry, aquele CNPJ segue para os fallbacks restantes.\n- O CSV mantém `enrichmentSource`, deixando claro qual resposta foi usada.\n- Sem proxy para elevar quota: os limites são por IP e devem ser respeitados.\n\nA CNPJá declara 5 consultas/minuto por IP e atualização de até 45 dias; a ReceitaWS permite 3/minuto, mas a API gratuita depende de cache, portanto pode não ter empresas recentes. [CNPJá](https://cnpja.com/api/open) [ReceitaWS](https://receitaws.com.br/api)\n\nConfirma que implemento esse modo paralelo de 8/minuto?",
+  "completedAt": "2026-09-02T21:01:15.089Z"
+}

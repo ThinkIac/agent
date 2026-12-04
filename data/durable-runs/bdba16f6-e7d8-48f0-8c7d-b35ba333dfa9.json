@@ -1,0 +1,24 @@
+{
+  "id": "bdba16f6-e7d8-48f0-8c7d-b35ba333dfa9",
+  "taskId": "bdba16f6-e7d8-48f0-8c7d-b35ba333dfa9",
+  "sessionId": "orbit-beky706i13cd",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T21:32:00.602Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T21:18:33.564Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T21:32:00.626Z",
+  "result": "Implementei o próximo bloco da versão local, sem gerar APK.\n\nPrincipais mudanças:\n\n- Terminal agora seleciona o provider `android-pty` no Runtime móvel, preservando `node-pty` no Linux/VPS.\n- Rotas de perfis, WebSocket, input, resize, encerramento e capabilities foram conectadas ao backend Android.\n- Criado addon PTY nativo ARM64 usando N-API e `/system/bin/sh`.\n- Addon configurado no CMake e carregado diretamente da área nativa assinada do aplicativo.\n- Perfis Android possuem criação, renomeação, isolamento e exclusão recuperável.\n- xterm continua totalmente local, sem CDN.\n- Modelos continuam separados do OTA e sobrevivem às atualizações do Runtime.\n- Smoke agora confirma explicitamente que o Terminal móvel escolheu `android-pty`.\n- `adm-zip` e `dockerode` foram atualizados. A vulnerabilidade alta do bundle foi eliminada.\n\nValidação concluída:\n\n- 65 testes Flutter aprovados.\n- `flutter analyze`: nenhum problema.\n- 4 testes do backend Android aprovados.\n- 6 testes do Terminal aprovados.\n- Sintaxe do addon C++ validada.\n- Smoke integral aprovado:\n  - 32 pacotes registrados;\n  - 12 views compiladas;\n  - Shell, WebSocket, Provider e Agent disponíveis;\n  - Terminal roteado para `android-pty`.\n- `git diff --check`: aprovado.\n- Nenhum APK foi gerado.\n\nArquivos centrais:\n\n- [routes.js](/root/code/ThinkIac/apps/thinkiac/packages/terminal/routes.js)\n- [runtime.js](/root/code/ThinkIac/apps/thinkiac/packages/android-shell/lib/runtime.js)\n- [native.js](/root/code/ThinkIac/apps/thinkiac/packages/android-shell/lib/native.js)\n- [android-pty.cpp](/root/code/ThinkIac/apps/mobile/android/app/src/main/cpp/android-pty.cpp)\n- [CMakeLists.txt](/root/code/ThinkIac/apps/mobile/android/app/src/main/cpp/CMakeLists.txt)\n- [validate_runtime_smoke.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/validate_runtime_smoke.mjs)\n\nLimitações ainda abertas:\n\n- O addon passou validação C++ no host, mas ainda não foi compilado pelo NDK nem executado em Android, pois isso faz parte da etapa de ",
+  "completedAt": "2026-09-26T21:32:00.626Z"
+}

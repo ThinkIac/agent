@@ -1,0 +1,23 @@
+{
+  "id": "bc847e50-0377-4a60-8379-1992e7704229",
+  "sessionId": "orbit-j7psawx7f0ci",
+  "message": "Acho que aqui a gente entra no mecanismo de Lógos, hoje tem aqueles\n\nCanvas.Widget.svelte né? como funciona?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T20:07:46.150Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T20:07:03.319Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T20:07:47.945Z",
+  "result": "Não há um `Canvas.Widget.svelte` canônico hoje. O mecanismo equivalente já existe no Desktop como contribuições declarativas para o Work Canvas.\n\nO fluxo atual é:\n\n```text\npacote externo\n  → manifest.desktopWidget ou manifest.workCanvas\n  → /aura-system/apps/list descobre e valida\n  → Desktop monta o componente pelo nome qualificado\n  → WorkCanvas controla posição, zoom, seleção e resize\n```\n\nExemplo real, em `desktop-notes`:\n\n```json\n{\n  \"manifest\": {\n    \"desktopWidget\": {\n      \"id\": \"notes\",\n      \"component\": \"desktop-notes__Notes\",\n      \"label\": \"Notes\"\n    }\n  }\n}\n```\n\nO Desktop resolve dinamicamente `desktop-notes__Notes`, que corresponde a `views/widgets/Notes.svelte`, sem importar o pacote consumidor. Ele injeta apenas um contexto neutro:\n\n```js\ndesktop={{ theme, mode: 'work', active: true }}\n```\n\nPara o novo `canvas`, esse é exatamente o caminho que eu seguiria, mas generalizando o nome e o host:\n\n```json\n{\n  \"manifest\": {\n    \"canvas\": {\n      \"id\": \"flow-editor\",\n      \"component\": \"flows__Editor\",\n      \"mode\": \"surface\",\n      \"label\": \"Editor de fluxo\",\n      \"contract\": 1\n    }\n  }\n}\n```\n\nO `canvas` descobre contribuições pelo catálogo, valida o manifesto e monta o componente dinamicamente. Flow, Desktop e Breadboard continuam donos de seus renderizadores e domínio. O `canvas` passa a fornecer câmera, interação, seleção, geometria, histórico e persistência.\n\nHá dois formatos úteis:\n\n- `mode: \"surface\"`: editor ocupa toda a área do canvas. Ideal para Flow e Breadboard.\n- `mode: \"floating\"`: item com posição, dimensões, seleção e resize. Ideal para widgets e janelas do Desktop.\n\nPortanto, não criaria um `Canvas.Widget.svelte` como contrato principal. Criaria um host interno, algo como `CanvasSurface.svelte` e `CanvasItem.svelte`, enquanto o contrato público é declarativo no `manifest.canvas`. Isso preserva o uso dinâmico e evita imports diretos entre `canvas`, Flow, Desktop e Breadboard.",
+  "completedAt": "2026-09-02T20:07:47.945Z"
+}

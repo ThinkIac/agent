@@ -1,0 +1,25 @@
+{
+  "id": "6f8c6b5b-6cd8-4a08-b35b-7de45f336f2c",
+  "taskId": "6f8c6b5b-6cd8-4a08-b35b-7de45f336f2c",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "https://github.com/NVIDIA/personaplex isso como modelo de voz na versão do Android funcionária? Invés de a gente tentar resolver como hoje?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T20:19:49.526Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T20:18:20.479Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T20:19:49.546Z",
+  "result": "Não como substituto local do Android hoje.\n\nO PersonaPlex é um agente completo speech-to-speech em tempo real, não apenas um TTS. Ele substituiria STT + LLM de conversa + TTS e exige servidor PyTorch/CUDA. O modelo oficial tem 7B parâmetros em BF16, foi validado em A100/H100/Linux e é focado explicitamente em fala inglesa. [Model card da NVIDIA](https://huggingface.co/nvidia/personaplex-7b-v1)\n\nNo app Android atual, a voz local é o Supertonic 3 em ONNX quantizado, com download de ~145 MB, executado no aparelho e com 10 vozes. Isso é exatamente a categoria apropriada para TTS offline. [local_voice_engine.dart](/root/code/ThinkIac/apps/mobile/lib/services/local_voice_engine.dart:45)\n\n| Opção | Viabilidade |\n|---|---|\n| PersonaPlex diretamente no celular | Não viável na prática |\n| PersonaPlex em GPU remota, Android como cliente | Viável, mas exige backend de streaming, autenticação, custo e rede estável |\n| Supertonic + STT/LLM atuais | Melhor para voz local em pt-BR e uso offline |\n\nMesmo quantizado, há relatos de cerca de 9,6 GB de VRAM, e a própria NVIDIA diz não haver quantização oficial para caber em 8 GB. [Discussão oficial](https://huggingface.co/nvidia/personaplex-7b-v1/discussions/33) O projeto também requer codec Opus, servidor HTTPS/WebSocket e trata áudio a 24 kHz. [Repositório](https://github.com/NVIDIA/personaplex)\n\nMinha recomendação: não trocar a solução atual por ele. Se quisermos testar a experiência de conversa full-duplex, criamos um modo experimental remoto, separado do TTS local, e validamos primeiro em inglês. Para pt-BR e Android offline, ele não resolve o problema atual.",
+  "completedAt": "2026-10-12T20:19:49.546Z"
+}

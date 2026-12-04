@@ -1,0 +1,25 @@
+{
+  "id": "91b0fdfc-15f7-4476-911a-f89ee7c8a1cf",
+  "taskId": "91b0fdfc-15f7-4476-911a-f89ee7c8a1cf",
+  "sessionId": "orbit-enj3lst1byt5",
+  "message": "não está monitorando, mesmo após o login",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9a495761-5e3a-47af-8006-1c557fea09b2",
+  "bootId": "410d852a-465e-4f54-835a-8ce74a16d516",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-30T23:11:34.227Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-30T23:06:34.040Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-30T23:11:34.237Z",
+  "result": "A causa provável foi uma falsa detecção de login: o portal mantém formulários ocultos na sala autenticada, e o conector interpretava isso como sessão não autenticada.\n\nCorrigi e gerei o conector 1.8.2:\n\n[Baixar conector 1.8.2](</root/code/ThinkIac/apps/thinkiac/public/downloads/thinkiac-licitacoes-connector.zip>)\n\nValidação:\n\n- ZIP íntegro com os 4 arquivos da extensão.\n- Browser: 8/8 testes aprovados.\n- Licitações: 81/81 testes aprovados.\n- Estado atual ainda não confirma leitura: `lastReadingAt: null`.\n\nApós instalar:\n\n1. Extraia o ZIP.\n2. Em `chrome://extensions`, remova ou recarregue a versão antiga.\n3. Recarregue o ThinkIac.\n4. Faça login e abra a sala `196906`.\n5. Execute “Testar monitor automático”.\n\nA confirmação real ocorrerá quando `lastReadingAt` deixar de ser nulo e `messageCount` aumentar.",
+  "completedAt": "2026-09-30T23:11:34.237Z"
+}

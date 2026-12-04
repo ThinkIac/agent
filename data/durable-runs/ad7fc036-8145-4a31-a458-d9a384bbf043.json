@@ -1,0 +1,24 @@
+{
+  "id": "ad7fc036-8145-4a31-a458-d9a384bbf043",
+  "taskId": "ad7fc036-8145-4a31-a458-d9a384bbf043",
+  "sessionId": "orbit-beky706i13cd",
+  "message": "Revise e crie o plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T19:47:48.896Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T19:45:03.462Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T19:47:48.908Z",
+  "result": "Revisei o estado atual e criei o plano completo em [PLANO-OTA-V1-FUNCIONAL.md](/root/code/ThinkIac/apps/mobile/PLANO-OTA-V1-FUNCIONAL.md).\n\nPrincipais conclusões:\n\n- O OTA já monta aproximadamente 29 pacotes, mas o smoke test exercita somente Usage, Tasks e Package Manager.\n- `android-shell` possui o contrato do provider, mas o Terminal ainda usa diretamente a implementação Linux.\n- O APK contém `libnode.so`, porém não contém `android-pty.node`.\n- O Terminal continua dependendo do CDN do xterm, portanto não funciona integralmente offline.\n- A compatibilidade dos pacotes é declarativa, sem matriz de resultado por pacote.\n- Ainda não existe homologação do APK atual em aparelhos Android reais.\n- O working tree mistura OTA, modelos, assistente, voz, launcher e overlay, aumentando o risco da candidata.\n\nO plano organiza o trabalho em seis fases:\n\n1. Congelar e reproduzir a baseline.\n2. Criar matriz e gates automáticos por pacote.\n3. Entregar PTY Android real e Terminal offline.\n4. Compatibilizar o conjunto básico pacote por pacote.\n5. Validar robustez, atualização e rollback.\n6. Homologar os artefatos finais em aparelhos reais.\n\nA prioridade técnica imediata ficou:\n\n1. Manifesto real de compatibilidade.\n2. Smoke test para todos os pacotes anunciados.\n3. Provider comum Linux/Android para o Terminal.\n4. `android-pty.node` ARM64 integrado ao APK.\n5. xterm empacotado localmente.\n6. Homologação em aparelho e somente então promoção para versão final.\n\nNenhuma implementação do Runtime foi alterada nesta etapa. A única mudança foi a criação do plano revisado de 237 linhas.",
+  "completedAt": "2026-09-26T19:47:48.908Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "08bb61dc-233b-4d55-81cb-9e68b8f3ce1d",
+  "taskId": "08bb61dc-233b-4d55-81cb-9e68b8f3ce1d",
+  "sessionId": "orbit-hfn896jbzac1",
+  "message": "Isso ajeita tambem sidemenu, do shell? ali que pega mais, parece que todos pacotes com views aparecem la como se fosse widget valido",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "06332966-0f97-4556-8d5e-73a9cae8d88f",
+  "bootId": "3d98c83e-23da-47a6-847c-6590691ad452",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T02:33:14.906Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T02:32:00.240Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T02:33:14.928Z",
+  "result": "Não. A correção anterior afeta apenas o `WidgetMenu` do Desktop.\n\nO `SideMenu` do Shell continua lendo `manifest.menu`. Confirmei que não são todos os pacotes com views automaticamente: existem 27 pacotes declarando `manifest.menu`, muitos apontando para `Index` ou `Home`. Por isso parecem widgets válidos, mas abrem a página principal.\n\nNesse caso, o problema está nas declarações antigas dos pacotes, não no filtro corrigido do Desktop. A solução adequada é exigir uma ativação explícita para o SideMenu, por exemplo `menu.sidebar: true`, e migrar somente os widgets realmente próprios para essa área. Ainda não apliquei essa segunda mudança.",
+  "completedAt": "2026-10-23T02:33:14.928Z"
+}

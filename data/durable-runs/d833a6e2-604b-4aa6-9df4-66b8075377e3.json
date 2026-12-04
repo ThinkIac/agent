@@ -1,0 +1,25 @@
+{
+  "id": "d833a6e2-604b-4aa6-9df4-66b8075377e3",
+  "taskId": "d833a6e2-604b-4aa6-9df4-66b8075377e3",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "Análise todo o apps, estamos perto a lançar uma versão.\n\nQuero ver o que falta, se vale meter feature flag em coisa que não compensa levar agora.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T22:09:48.008Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T21:56:21.268Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T22:09:48.027Z",
+  "result": "Minha conclusão: ainda não lançaria este estado como versão estável. Está próximo, mas há quatro bloqueadores objetivos e algumas funcionalidades que devem entrar desligadas.\n\n## Bloqueadores\n\n| Prioridade | Problema | Evidência |\n|---|---|---|\n| P0 | Contrato OTA inconsistente | Testes Node: 25 passaram, 1 falhou porque `browser` está no manifesto, mas o teste exige sua exclusão |\n| P0 | Nova Activity por pacote sem validação real | Só existem testes textuais. Não há teste Android de renderer morto, baixa memória ou oito WebViews simultâneas |\n| P0 | Release não reproduzível pelo Git | Em `apps/mobile` existem 109 arquivos não rastreados e 16 modificados, incluindo partes fundamentais do Runtime |\n| P0 | Versão reutilizada | O APK recém-compilado continua `1.0.72+2078`, embora contenha mudanças posteriores ao APK público `1.0.72` |\n\n## Feature flags recomendadas\n\n| Funcionalidade | Estado para lançamento |\n|---|---|\n| Launcher e abertura tradicional pela Shell | Ativada |\n| Runtime local e recuperação atual | Ativada |\n| GeckoView Browser | Ativada, após corrigir o contrato OTA |\n| Tarefas independentes por pacote | Desligada por padrão |\n| Floating Shell | Desligada por padrão |\n| Wake word e inicialização no boot | Beta, desligada |\n| Modo Focus via ADB | Beta, desligado |\n| Modelos locais, voz neural e lip sync | Opt-in, fora do primeiro onboarding |\n| Gestos configuráveis do Launcher | Ativados, pois possuem fallback e testes |\n| Device Admin | Somente dentro de área avançada, nunca solicitado automaticamente |\n\nHá um erro concreto na flag existente: [build.gradle.kts](/root/code/ThinkIac/apps/mobile/android/app/build.gradle.kts) define `floatingShellEnabled` como `true` por padrão, embora o próprio comentário determine rollout opt-in.\n\nPara as tarefas independentes, eu criaria `RUNTIME_PACKAGE_TASKS_ENABLED=false`. Quando desligada, a abertura usa o fluxo anterior pela Shell. Assim preservamos o código sem expor o risco novo.\n\n## Risco das tarefas independente",
+  "completedAt": "2026-10-21T22:09:48.027Z"
+}

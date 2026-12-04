@@ -1,0 +1,25 @@
+{
+  "id": "a25b999a-8d15-48a9-8368-2d40cb676301",
+  "taskId": "a25b999a-8d15-48a9-8368-2d40cb676301",
+  "sessionId": "orbit-9r1okvbb9ved",
+  "message": "Preciso fazer uma limpeza aí, liste e me ajude a apagar algumas coisas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:19:15.800Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:17:19.074Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:19:15.823Z",
+  "result": "Encontrei 5,1 GB livres no disco, que está em 95% de uso.\n\nPrincipais candidatos:\n\n| Item | Tamanho | Observação |\n|---|---:|---|\n| `apps/mobile/build` | 5,0 GB | Artefatos de build Flutter, recriáveis |\n| `apps/mobile/.local-models` | 6,2 GB | Modelos locais |\n| `apps/mobile/.local-runtime-dist` | 6,4 GB | Distribuição local com modelos |\n| `apps/thinkiac/public/android/thinkiac` | 7,0 GB | Runtime Android publicado, também contém modelos |\n| `packages/terminal/profiles` | 2,0 GB | Perfis locais, precisa revisão |\n| `packages/terminal/shared-cache` | 2,3 GB | Cache compartilhado, precisa revisão |\n| `.git` | 2,9 GB | Histórico Git, não recomendo remover manualmente |\n| `.local/observatorio-eleitoral` | 1,3 GB | Base de dados eleitoral |\n| `.disabled-packages` + `.legacy-disabled-packages` | 1,1 GB | Pacotes desativados |\n\nHá várias cópias aparentes dos mesmos modelos locais nos diretórios Android e mobile. Só os builds Flutter são uma limpeza segura e devem liberar cerca de 5 GB.\n\n```thinkiac\n[\n  {\n    \"type\": \"multi_choice\",\n    \"question\": \"Quais grupos você quer que eu prepare para exclusão? Depois confirmarei a remoção exata.\",\n    \"options\": [\n      \"Build Flutter recriável: apps/mobile/build (5,0 GB)\",\n      \"Cache do terminal: packages/terminal/shared-cache (2,3 GB)\",\n      \"Pacotes desativados: .disabled-packages e .legacy-disabled-packages (1,1 GB)\",\n      \"Modelos locais e distribuições Android, após conferir duplicatas (até 19,6 GB)\",\n      \"Perfis do terminal, após listar o conteúdo (2,0 GB)\",\n      \"Dados eleitorais locais, após confirmar necessidade (1,3 GB)\"\n    ],\n    \"mode\": \"multi\",\n    \"minSelect\": 1\n  }\n]\n```",
+  "completedAt": "2026-10-09T17:19:15.823Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "a7db0b24-586b-4711-b12f-5f7731b84e47",
+  "sessionId": "orbit-vfdgz081ei3z",
+  "message": "Implemente",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:45:41.491Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:41:50.336Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:45:42.375Z",
+  "result": "Fase 3 implementada: o pool agora é compatível por Release Bundle.\n\n- Cada instância pré-aquecida registra `bundleId` e `manifestFingerprint`.\n- Claim exige digest, bundle e manifesto exatos.\n- Estoque livre antigo ou incompatível é drenado e reposto com o bundle ativo.\n- Reposição pré-puxa o digest certo e injeta o manifesto antes do readiness.\n- Status e alarmes contam apenas o estoque válido para a release ativa.\n- Linhas legadas seguem compatíveis somente enquanto o bundle ativo for legado.\n\nArquivos: [instance.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/instance.js), [schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/cloud/schema.prisma), [testes](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/pool-bundle.test.js), [blueprint](/root/code/ThinkIac/apps/thinkiac/packages/cloud/RELEASE_BUNDLE_BLUEPRINT.md).\n\nValidação: `npm test --prefix packages/cloud` passou com 39 testes.\n\nAinda não apliquei migração de schema nem publiquei imagem ou código em produção.",
+  "completedAt": "2026-09-04T22:45:42.375Z"
+}

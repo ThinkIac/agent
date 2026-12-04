@@ -1,0 +1,25 @@
+{
+  "id": "1052256f-acf3-4a87-a4ca-3115910e1306",
+  "taskId": "1052256f-acf3-4a87-a4ca-3115910e1306",
+  "sessionId": "orbit-x8vlecy9dfrv",
+  "message": "Agora quero oferecer tts do openrouter que tem free la e fallback em tts nativo do browser.\nQuero uma voz feminina, de ancora, gentil e capiciosa. ja tem chaves openrouter configurada, queria reaproveitar.\n\nOutra coisa é a boca começar junto com o audio, se fizer sentido, ate analisar audio pra gerar uma boca mais realista",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f0246d1e-3bf5-420a-8d1c-5d95e109fb19",
+  "bootId": "b5fd54d3-f21a-4764-a3c8-f297bf08108d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-26T03:23:21.180Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-26T03:20:25.796Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-26T03:23:21.197Z",
+  "result": "Implementei o TTS pelo OpenRouter com fallback nativo.\n\n- Modelo gratuito: `fish-audio/s2.1-pro-free:free`.\n- Voz direcionada para português brasileiro, feminina, estilo âncora, gentil, segura e cativante.\n- Reutiliza as credenciais OpenRouter existentes somente no backend.\n- A chave nunca é enviada ao navegador.\n- Se OpenRouter falhar, usa automaticamente `speechSynthesis` com preferência por voz feminina `pt-BR`.\n- A boca começa no evento real `playing`.\n- O lip-sync analisa a amplitude do áudio com Web Audio.\n- Abertura máxima limitada e suavizada para evitar movimentos abruptos.\n- Ao terminar o áudio, a boca fecha gradualmente.\n- O endpoint Google personalizado continua disponível e tem prioridade quando configurado.\n\nValidação:\n\n- 23 testes aprovados, incluindo SSR, fallback e sincronização pelo áudio.\n- Teste real do OpenRouter retornou MP3 válido de 49.318 bytes com ID de geração.\n- O `npm test` global continua bloqueado pelo conflito preexistente das duas workspaces `tiktok-live-bridge`; a suíte isolada passou integralmente.\n- A API e o modelo gratuito foram confirmados na [documentação oficial do OpenRouter](https://openrouter.ai/blog/tutorials/text-to-speech/) e na [página do S2.1 Pro Free](https://openrouter.ai/fish-audio/s2.1-pro-free:free).\n\nArquivos principais:\n\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/views/Index.svelte)\n- [tts.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/lib/tts.js)\n- [index.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/index.js)\n- [tts.test.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/test/tts.test.js)\n\nA alteração está local. Não reiniciei o Runtime. Recarregue a interface e use “Falar pelo personagem” para testar.",
+  "completedAt": "2026-10-26T03:23:21.197Z"
+}

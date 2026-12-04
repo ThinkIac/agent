@@ -1,0 +1,23 @@
+{
+  "id": "71648a4b-4b3b-43db-b9df-7617a9cdf09f",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Vamos resolver esses:\n\nCorrigir as falhas expostas pelo test:all:\n\nAurora depende de contribuições/estado ausentes.\nWorkloads referencia packages/vps/hosts.js, inexistente.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T20:07:30.655Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T20:04:22.417Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T20:07:30.967Z",
+  "result": "## Blueprint: estabilizar Aurora e Workloads\n\nReproduzi o estado atual. Hoje existem 5 falhas focadas: 4 na Aurora e 1 em Workloads.\n\n### 1. Tornar os testes da Aurora independentes do estado dos pacotes\n\n- Remover referências rígidas aos antigos caminhos:\n  - `.disabled-packages/projects/...`\n  - `packages/pocket-tts/...`\n- Substituir essas verificações por testes herméticos dos contratos genéricos de `inputbar` e `messageActions`.\n- Manter a validação de que Aurora não incorpora views de pacotes opcionais.\n- Atualizar a expectativa obsoleta do Process Manager de `Gerenciador de Tarefas` para o valor atual `Task Manager`.\n\n### 2. Formalizar a integração opcional com ntfy\n\n`NotifyOptIn` foi reintegrado à Aurora depois que o teste arquitetural foi criado.\n\nA menor correção compatível será:\n\n- Registrar `ntfy` em `core-boundary.json` como dependência opcional.\n- Verificar a disponibilidade do pacote antes de mostrar o ativador.\n- Quando `ntfy` estiver ausente, não mostrar um botão incapaz de concluir a ativação.\n- Preservar o fluxo atual no aplicativo nativo quando `ntfy` estiver ativo.\n- Manter proibidos imports estáticos de views externas.\n\n### 3. Desacoplar Workloads do pacote VPS desativado\n\nO pacote `vps@1.0.0` foi desativado corretamente e está em `.disabled-packages/vps/1.0.0`. Workloads ainda faz import estático do caminho ativo antigo.\n\nA correção será:\n\n- Remover o import direto `../vps/hosts.js`.\n- Obter hosts pelo contrato já existente `thinkiac:vps:hosts`.\n- Adaptar `HostScheduler` para aceitar carregamento assíncrono.\n- Se o provedor VPS estiver ausente, retornar catálogo vazio.\n- Permitir import, listagem e boot de Workloads normalmente.\n- Falhar de forma explícita somente ao tentar criar um workload sem host elegível.\n- Não reativar nem copiar arquivos do pacote VPS desativado.\n\n### 4. Testes antes da implementação\n\nAdicionar ou ajustar testes para provar:\n\n- Aurora passa sem Projects e Pocket TTS instalados.\n- Contribuições sintéticas continuam normal",
+  "completedAt": "2026-09-05T20:07:30.967Z"
+}

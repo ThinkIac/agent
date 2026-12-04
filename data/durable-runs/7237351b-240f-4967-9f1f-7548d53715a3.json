@@ -1,0 +1,23 @@
+{
+  "id": "7237351b-240f-4967-9f1f-7548d53715a3",
+  "sessionId": "orbit-gplws2udgc10",
+  "message": "Recomeçar campanha incompleta\nManter os destinatários já enviados intactos e retomar somente os pendentes e as falhas reprocessáveis? Os limites de envio e as políticas da campanha continuarão valendo.\n\nmas ao clicar continua pausado",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T06:27:43.846Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T06:25:39.189Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T06:27:46.100Z",
+  "result": "Corrigido: a execução pausada podia sobrescrever a retomada e devolver a campanha para `paused`.\n\nAgora cada execução valida se ainda é a ativa antes de alterar status ou encerrar o runner. Nada foi resetado: enviados, pendentes, falhas e políticas foram preservados.\n\nTestes: 63 aprovados.\n\n[emailHandler.js](/root/code/ThinkIac/apps/thinkiac/packages/email-manager/emailHandler.js:684) · [teste](/root/code/ThinkIac/apps/thinkiac/packages/email-manager/test/campaignDeletion.test.js:135)",
+  "completedAt": "2026-09-03T06:27:46.100Z"
+}

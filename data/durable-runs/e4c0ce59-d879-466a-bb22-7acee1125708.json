@@ -1,0 +1,24 @@
+{
+  "id": "e4c0ce59-d879-466a-bb22-7acee1125708",
+  "taskId": "e4c0ce59-d879-466a-bb22-7acee1125708",
+  "sessionId": "orbit-3dfh3lqkq0km",
+  "message": "Seria possível, nesse formato, a gente ter sites que usam logos + um módulo front ou algo assim, onde o usuário consiga usar o próprio modelo baixado pra infererir num app no servidor do cliente?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T02:22:37.569Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T02:21:35.675Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T02:22:37.579Z",
+  "result": "Sim. O Lógos já possui os blocos principais para isso: Views Svelte, rotas no servidor e o evento `llm:call`, que encaminha inferência para um provider configurado. O ponto decisivo é onde o modelo foi baixado.\n\n### Modelo no servidor do cliente\n\nEsse é o cenário mais direto:\n\n```text\nView Svelte\n   ↓ POST\nRota do pacote Lógos\n   ↓ llm:call\nProvider local\n   ↓\nOllama / llama.cpp / vLLM / servidor OpenAI-compatible\n```\n\nO site seria um pacote normal:\n\n```text\npackages/meu-app/\n├── package.json\n├── index.js\n├── inference.js\n└── views/\n    └── Index.svelte\n```\n\nA View envia o texto ou arquivo para uma rota do próprio pacote. A rota valida usuário, limites e modelo permitido, e então chama `llm:call`. O navegador nunca recebe caminho do modelo, chave ou acesso direto ao processo de inferência.\n\nIsso permite distribuir um app Lógos para o servidor do cliente e fazê-lo usar o modelo que aquele cliente escolheu no painel de Providers.\n\n### Modelo baixado no celular do usuário\n\nTambém é possível, mas o caminho é diferente:\n\n```text\nSite Lógos no WebView\n   ↓ solicitação autorizada\nBridge Flutter\n   ↓\nThinkIac Edge no aparelho\n   ↓\nModelo local baixado\n```\n\nO workspace já contém sinais dessa arquitetura: existe o provider `thinkiac-edge`, tratado como provider Android em loopback, inclusive com estado de “modelo ainda precisa ser baixado”.\n\nAqui não devemos permitir que qualquer site aberto no navegador interno invoque o modelo. A bridge ficaria disponível somente para Views confiáveis do Shell, com:\n\n- origem e sessão validadas;\n- consentimento explícito do usuário;\n- lista limitada de operações;\n- tamanho máximo de entrada;\n- cancelamento e progresso;\n- nenhuma exposição de arquivos, tokens ou endereço loopback;\n- bridge completamente ausente em sites externos.\n\n### Produto recomendado\n\nEu criaria uma capacidade reutilizável chamada, conceitualmente, `local-inference`:\n\n1. Um contrato único para os apps:\n   `infer({ model, messages, options })`.\n2. Um roteador escolhe onde",
+  "completedAt": "2026-09-28T02:22:37.579Z"
+}

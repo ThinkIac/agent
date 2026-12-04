@@ -1,0 +1,25 @@
+{
+  "id": "138fbabd-e9d8-4e81-9c59-a0528f9d8c08",
+  "taskId": "138fbabd-e9d8-4e81-9c59-a0528f9d8c08",
+  "sessionId": "orbit-3ddttav7qcwd",
+  "message": "Hoje 100% do Voice no Launcher vai para o runtime, até um oi tudo bem, além de, ele sempre repetir genericamente a mesma frase, depois de Runtime responder ele simplesmente repete a resposta do Runtime duas vezes",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T23:55:03.717Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T23:51:42.885Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T23:55:03.764Z",
+  "result": "Corrigi o Voice do Launcher.\n\n- “Oi”, “olá” e conversa curta agora respondem localmente, sem chamar o Runtime.\n- O Runtime não anuncia mais uma frase genérica antes de processar.\n- Tokens continuam visíveis durante a resposta, mas o TTS só fala a resposta final confirmada pelo Runtime, uma única vez.\n- A mesma proteção vale para a tela de assistente sobre outros apps.\n\nValidação aprovada:\n\n- 17 testes de voz e transporte\n- `flutter analyze` sem problemas\n\nArquivos principais: [turn_transport.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_transport.dart), [turn_controller.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_controller.dart), [launcher_screen.dart](/root/code/ThinkIac/apps/mobile/lib/launcher_screen.dart).",
+  "completedAt": "2026-10-17T23:55:03.764Z"
+}

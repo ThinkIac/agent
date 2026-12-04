@@ -1,0 +1,23 @@
+{
+  "id": "d0eb167b-4bfd-49d5-8b09-97ae31e0519d",
+  "sessionId": "orbit-elga9pmdr19a",
+  "message": "Sugira mais melhorias gerais",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "64cf53eb-a8d5-4dcb-9ec1-3887efe7f77b",
+  "bootId": "d052a01a-8cc7-44a4-8554-70ac9a3f5ab8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T23:08:35.886Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T23:08:10.893Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T23:08:36.271Z",
+  "result": "A próxima melhoria seria fazer o Runtime sustentar as regras que hoje dependem do prompt. Isso reduziria contexto repetido e tornaria a execução mais previsível.\n\nEu priorizaria:\n\n| Prioridade | Melhoria | Resultado esperado |\n|---|---|---|\n| Alta | Vincular recibos à tarefa, pacote e hash do candidato | Uma rejeição antiga não interfere em outro trabalho. |\n| Alta | Expor o estado da entrega: alteração local, validação, aceite e ativação | O agente informa exatamente o que foi concluído. |\n| Alta | Ter uma fonte única para autorização e permissões | Engineer, ferramentas e prompt não pedem confirmações conflitantes. |\n| Alta | Testar a composição final dos prompts | Detectar regras duplicadas, instruções incompatíveis e contexto obsoleto. |\n| Média | Carregar contexto por relevância, com limite de tamanho | Substituir o inventário completo de pacotes por informações necessárias à tarefa. |\n| Média | Separar preferências, fatos e telemetria na memória | Estatísticas de ferramentas deixam de competir com decisões úteis. |\n| Média | Padronizar erros das ferramentas | Retornar causa, possibilidade de nova tentativa e ação necessária de forma consistente. |\n| Média | Manter contratos verificáveis de rotas, eventos e capacidades | Detectar incompatibilidades antes de apresentar um candidato ao Runtime. |\n\nNo **Engineer**, acrescentaria três práticas:\n\n- **Critérios de aceite observáveis:** definir o comportamento esperado antes de editar, com detalhe proporcional à mudança.\n- **Diagnóstico antes da correção:** relacionar sintoma, evidência e causa provável. Ampliar o escopo apenas quando houver justificativa.\n- **Encerramento consistente:** informar resultado, validação e pendências. Quando houver rejeição, mostrar qual candidato falhou e qual versão permanece ativa.\n\nNos **prompt parts**, cada parte poderia declarar sua finalidade, condição de ativação, origem e validade. Dados operacionais, como sessão conectada e recibos, deveriam ser substituídos quando mudam, evitan",
+  "completedAt": "2026-09-08T23:08:36.271Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "27867fe3-f252-4466-901d-381ab8d57ee6",
+  "taskId": "27867fe3-f252-4466-901d-381ab8d57ee6",
+  "sessionId": "82bs2g3ju52x",
+  "message": "Quero que vá no endpoint /models e liste eles, depois peça um OK pra todos e vê qual responde.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "82793a02-5130-463c-bf14-27d07167edb0",
+  "bootId": "396b0c4d-0f94-4fad-8089-77257d69d4d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T20:47:29.774Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T20:43:33.510Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T20:47:29.825Z",
+  "result": "A consulta autenticada a `/models` funcionou e retornou **501 IDs**. Enviei um pedido de “OK” a cada um; **18 responderam “OK”** e um retornou texto sem concluir a resposta.\n\nA [lista completa com o resultado de cada teste](/tmp/openai-compatible-modelos-teste.md) inclui o código HTTP, o modelo informado na resposta e o resultado do teste de tool quando realizado.\n\nDos 18 que responderam “OK”, **14 retornaram uma chamada à função de teste**. Os outros quatro receberam HTTP 429 no teste de tool, então o suporte deles continua indeterminado. Os demais testes tiveram, entre outros resultados, 156 respostas HTTP 503, 73 HTTP 429 e quatro tempos esgotados. A lista também inclui modelos de imagem e áudio, para os quais uma solicitação de chat pode não ser adequada.\n\nO provider removeu prefixos dos IDs nas respostas, portanto não é possível garantir apenas por esse campo que todos os modelos foram executados sem roteamento interno. **O catálogo do Runtime não foi atualizado**; os resultados são preliminares e o teste de tool verificou a chamada retornada, não um ciclo completo de execução.",
+  "completedAt": "2026-11-16T20:47:29.825Z"
+}

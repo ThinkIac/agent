@@ -1,0 +1,23 @@
+{
+  "id": "34b3addb-65c2-4e8f-851e-435eb4710d28",
+  "sessionId": "orbit-fhv5h02mvsib",
+  "message": "Não, usar os dados de prisma para usar como fields.\nEntão numa componente poder associar um model a um componente para que use nele as coisas?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T06:02:52.114Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T06:02:32.287Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T06:02:54.528Z",
+  "result": "Sim, isso faz mais sentido: o componente pode declarar uma fonte de dados do Prisma e mapear campos do model para a interface.\n\nPor exemplo, um `ProductGrid.svelte` pode receber produtos como prop:\n\n```svelte\n<script>\n  export let products = [];\n</script>\n\n{#each products as product}\n  <article>\n    <img src={product.imageUrl} alt={product.name} />\n    <h2>{product.name}</h2>\n    <p>{product.price}</p>\n  </article>\n{/each}\n```\n\nO schema do bloco associa esse componente ao model e expõe os campos possíveis:\n\n```js\nexport default {\n  name: 'ProductGrid',\n  dataSource: {\n    model: 'Product',\n    mode: 'many',\n    fields: ['id', 'name', 'price', 'imageUrl'],\n    filters: { published: true },\n    orderBy: { createdAt: 'desc' },\n    limit: 12\n  },\n  props: {\n    columns: { type: 'number', default: 3 },\n    showPrice: { type: 'boolean', default: true }\n  },\n  bindings: {\n    products: '$data'\n  }\n}\n```\n\nO JSON da página não guardaria os produtos. Guardaria a configuração da consulta e do visual:\n\n```json\n{\n  \"type\": \"ProductGrid\",\n  \"props\": {\n    \"columns\": 4,\n    \"showPrice\": true\n  },\n  \"data\": {\n    \"model\": \"Product\",\n    \"filters\": { \"published\": true },\n    \"limit\": 8\n  }\n}\n```\n\nNa renderização, uma rota do servidor consulta o Prisma, valida quais models e campos o bloco pode acessar, e entrega o resultado ao Svelte:\n\n```svelte\n<ProductGrid products={data.products} columns={4} showPrice />\n```\n\nIsso permite também um Hero ligado a `SiteSettings`, uma página de blog ligada a `Post`, ou uma seção de depoimentos ligada a `Testimonial`.\n\nImportante: o browser e o componente Svelte não acessam Prisma diretamente. O builder define uma consulta limitada em JSON, o servidor valida e executa via Prisma, e o canvas recebe apenas os dados permitidos.\n\n```StructuredInput\n{\n  \"pergunta\": \"Você quer que qualquer componente possa escolher livremente um model Prisma, ou que cada componente declare quais models e campos aceita?\",\n  \"opcoes\": [\n    {\n      \"id\": \"declarado\",\n      \"",
+  "completedAt": "2026-09-03T06:02:54.528Z"
+}

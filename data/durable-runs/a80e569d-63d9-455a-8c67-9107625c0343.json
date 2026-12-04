@@ -1,0 +1,25 @@
+{
+  "id": "a80e569d-63d9-455a-8c67-9107625c0343",
+  "taskId": "a80e569d-63d9-455a-8c67-9107625c0343",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Perfeito, o lance do vault ja funfa?\nE o provider já está operacional?\nPodemos desativar o openai-bridge?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4aa5acd8-473b-4ce8-80a1-456bc888fc0c",
+  "bootId": "5add4ab2-a1d1-4d0b-a554-1fd586eae954",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T17:24:33.796Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T17:24:04.486Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T17:24:45.837Z",
+  "result": "**Ainda não é seguro desativar o `openai-bridge`.** Mantive o pacote legado intacto.\n\n- **Vault:** o Lógos já oferece armazenamento criptografado com acesso exclusivo ao pacote isolado que o possui. Conferi o adaptador `openai:api`: ele ainda lê `OPENAI_API_KEY` ou busca a chave no pool `openai-api` do Agent. A migração para o Vault segue pendente. [Vault do Lógos](/root/code/ThinkIac/packages/logos/docs/private-vault.md) · [Adaptador OpenAI](/root/code/ThinkIac/apps/thinkiac/packages/openai/adapter.type)\n- **Provider:** OpenAI API e Codex CLI passaram nos testes locais com transportes simulados. A consulta ao Runtime retornou zero ferramentas para os dois pacotes, então ela não confirmou se o novo provider está carregado na geração ativa. Chamadas autenticadas e continuidade das sessões ainda precisam ser validadas ali.\n\nAntes do desligamento, falta migrar a chave para o Vault do `openai` e confirmar, no Runtime ativo, a descoberta de modelos e chamadas reais pelos dois adaptadores, incluindo a retomada de uma sessão Codex.",
+  "completedAt": "2026-12-01T17:24:45.837Z"
+}

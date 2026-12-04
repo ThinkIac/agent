@@ -1,0 +1,25 @@
+{
+  "id": "522aba8f-0bb4-4eb4-9b5f-bbc440c8307f",
+  "taskId": "522aba8f-0bb4-4eb4-9b5f-bbc440c8307f",
+  "sessionId": "orbit-hi409j0rs1lc",
+  "message": "Os botões devem desaparecer depois de um tempo, a narração deve poder ser desativavel, quero um modo onde faz stream que pega o áudio da tupi para tts e depois stt com web mesmo para Poc \n\nSem sair o áudio da tupi, apenas a narração secriadA\n\nE também o placar está demorando a mudar demais, poderia ter o nome e tempo de quem fez gol e etc.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "24cb698a-4005-4bbe-a5e6-182ae2751546",
+  "bootId": "f05e85c3-c5b2-4213-a65f-63b900d1559e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-29T23:28:43.844Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-29T23:26:33.116Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-29T23:28:43.863Z",
+  "result": "Implementado localmente na Live Urna Simples.\n\n- Botões gerais e controles da câmera desaparecem após 4 segundos sem interação.\n- Movimento ou toque faz os controles reaparecerem.\n- Narração pode ser desativada imediatamente.\n- Futebol ganhou três modos:\n  - Rádio Tupi original\n  - Narração recriada, sem áudio original\n  - Sem narração\n- Na PoC, gols e eventos geram voz sintética com jogador, time e minuto quando disponíveis.\n- Placar passou de 30 para 5 segundos entre atualizações.\n- Normalização ampliada para diferentes formatos de autor do gol, clube e minuto.\n- Preferência de áudio é compartilhada entre dispositivos.\n\nValidação: 25 testes aprovados, incluindo SSR.\n\nLimitação: o Web Speech não recebe diretamente um stream remoto. Portanto, a PoC recria a narração usando os eventos do placar. Transcrever realmente o áudio da Tupi exigirá um endpoint STT próprio.\n\nNão reiniciei nem publiquei o Runtime.",
+  "completedAt": "2026-10-29T23:28:43.863Z"
+}

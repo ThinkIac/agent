@@ -1,0 +1,25 @@
+{
+  "id": "9b4aca1d-1af4-4635-9266-bfcab7b23dbb",
+  "taskId": "9b4aca1d-1af4-4635-9266-bfcab7b23dbb",
+  "sessionId": "orbit-erovwx5y4mam",
+  "message": "Certo, exato, mas nao quero focar em UI, eh pra ser um pacote com um evento central e o rust faz a graca, podendo receber um link de huggsface, pode ser? ou um objeto com a config\n\nCrie um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T21:28:46.008Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T21:24:49.504Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T21:28:46.019Z",
+  "result": "Sim, é possível e faz sentido. O pacote pode ser acionado por um único evento do Runtime, executar nativamente no host via Rust e publicar o resultado como outro evento. Sem UI no escopo.\n\nO Runtime já oferece o padrão necessário com `dispatchEvent()` e `on()`. Hoje não há crate Rust no workspace, então o pacote será o primeiro a trazer seu worker nativo.\n\n## Plano: pacote `gguf-benchmark`\n\n### 1. Contrato de evento central\n\nEntrada única:\n\n```text\ngguf-benchmark:requested\n```\n\nAceita URL direta do GGUF, URL/repo do Hugging Face, ou configuração completa:\n\n```json\n{\n  \"requestId\": \"uuid\",\n  \"source\": {\n    \"huggingFace\": {\n      \"repo\": \"bartowski/Qwen2.5-7B-Instruct-GGUF\",\n      \"file\": \"Qwen2.5-7B-Instruct-Q4_K_M.gguf\"\n    }\n  },\n  \"config\": {\n    \"mode\": \"estimate\",\n    \"contextTokens\": 8192,\n    \"gpuLayers\": \"auto\",\n    \"backend\": \"llama.cpp\"\n  }\n}\n```\n\nTambém aceitará:\n\n```json\n{\n  \"source\": {\n    \"url\": \"https://huggingface.co/.../resolve/main/model.gguf\"\n  }\n}\n```\n\nO pacote converte `repo + file` para a URL oficial de resolução. Não fará scraping de páginas HTML.\n\n### 2. Eventos de saída\n\n```text\ngguf-benchmark:started\ngguf-benchmark:progressed\ngguf-benchmark:completed\ngguf-benchmark:failed\n```\n\nO `requestId` acompanha todos os eventos. Isso permite que Flows, Aurora, Tasks ou qualquer pacote solicite e acompanhe benchmarks sem acoplamento direto.\n\n### 3. Estrutura do pacote\n\n```text\npackages/gguf-benchmark/\n  index.js                 # adaptador Logos: recebe/emite eventos\n  lib/\n    schema.js              # validação da entrada e do resultado\n    worker.js              # processo Rust, timeout, concorrência e cancelamento\n    source.js              # resolução segura de URL/Hugging Face\n  native/\n    Cargo.toml\n    src/main.rs            # CLI JSON via stdin/stdout\n    src/gguf.rs            # leitura do header e metadados\n    src/hardware.rs        # CPU, RAM, GPU, VRAM\n    src/estimate.rs        # memória, KV cache, offload e faixas de velocidade\n    src/",
+  "completedAt": "2026-10-06T21:28:46.019Z"
+}

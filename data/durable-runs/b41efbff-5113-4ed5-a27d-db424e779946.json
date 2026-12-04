@@ -1,0 +1,25 @@
+{
+  "id": "b41efbff-5113-4ed5-a27d-db424e779946",
+  "taskId": "b41efbff-5113-4ed5-a27d-db424e779946",
+  "sessionId": "scszhk5grb42",
+  "message": "Implemente esses ajustes.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T01:36:19.759Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T01:33:53.405Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T01:36:19.769Z",
+  "result": "Implementei os ajustes no `openai-web2api`.\n\n- Respostas 403 agora identificam sinais de desafio Cloudflare e guardam apenas diagnóstico seguro: `cfRay`, `server`, status e `challengeDetected`.\n- Cookies, tokens, headers de autorização e corpo da resposta não são expostos.\n- Uma falha 401/403 ao testar, renovar modelos ou restaurar sessão desabilita o pool e marca a sessão como não verificada.\n- O status agora expõe `lastErrorDetails` para facilitar diagnóstico.\n- Adicionados testes para 403 e para não vazar credenciais.\n\nArquivos principais: [chatgpt-web.js](/root/code/ThinkIac/apps/thinkiac/packages/openai-web2api/transport/chatgpt-web.js) e [controller.js](/root/code/ThinkIac/apps/thinkiac/packages/openai-web2api/core/controller.js).\n\nValidação concluída: `node --check` e 17 testes passaram. O plugin continua sem tentar burlar desafios de navegador; um 403 real será registrado e o provider ficará desabilitado com dados seguros para diagnóstico.",
+  "completedAt": "2026-11-21T01:36:19.769Z"
+}

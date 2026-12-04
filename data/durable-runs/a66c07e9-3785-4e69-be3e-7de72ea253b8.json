@@ -1,0 +1,23 @@
+{
+  "id": "a66c07e9-3785-4e69-be3e-7de72ea253b8",
+  "sessionId": "orbit-kl7vkdvlj9sx",
+  "message": "Tínhamo um Telegram também como pacote, será que acha resquicio dele pra gente reativar",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T19:46:23.388Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T19:43:44.202Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T19:46:23.736Z",
+  "result": "Sim. Encontrei o pacote completo no histórico Git:\n\n- 14 arquivos: polling, hooks, rotas, banco, UI e componentes\n- Comandos `/start`, `/help`, `/sessions`, `/session`, `/new`, `/clear`, `/status` e `/cancel`\n- Controle de chats autorizados e mapeamento entre chat e sessão Aurora\n- Dependência `node-telegram-bot-api` já instalada\n- Removido do runtime mínimo em 25/08/2026, não perdido\n\nNão recomendo apenas restaurar e ligar, pois a versão antiga:\n\n- expõe o token ao navegador\n- aceita mensagens em modo fail-open se a autorização falhar\n- usa eventos antigos inexistentes em `/status`\n- possui UI fora do tema atual\n- não tem testes\n- usava banco antigo que pode conter credencial e não deve ser recuperado\n\nBlueprint proposto:\n\n1. Recuperar os arquivos para `packages/telegram`.\n2. Manter polling, chats, sessões e comandos existentes.\n3. Guardar e usar o token somente no backend.\n4. Tornar autorização fail-closed.\n5. Adaptar os eventos à Aurora atual.\n6. Atualizar a UI para o tema Dark/White.\n7. Criar banco novo, sem importar credenciais antigas.\n8. Escrever testes antes da implementação e validar polling, rotas, sessões e SSR.\n\nNenhuma alteração foi feita ainda. Confirma esse plano para eu reativar o pacote?",
+  "completedAt": "2026-09-05T19:46:23.736Z"
+}

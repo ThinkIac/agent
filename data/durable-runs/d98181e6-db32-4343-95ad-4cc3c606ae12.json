@@ -1,0 +1,24 @@
+{
+  "id": "d98181e6-db32-4343-95ad-4cc3c606ae12",
+  "taskId": "d98181e6-db32-4343-95ad-4cc3c606ae12",
+  "sessionId": "orbit-51pnzlvyirzq",
+  "message": "Explore a correção na origem",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6b515551-7d0b-4c9c-ad04-4fb7af947f9a",
+  "bootId": "9e628ecc-ef77-453b-93dc-c2384ad14de9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:39:09.999Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:37:26.748Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:39:11.811Z",
+  "result": "Corrigi a causa raiz.\n\nO Runtime caía quando a governança tentava gravar `policySource` no registro persistido `GovernanceDecision`, cujo schema não possui esse campo. Com `--abort_on_uncaught_exception`, isso encerrava o processo e interrompia qualquer tool em voo.\n\nA correção mantém campos derivados como `policySource`, modo e preset apenas na cópia usada por UI e auditoria, sem gravá-los no registro estrito.\n\nValidação:\n\n- 15 testes da governança passaram, incluindo o caso do registro estrito.\n- Testes de sessão e injeção de tools passaram.\n- Sintaxe de `service.js` e `agent.js` aprovada.\n- Aurora está `running` e `ready`, geração 34, sem novos crashes por `policySource` após o reinício às 01:35.\n\nIsso resolve a origem das interrupções observadas no OpenRouter e OpenAI.",
+  "completedAt": "2026-09-12T01:39:11.811Z"
+}

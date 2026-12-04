@@ -1,0 +1,25 @@
+{
+  "id": "38bdb986-5bc1-454a-be76-c63264381652",
+  "taskId": "38bdb986-5bc1-454a-be76-c63264381652",
+  "sessionId": "orbit-75jjqvw8i34e",
+  "message": "Mão as obra!",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-22T09:41:56.088Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-22T09:36:09.242Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-22T09:41:56.104Z",
+  "result": "Primeiro vertical slice implementado: reranker local com `multilingual-e5-small`.\n\nIncluído:\n\n- Pacote Lógos `local-inference`.\n- Contrato `modelsList()` e `run()`.\n- Tarefa `text.rerank`.\n- Tool `local_rerank` para pacotes e agentes.\n- Tool `local_models_list`.\n- Rotas `/local-inference/models` e `/local-inference/run`.\n- Política `local-only`, sem fallback remoto silencioso.\n- Limites de 100 documentos e 8.192 caracteres.\n- Correção da credencial da bridge Android após o bootstrap.\n- Inclusão do pacote no bundle Android Edge.\n\nValidação:\n\n- 8 testes do reranker e encoder aprovados.\n- 10 testes do gateway e catálogo aprovados.\n- 26 testes Flutter de Runtime e manifesto aprovados.\n- Bundle Android montado com sucesso.\n- Pacote e tokenizer confirmados no bundle final.\n- Catálogo do bundle anuncia `text.rerank` e `text.embedding`.\n\nAinda não incluídos neste incremento: tela Playground no Access, jobs persistentes, cancelamento e artefatos. Esses entram na próxima etapa da fundação.",
+  "completedAt": "2026-10-22T09:41:56.104Z"
+}

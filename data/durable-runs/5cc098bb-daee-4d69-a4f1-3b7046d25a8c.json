@@ -1,0 +1,25 @@
+{
+  "id": "5cc098bb-daee-4d69-a4f1-3b7046d25a8c",
+  "taskId": "5cc098bb-daee-4d69-a4f1-3b7046d25a8c",
+  "sessionId": "orbit-a49ekb4r1k6p",
+  "message": "Ainda não consigo, já resetei e tudo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4115ef92-501f-418f-9c42-7e6a3de2421d",
+  "bootId": "ec6243a5-6d23-4956-8bf8-ddd02e0e62ed",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T20:02:36.024Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T19:55:28.565Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T20:02:36.065Z",
+  "recoveredAt": "2026-09-24T19:59:16.534Z",
+  "result": "Corrigi o motivo real do seletor vazio.\n\nO painel não consulta mais o catálogo do pacote Specialists diretamente, pois essa rota pode ser recusada pela permissão do usuário e virava uma lista vazia sem aviso. Agora usa `/whatsapp-manager/instances/specialists`, própria do WhatsApp Manager.\n\nTambém deixei o filtro exato:\n\n- Oculta somente tools `*` e `unrestricted`.\n- Mantém especialistas sem tools declaradas, com allowlist vazia ou com tools específicas.\n- Exibe um erro no painel se o catálogo não puder ser carregado.\n\nValidação: 26 testes relevantes passaram, incluindo rota, SSR do painel e regra de filtro.\n\nAtualize a página do WhatsApp Manager e reabra a configuração da instância WhatsMeow.",
+  "completedAt": "2026-09-24T20:02:36.065Z"
+}

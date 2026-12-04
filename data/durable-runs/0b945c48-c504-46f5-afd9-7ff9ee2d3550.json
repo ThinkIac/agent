@@ -1,0 +1,25 @@
+{
+  "id": "0b945c48-c504-46f5-afd9-7ff9ee2d3550",
+  "taskId": "0b945c48-c504-46f5-afd9-7ff9ee2d3550",
+  "sessionId": "7fjr24wdxeoc",
+  "message": "Como um pacote é declarado do sistema?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-03T22:45:12.394Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-03T22:41:59.557Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-03T22:45:12.431Z",
+  "result": "Um pacote é tratado como sistema quando o nome da pasta está na lista interna `PROTECTED` do gerenciador.\n\nHoje ela contém:\n\n```js\nconst PROTECTED = new Set([\n  'shell',\n  'auth',\n  'agent',\n  'pkgmgr',\n  'ui-dialogs',\n]);\n```\n\nPortanto, para declarar outro como sistema, adicione seu nome nessa lista em [index.js](/root/code/ThinkIac/apps/thinkiac/packages/pkgmgr/index.js:38).\n\nIsso o impede de ser desabilitado, removido e selecionado para ações em massa, além de colocá-lo no grupo “System packages”. A classificação é pelo nome da pasta, não por um campo no `package.json`.",
+  "completedAt": "2026-11-03T22:45:12.431Z"
+}

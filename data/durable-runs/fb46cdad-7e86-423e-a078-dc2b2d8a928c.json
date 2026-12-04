@@ -1,0 +1,25 @@
+{
+  "id": "fb46cdad-7e86-423e-a078-dc2b2d8a928c",
+  "taskId": "fb46cdad-7e86-423e-a078-dc2b2d8a928c",
+  "sessionId": "6q71gdb2ewjf",
+  "message": "Sempre apaerece: Parâmetros da tomada inválidos.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d52f06d0-ef4c-4455-a6a6-71bec52985af",
+  "bootId": "7a5f1d2e-efd4-458c-aa64-2d3fba047f1e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:20:48.579Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T01:20:13.230Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:20:48.590Z",
+  "result": "Corrigi a validação do Code Cinema que rejeitava tomadas quando o modelo omitia `parameters` ou retornava `null`. Agora esses casos são aceitos, e a duração calculada pelo storyboard é preservada. Se o modelo enviar parâmetros em formato inválido, a mensagem identifica qual tomada falhou.\n\n**Validação local:** 11 testes passaram, incluindo a regressão desse erro. Os dois testes de render em Docker foram pulados, e a correção ainda não foi confirmada no Runtime ativo com o seu modelo.",
+  "completedAt": "2026-11-23T01:20:48.590Z"
+}

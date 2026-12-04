@@ -1,0 +1,24 @@
+{
+  "id": "11250185-62c6-41e1-8f03-99c7c59542c4",
+  "taskId": "11250185-62c6-41e1-8f03-99c7c59542c4",
+  "sessionId": "orbit-qacx3caw56xi",
+  "message": "E e o meta me deu: https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=2376959592815816&redirect_uri=https://thinkiac.cloud/instagram-suite/oauth/callback&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments%2Cinstagram_business_content_publish%2Cinstagram_business_manage_insights\n\n```\n// Path: /root/code/ThinkIac/apps/thinkiac/uploads/fcd1c507-2b4c-4f83-9ab5-889bc522ccab.unkwn\nows\r\n\r\nInstagram Suíte\r\nContas que recebem eventos e habilitam as tools do Instagram.\r\n\r\nCopiar URL do webhook\r\n/instagram-suite/webhook\r\nConfigure esta URL no app Meta usando o Verify Token da conta.\r\nNão foi possível concluir a ação.\r\n\r\nContas\r\nConectar com Instagram\r\nAdicionar manualmente\r\n?\r\nThinkIac - IG\r\nPronta\r\n17841425235616327\r\n\r\nGerenciada pelo painel\r\n✓ instagramBusinessAccountId\r\n✓ accessToken\r\n✓ appSecret\r\n✓ verifyToken\r\nEm operação\r\nEditar\r\nRemover\r\nOperação da conta\r\n2376959592815816\r\n\r\nAtualizar\r\nTestar conexão\r\nSincronizar mídias\r\nConexão\r\nAinda não verificada\r\n\r\nToken: expiry_unknown\r\nSincronização\r\nNenhuma sincronização ainda.\r\n\r\nO acervo local sempre declara cobertura parcial.\r\nPermissões\r\nprofile: error\r\nmedia: error\r\ncomments: unknown\r\nconversations: error\r\ninsights: unknown\r\nÚltimos eventos\r\nNenhum evento persistido.\r\nAuditoria\r\nquery:media failed · 2026-09-10T23:53:30.892Z\n```\n",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee3eef22-bdac-431f-a04b-a270d0bda375",
+  "bootId": "08faa26c-c873-4ef8-a0ed-9d157e265592",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T23:57:21.196Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T23:55:35.675Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T23:57:23.026Z",
+  "result": "Corrigido. A conta estava configurada como Facebook Login, mas o token é de Instagram Login. Isso fazia a Meta rejeitar o token.\n\nValidação ao vivo:\n\n- Perfil conectado: `@thinkiac.cloud`\n- Mídias: consulta aprovada\n- Conversas: consulta aprovada\n- Ambas retornaram 0 itens, sem erro\n\nTambém ajustei o OAuth para pedir todas as permissões do link que a Meta forneceu.\n\nAtualize o Instagram Suíte e clique em “Testar conexão”. O estado antigo de erro será substituído. Não precisa colar manualmente aquela URL: use “Conectar com Instagram”, pois o fluxo gera o `state` de segurança necessário.",
+  "completedAt": "2026-09-10T23:57:23.026Z"
+}

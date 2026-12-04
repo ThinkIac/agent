@@ -1,0 +1,25 @@
+{
+  "id": "fdc658e0-dd48-4716-99eb-a60dc98e60fc",
+  "taskId": "fdc658e0-dd48-4716-99eb-a60dc98e60fc",
+  "sessionId": "ezwt1tye02ai",
+  "message": "agora faça a migração de proc, workers, isolated-runtime e depois me explica como cada um funciona resumidamente, crie um repositório apra cada um e publique",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T23:05:50.039Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T23:04:07.220Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T23:05:50.054Z",
+  "result": "Migrados para `.type`, documentados e publicados:\n\n| Repositório | Commit | Função |\n|---|---|---|\n| [ThinkIac/proc](https://github.com/ThinkIac/proc) | `1d106604` | Conecta processos externos ao barramento por JSONL e gerencia seu ciclo de vida. |\n| [ThinkIac/workers](https://github.com/ThinkIac/workers) | `2f29aeaf` | Executa tarefas de CPU em threads, com fila limitada, timeout e cancelamento. |\n| [ThinkIac/isolated-runtime](https://github.com/ThinkIac/isolated-runtime) | `e00491b5` | Executa pacotes em processos separados, com permissões e capacidades mediadas por IPC. |\n\n**Integrados localmente em `/code/think`**, com commits fixados e fachadas de compatibilidade.\n\nValidação: **27 testes dos pacotes, 608 do Lógos e quatro de integração aprovados**, além da distribuição independente. Um teste do Lógos ignorado. CI dos três repositórios aprovada.\n\nMantêm dependências Node. Integração na base sem commit/push; Runtime ativo não reiniciado.",
+  "completedAt": "2026-11-25T23:05:50.054Z"
+}

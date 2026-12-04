@@ -1,0 +1,25 @@
+{
+  "id": "83b8f919-6475-48e4-b092-66422a399d88",
+  "taskId": "83b8f919-6475-48e4-b092-66422a399d88",
+  "sessionId": "hjdu8roa16nt",
+  "message": "Sim! \n\n@register_hook abc ou router deve ser tipo legado, mas a priori deve receber @register router abc ou /abc ou ainda @register router \\n @name abc (seria também tipo /abc)",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T00:37:06.309Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T00:35:43.802Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T00:37:06.321Z",
+  "result": "Implementei em `/code/think` as novas declarações de rotas e hooks:\n\n```js\n/**\n * @register router /abc\n */\n```\n\nTambém é possível declarar o nome em outra linha com `@name abc`. No novo formato, `abc` e `/abc` representam a mesma rota dentro do pacote. Os decorators legados continuam aceitos, inclusive a montagem na raiz quando `@register_router` usa uma barra inicial.\n\nA compilação do Lógos passou, assim como **70 testes** de parser, leitura de comentários, descoberta e executor isolado. O login público continua respondendo HTTP 200. **Não reiniciei o beta**, portanto ainda não confirmei a ativação das mudanças no processo em execução.\n\nA externalização do HTTP e dos demais módulos **continua pendente**. O estabilizador, a autorização e as views ainda chamam funções internas do HTTP; esses contratos precisam ser migrados e testados para preservar uploads, permissões e reload. O teste do executor isolado passou, mas ainda não exercitou especificamente o novo formato dentro dele.",
+  "completedAt": "2026-11-13T00:37:06.321Z"
+}

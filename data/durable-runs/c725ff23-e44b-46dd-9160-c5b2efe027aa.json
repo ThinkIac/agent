@@ -1,0 +1,24 @@
+{
+  "id": "c725ff23-e44b-46dd-9160-c5b2efe027aa",
+  "taskId": "c725ff23-e44b-46dd-9160-c5b2efe027aa",
+  "sessionId": "orbit-vvneal6sa68t",
+  "message": "Posso postar um APK desses na PlayStore mas com permissões reduzidas? Ou melhor partir por dois caminhos?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T20:08:22.492Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T20:07:32.288Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T20:08:24.123Z",
+  "result": "Sim, dá para publicar uma versão com permissões reduzidas na Play Store. Mas eu seguiria por dois caminhos, mantendo a mesma base de código.\n\n| Versão | Distribuição | Papel |\n|---|---|---|\n| ThinkIac pessoal | Play Store pública | App comum, wallet, backup, agentes, sincronização e VPN opcional |\n| ThinkIac Device | Managed Google Play ou provisionamento por QR | DPC e Device Owner para aparelhos preparados |\n\nNa versão pública:\n\n- Instalação normal, sem restaurar o aparelho.\n- Permissões solicitadas conforme o recurso usado.\n- Biometria e Android Keystore.\n- Identidade, wallet e restauração de backup.\n- Comunicação com Hermes.\n- VPN ativada com consentimento explícito.\n- Pode receber notificações e executar tarefas comuns.\n- Não vira Device Owner posteriormente.\n- Não instala APK silenciosamente, controla outros apps ou aplica políticas administrativas.\n\nA VPN pode passar pela Play porque gestão empresarial e acesso remoto são usos admitidos, mas precisa:\n\n- ser função real e visível;\n- ter declaração específica no Play Console;\n- mostrar consentimento destacado;\n- explicar quais dados trafegam;\n- criptografar todo o túnel;\n- aparecer claramente na descrição do aplicativo.\n\nIsso está na [política atual de VpnService](https://support.google.com/googleplay/android-developer/answer/12564964?hl=pt-BR).\n\nNa versão Device:\n\n- O aparelho é novo ou restaurado.\n- O cliente escaneia o QR de provisionamento.\n- O Android instala o DPC e o define como Device Owner.\n- A entidade do cliente registra sua chave pública.\n- O ThinkIac passa a aceitar somente políticas assinadas por essa entidade.\n- Distribuição e atualização podem continuar pelo Managed Google Play, inclusive como aplicativo privado.\n\nO Google documenta QR Code, zero-touch, NFC e enrollment token para aparelhos corporativos totalmente gerenciados. A instalação comum pela Play não concede Device Owner. Veja [provisionamento](https://developers.google.com/android/management/provision-device) e [dispositivos dedicados]",
+  "completedAt": "2026-09-15T20:08:24.123Z"
+}

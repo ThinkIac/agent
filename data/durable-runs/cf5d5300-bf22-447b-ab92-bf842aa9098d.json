@@ -1,0 +1,25 @@
+{
+  "id": "cf5d5300-bf22-447b-ab92-bf842aa9098d",
+  "taskId": "cf5d5300-bf22-447b-ab92-bf842aa9098d",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "O mais interessante é o catálogo de ações, queria oferecer dentro do Apk recursos que viram Tools no Runtime para o agente usar.\n\nComo sugere isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T15:50:50.526Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T15:49:23.520Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T15:50:50.544Z",
+  "result": "Sim. A melhor arquitetura é: o APK publica capacidades; o Runtime decide quais delas viram Tools para Aurora.\n\nNão deixaria o APK registrar tools arbitrárias no Runtime. Isso transformaria o celular em uma fonte de APIs não governadas. Em vez disso:\n\n```text\nCatálogo canônico no Runtime\n        ∩\nCapacidades declaradas pelo APK conectado\n        ∩\nPermissões concedidas pelo usuário\n        ∩\nPolítica de risco da ação\n        =\nTools disponíveis para Aurora naquele aparelho\n```\n\nHoje já existe uma base boa para isso. O Hermes aceita uma allowlist de ações Android e encaminha pedidos sincronamente ao Flutter. O `android-device` já expõe tools, valida seleção do aparelho, serializa ações e registra traces. A evolução natural é substituir a lista fixa simples por um catálogo versionado e declarativo.\n\n## Separação certa\n\n| Camada | Responsabilidade |\n|---|---|\n| APK | Implementa executores locais, declara versão, permissões e disponibilidade |\n| Hermes | Transporta pedido autenticado e resposta correlacionada |\n| `android-device` | Valida argumentos, política, estado do aparelho, auditoria e evidência |\n| Runtime | Expõe tools compreensíveis para Aurora e decide se pode chamá-las |\n| Aurora | Escolhe a capacidade, mas não ganha poder fora do catálogo |\n\nO APK não diz “criei a tool `send_whatsapp`”. Ele diz:\n\n```json\n{\n  \"capabilitiesVersion\": 2,\n  \"actions\": [\n    {\n      \"id\": \"device.flashlight.set\",\n      \"version\": 1,\n      \"availability\": \"ready\",\n      \"permission\": \"camera\",\n      \"risk\": \"reversible\",\n      \"input\": { \"enabled\": \"boolean\" },\n      \"evidence\": [\"torchState\"]\n    }\n  ]\n}\n```\n\nO Runtime conhece previamente `device.flashlight.set`, sabe validar seus parâmetros, aplica política e a expõe para o agente como `android_set_flashlight`.\n\nIsso evita que um APK comprometido anuncie uma action perigosa e ela se torne automaticamente utilizável.\n\n## Catálogo por famílias\n\nEu evitaria começar com automação de tela. Começaria por capacidades nativas, estáveis e",
+  "completedAt": "2026-10-18T15:50:50.544Z"
+}

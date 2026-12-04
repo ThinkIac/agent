@@ -1,0 +1,24 @@
+{
+  "id": "01380e89-a590-42af-889a-f555c695db91",
+  "taskId": "01380e89-a590-42af-889a-f555c695db91",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Os jogos criados por Andar com a API/SDK deve ter isso.\nCrie um plano e o que temos de sdk agoraw",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "25c8888c-6e16-4189-8036-492d560ac4c6",
+  "bootId": "5cbdbb0c-d923-4b53-bb6b-8cc6b2df3f87",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T14:09:25.924Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T14:08:10.275Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T14:09:27.378Z",
+  "result": "**Sim. A compensação deve ser um serviço da engine, disponível pelo SDK, para cada criador não precisar implementar sua própria rede.**\n\nCorrigindo minha resposta anterior: o código local **já possui compensação histórica básica** para tiros instantâneos. Guarda até 300 ms de histórico e aceita disparos até 250 ms no passado. Ainda falta consolidar esse comportamento no SDK e validar o caminho completo do cliente.\n\n**O que temos hoje**\n\n| Área | Implementação local |\n|---|---|\n| Projeto | `manifest.json`, `andar-sdk@1` e `src/game.js`, com revisão por sala |\n| Execução | Sandbox QuickJS, sem imports, acesso direto a disco ou rede |\n| Entidades | Criar, remover, alterar componentes e consultar entidades |\n| Visual | Primitivas 3D e entidades clicáveis |\n| Regras | Eventos, timers, objetivos, equipes, placar e encerramento |\n| Comunicação | Mensagens, anúncios e logs |\n| Recursos legados | Armas, dano, inventário temporário, bots, bolas, áreas e HUD pelo objeto global `game` |\n\n**O SDK público ainda é menor que a engine.** Vários recursos funcionam pelo `game` legado, mas não possuem equivalente organizado em `andar.*`. As permissões de storage, matchmaking e HTTP são aceitas no manifesto, porém isso não significa que esses serviços estejam disponíveis.\n\nTambém ainda não temos uma cadeia completa de projetos TypeScript: o entry executado hoje é JavaScript.\n\n**Plano proposto**\n\n1. **Unificar o contrato do SDK.**  \n   Expor combate, inventário, bots, áreas e HUD em `andar.*`, preservando `game`. Alinhar a API de testes com a API realmente executada no sandbox, que hoje têm diferenças.\n\n2. **Consolidar o tempo e o histórico da partida.**  \n   Vincular comandos ao relógio autoritativo e ao instante exibido pelo cliente, incluindo o atraso da interpolação. Registrar posições, hitboxes e obstáculos móveis. Hoje o histórico é coletado no ciclo de jogo de aproximadamente 100 ms; precisamos avaliar uma frequência adequada ao combate.\n\n3. **Oferecer combate compensado pelo SDK.",
+  "completedAt": "2026-09-10T14:09:27.378Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "45459f8a-aa11-4be6-a9f3-5623880b9be3",
+  "taskId": "45459f8a-aa11-4be6-a9f3-5623880b9be3",
+  "sessionId": "orbit-36ohcwc6hj6e",
+  "message": "Alguma sugestão extra? Quais modelos apostaria entre esses?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T05:38:50.635Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T05:37:29.153Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T05:38:50.653Z",
+  "result": "Eu apostaria em três papéis claros:\n\n| Papel | Modelo | Decisão |\n|---|---|---|\n| Padrão confiável | Qwen 2.5 1.5B | Manter como recomendado geral, sobretudo para português |\n| Padrão rápido moderno | LFM 2.5 1.2B Instruct | Promover para recomendado em aparelhos com 6 GB ou mais |\n| Qualidade local | LFM 2.5 2.6B | Recomendado em 8 GB, mas não automático |\n\nO melhor equilíbrio para o catálogo é o **LFM 2.5 1.2B Instruct**. Ele é pequeno, rápido, voltado a chat, saída estruturada e tools. A Liquid mantém suporte oficial a GGUF e indica `Q4_K_M` como o ponto ideal de tamanho e qualidade. [Documentação LFM](https://docs.liquid.ai/lfm/models/complete-library)\n\nMinhas sugestões extras:\n\n- Adicionar **LFM 2.5 230M Q4_K_M** para aparelhos de 4 GB. Ele ocupa menos espaço e pode substituir o 350M como opção “ultraleve”.\n- Manter o **LFM 1.2B Thinking** como modo experimental, com aviso de maior bateria e latência. Não o usaria como padrão.\n- Adicionar futuramente **LFM 2.5 Embedding 350M** para busca semântica, memória local e RAG offline. É uma melhoria de produto mais relevante que adicionar muitos modelos de chat parecidos.\n- Criar recomendação automática por RAM: até 4 GB, LFM 230M ou Qwen 0.5B; 6 GB, LFM 1.2B Instruct ou Qwen 1.5B; 8 GB, LFM 2.6B.\n- Rodar um benchmark curto em pt-BR antes de mudar o padrão: conversa, JSON, chamada de ferramenta, resumo e instrução ambígua. Qwen ainda é a escolha mais segura para português.\n\nMinha aposta principal: **LFM 1.2B Instruct para experiência mobile rápida** e **Qwen 1.5B como alternativa de qualidade e português**. O LFM 2.6B é o “modo qualidade” para quem tem 8 GB.",
+  "completedAt": "2026-10-08T05:38:50.653Z"
+}

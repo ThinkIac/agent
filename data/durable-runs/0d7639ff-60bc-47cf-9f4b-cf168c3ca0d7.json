@@ -1,0 +1,25 @@
+{
+  "id": "0d7639ff-60bc-47cf-9f4b-cf168c3ca0d7",
+  "taskId": "0d7639ff-60bc-47cf-9f4b-cf168c3ca0d7",
+  "sessionId": "dql7v02itmv6",
+  "message": "quero uma definição dos especialistas do thinkiac, como funciona, baseado em que e como se integra a outras coisas na arquitetura em geral e uma definição da ada no think e a Ada que estou usando nos videos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1c014caa-9b39-47c2-8751-3ca9914dc103",
+  "bootId": "0fb340b3-b89e-4467-affc-04cb49fac82c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T20:58:51.366Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T20:57:30.994Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T20:58:51.373Z",
+  "result": "## Especialistas no ThinkIac\n\nUm especialista é um perfil de agente para uma conversa ou tarefa: define instruções, ferramentas permitidas e, opcionalmente, provedor/modelo e fallback.\n\nEle pode nascer de duas fontes:\n\n- **Genérico**: qualquer pacote que tenha um `AGENT.md` vira um especialista automaticamente.\n- **Personalizado**: criado no catálogo, combinando prompt próprio com um ou mais `AGENT.md`.\n\nO prompt final é composto nesta ordem:\n\n```text\nPrompt próprio do especialista\n        +\nAGENT.md dos pacotes escolhidos, na ordem definida\n```\n\nAlém da persona, o especialista pode ter uma allowlist de tools. Ela reduz quais capacidades chegam ao modelo naquele turno, mas não remove as verificações normais de permissão e governança do Agent.\n\nQuando fixado em uma sessão, todos os turnos daquela sessão passam a usar seu prompt, tools e eventual modelo configurado. Se ele for removido, a sessão se recupera para “sem especialista”.\n\nArquiteturalmente:\n\n```text\nPacotes com AGENT.md ─┐\n                      ├─ Specialists: catálogo e composição\nEspecialistas custom ─┘\n                              │\n                              ▼\n                    Sessão do Agent\n                              │\n      prompt + tools filtradas + modelo/fallback\n                              │\n                              ▼\n         classificação, permissões e execução\n                              │\n                              ▼\n               Runtime, pacotes e integrações\n```\n\nA base técnica é o conteúdo dos `AGENT.md`, o catálogo persistido dos perfis personalizados e o ciclo central do `agent`. A classificação escolhe tools candidatas; o especialista limita o catálogo; a política de execução ainda valida cada chamada. Portanto, especialista não é um “agente paralelo com privilégios próprios”: é uma configuração controlada do agente principal.\n\nReferências implementadas: [catálogo](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/catalog.js), [descoberta de AGENT.md](/r",
+  "completedAt": "2026-11-29T20:58:51.373Z"
+}

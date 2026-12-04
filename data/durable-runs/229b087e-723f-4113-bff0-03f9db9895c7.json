@@ -1,0 +1,25 @@
+{
+  "id": "229b087e-723f-4113-bff0-03f9db9895c7",
+  "taskId": "229b087e-723f-4113-bff0-03f9db9895c7",
+  "sessionId": "ym7zsff27xu8",
+  "message": "o Openrouter está sendo usado para o que exatamente?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T14:29:59.196Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T14:29:27.358Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T14:29:59.207Z",
+  "result": "No Video Studio, o OpenRouter é usado **diretamente para gerar e consultar o vídeo**:\n\n- `POST /api/v1/videos` envia o prompt, o modelo escolhido — por padrão, `alibaba/wan-2.6` — e os parâmetros de duração, resolução, formato e referências. Essa é a chamada que pode retornar **HTTP 402** por falta de créditos.\n- `GET /api/v1/videos/{id}` consulta o andamento e recupera o vídeo, o custo e eventuais erros.\n- `GET /api/v1/videos/models` lista os modelos e suas capacidades e preços.\n\nA análise do briefing e a criação da história usam outro caminho: o evento interno `llm:call`, roteado pela infraestrutura de LLM do Runtime. Portanto, pelo código, **o 402 da geração não aponta para um parâmetro antigo do briefing**. A estimativa de custo é calculada separadamente a partir dos preços informados pelo modelo; corrigir essa estimativa não altera o saldo nem a resposta do provedor.\n\nEssa leitura descreve o código local. Ela não confirma qual chave OpenRouter está ativa no Runtime nem o saldo atual dessa conta.",
+  "completedAt": "2026-11-09T14:29:59.207Z"
+}

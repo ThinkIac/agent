@@ -1,0 +1,25 @@
+{
+  "id": "1a57ea04-da0c-4b83-8aea-92ac35e10c81",
+  "taskId": "1a57ea04-da0c-4b83-8aea-92ac35e10c81",
+  "sessionId": "gplbzzihpdsk",
+  "message": "Me manda o plano completo aqui",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3c9102db-6fc8-4881-afa8-a7d76ecb7f19",
+  "bootId": "78776bc8-7d7b-4b37-86f6-25f0b4a90d56",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T20:48:13.686Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T20:46:35.242Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T20:48:13.705Z",
+  "result": "# agent-retention: plano de implementação\n\n**Status:** proposta de implementação. O pacote ainda não foi implementado nem ativado.\n\n## 1. Objetivo e escopo\n\nCriar um pacote opcional que acompanha automaticamente uma sessão, extrai e persiste conhecimento útil e oferece contexto relevante ao Agent entre iterações, turnos, compactações e reinícios.\n\n**O agente não precisa chamar ferramentas para registrar conhecimento.** As ferramentas servem para aprofundar ou corrigir o que foi retido.\n\nO caso inicial é a redescoberta de contratos, vozes e caminhos durante a criação do vídeo 3D do Lógos. O mecanismo deve funcionar também para investigação de código e consultas a serviços.\n\nA primeira versão não implementará cache transparente de execução de ferramentas.\n\n## 2. Base observada no repositório\n\n- `agent-progress/package.json` declara `manifest.settingsSection`, `tab: sessions`, `renderer: schema` e dependências de Agent/ui-schema. É referência para uma seção dentro da aba Sessões das configurações, não evidência de uma aba dentro de cada conversa.\n- `agent-progress/routes.js` usa `assertSurface`, `system/view`, `system/action` e `agent:session-model-pools`. A seleção de modelo deve seguir esse catálogo, sem IDs fixos.\n- `agent-progress/hooks.js` observa `agent:progress` com fases `start`, `step`, `iteration` e `finish` e usa `llm:call`. Seus passos podem ser compactos demais para servir como evidência integral.\n- `agent/core/agent.js` captura resultados no Bag, compõe fragments e mantém cache do system prompt. A projeção nova precisa ser atualizada no caminho efetivo de cada chamada do modelo, inclusive quando o prompt base estiver em cache.\n- `agent/core/context_compiler.js` já oferece orçamento, prioridades, deduplicação, validade e fronteiras de contexto não confiável.\n- `agent/core/context_refiner.js` já ranqueia fatos e contextos por embeddings com fallback lexical. Avaliar reutilização das funções de ranking, sem assumir que sua política atende à retenção por sess",
+  "completedAt": "2026-11-29T20:48:13.704Z"
+}

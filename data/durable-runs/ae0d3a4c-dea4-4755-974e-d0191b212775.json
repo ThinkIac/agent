@@ -1,0 +1,25 @@
+{
+  "id": "ae0d3a4c-dea4-4755-974e-d0191b212775",
+  "taskId": "ae0d3a4c-dea4-4755-974e-d0191b212775",
+  "sessionId": "orbit-j0dl5bvstbup",
+  "message": "Então, hoje o briefing aparece de forma genérica, eu queria pegar o texto e passar no modelo de decisão dinamicamente bem modular e via eventos conforme logos para ele decidir baseado na solicitação, sendo que é importante o contexto, já que \"implemente isso\" depois de um plano completo seria um falso erro, mas implementar isso normalmente seria pego.\n\nDepois quero que a própria IA pegue o contexto e gere o form no padrão de interação estruturada com as perguntas certas.\n\nO que sugere?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T06:02:25.563Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T06:01:28.887Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T06:02:25.667Z",
+  "result": "Sugiro não substituir o briefing por uma chamada direta ao Laya. O melhor desenho é separar responsabilidades:\n\n1. Laya decide a intenção.\n2. Um modelo generativo monta as perguntas.\n3. O Runtime valida e renderiza o formulário.\n4. Os eventos atualizam o contexto da conversa.\n\nHoje já existem três peças úteis:\n\n- `agent/core/briefing.js`: briefing estático baseado em regex.\n- `cognitive-engine/decision.js`: Laya escolhe entre candidatas com confiança.\n- `shell/views/lib/structured_input.js`: o Shell já interpreta `thinkiac` com `confirm`, `multi_choice`, `prompt` e `rating`.\n\n### Fluxo sugerido\n\n```text\nmensagem do usuário\n        |\n        v\nmontagem do contexto\n        |\n        v\nLaya decide a intenção\n        |\n        +--> executar diretamente\n        |\n        +--> continuar plano anterior\n        |\n        +--> pedir confirmação\n        |\n        +--> gerar briefing\n                    |\n                    v\n          modelo generativo cria schema\n                    |\n                    v\n          validador normaliza o formulário\n                    |\n                    v\n          StructuredInput no Shell\n```\n\nAs candidatas do Laya poderiam ser:\n\n```js\n[\n  'execute_request',\n  'continue_previous_plan',\n  'revise_previous_plan',\n  'ask_clarifying_form',\n  'request_confirmation',\n  'show_progress',\n  'silence'\n]\n```\n\nO Laya não deveria gerar as perguntas diretamente. Ele é adequado para classificação e escolha entre alternativas. A geração do formulário deve usar um modelo generativo, mas sempre limitada por um schema conhecido.\n\n### Contexto necessário\n\nPara resolver corretamente frases como “implemente isso”, o decisor precisa receber algo semelhante a:\n\n```js\n{\n  currentMessage: \"implemente isso\",\n\n  conversation: {\n    recentMessages: [...],\n    lastAssistantMessage: \"...\",\n    activePlan: {\n      exists: true,\n      summary: \"...\",\n      status: \"ready_to_implement\"\n    },\n    pendingForm: null,\n    pendingDecision: null\n  },\n\n  workspace: {\n    pack",
+  "completedAt": "2026-10-08T06:02:25.667Z"
+}

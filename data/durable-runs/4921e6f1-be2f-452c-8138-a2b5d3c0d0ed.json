@@ -1,0 +1,25 @@
+{
+  "id": "4921e6f1-be2f-452c-8138-a2b5d3c0d0ed",
+  "taskId": "4921e6f1-be2f-452c-8138-a2b5d3c0d0ed",
+  "sessionId": "orbit-i4gau16rqnot",
+  "message": "sofascore tras que tipo de dados via esse hack ai?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ced44c4f-f0bf-4ecd-bf32-f7e8a923858a",
+  "bootId": "b871f7e9-6f7d-435a-8594-3be9c61d0d5e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T22:15:00.817Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T22:14:35.265Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T22:15:00.872Z",
+  "result": "Esse “hack” é um wrapper dos endpoints internos do SofaScore. Ele pode trazer, por partida:\n\n| Tipo | Exemplos |\n|---|---|\n| Dados básicos | times, campeonato, horário, estádio, árbitro, status e placar |\n| Tempo real | gols, cartões, substituições, VAR, período e minuto da partida |\n| Estatísticas | posse, finalizações, chutes no alvo, escanteios, passes, faltas, impedimentos e xG quando disponível |\n| Escalações | titulares, reservas, formação, capitão, jogadores ausentes e estatísticas individuais |\n| Desempenho | notas dos jogadores, mapa de calor, chutes e ações |\n| Pré-jogo | forma recente, sequência de resultados e confrontos diretos |\n| Classificação | tabela do campeonato e posição dos times |\n| Odds | mercados e cotações, quando disponíveis |\n| Gráficos | momentum/pressão da partida |\n\nO pacote `@devneonix/sofascore-api` tem uma chamada agregada que combina evento, odds, escalações, sequências, confrontos diretos, distribuição de gols, classificação e estatísticas. [Código do pacote](https://github.com/DevNeonix/sofascore-api)\n\nPara “ao vivo”, você teria que fazer polling, por exemplo:\n\n```ts\nsetInterval(async () => {\n  const dados = await SofascoreRepository.getEventFullData(\n    \"football\",\n    eventId\n  );\n\n  console.log(dados.event, dados.statistics);\n}, 15000);\n```\n\nA limitação importante é que não é WebSocket nem API oficial. Os endpoints são internos, sem contrato de estabilidade, podem sofrer bloqueio e podem mudar. Além disso, alguns dados só aparecem depois que a partida começa ou quando o SofaScore publica a informação. [Referência comunitária de endpoints](https://github.com/pseudo-r/Public-Sofascore-API)\n\nPara o Brasileirão, ele normalmente consegue retornar jogos, placar, eventos, escalações, estatísticas, tabela e histórico, desde que a competição esteja disponível no SofaScore.",
+  "completedAt": "2026-10-25T22:15:00.872Z"
+}

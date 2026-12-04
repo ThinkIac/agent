@@ -1,0 +1,24 @@
+{
+  "id": "e42fd082-567f-4302-8deb-0028be729205",
+  "taskId": "e42fd082-567f-4302-8deb-0028be729205",
+  "sessionId": "orbit-21cnxguvpx7w",
+  "message": "Usage e ui, deveriam mudar agora para ser um único pacote e opcional.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T02:58:48.821Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T02:53:27.896Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T02:58:48.930Z",
+  "result": "Unifiquei `usage` dentro de `ui-analytics`, que agora é um único pacote opcional.\n\n- O antigo pacote `packages/usage` foi removido.\n- `ui-analytics` agora mantém coleta de views, heatmaps e uso ativo.\n- Uso ativo está em `/ui-analytics/Usage`; o painel Analytics tem link direto para ele.\n- Endpoints migraram para `/ui-analytics/usage/*`.\n- O perfil público não instala mais `usage`.\n- Migrei os dados locais: 527 registros de uso e 1 configuração, com integridade SQLite aprovada.\n- O pacote carrega mesmo sem a pasta `usage`.\n\nValidação aprovada: 14 testes do `ui-analytics` e 19 do catálogo de apps.\n\nArquivos principais: [ui-analytics/index.js](/root/code/ThinkIac/apps/thinkiac/packages/ui-analytics/index.js), [package.json](/root/code/ThinkIac/apps/thinkiac/packages/ui-analytics/package.json), [schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/ui-analytics/schema.prisma).\n\nÉ necessário reiniciar o Runtime para descarregar o pacote `usage` da memória e registrar o schema consolidado.",
+  "completedAt": "2026-09-23T02:58:48.930Z"
+}

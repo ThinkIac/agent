@@ -1,0 +1,25 @@
+{
+  "id": "ec03030d-4bed-4354-bb2f-943b3b8cae70",
+  "taskId": "ec03030d-4bed-4354-bb2f-943b3b8cae70",
+  "sessionId": "xxxj7nrm51ln",
+  "message": "Tentei usar, mas detalhe, é apenas auto complete sem inserir embaixo as opções, ele deve sempre mostrar pré-completado no Tab aparecendo a sequencia mais óbvia.\n\nEle deve entender palavras como \"Oque é\" Oque\" \"O que ThinKiac\" deve normalizar \"o que é\" a própria arquitetura de Pybot deve ser pensado para esses casos.\n\nNo caso do exemplo, eu usei o Tab para O que é ThinkIac e deu fail não sei se porquê inseriu o prompt junto.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4aa5acd8-473b-4ce8-80a1-456bc888fc0c",
+  "bootId": "5add4ab2-a1d1-4d0b-a554-1fd586eae954",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T17:10:15.617Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T17:05:24.559Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T17:10:15.649Z",
+  "result": "O autocomplete do Both agora mostra só a próxima parte em cinza dentro do InputBar. O **Tab** aceita um trecho por vez, e o **Enter** continua enviando a mensagem.\n\n`Oque` e `Oque é` recebem sugestões, e o Tab completa `O que ThinKiac` como uma pergunta na forma `O que é ThinKiac?`. Se você enviar a forma abreviada diretamente, Both e Grace também reconhecem a pergunta.\n\nReproduzi a falha com o cabeçalho de horário e fuso que o Agent acrescenta no envio. O PyBot lia esse cabeçalho junto com a pergunta e acionava o fallback. Com a correção, **“O que é ThinkIac?”** e **“O que é Lógos?”** receberam respostas locais nos testes.\n\n**Validação local:** 83 testes passaram e o InputBar compilou para cliente e servidor. A suíte do PyBot Original excedeu o tempo limite. A recarga individual não apareceu no catálogo, então a alteração ainda não foi confirmada no Shell em execução.",
+  "completedAt": "2026-12-01T17:10:15.649Z"
+}

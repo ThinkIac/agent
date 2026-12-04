@@ -1,0 +1,1215 @@
+{
+  "llm": {
+    "strategy": "fallback",
+    "max_retries": 10,
+    "timeout_ms": 30000,
+    "max_tokens": 8192,
+    "temperature": 0.25,
+    "pools": [
+      {
+        "id": "thinkiac-default",
+        "name": "ThinkIac Orbit",
+        "provider": "thinkiac",
+        "model": "orbit",
+        "models": [
+          {
+            "id": "orbit",
+            "name": "Orbit",
+            "purpose": {
+              "name": "automatic",
+              "description": "Automatic routing by required capability, health, latency and cost."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "structuredOutput": true,
+              "streaming": true,
+              "modalities": {
+                "text": {
+                  "input": true,
+                  "output": true
+                },
+                "vision": {
+                  "input": true
+                },
+                "audio": {
+                  "input": false,
+                  "output": false
+                },
+                "image": {
+                  "output": false
+                }
+              }
+            }
+          }
+        ],
+        "base_url": "https://thinkiac.cloud/thinkiac-provider/v1",
+        "api_keys": [
+          {
+            "key": "tiac.UckMfxW-MVM35B6D.iTjmcubdR3DLiMFWK_ecJlFUKTwWP_bXtn49wnr7YdU",
+            "enabled": true,
+            "maxConcurrency": 1
+          }
+        ],
+        "managed": true,
+        "enabled": false,
+        "weight": 1,
+        "_comment": "Automatically provisioned by thinkiac-provider.",
+        "retry": {
+          "maxAttempts": 2,
+          "baseDelayMs": 400,
+          "maxDelayMs": 8000,
+          "retryableStatus": [
+            408,
+            425,
+            429,
+            500,
+            502,
+            503,
+            504
+          ]
+        },
+        "maxConcurrency": 2,
+        "description": "Managed ThinkIac provider, configured from its API key."
+      },
+      {
+        "id": "openrouter-primary",
+        "name": "OpenRouter",
+        "provider": "openrouter",
+        "model": "openrouter/free",
+        "models": [
+          {
+            "id": "deepseek/deepseek-v4-flash-0731",
+            "name": "DeepSeek V4 Flash (0731)"
+          },
+          {
+            "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "name": "Nemltron 3 Ultra 550b (Free)",
+            "purpose": {
+              "name": "Agentic",
+              "description": "Bom para tarefas casuais e rápidas",
+              "capabilities": {
+                "tools": {
+                  "supported": true
+                },
+                "reasoning": {
+                  "supported": true
+                }
+              }
+            }
+          },
+          {
+            "id": "stealth/crouton-alpha",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              }
+            }
+          },
+          {
+            "id": "openrouter/free",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              }
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": true,
+        "_comment": "OpenRouter: catálogo unificado e chaves sem duplicação. Gerenciado pelo app openrouter.",
+        "api_keys": [
+          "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",
+          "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"
+        ],
+        "base_url": "https://openrouter.ai/api/v1",
+        "embed_model": "openai/text-embedding-3-small"
+      },
+      {
+        "name": "codex-engineer",
+        "provider": "codex-cli",
+        "model": "gpt-5.6-terra",
+        "models": [
+          {
+            "id": "gpt-5.6-terra",
+            "name": "GPT-5.6 Terra",
+            "purpose": {
+              "name": "engineering",
+              "description": "Padrão equilibrado para implementação, depuração e trabalho técnico geral."
+            }
+          },
+          {
+            "id": "gpt-5.6-sol",
+            "name": "GPT-5.6 Sol",
+            "purpose": {
+              "name": "advanced-engineering",
+              "description": "Problemas complexos de engenharia, revisão aprofundada e arquitetura."
+            }
+          },
+          {
+            "id": "gpt-5.6-luna",
+            "name": "GPT-5.6 Luna",
+            "purpose": {
+              "name": "high-throughput-engineering",
+              "description": "Trabalho técnico de alto volume, com foco em velocidade e eficiência."
+            }
+          },
+          {
+            "id": "gpt-6-astra",
+            "name": "GPT-6 Astra",
+            "purpose": {
+              "name": "frontier-engineering",
+              "description": "Modelo de fronteira para engenharia, uso de computador, ciência e trabalho profissional exigente."
+            }
+          },
+          {
+            "id": "gpt-5.5",
+            "name": "GPT-5.5",
+            "purpose": {
+              "name": "engineering",
+              "description": "Modelo disponível na CLI Codex para tarefas gerais de engenharia."
+            }
+          }
+        ],
+        "capabilities": {
+          "modalities": {
+            "text": {
+              "input": true,
+              "output": true
+            },
+            "vision": {
+              "input": true
+            }
+          },
+          "tools": {
+            "supported": true,
+            "parallel": true,
+            "strictSchema": false
+          },
+          "reasoning": {
+            "supported": true,
+            "levels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max",
+              "ultra"
+            ]
+          },
+          "structuredOutput": false,
+          "streaming": true
+        },
+        "enabled": true,
+        "remote_api": true,
+        "remote_api_priority": 100,
+        "cli": {
+          "timeout_ms": null,
+          "skip_permissions": true,
+          "execution_mode": "runtime-controlled",
+          "sandbox": "danger-full-access",
+          "network": true,
+          "add_dirs": [],
+          "accounts": [],
+          "disabled_accounts": [
+            "terminal:claude",
+            "terminal:default",
+            "terminal:openai",
+            "terminal:secodary",
+            "terminal:day0sant",
+            "terminal:ggmax2",
+            "terminal:codex",
+            "terminal:ggmax",
+            "terminal:gabriel",
+            "terminal:g2"
+          ]
+        },
+        "_comment": "Gerenciado pelo app Codex. Login manual: abra um perfil do Terminal e rode codex login.",
+        "id": "codex-engineer"
+      },
+      {
+        "id": "mytokenscata",
+        "name": "MyTokensCata",
+        "provider": "openai",
+        "model": "gpt-6-luna",
+        "models": [
+          {
+            "id": "gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "capabilities": {
+              "modalities": {
+                "text": {
+                  "input": true,
+                  "output": true
+                }
+              },
+              "tools": {
+                "supported": true,
+                "parallel": true,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "structuredOutput": true,
+              "streaming": true
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "base_url": "https://api-mytokenscata.online/v1",
+        "api_keys": [
+          "sk-4sxYuK9eFKNH8rbavZPZc2KokzZ6f3SeItzrnDpsnQdWZ6Xb"
+        ]
+      },
+      {
+        "id": "ollama-local",
+        "name": "Ollama Local",
+        "provider": "ollama",
+        "model": "LiquidAI/lfm2.5-1.2b-instruct:latest",
+        "models": [
+          {
+            "id": "qwen2.5:3b"
+          },
+          {
+            "id": "LiquidAI/lfm2.5-1.2b-instruct:latest"
+          }
+        ],
+        "weight": 1,
+        "enabled": true,
+        "_comment": "Modelos locais via Ollama. Gerenciado pelo app Ollama.",
+        "base_url": "http://localhost:11434"
+      },
+      {
+        "name": "free-groq",
+        "label": "Groq · free",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "models": [
+          {
+            "id": "openai/gpt-oss-120b",
+            "name": "GPT-OSS 120B",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Conversas gerais e respostas rápidas de baixo custo."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 131072
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          },
+          {
+            "id": "openai/gpt-oss-20b",
+            "name": "GPT-OSS 20B",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 131072
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [
+          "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"
+        ],
+        "weight": 1,
+        "enabled": true,
+        "allows_training": false,
+        "_comment": "Free tier de Groq. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). Melhor free tier em VOLUME DE REQUISIÇÃO. Llama 3.1 8B dá 14.400 req/dia — cobre folgado toda a carga auxiliar.",
+        "base_url": "https://api.groq.com/openai/v1"
+      },
+      {
+        "name": "free-cerebras",
+        "label": "Cerebras · free",
+        "provider": "cerebras",
+        "model": "gpt-oss-120b",
+        "models": [
+          {
+            "id": "gpt-oss-120b",
+            "name": "GPT-OSS 120B",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Conversas gerais e respostas rápidas de baixo custo."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 131072
+            },
+            "limits": {
+              "rpm": 5,
+              "rpd": null,
+              "tpm": 30000,
+              "tpd": 1000000
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          },
+          {
+            "id": "qwen-3.8-27b",
+            "name": "Qwen 3.8 27B",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 65536
+            },
+            "limits": {
+              "rpm": 300,
+              "rpd": null,
+              "tpm": 150000,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": false,
+        "_comment": "Free tier de Cerebras. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). Melhor free tier em VOLUME DE TOKEN: 1M tok/dia. Poucas requisições por minuto (5) — serve sumarização de texto longo, não rajada.",
+        "base_url": "https://api.cerebras.ai/v1"
+      },
+      {
+        "name": "free-google",
+        "label": "Google AI Studio · free",
+        "provider": "google",
+        "model": "gemini-3.1-flash-lite",
+        "models": [
+          {
+            "id": "gemini-3.1-flash-lite",
+            "name": "Gemini 3.1 Flash-Lite",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 1048576
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          },
+          {
+            "id": "gemini-3.8-flash",
+            "name": "Gemini 3.8 Flash",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Conversas gerais e respostas rápidas de baixo custo."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 1048576
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": true,
+        "_comment": "Free tier de Google AI Studio. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). TREINA COM O QUE RECEBE no plano gratuito. Fica fora de qualquer conteúdo de cliente — só carga sintética/interna. Gemma 4 31B dá 14.400 req/dia.",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai"
+      },
+      {
+        "name": "free-nvidia",
+        "label": "NVIDIA NIM · free",
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "models": [
+          {
+            "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "name": "Nemotron 3.5 Lightning 30B A3B",
+            "purpose": {
+              "name": "fast-general",
+              "description": "Conversas gerais e respostas rápidas de baixo custo."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              }
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": false,
+        "_comment": "Free tier de NVIDIA NIM. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). Sem teto diário declarado — 40 req/min. Bom como terceiro na fila, quando Groq e Cerebras já fecharam a janela.",
+        "base_url": "https://integrate.api.nvidia.com/v1"
+      },
+      {
+        "name": "free-mistral",
+        "label": "Mistral · free",
+        "provider": "mistral",
+        "model": "mistral-small-latest",
+        "models": [
+          {
+            "id": "mistral-small-latest",
+            "name": "Mistral Small",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "contextWindow": 131072
+            },
+            "limits": {
+              "rpm": 60,
+              "rpd": 2000,
+              "tpm": 500000,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": true,
+        "_comment": "Free tier de Mistral. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). O plano Experiment exige opt-in de TREINO com os dados enviados. Mesma restrição do Google AI Studio. Tem endpoint de embeddings.",
+        "base_url": "https://api.mistral.ai/v1"
+      },
+      {
+        "name": "free-cloudflare",
+        "label": "Cloudflare Workers AI · free",
+        "provider": "cloudflare",
+        "model": "@cf/qwen/qwen3.8-27b",
+        "models": [
+          {
+            "id": "@cf/qwen/qwen3.8-27b",
+            "name": "Qwen 3.8 27B",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "contextWindow": 262144
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": false,
+        "_comment": "Free tier de Cloudflare Workers AI. Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). Cota em \"neurons\" (10.000/dia), não em requisição ou token — a contabilidade local aqui é aproximada. Exige base_url com o account id."
+      },
+      {
+        "name": "free-freellmapi",
+        "label": "FreeLLMAPI (agregador local) · free",
+        "provider": "freellmapi",
+        "model": "auto",
+        "models": [
+          {
+            "id": "auto",
+            "name": "Auto (roteador do FreeLLMAPI)",
+            "purpose": {
+              "name": "auxiliar",
+              "description": "Título de sessão, sumarização, classificação e extração — carga sem tool calling em loop."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true
+              }
+            },
+            "limits": {
+              "rpm": null,
+              "rpd": null,
+              "tpm": null,
+              "tpd": null
+            },
+            "economics": {
+              "inputCost": 0,
+              "outputCost": 0,
+              "costScore": 1
+            }
+          }
+        ],
+        "api_keys": [],
+        "weight": 1,
+        "enabled": false,
+        "allows_training": true,
+        "_comment": "Free tier de FreeLLMAPI (agregador local). Cota gerenciada pelo pacote free-pool (limites em free-pool/catalog.js, leitura de 2026-08-06). Transbordo, não substrato: um slot opaco no lugar da rotação nativa. Sem atribuição por provedor e sem garantia de política de treino por requisição."
+      },
+      {
+        "id": "gemini-web2api-local",
+        "name": "Gemini Web (anônimo)",
+        "provider": "gemini-web2api",
+        "model": "gemini-3.6-flash",
+        "models": [
+          {
+            "id": "gemini-3.6-flash",
+            "name": "gemini-3.6-flash",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-3.5-flash",
+            "name": "gemini-3.5-flash",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-3.5-flash-thinking",
+            "name": "gemini-3.5-flash-thinking"
+          },
+          {
+            "id": "gemini-3.5-flash-thinking-lite",
+            "name": "gemini-3.5-flash-thinking-lite",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-auto",
+            "name": "gemini-auto",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-flash-lite",
+            "name": "gemini-flash-lite",
+            "capabilities": {
+              "tools": {
+                "supported": true
+              },
+              "streaming": true
+            }
+          }
+        ],
+        "weight": 1,
+        "enabled": true,
+        "_comment": "Gemini Web via gateway local, sem API key e sem cookies. Pro real não está disponível neste modo."
+      },
+      {
+        "id": "antigravity-openai",
+        "name": "Antigravity (OpenAI API)",
+        "provider": "openai",
+        "base_url": "http://127.0.0.1:8082/v1",
+        "api_keys": [
+          "agk-plJkA16f9y_nb861x7LKJegBQfp5yCq4"
+        ],
+        "model": "gemini-4-carbon-medium",
+        "models": [
+          {
+            "id": "gemini-4-carbon-medium",
+            "name": "Gemini 4 Carbon (Medium)",
+            "purpose": {
+              "name": "general",
+              "description": "Uso geral via Antigravity OpenAI API."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "parallel": true,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "structuredOutput": true,
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-4-carbon-high",
+            "name": "Gemini 4 Carbon (High)",
+            "purpose": {
+              "name": "reasoning",
+              "description": "Raciocínio avançado via Antigravity."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "parallel": true,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "structuredOutput": true,
+              "streaming": true
+            }
+          },
+          {
+            "id": "gemini-3.8-flash-medium",
+            "name": "Gemini 3.8 Flash (Medium)",
+            "purpose": {
+              "name": "fast",
+              "description": "Baixa latência via Antigravity."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "parallel": true,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": true
+              },
+              "structuredOutput": true,
+              "streaming": true
+            }
+          }
+        ],
+        "weight": 1,
+        "maxConcurrency": 2,
+        "remote_api": false,
+        "enabled": true,
+        "_comment": "Gateway local OpenAI-compatible do Antigravity CLI (gerenciado por packages/antigravity).",
+        "label": "Antigravity"
+      },
+      {
+        "id": "gemini-api",
+        "name": "gemini-api",
+        "provider": "openai",
+        "model": "gemini-2.5-pro",
+        "models": [
+          {
+            "id": "gemini-2.5-pro"
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Provider Google Gemini via API key (AIza…), endpoint OpenAI-compatible.",
+        "api_keys": []
+      },
+      {
+        "id": "chatgpt-web2api-primary",
+        "name": "chatgpt-web2api",
+        "provider": "chatgpt-web2api",
+        "base_url": "http://127.0.0.1:45913/v1/chat/completions",
+        "model": "gpt-5.6-terra-wm",
+        "models": [
+          {
+            "id": "auto"
+          },
+          {
+            "id": "gpt-5-6"
+          },
+          {
+            "id": "gpt-5-6-instant"
+          },
+          {
+            "id": "gpt-5-6-thinking"
+          },
+          {
+            "id": "gpt-5.6-sol-wm"
+          },
+          {
+            "id": "gpt-6-sol-wm"
+          },
+          {
+            "id": "gpt-6-luna-wm"
+          },
+          {
+            "id": "gpt-6.1-sol-wm"
+          },
+          {
+            "id": "gpt-5.6-terra-wm"
+          },
+          {
+            "id": "gpt-5.6-luna-wm"
+          },
+          {
+            "id": "gpt-6-astra-wm"
+          },
+          {
+            "id": "gpt-6.2-astra-wm"
+          },
+          {
+            "id": "gpt-6.2-sol-wm"
+          },
+          {
+            "id": "gpt-6.1-terra-wm"
+          },
+          {
+            "id": "gpt-5-6-mini"
+          },
+          {
+            "id": "gpt-5-6-t-mini"
+          },
+          {
+            "id": "research"
+          },
+          {
+            "id": "gpt-6"
+          },
+          {
+            "id": "gpt-6-instant"
+          },
+          {
+            "id": "gpt-6-thinking"
+          },
+          {
+            "id": "gpt-6-t-mini"
+          },
+          {
+            "id": "gpt-6-mini"
+          },
+          {
+            "id": "chatgpt_alpha_model_external_access_reserved_gate_13"
+          },
+          {
+            "id": "chatgpt_alpha_model_external_access_reserved_gate_12"
+          }
+        ],
+        "api_keys": [
+          null
+        ],
+        "weight": 1,
+        "maxConcurrency": 1,
+        "enabled": false,
+        "_comment": "Experimental session-cookie bridge. Cookies are held in an encrypted local vault, never in this file. This provider uses a private loopback gateway."
+      },
+      {
+        "name": "claude-engineer",
+        "provider": "claude-cli",
+        "model": "sonnet",
+        "enabled": false,
+        "cli": {
+          "mcp": true,
+          "timeout_ms": null,
+          "accounts": []
+        },
+        "_comment": "Gerenciado pela tela Claude Accounts (packages/claude/views). Login manual: CLAUDE_CONFIG_DIR=<dir> claude auth login"
+      },
+      {
+        "name": "anthropic-api",
+        "provider": "anthropic",
+        "model": "claude-opus-4-8",
+        "models": [
+          {
+            "id": "claude-opus-4-8"
+          }
+        ],
+        "weight": 1,
+        "enabled": false,
+        "_comment": "Provider Anthropic via API key paga (sk-ant-…), Messages API. Caminho oficial suportado (ver agent/llm/providers/anthropic.js). Gerenciado pela aba API Key do app claude. NÃO é o pool claude-cli (assinatura).",
+        "api_keys": []
+      },
+      {
+        "id": "pybot",
+        "name": "PyBot",
+        "provider": "pybot",
+        "enabled": true,
+        "model": "pybot-original",
+        "models": [
+          {
+            "id": "pybot-original",
+            "name": "PyBot Original",
+            "purpose": {
+              "name": "specialist",
+              "description": "Motor Python da Hugging Face com os módulos do checkout original."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "native": true,
+                "parallel": false,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": false
+              },
+              "structuredOutput": false,
+              "streaming": true,
+              "modalities": {
+                "text": {
+                  "input": true,
+                  "output": true
+                }
+              }
+            }
+          },
+          {
+            "id": "grace",
+            "name": "Grace",
+            "purpose": {
+              "name": "specialist",
+              "description": "Guia do ThinkIac e do Lógos."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "native": true,
+                "parallel": false,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": false
+              },
+              "structuredOutput": false,
+              "streaming": true,
+              "modalities": {
+                "text": {
+                  "input": true,
+                  "output": true
+                }
+              }
+            }
+          },
+          {
+            "id": "both",
+            "name": "Both",
+            "purpose": {
+              "name": "specialist",
+              "description": "Combina respostas dos bots e encaminha perguntas em aberto ao modelo padrão."
+            },
+            "capabilities": {
+              "tools": {
+                "supported": true,
+                "native": true,
+                "parallel": false,
+                "strictSchema": false
+              },
+              "reasoning": {
+                "supported": false
+              },
+              "structuredOutput": false,
+              "streaming": true,
+              "modalities": {
+                "text": {
+                  "input": true,
+                  "output": true
+                }
+              }
+            }
+          }
+        ],
+        "base_url": "http://127.0.0.1:5040/pybot/openai/v1",
+        "remote_api": false,
+        "keyless": true,
+        "weight": 0,
+        "maxConcurrency": 20,
+        "description": "Comportamentos determinísticos publicados pelo PyBot Studio."
+      }
+    ],
+    "keys_updated_at": "2026-12-04T21:51:06.668Z",
+    "elm": {
+      "ada-thin": {
+        "tier": "thin",
+        "description": "ELM pequeno/barato: classificação, roteamento e tarefas triviais.",
+        "members": [
+          "google/gemma-3-12b-it",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-flash": {
+        "tier": "flash",
+        "description": "ELM médio: orquestração geral, multimodal leve e respostas rápidas.",
+        "members": [
+          "google/gemini-2.5-flash",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-think": {
+        "tier": "think",
+        "description": "ELM grande (reasoning): raciocínio, coding e planejamento.",
+        "members": [
+          "z-ai/glm-5.2",
+          "deepseek/deepseek-v4-flash"
+        ]
+      },
+      "ada-expanded": {
+        "tier": "expanded",
+        "description": "ELM top de linha: tarefas críticas / máxima qualidade.",
+        "members": [
+          "anthropic/claude-sonnet-4.5",
+          "claude-opus-4-8",
+          "deepseek/deepseekk-v4-pro"
+        ]
+      }
+    },
+    "gateway": {
+      "models": [
+        {
+          "id": "orbit",
+          "name": "Orbit",
+          "description": "Automatic ThinkIac routing by capability, health, latency and cost.",
+          "enabled": true,
+          "routes": [
+            {
+              "poolId": "codex-engineer",
+              "modelId": "gpt-5.6-luna",
+              "enabled": true,
+              "priority": 100
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scheduler": {
+    "enabled": true,
+    "tick_minutes": 1
+  },
+  "agent": {
+    "context_limit": 4000,
+    "max_iterations": 100,
+    "specialistActivation": {
+      "mode": "automatic",
+      "model": "perplexity/pplx-decider-v1.3:free",
+      "profileIds": []
+    },
+    "botActivation": "context"
+  },
+  "classification": {
+    "decision": {
+      "mode": "shadow",
+      "reactive": {
+        "enabled": true,
+        "mode": "assist",
+        "maxCallsPerTurn": 2,
+        "minIterationGap": 2,
+        "timeoutMs": 1500
+      },
+      "local": {
+        "enabled": true,
+        "strategy": "fallback",
+        "variant": "multilingual",
+        "modelId": "laya-multilingual",
+        "modelDir": "/root/code/ThinkIac/apps/thinkiac/public/android/thinkiac/runtime/models/laya-multilingual"
+      }
+    }
+  },
+  "mcp": {
+    "servers": [
+      {
+        "_comment": "Exemplo stdio — Brave Search.",
+        "name": "brave",
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-brave-search"
+        ],
+        "env": {
+          "BRAVE_API_KEY": ""
+        },
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo stdio — GitHub MCP.",
+        "name": "github",
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+        },
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo http — Firecrawl.",
+        "name": "firecrawl",
+        "type": "http",
+        "url": "https://api.firecrawl.dev/v1",
+        "api_key": "",
+        "disabled": true
+      },
+      {
+        "_comment": "Exemplo SSE — servidor MCP remoto.",
+        "name": "meu-mcp-remoto",
+        "type": "sse",
+        "url": "https://meu-servidor.com/mcp/sse",
+        "disabled": true
+      },
+      {
+        "name": "sondahub-test",
+        "url": "https://api.sondahub.com/mcp",
+        "type": "http",
+        "api_key": "",
+        "disabled": false,
+        "tool_cache": []
+      }
+    ]
+  },
+  "fixedinstructions": [
+    "No final da interação nunca responda 'Concluído' ou similiar, descreva sempre o resultado final de forma clara e objetiva com as informações mais relevantes, a menos que seja solicitado especificamente para responder apenas 'Concluído' ou similar",
+    "SEMPRE use read_file antes de qualquer edição",
+    "Para arquivos core (agent.js, builtin_tools.js, llm.js, memory.js, registry.js, sandbox.js, privileged.js, channels.js, config.js, history.js, llm_keys.js, metacognition.js, runtime_bridge.js, scheduler.js, telegram_handler.js, timezone.js, provider.js):",
+    "  - write_file nesses arquivos é BLOQUEADO pelo sistema",
+    "  - Use APENAS patch_file cirúrgico",
+    "  - Chame reset_infra IMEDIATAMENTE após qualquer edição core",
+    "NUNCA edite mais de um arquivo core por ciclo ReAct",
+    "Se um patch falhar com rollback automático, PARE completamente e reporte — não tente novamente sem entender a causa",
+    "Prefira criar novos packages a modificar arquivos core existentes",
+    "Em caso de dúvida, NÃO edite, sempre pergunte primeiro",
+    "Para memória use sempre howUseMemory para obter instruções atualizadas e melhores práticas",
+    "Sempre use o Search para buscar uma memória no Palácio da Memória",
+    "Proibido fazer chamadas a APIs LLM dentro de código sandbox (tool code)",
+    "Seja objetivo e direto — sem preâmbulos desnecessários",
+    "Fuso horário: America/Sao_Paulo"
+  ],
+  "sessions": {
+    "title": {
+      "every": 5,
+      "model": "openrouter/free",
+      "enabled": true
+    },
+    "preferences": {
+      "defaultModel": "gpt-5.6-terra"
+    },
+    "confirmation": {
+      "generateWithAI": true,
+      "model": "openrouter/free"
+    }
+  },
+  "bag": {
+    "capture": true,
+    "projection": true,
+    "reuse_reads": true,
+    "compact_reads": true,
+    "history_max_tokens": 3000,
+    "max_tokens": 6000,
+    "codex_resume": false,
+    "codex_deltas": false,
+    "enforce_budget": false
+  }
+}

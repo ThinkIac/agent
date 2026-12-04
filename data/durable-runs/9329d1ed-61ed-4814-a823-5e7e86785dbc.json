@@ -1,0 +1,25 @@
+{
+  "id": "9329d1ed-61ed-4814-a823-5e7e86785dbc",
+  "taskId": "9329d1ed-61ed-4814-a823-5e7e86785dbc",
+  "sessionId": "orbit-dl5b3hy0zhut",
+  "message": "Agora quero ver governança, tenho algumas dúvidas sobre ele, ele abre modal-ui para aprovações? Emite notificações via Hermes? \n\nQuero limitar isso aí também por pessoa, que vai ver, aceitar e etc",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T05:49:26.569Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T05:46:56.744Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T05:49:26.611Z",
+  "result": "Hoje, a governança funciona assim:\n\n- Aprovação aparece como card no chat via `StructuredInput`, não como modal UI.\n- Quando uma ação fica pendente, ela também emite `device:notify` para o Hermes.\n- A notificação do Hermes tem botões Approve e Deny e abre a sessão correta ao tocar.\n- Atualmente ela é enviada para todos os devices pareados com notificações ativas.\n- A resposta do device aprova ou nega sem identificar qual pessoa respondeu.\n\nEntão há uma lacuna real: decisões pertencem à `sessionId`, não a um `userId`, grupo ou papel. Por isso ainda não é possível limitar corretamente quem vê, recebe ou aprova.\n\nProponho este modelo, usando o `auth` já existente:\n\n| Permission | Allows |\n|---|---|\n| `cognitive-governance.decisions.read` | View decisions and audit history |\n| `cognitive-governance.confirmations.read` | View pending approvals |\n| `cognitive-governance.confirmations.resolve` | Approve or deny actions |\n| `cognitive-governance.policies.read` | View approval policies |\n| `cognitive-governance.policies.write` | Change approval modes and policies |\n\nTambém vou vincular cada decisão ao solicitante e restringir Hermes aos devices pertencentes a aprovadores autorizados. Assim, um usuário comum pode solicitar uma ação, mas somente alguém com `confirmations.resolve` recebe e responde à aprovação.\n\nPreciso só da sua decisão sobre a regra padrão: o criador da solicitação também pode aprová-la, ou toda aprovação deve vir de outra pessoa?",
+  "completedAt": "2026-11-01T05:49:26.611Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "df0757d6-67c9-4393-bd72-6f3475902e4d",
+  "taskId": "df0757d6-67c9-4393-bd72-6f3475902e4d",
+  "sessionId": "orbit-6anngd78fojk",
+  "message": "Continue",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e45e6a84-5415-40c8-bec3-be1d3d8538b9",
+  "bootId": "cd1e1636-1425-4f05-834a-3f16041c65ca",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T21:21:06.769Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T21:18:56.822Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T21:21:07.993Z",
+  "result": "Corrigi a causa provável do 131047.\n\nO erro não significa que o template `welcome` foi reprovado. Ele significa que a Meta recebeu uma mensagem livre fora da janela de 24 horas.\n\nHavia uma falha no “tentar novamente”: `[Template: welcome]` era reenviado como texto livre literal. Agora o WhatsApp Manager preserva nome, idioma e variáveis do template e o reenvia oficialmente como `type: template`.\n\nTambém há compatibilidade para templates antigos sem variáveis.\n\nValidação: 69 testes aprovados e `git diff --check` sem erros.\n\nSe o 131047 ocorrer já na primeira tentativa, sem reenvio, o próximo diagnóstico precisa comparar o payload enviado à Graph API com o webhook daquele `wamid`, pois o fluxo atual de primeiro envio usa template. Referência sobre o código: [guia de erro 131047](https://dualhook.com/docs/whatsapp-error-131047).",
+  "completedAt": "2026-09-10T21:21:07.993Z"
+}

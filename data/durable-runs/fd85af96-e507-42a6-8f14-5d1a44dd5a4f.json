@@ -1,0 +1,26 @@
+{
+  "id": "fd85af96-e507-42a6-8f14-5d1a44dd5a4f",
+  "taskId": "fd85af96-e507-42a6-8f14-5d1a44dd5a4f",
+  "sessionId": "orbit-u3dumttmzbz2",
+  "message": "**Publicar a correção como padrão para novas contas e recriar somente o tenant da Jonnes, preservando seus dados?**\n\nPublicar e corrigir Jonnes",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5769ec7d-b15d-4248-bf17-3da2748ae535",
+  "bootId": "1738d750-0bd0-417f-b03d-6009c785efef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-04T00:14:55.564Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-04T00:04:13.273Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-04T00:14:55.583Z",
+  "recoveredAt": "2026-10-04T00:09:59.158Z",
+  "result": "A publicação não foi concluída porque o host ficou sem espaço em disco durante o build da nova imagem.\n\nEvidência: o Docker falhou no `npm install --omit=dev` com `no space left on device`. A tag nova não foi criada, então:\n\n- a imagem padrão continua `fdf3dfe…14b9743`;\n- nenhum bundle foi promovido;\n- a Jonnes não foi recriada nem teve dados alterados.\n\nA correção está pronta e validada: os 9 testes do contrato da imagem passaram, e os quatro itens do menu agora declaram `hidden: false`.\n\nPosso liberar espaço removendo cache de build Docker não utilizado e retomar a publicação. Isso apagará apenas caches, mas pode tornar builds futuros mais lentos.",
+  "completedAt": "2026-10-04T00:14:55.583Z"
+}

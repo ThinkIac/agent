@@ -1,0 +1,24 @@
+{
+  "id": "0445786e-4541-4ac3-894f-2d8550b15277",
+  "sessionId": "orbit-u8txyslixwio",
+  "message": "Tenant smtp-server não encontrado",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a9538e3a-0dec-4a87-900b-943348143839",
+  "bootId": "9165539d-4d02-43ab-b041-5281e42f1780",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T23:30:48.256Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T23:27:03.916Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T23:30:48.902Z",
+  "recoveredAt": "2026-09-08T23:29:13.415Z",
+  "result": "O erro não persiste no Runtime atual.\n\nO PM2 está com Aurora online, o banco `smtp-server` foi inicializado e as rotas do app foram registradas. A rota protegida responde `401 UNAUTHENTICATED`, não `404`, o que confirma que ela está montada.\n\nTambém validei o pacote: 4 testes passaram. O `tenant não encontrado` veio durante a janela de reinicialização, antes do registro do banco concluir.",
+  "completedAt": "2026-09-08T23:30:48.902Z"
+}

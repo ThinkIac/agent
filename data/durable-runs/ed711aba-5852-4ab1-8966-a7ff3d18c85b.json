@@ -1,0 +1,25 @@
+{
+  "id": "ed711aba-5852-4ab1-8966-a7ff3d18c85b",
+  "taskId": "ed711aba-5852-4ab1-8966-a7ff3d18c85b",
+  "sessionId": "orbit-mxdd9xxol2p6",
+  "message": "Posso pegar um .guff e inviesar ele?\nComo isso funciona e como é chamado?\n\nPosso renomear o modelo?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T05:35:15.691Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T05:34:21.735Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T05:35:15.745Z",
+  "result": "Sim. Você provavelmente quis dizer “enviesar”, isto é, ajustar o comportamento do modelo.\n\nUm `.gguf` é um modelo já convertido e quantizado para inferência local. Você pode:\n\n- Renomear o arquivo livremente, por exemplo `meu-assistente.Q4_K_M.gguf`.\n- Alterar o nome exibido nos metadados, como `general.name`.\n- Definir prompt de sistema, template de chat e parâmetros para dar uma personalidade ou função específica.\n\nIsso não muda os pesos do modelo. É uma personalização de apresentação e comportamento por instrução.\n\nPara mudar efetivamente o que ele aprendeu, o caminho é:\n\n1. Obter o modelo-base em formato de treino, normalmente Safetensors.\n2. Fazer um fine-tuning, geralmente LoRA ou QLoRA.\n3. Mesclar o adaptador ao modelo, se necessário.\n4. Converter e quantizar novamente para GGUF.\n\nO nome desse processo é fine-tuning, ou ajuste fino. Se a intenção é especializar o modelo sem retreiná-lo, pode ser chamado de prompt engineering ou system prompt.\n\nTambém dá para alterar metadados do GGUF durante uma nova conversão usando `llama.cpp`, que suporta um arquivo de override com campos como `general.name`, autor, descrição e licença. Mas renomear não transforma, por exemplo, um Llama em outro modelo e não remove obrigações da licença original. [Documentação de metadata do llama.cpp](https://github.com/ggml-org/llama.cpp/wiki/Metadata-Override)",
+  "completedAt": "2026-10-08T05:35:15.745Z"
+}

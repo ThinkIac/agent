@@ -1,0 +1,24 @@
+{
+  "id": "a6ba17e5-0c3d-422f-83b5-8ad4c3d49798",
+  "taskId": "a6ba17e5-0c3d-422f-83b5-8ad4c3d49798",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Faz sentido uma sobreposição igual o Gemini quando deixe o botão home pressionado?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee1eb958-c417-4a54-a8fe-24eccad40f07",
+  "bootId": "2c41a527-3136-496b-a218-122a6c7c8bbb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T22:16:37.880Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T22:16:21.530Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T22:16:40.621Z",
+  "result": "Sim, faz bastante sentido. É uma ótima interação para o ThinkIac parecer um assistente do sistema: segurar Home abre uma camada leve, já pronta para ouvir, sem obrigar a entrar no app.\n\nEu faria uma sobreposição própria, inspirada na função, não uma cópia visual do Gemini:\n\n- fundo translúcido e conversa compacta na parte inferior;\n- estado imediato “Ouvindo…” ao abrir;\n- transcrição e resposta em streaming;\n- ações rápidas, como “Criar lembrete”, “Resumir tela” e “Abrir…”\n- confirmação nativa antes de qualquer ação externa;\n- gesto para fechar e retorno limpo ao aplicativo anterior.\n\nO ponto técnico importante: o app só recebe o pressionamento do botão Home de forma legítima se o usuário o definir como assistente digital padrão do Android, usando o papel `ROLE_ASSISTANT`/Voice Interaction. Um overlay comum não pode sequestrar o botão Home, e não deve tentar fazê-lo via acessibilidade ou automações.\n\nSugestão de fases:\n\n1. Criar a `AssistantOverlay` Flutter e abri-la por botão/atalho próprio.\n2. Integrar voz, streaming e cancelamento por nova fala.\n3. Implementar o papel de assistente padrão Android, com onboarding explícito.\n4. Só depois conectar a abertura pelo gesto de segurar Home, quando o usuário optar por isso.\n\nAssim, a experiência fica natural sem comprometer permissões, bateria ou confiança.",
+  "completedAt": "2026-09-18T22:16:40.621Z"
+}

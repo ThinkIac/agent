@@ -1,0 +1,23 @@
+{
+  "id": "cda2d50b-6b1b-4268-8583-ac4fe82adf87",
+  "sessionId": "orbit-m1xin8xm0ubz",
+  "message": "O que sugere?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "45854199-db64-48f1-b654-b580a57e6424",
+  "bootId": "9b577fd5-f824-42b8-a9d8-1a4bac1a7986",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T07:10:39.580Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T07:10:16.818Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T07:10:40.429Z",
+  "result": "Sugiro colocar a regra principal no `packages/engineer/AGENT.md`, porque ele define o fluxo de construção e já exige blueprint, testes e validação.\n\nTambém colocaria uma versão curta no `AGENTS.md` raiz, como regra transversal. Assim todo agente preserva funcionalidades existentes, e o Engineer aplica o processo detalhado.\n\nO protocolo deveria exigir:\n\n1. Antes de alterar, localizar e descrever o comportamento existente.\n2. Preferir extensão compatível, sem apagar, reescrever ou trocar arquitetura por conveniência.\n3. Se uma substituição for necessária, criar migração ou camada de compatibilidade e provar por testes que as funções antigas continuam disponíveis.\n4. Não remover código, rotas, views, tools ou dados sem autorização explícita do usuário.\n5. Tratar feature existente como requisito obrigatório, mesmo que não esteja documentada.\n6. Manter mudanças pequenas, incrementais e reversíveis, sem criar pacotes novos sem necessidade real.\n\nEu evitaria um protocolo que bloqueie toda refatoração. O ponto certo é: refatorar pode, regredir ou apagar capacidade funcional não pode.",
+  "completedAt": "2026-09-04T07:10:40.429Z"
+}

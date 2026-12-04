@@ -1,0 +1,25 @@
+{
+  "id": "c031375b-8ef0-4d16-b5f1-09ff0166bab8",
+  "taskId": "c031375b-8ef0-4d16-b5f1-09ff0166bab8",
+  "sessionId": "orbit-b03ut3yqf53m",
+  "message": "O mecanismo de AGENT.md tem um always para quando aquele apendice entra.\nMas meu medo é encher linguça para modelos menores.\n\nFAz sentido ter um sistema de filtro para modelos, começando taxar eles por low, medium e high (e mais se fizer sentido) e aí o agent.md pode determinar um @corte low por exemplo?\n\nClaro \"corte\" não deve ser a palavra final, deve seguir em ingles e que faça sentido..",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4f7949aa-6286-423d-b3bb-f7338fcd6fbb",
+  "bootId": "5050b54f-b0f1-4724-81cb-751bd77d2841",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-22T17:59:32.921Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-22T17:58:13.057Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-22T17:59:32.945Z",
+  "result": "Faz sentido. É uma boa proteção contra excesso de contexto em modelos menores, mas eu evitaria chamar isso de “qualidade do modelo”. O ideal é representar a capacidade de lidar com instruções extensas e complexas.\n\nMinha sugestão principal:\n\n```md\n@min-capability medium\n```\n\nSignificado:\n\n| Modelo | Apêndice `low` | Apêndice `medium` | Apêndice `high` |\n|---|---:|---:|---:|\n| low | inclui | ignora | ignora |\n| medium | inclui | inclui | ignora |\n| high | inclui | inclui | inclui |\n\nExemplo:\n\n```md\n@always\n@min-capability low\n\nRegras essenciais e curtas.\n```\n\n```md\n@always\n@min-capability medium\n\nProcedimentos detalhados, exceções e validações adicionais.\n```\n\n```md\n@always\n@min-capability high\n\nEstratégias avançadas, coordenação e análise extensa.\n```\n\nO `@always` continuaria significando que o apêndice sempre é considerado pelo roteador. O `@min-capability` determinaria se o modelo atual pode recebê-lo.\n\nEu usaria inicialmente apenas três níveis:\n\n```text\nlow\nmedium\nhigh\n```\n\nMais níveis tendem a criar uma precisão artificial e dificultar a classificação dos modelos. Caso apareça uma necessidade real, poderia entrar depois:\n\n```text\nminimal\nlow\nmedium\nhigh\n```\n\nTambém recomendo manter uma saída segura:\n\n```md\n@min-capability medium\n@fallback summary\n```\n\nAssim, modelos abaixo do nível não perderiam completamente aquela orientação. Receberiam uma versão resumida, se ela existir.\n\nUm formato mais completo poderia ser:\n\n```md\n@always\n@min-capability medium\n@fallback summary\n@budget 800\n```\n\nOnde:\n\n- `@min-capability` controla quais modelos recebem o conteúdo completo.\n- `@fallback` define o comportamento abaixo desse nível.\n- `@budget` limita aproximadamente o tamanho injetado.\n\nEntre os nomes possíveis, eu escolheria `@min-capability`. É mais claro que `@cutoff`, não sugere punição e expressa exatamente a regra de inclusão. `@model-tier` seria uma boa escolha para classificar o modelo:\n\n```json\n{\n  \"model\": \"algum-modelo\",\n  \"capabilityTier\": \"medium\"\n}\n```\n\nPortanto",
+  "completedAt": "2026-10-22T17:59:32.945Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "e92ee0ef-2448-4525-9f74-3e32ad4a392e",
+  "taskId": "e92ee0ef-2448-4525-9f74-3e32ad4a392e",
+  "sessionId": "orbit-5tcjke2g3hmf",
+  "message": "Estude sobre como criar um pacote Proxy ou Módulo Logos que funciona em todo sistema, ou seja, ao ativar ele pode escolher uma lista de Proxy e configurar opções, o Proxy deve ter opções de Full, Apenas demarcados e Exceto demarcados em relação aos pacotes\n\nCada pacote precisa poder ativar ou desativar e não ter integração em si do fato.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8cfacafe-60f1-4c19-81e7-13630671e2a7",
+  "bootId": "ae2171c4-7645-433a-820d-f8cde99262de",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T19:04:06.731Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T19:01:47.703Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T19:04:06.760Z",
+  "result": "Estudo concluído. A arquitetura é viável, mas “todo o sistema” exige distinguir cobertura prática de garantia absoluta.\n\n## Recomendação\n\nCriar um pacote `proxy-router` com duas funções:\n\n1. Controle e configuração:\n   - cadastro do pool de proxies;\n   - seleção dos pacotes;\n   - estratégia, health check e failover;\n   - interface administrativa;\n   - métricas sem registrar credenciais.\n\n2. Extensão de bootstrap do Runtime:\n   - instalada por `package.json > logos.bootstrap`;\n   - entra antes do `bootstrap()` do Lógos;\n   - instala o transporte HTTP global;\n   - desaparece completamente quando o pacote é desativado pelo Package Manager.\n\nEsse ponto de extensão já existe em [runtime-bootstrap-extensions.js](/root/code/ThinkIac/apps/thinkiac/lib/runtime-bootstrap-extensions.js:45). Pacotes desativados ficam fora de `packages/` e, portanto, não executam sua extensão.\n\n## Modos propostos\n\n| Modo | Comportamento |\n|---|---|\n| `full` | Usa proxy para todos os pacotes identificados pelo Lógos |\n| `include` | Usa proxy apenas nos pacotes marcados |\n| `exclude` | Usa proxy em todos, exceto nos pacotes marcados |\n\nConfiguração sugerida:\n\n```json\n{\n  \"enabled\": true,\n  \"mode\": \"include\",\n  \"packages\": {\n    \"agent\": true,\n    \"cnpj-scraper\": true,\n    \"whatsapp-manager\": false\n  },\n  \"strategy\": \"round-robin\",\n  \"failPolicy\": \"closed\",\n  \"bypass\": [\n    \"localhost\",\n    \"127.0.0.1\",\n    \"::1\",\n    \"*.internal\"\n  ]\n}\n```\n\nA lista `packages` é somente política do Proxy Router. Nenhum pacote consumidor precisa declarar integração, importar biblioteca ou alterar seu manifesto.\n\n## Por que um Módulo Lógos\n\nO Lógos já atribui a execução ao pacote atual por `AsyncLocalStorage`. Rotas, tools, hooks, WebSockets e entradas legadas executam com principal semelhante a:\n\n```text\npackage:agent\npackage:cnpj-scraper\npackage:whatsapp-manager\n```\n\nIsso permite que o roteador descubra automaticamente quem iniciou a requisição e aplique:\n\n```js\nshouldProxy({\n  enabled,\n  mode,\n  selectedPackages,",
+  "completedAt": "2026-09-28T19:04:06.760Z"
+}

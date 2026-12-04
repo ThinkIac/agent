@@ -1,0 +1,23 @@
+{
+  "id": "adea9c8c-f193-497d-b810-8b55ca003e60",
+  "sessionId": "orbit-5nkq1pau9iz8",
+  "message": "Até fiz, mas suspeito que não adicionou, afinal nem pra salvar apareceu",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "73a596e3-9ace-46d6-a888-b6bc6eddf318",
+  "bootId": "f3821b82-78d1-44ac-9100-4d0986b6f33f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T05:19:13.002Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T05:18:17.645Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T05:19:13.353Z",
+  "result": "Você estava certo. O `desktop-canvas` está ativo, mas o Desktop não o expõe no catálogo: ele passa `surfaces`, porém o editor ignora essa propriedade. Assim, a lousa nunca é adicionada e o botão Salvar não aparece.\n\nPlano:\n\n1. Incluir superfícies no catálogo do editor.\n2. Ao selecionar “Canvas de anotações”, disparar `surface-added`, que já ativa e persiste a superfície no workspace.\n3. Adicionar teste de regressão e validar a suíte do Desktop.\n\nConfirmo e aplico essa correção?",
+  "completedAt": "2026-09-07T05:19:13.353Z"
+}

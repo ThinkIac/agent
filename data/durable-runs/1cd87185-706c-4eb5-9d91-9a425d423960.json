@@ -1,0 +1,25 @@
+{
+  "id": "1cd87185-706c-4eb5-9d91-9a425d423960",
+  "taskId": "1cd87185-706c-4eb5-9d91-9a425d423960",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "O gerador do próprio Android ficaria melhor? Ou faz sentido um novo modelo de tts mais compatível com nosso protocolo? Ou supertonic fica? A ideia é o novo ota ter um modelo base, embed, TTS se necessário e classificador minilm, e na verdade a classificação deve garantir que a Tool seja disponível na iteração do agente",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T21:23:29.406Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T21:22:16.157Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T21:23:29.423Z",
+  "result": "Fechado. Minha recomendação é:\n\n- Manter o protocolo no pacote `classification`, não criar um módulo específico no Lógos. O Lógos continua fornecendo hooks e descoberta.\n- Usar um MiniLM de sentence embeddings para os exemplos dos pacotes. O modelo atual é NLI e serve apenas para `local/runtime/clarify`; ele não substitui bem o roteamento semântico por muitos exemplos.\n- Reaproveitar o mesmo encoder para embeddings gerais quando o contrato de vetores for compatível. Evita carregar “embed” e “classificador MiniLM” redundantes.\n- A classificação de uma tool será válida somente após intersectar a sugestão com `availableTools` da iteração atual.\n- A tool escolhida precisa entrar nos schemas enviados ao modelo naquela mesma iteração. Se estiver ausente, desabilitada, sem permissão ou filtrada pelo perfil, o resultado será `unavailable`/Runtime, nunca uma promessa de execução.\n- Registrar a decisão com `runId`, `iteration` e `catalogVersion`, evitando reutilizar uma classificação quando o catálogo mudar.\n\nFluxo correto:\n\n```text\nmensagem\n  → embedding MiniLM\n  → exemplos declarados pelos pacotes\n  → intenção/tool candidata\n  → interseção com availableTools + perfil + permissões\n  → agent:tools:select\n  → schemas da tool presentes na chamada do modelo\n  → modelo decide chamar ou responder\n```\n\nSobre voz: eu não substituiria o Supertonic pelo TTS do Android. Usaria uma estratégia híbrida:\n\n- Android `TextToSpeech` como padrão leve e fallback, sem aumentar o OTA.\n- Supertonic como pacote opcional para voz consistente, privada e igual entre aparelhos.\n- O OTA-base não precisa carregar os 145 MB do Supertonic.\n- O Android TTS varia por fabricante, voz instalada e disponibilidade offline; portanto não garante a experiência sonora do ThinkIac.\n- Não vale criar agora outro modelo de TTS. Isso aumentaria manutenção sem resolver melhor o protocolo, que já recebe PCM corretamente.\n\nComposição recomendada do novo OTA:\n\n| Componente | OTA-base |\n|---|---|\n| Modelo gerador pequeno | Si",
+  "completedAt": "2026-10-12T21:23:29.423Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "7435558b-a296-429c-9d36-400034265087",
+  "sessionId": "orbit-vfdgz081ei3z",
+  "message": "Faça isso.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:57:07.046Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:50:51.056Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:57:07.829Z",
+  "result": "Implementado o executor de rollout seguro.\n\n- Inventário persistido por tenant, sem segredos: [schema.prisma](/root/code/ThinkIac/apps/thinkiac/packages/cloud/schema.prisma:57).\n- Criação, pool, claim e exclusão agora mantêm esse inventário: [instance.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/instance.js:54).\n- Executor preserva env, recursos, domínio e billing; troca só imagem e manifesto. Falha faz rollback e registra tentativa sanitizada: [bundle-rollout-executor.js](/root/code/ThinkIac/apps/thinkiac/packages/cloud/actions/bundle-rollout-executor.js:51).\n- InfraKit ganhou inspeção efêmera do container antes de qualquer resize: [InfraKit.ts](/root/code/ThinkIac/packages/infrakit/src/core/InfraKit.ts:575).\n- Há hooks internos para aplicar rollout e adotar tenants legados de modo somente-leitura.\n\nValidação aprovada: 47 testes do Cloud e build do InfraKit.\n\nNenhum tenant real foi atualizado e a migração do schema ainda não foi aplicada. O envio do aviso ao Inbox foi bloqueado pela confirmação de governança do runtime.",
+  "completedAt": "2026-09-04T22:57:07.829Z"
+}

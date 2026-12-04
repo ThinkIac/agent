@@ -1,0 +1,25 @@
+{
+  "id": "a8a68e64-5cdb-48ef-9f6d-bcaafbd84fec",
+  "taskId": "a8a68e64-5cdb-48ef-9f6d-bcaafbd84fec",
+  "sessionId": "orbit-i62eluz59r2q",
+  "message": "Plano aprovado, mais a obra",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T03:16:52.040Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T03:05:53.618Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T03:16:52.096Z",
+  "result": "Implementei o fluxo completo de notificações interativas no Android.\n\nPrincipais mudanças:\n\n- Hermes e SSE iniciam em paralelo.\n- Timeout de 15 segundos no estabelecimento do SSE.\n- Backoff do Hermes reduzido para reconexões mais rápidas.\n- Latência de entrega registrada em `lastAck.latencyMs`.\n- Notificações interativas antigas são descartadas após 15 minutos.\n- Toque abre a conversa correta, inclusive durante inicialização fria, sem espera fixa de 2 segundos.\n- Deep-links relativos e absolutos são tratados nos modos Local e Cloud.\n- Ação “Responder” usa `RemoteInput`.\n- Resposta é enviada pelo endpoint Hermes autenticado, mesmo com o socket indisponível.\n- O Agent valida o ID da notificação, recupera a sessão original e usa o mesmo fluxo de fila do `/chat/send`.\n- Replay e respostas duplicadas são bloqueados.\n- O cartão mostra “Respondendo…” enquanto o novo turno inicia e é substituído pela resposta final.\n\nArquivos principais:\n\n- [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:91)\n- [logos_link.dart](/root/code/ThinkIac/apps/mobile/lib/logos_link.dart:50)\n- [mobile_notifications.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/hooks/mobile_notifications.js:40)\n- [chat.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/routes/chat.js:331)\n- [message.js](/root/code/ThinkIac/apps/thinkiac/packages/hermes/message.js:60)\n- [devices.js](/root/code/ThinkIac/apps/thinkiac/packages/hermes/devices.js:214)\n\nValidação concluída:\n\n- 39 testes do Hermes aprovados.\n- 4 testes do Agent e fila aprovados.\n- 8 testes Flutter do link aprovados.\n- Análise Dart dos arquivos alterados sem problemas.\n- APK Android debug compilado com sucesso.\n- `git diff --check` sem erros.\n\nNão reiniciei o Runtime nem instalei o APK. A medição da meta de até 1 segundo, toque com o app encerrado e resposta em Wi‑Fi/4G ainda precisam de homologação no aparelho físico.",
+  "completedAt": "2026-10-11T03:16:52.096Z"
+}

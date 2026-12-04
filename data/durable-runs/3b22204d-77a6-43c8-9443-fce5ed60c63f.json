@@ -1,0 +1,25 @@
+{
+  "id": "3b22204d-77a6-43c8-9443-fce5ed60c63f",
+  "taskId": "3b22204d-77a6-43c8-9443-fce5ed60c63f",
+  "sessionId": "orbit-imhwu8ecrt8w",
+  "message": "E se cada usuario num APK transmitisse o proprio video para as pessoas? sem servidor cental, e os recursos?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4eb1da4b-e643-4db1-99b1-d2d7adc720d0",
+  "bootId": "e7f050b7-ffef-4aa3-acde-2e80746b2223",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T05:22:55.840Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T05:22:24.064Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T05:22:55.853Z",
+  "result": "Dá para fazer, mas não fica realmente “sem servidor central”.\n\nCada APK poderia transmitir direto para outros usuários usando WebRTC em P2P. Isso reduz muito o custo de distribuição no início, porque o vídeo sai do celular do criador para os espectadores, sem passar pelo seu servidor.\n\nMas ainda são necessários alguns serviços centrais:\n\n- Sinalização: conectar quem transmite a quem assiste.\n- STUN/TURN: atravessar NAT, CGNAT e redes móveis. Muitos usuários não conseguem conexão direta sem TURN.\n- API: contas, feed, descoberta de lives, chat, ranking e gamificação.\n- Estado autoritativo: validar pontos, cliques, missões e recompensas para evitar fraude.\n- Moderação: denúncias, bloqueios, regras e remoção de conteúdo.\n\nO grande limite é o upload do celular de quem transmite. Se a live usa 2 Mbps:\n\n| Espectadores diretos | Upload necessário |\n|---:|---:|\n| 5 | 10 Mbps |\n| 20 | 40 Mbps |\n| 100 | 200 Mbps |\n\nEm rede móvel, bateria, aquecimento e oscilação tornam isso ruim rapidamente. Um APK não deve abrir 100 conexões de vídeo diretas a partir de um único celular.\n\nO caminho viável é híbrido:\n\n```text\nStreamer no APK\n   ↓ WebRTC\nPoucos espectadores-relé ou SFU\n   ↓\nDemais espectadores\n\nSeu servidor:\ncontas + feed + sinalização + jogo + placar + moderação\n```\n\nPara começar, dá até para limitar cada live a, por exemplo, 4 a 10 espectadores P2P. Isso cria um produto mais íntimo, como salas jogáveis ao vivo. Quando uma live cresce, ela entra em modo retransmitido por um relé ou servidor SFU.\n\nA gamificação continua funcionando bem: cada aparelho renderiza overlays diferentes, mas as ações vão para seu backend validar. O vídeo pode ser P2P, enquanto o jogo permanece centralizado e antifraude.\n\nEntão: P2P é excelente para MVP, salas pequenas e custo baixo. Para um feed estilo TikTok com centenas ou milhares vendo a mesma live, você inevitavelmente precisará de relés, SFU ou CDN de vídeo.",
+  "completedAt": "2026-10-25T05:22:55.853Z"
+}

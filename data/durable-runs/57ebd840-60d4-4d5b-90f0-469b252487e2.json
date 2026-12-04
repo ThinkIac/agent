@@ -1,0 +1,25 @@
+{
+  "id": "57ebd840-60d4-4d5b-90f0-469b252487e2",
+  "taskId": "57ebd840-60d4-4d5b-90f0-469b252487e2",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "Mas tem que ser offline, trem modelos full duplex que roda no celular? Ou o que me recomenda?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T20:29:28.694Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T20:28:26.473Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T20:29:28.708Z",
+  "result": "Tem, mas hoje nenhum modelo full-duplex verdadeiro está maduro para rodar offline em Android com boa qualidade em português.\n\nO mais próximo é o Moshi:\n\n- Full-duplex real: escuta e fala simultaneamente.\n- Latência arquitetural próxima de 200 ms.\n- Código aberto.\n- Roda localmente em Mac/iPhone via MLX e em computadores por Rust/PyTorch.\n- Não possui implementação Android pronta e confiável.\n- O modelo completo é grande e seu foco linguístico continua longe de pt-BR. [Repositório](https://github.com/kyutai-labs/moshi) e [artigo](https://arxiv.org/abs/2410.00037)\n\nPortá-lo para Android seria pesquisa: converter pesos, implementar o codec Mimi, otimizar memória/NPU e depois descobrir que português e capacidade de seguir instruções ainda não atendem.\n\nMinha recomendação para o ThinkIac é um “duplex prático” 100% offline:\n\n```text\nMicrofone contínuo\n      ↓\nVAD + ASR incremental ──→ LLM local com tokens em streaming\n      ↑                         ↓\ncancelamento de eco       TTS incremental\n      ↑                         ↓\n      └──────── áudio reproduzido\n```\n\nIsso não é gambiarra. É uma arquitetura modular de voz em tempo real. Ela consegue:\n\n- começar a responder antes de o texto inteiro ficar pronto;\n- continuar ouvindo enquanto fala;\n- detectar quando você interrompe;\n- cortar o áudio imediatamente;\n- reaproveitar o restante da fala como nova entrada;\n- funcionar completamente sem internet.\n\nEu faria assim:\n\n| Componente | Escolha |\n|---|---|\n| Captura | Android `AudioRecord` em modo comunicação |\n| Cancelamento de eco | AEC/NS nativos do Android |\n| VAD | Silero VAD ou TEN VAD |\n| Transcrição | sherpa-onnx streaming, modelo multilíngue/pt |\n| Raciocínio | modelo GGUF pequeno via llama.cpp |\n| Voz | manter Supertonic inicialmente |\n| Reprodução | PCM por chunks, sem criar WAV |\n| Interrupção | barge-in controlado pelo VAD + transcrição parcial |\n\nO sherpa-onnx já fornece Android e Flutter para VAD, ASR streaming e TTS totalmente locais; não precisaríamos inventar ",
+  "completedAt": "2026-10-12T20:29:28.708Z"
+}

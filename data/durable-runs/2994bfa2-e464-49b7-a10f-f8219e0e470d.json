@@ -1,0 +1,25 @@
+{
+  "id": "2994bfa2-e464-49b7-a10f-f8219e0e470d",
+  "taskId": "2994bfa2-e464-49b7-a10f-f8219e0e470d",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Veio de 2022, 2026 ainda n tem? e tbm cade as comparacoes, a analise de dados, as formulas aplicadas e tal que era a ideia inicial?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:34:16.931Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:29:27.020Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:34:16.946Z",
+  "result": "Você tem razão: 2026 ainda não está disponível. Confirmei agora que o catálogo oficial `resultados-2026` do TSE retorna HTTP 404. Portanto, não há base oficial local de 2026 para comparar, e o painel não deve sugerir o contrário.\n\nCompletei a etapa analítica:\n\n- Nova aba “Análise”, com perfil territorial de todas as 27 UFs, sem amostragem.\n- Para 2022, 1º turno, ela mostra participação por UF e dispersão territorial da candidatura escolhida.\n- Exemplo validado: Lula, 48,43% nacional; maior participação no PI, 74,25%; desvio-padrão entre UFs de 14,31 p.p.\n- Comparação 2022 × 2026 agora é uma API e uma tela explícitas. Ela permanece bloqueada, informando que 2022 está pronto e 2026 ausente.\n- Fórmulas públicas aplicadas: participação, variação em p.p., erro-padrão, escore z, intervalo de Wilson e Benjamini-Hochberg.\n- Não há LLM na análise.\n\nEndpoints adicionados:\n\n- `GET /observatorio-eleitoral/public/territory?year=2022&turn=1&candidate=13`\n- `GET /observatorio-eleitoral/public/comparison?turn=1&candidate2022=13&candidate2026=NOME`\n\nA comparação exige que ambas as candidaturas sejam informadas para evitar equivalências falsas entre pleitos.\n\nValidação concluída: 9 testes passaram e a interface compilou em SSR e DOM. Documentação atualizada em [PUBLIC_API.md](/root/code/ThinkIac/apps/thinkiac/packages/observatorio-eleitoral/PUBLIC_API.md).",
+  "completedAt": "2026-10-05T21:34:16.946Z"
+}

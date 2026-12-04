@@ -1,0 +1,25 @@
+{
+  "id": "2d261e89-3757-4943-9ce3-c724f38dd5fb",
+  "taskId": "2d261e89-3757-4943-9ce3-c724f38dd5fb",
+  "sessionId": "orbit-2j2pd7kufeja",
+  "message": "Isso no projeto, os comentários que deveriam vir do Tiktok e gerar resposta da personagem",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1180f84c-82c8-4911-ab33-59f547bdb8f4",
+  "bootId": "7d1651c5-769e-4e25-888d-bd23d6f317af",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-26T05:28:12.282Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-26T05:25:49.728Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-26T05:28:12.298Z",
+  "result": "Corrigi a falha que fazia a personagem ignorar comentários após reinícios do Runtime.\n\nCausa:\n\n- O navegador mantinha o cursor da fila no `localStorage`.\n- A fila da personagem reiniciava em `0`.\n- O cursor antigo ficava à frente da nova fila e escondia todas as respostas indefinidamente.\n\nAlterações:\n\n- Cursor obsoleto agora reinicia automaticamente em [service.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/lib/service.js:84).\n- Adicionado teste de regressão em [service.test.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/test/service.test.js:15).\n- A cópia temporária conflitante `tiktok-live-bridge-lock-P2yfBg` foi movida para `apps/thinkiac/.recovery/`, sem exclusão.\n\nValidação: 29 testes aprovados, incluindo fila, geração de resposta, TTS e renderização da host.\n\nNão reiniciei o Runtime. A correção está local e testada, mas ainda não tenho recibo de ativação do Runtime.",
+  "completedAt": "2026-10-26T05:28:12.298Z"
+}

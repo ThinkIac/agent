@@ -1,0 +1,23 @@
+{
+  "id": "b246a1bb-29c3-43bf-aa06-5d634135e12e",
+  "sessionId": "orbit-vfdgz081ei3z",
+  "message": "Preciso de um plano completo e executável.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T22:23:22.033Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T22:21:32.696Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T22:23:23.228Z",
+  "result": "## Plano executável: entrega e atualização de tenants\n\nObjetivo: um cadastro entrega uma instância pronta, auditável e funcional, sem build em VPS. Novas versões de apps chegam via Verdaccio + `pkgmgr`; mudanças de Runtime chegam por imagem Docker imutável.\n\n```mermaid\nflowchart LR\n  A[Build central] --> B[Docker Registry<br/>digest imutável]\n  C[npm publish] --> D[Verdaccio]\n  B --> E[Release Bundle aprovado]\n  D --> E\n  E --> F[Cloud: pré-pull + pool]\n  F --> G[Cadastro reivindica tenant]\n  E --> H[pkgmgr reconcilia manifest]\n  H --> I[Healthcheck]\n  I --> J[Bundle aplicado e auditado]\n```\n\nO código já sustenta partes importantes disso:\n\n- `auth` tenta `thinkiac:tenant:claim` antes de criar do zero e só marca o usuário como `ready` após resposta válida.\n- `cloud` já mantém pool, faz pré-pull da imagem antes da reposição e descarta tenants livres cuja imagem não é a atual.\n- `pkgmgr` já possui manifest persistente, lockfile, instalação transacional, healthcheck, staging e rollback.\n- `docker-registry` já suporta imagem por SHA-256 e foi projetado para eliminar build na VPS.\n\nA lacuna é o contrato entre imagem, manifest de pacotes, versão desejada, versão aplicada e estado operacional.\n\n## Decisão de arquitetura\n\nNão criar um pacote novo de deploy. Estender o `cloud` como plano de controle e manter responsabilidades:\n\n| Componente | Responsabilidade |\n|---|---|\n| `docker-registry` | Distribui só a imagem base do Runtime por digest |\n| Verdaccio | Distribui pacotes npm versionados com integridade |\n| `pkgmgr` | Instala, reconcilia, valida e reverte pacotes no tenant |\n| `cloud` | Resolve release, escolhe VPS, abastece pool, registra deployment e executa rollout |\n| `auth` | Cria conta, inicia pedido idempotente e expõe status ao usuário |\n| `tenant-s3` | Continua criando isolamento de storage por tenant |\n| Billing | Continua recebendo tenant, plano e recursos, sem decidir versão |\n\nA unidade oficial será o `Release Bundle`, imutável depois de promovido:\n\n```json\n{\n ",
+  "completedAt": "2026-09-04T22:23:23.228Z"
+}

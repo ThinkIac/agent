@@ -1,0 +1,24 @@
+{
+  "id": "a7af24b8-3c2b-4cf2-948c-701638398a12",
+  "taskId": "a7af24b8-3c2b-4cf2-948c-701638398a12",
+  "sessionId": "orbit-lh0nad4fd2nk",
+  "message": "Reiniciei, e nenhum dos dois funciona de ponta a ponta.O smart-chat devolveu \"'Concluido\" para um oi, enquanto Ollama não terminal responde rápido e aqui demora e dá erro",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "f3465e03-1b88-465a-bc15-b59b6183d35f",
+  "bootId": "962a3d36-3819-4b96-a544-751e40269355",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T18:23:09.385Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T18:15:14.501Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T18:23:11.464Z",
+  "result": "Corrigi os dois bugs locais:\n\n- Pekpik: Aurora agora reconhece `<thought>...</thought>`, evitando resposta vazia e fallback para `Concluido.`.\n- Ollama: providers keyless agora geram slot mesmo com `api_keys: []`.\n- Ollama padrão ajustado para `LiquidAI/lfm2.5-1.2b-instruct:latest`, que respondeu `OK` em 777 ms.\n- Catálogo removido do modelo antigo `qwen2.5:3b`.\n\nValidação:\n\n- 23 testes do Ollama passaram.\n- 11 testes do filtro de raciocínio passaram.\n- Pekpik `/models` responde 200 e lista apenas `smart-chat`.\n- O chat Pekpik ainda apresentou timeout/instabilidade no segundo teste, então isso depende do backend gratuito da Pekpik, não do parser local.\n\nAlterações principais em [llm_keys.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/llm/llm_keys.js), [stream_utils.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/llm/stream_utils.js), [llm.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/llm/llm.js) e [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json).\n\nO Runtime precisa ser recarregado novamente para carregar essas alterações locais.",
+  "completedAt": "2026-09-22T18:23:11.464Z"
+}

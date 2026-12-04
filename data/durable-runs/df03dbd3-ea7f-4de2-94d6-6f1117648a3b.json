@@ -1,0 +1,24 @@
+{
+  "id": "df03dbd3-ea7f-4de2-94d6-6f1117648a3b",
+  "taskId": "df03dbd3-ea7f-4de2-94d6-6f1117648a3b",
+  "sessionId": "orbit-1ln22lpzuag0",
+  "message": "Notei que ele em stresses as vezes dá um erro ou outro e quebra nosso fluxo, os providers podem ter configuração de X Retry antes de erro? O aplicativo atual de providers é limitante porquê não dá pra por as capacidades do modelo,  também não é assíncrono com o slates slots sei lá, que são as chaves invalidadas.\n\nO que você sugere?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5a8983eb-3c73-4976-942d-1e7fb769cb4a",
+  "bootId": "48071e47-ffc6-4ef0-b264-bb97b79f00ae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T01:38:38.183Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T01:37:40.549Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T01:38:38.195Z",
+  "result": "Sim: eu adicionaria retries, mas como política de execução por slot, não só um campo solto no provider.\n\nO diagnóstico do código atual:\n\n- Já existe failover entre slots e cooldown para cota/rate limit.\n- Não há configuração de `X retries` no app Providers.\n- O comportamento é inconsistente para erros transitórios: uma resposta 502 pode contar como falha no caminho não-streaming e, após 3 ocorrências, desabilitar a chave. No streaming, tende a apenas trocar de slot.\n- O app Providers realmente é limitante: ele exibe catálogo, mas ao salvar um modelo descarta `capabilities` existentes. Ou seja, uma edição comum pode apagar capacidades já configuradas no `agent.config.json`.\n- A execução HTTP é assíncrona, mas o estado dos slots é persistido em arquivo síncrono e não há lease/concurrency limit por slot. Sob carga, várias requisições podem escolher a mesma chave antes de ela ser marcada como problemática.\n- Quando todos estão bloqueados, o roteador ainda “sonda” slots permanentemente inválidos. Isso não é desejável para chave revogada ou credencial expirada.\n\nEu sugeriria este desenho:\n\n| Camada | Responsabilidade |\n|---|---|\n| Modelo | capacidades: tools nativas, visão, áudio, reasoning, contexto, output estruturado etc. |\n| Slot/credencial | chave, limite de concorrência, estado, saúde, cooldown, `Retry-After` |\n| Pool/provider | endpoint, estratégia de roteamento e política padrão de retry |\n| Runtime | lease atômico do slot, backoff com jitter, failover seguro e métricas |\n\nPolítica segura inicial:\n\n- Retry local: 2 tentativas, com backoff exponencial e jitter, apenas antes de qualquer token/tool ser emitido.\n- Elegíveis: timeout/rede, 408, 425, 429, 500, 502, 503 e 504.\n- Para 429, respeitar `Retry-After`; depois colocar o slot em cooldown.\n- 401/403, modelo inexistente e credencial inválida: desabilitar o slot imediatamente, sem retry.\n- Nunca repetir uma chamada após streaming iniciado ou após execução de ferramenta, para não duplicar resposta ou efeitos.\n- Limi",
+  "completedAt": "2026-09-26T01:38:38.195Z"
+}

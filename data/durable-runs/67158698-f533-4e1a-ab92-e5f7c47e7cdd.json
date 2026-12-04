@@ -1,0 +1,25 @@
+{
+  "id": "67158698-f533-4e1a-ab92-e5f7c47e7cdd",
+  "taskId": "67158698-f533-4e1a-ab92-e5f7c47e7cdd",
+  "sessionId": "l253uwm8jl1q",
+  "message": "Quantos casos e condições o Chess PyBot segue?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9b92ccd3-8584-4f05-afc6-4466f2d577f4",
+  "bootId": "29b30533-332c-4c86-aa25-80562919631a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T04:50:27.353Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T04:50:03.809Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T04:50:27.384Z",
+  "result": "No código local atual, o Chess PyBot segue **27 categorias de interpretação**, em duas camadas:\n\n| Camada | Quantidade | Casos |\n|---|---:|---|\n| Decisões principais | 16 | Mate, empate, permite mate, perde mate disponível, lance sem alternativa válida, promoção, roque, melhor captura, melhor xeque, melhor lance, captura custosa, permite captura, avaliações próximas, xeque alternativo, captura alternativa e comparação geral |\n| Explicações específicas | 11 | Retirada de defesa, ameaça ignorada, garfo com xeque, cravada, defesa adicionada, retirada de peça ameaçada, proximidade da promoção, peão passado, coluna aberta, desenvolvimento e peão central |\n\n**Essas categorias não são 27 condições isoladas.** Cada uma combina verificações de legalidade, ataques, capturas, material e linha do motor. As explicações específicas têm prioridade sobre o comentário genérico.\n\nOs principais limites numéricos são:\n\n- Avaliações próximas: diferença absoluta de até **25 centipeões**.\n- Perda relevante: **50 centipeões ou mais**.\n- Desenvolvimento: considera o número do lance até **12**, além de outras condições.\n- Replay da melhor linha: até **5 meios-lances**.\n\nEle funciona como **regras e textos programados sobre a análise do Stockfish**. Isso explica a repetição: algumas situações ainda caem em comentários gerais, sem uma explicação pedagógica específica.\n\nA contagem foi conferida em `packages/chess/lib/review-recipe.js`, receita versão **5**, no código local. A versão aplicada no Runtime continua sem confirmação.",
+  "completedAt": "2026-12-01T04:50:27.383Z"
+}

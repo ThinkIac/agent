@@ -1,0 +1,23 @@
+{
+  "id": "b0eb828d-16b6-4575-a6bf-0c8f6042e152",
+  "sessionId": "orbit-h9rft0snieo2",
+  "message": "Crie um protocolo estilo https://github.com/primocms/primo para Desta Casa focado em cada parte ser um elemento, basedo em JSON onde depois possamos renderizar uma caixa automática para cada texto ou imagem de forma viarável.\n\nMe sugere aí",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "64cf53eb-a8d5-4dcb-9ec1-3887efe7f77b",
+  "bootId": "d052a01a-8cc7-44a4-8554-70ac9a3f5ab8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T23:18:47.465Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T23:18:03.214Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T23:18:48.141Z",
+  "result": "Sugiro um **protocolo de elementos editáveis**: cada texto, imagem, botão ou grupo tem identidade própria no JSON. O mesmo documento alimenta a página e gera as caixas de edição automaticamente.\n\nA inspiração do [Primo](https://github.com/primocms/primo) seria combinar componentes reutilizáveis com edição visual controlada. O contrato abaixo seria próprio do Desta Casa.\n\nHoje, o Desta Casa já usa textos como `texts.heroTitle` e dados como `property.images`, mas a composição visual está no Svelte. Podemos aproveitar esses dados.\n\n**Eu organizaria em três camadas:**\n\n| Camada | Responsabilidade |\n|---|---|\n| Elementos | Conteúdo: texto, imagem, link, preço |\n| Blocos | Composição: apresentação, card de imóvel, galeria |\n| Página | Ordem dos blocos e variantes visuais |\n\nCada elemento teria estes campos no JSON:\n\n| Campo | Exemplo | Função |\n|---|---|---|\n| `id` | `home.hero.title` | Identidade estável para selecionar e editar |\n| `type` | `text` | Define renderização e editor automático |\n| `label` | Título principal | Nome apresentado no editor |\n| `value` | Encontre seu próximo lar | Conteúdo próprio |\n| `binding` | `property.title` | Referência a um dado do catálogo |\n| `variant` | `heading-xl` | Aparência entre opções permitidas |\n| `constraints` | `maxLength: 100` | Regras de validação |\n| `children` | Elementos internos | Composição de grupos |\n\n`value` e `binding` seriam alternativas: o elemento contém seu próprio conteúdo ou aponta para uma fonte existente. Isso evita duplicar o título ou o preço do imóvel.\n\n**A caixa automática dependeria do tipo:**\n\n- `text`: campo de texto ou área multilinha.\n- `image`: seletor de imagem, texto alternativo e ponto de recorte.\n- `link`: rótulo e destino.\n- `number`: campo numérico com unidade ou formato monetário.\n- `group`: organiza elementos filhos.\n- `repeat`: repete um modelo para imóveis, fotos ou características.\n\nPor exemplo, um card de imóvel seria um grupo com imagem, título, preço e botão. A lista repetiria esse gr",
+  "completedAt": "2026-09-08T23:18:48.141Z"
+}

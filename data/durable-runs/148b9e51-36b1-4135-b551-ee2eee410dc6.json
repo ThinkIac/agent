@@ -1,0 +1,25 @@
+{
+  "id": "148b9e51-36b1-4135-b551-ee2eee410dc6",
+  "taskId": "148b9e51-36b1-4135-b551-ee2eee410dc6",
+  "sessionId": "orbit-aenctm2rink1",
+  "message": "Será que faz sentido remover os iframes que existem no Shell e incorporar os pacotes de forma nativa?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T01:02:02.568Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T01:00:59.080Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T01:02:02.618Z",
+  "result": "Faz sentido remover parte dos iframes, mas não todos.\n\nHoje o Shell usa iframe como fronteira entre pacotes independentes. Isso traz problemas reais:\n\n- memória maior por pacote aberto;\n- comunicação fragmentada por `postMessage`;\n- gestos e foco difíceis de coordenar;\n- altura, tema e carregamento exigem pontes específicas;\n- navegação parece menos integrada;\n- estado e componentes não podem ser compartilhados diretamente.\n\nPor outro lado, incorporar qualquer pacote diretamente ao DOM do Shell criaria riscos maiores:\n\n- CSS de um pacote afetando outro;\n- dependências Svelte incompatíveis;\n- exceções derrubando o Shell inteiro;\n- acesso excessivo ao estado e às APIs do host;\n- impossibilidade de abrir conteúdo externo com segurança;\n- bundle inicial e tempo de compilação crescendo conforme novos pacotes aparecem.\n\nMinha recomendação é uma arquitetura híbrida:\n\n| Tipo de conteúdo | Renderização recomendada |\n|---|---|\n| Pacotes oficiais e confiáveis | Nativa |\n| Sidebar, InputBar, status e pequenas contribuições | Nativa por slots |\n| Widgets simples do chat | Nativa quando declarados como componentes seguros |\n| Apps de terceiros ou instaláveis | Iframe |\n| URLs externas | Iframe |\n| Canvas com HTML arbitrário | Iframe |\n| Prévia de código e editor executável | Iframe |\n| Conteúdo com dependências incompatíveis | Iframe |\n\nPara os pacotes nativos, eu não faria o Shell importar diretamente arquivos internos de cada pacote. Criaria um contrato explícito, algo como:\n\n```text\nmanifest\n  renderer: native\n  component: Main\n  capabilities:\n    - theme\n    - navigation\n    - gestures\n    - dialogs\n```\n\nO Runtime resolveria o componente publicado e entregaria um contexto limitado:\n\n```text\nShell\n  ├── NativePackageHost\n  │     ├── componente Svelte\n  │     ├── Error Boundary\n  │     ├── contexto de tema\n  │     └── UI bus tipado\n  │\n  └── SandboxedPackageHost\n        ├── iframe\n        └── ponte postMessage\n```\n\nO maior ganho viria de tornar nativos primeiro os apps oficiais",
+  "completedAt": "2026-11-01T01:02:02.618Z"
+}

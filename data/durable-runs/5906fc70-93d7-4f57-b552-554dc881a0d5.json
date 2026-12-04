@@ -1,0 +1,25 @@
+{
+  "id": "5906fc70-93d7-4f57-b552-554dc881a0d5",
+  "taskId": "5906fc70-93d7-4f57-b552-554dc881a0d5",
+  "sessionId": "orbit-lpw0xxl21af8",
+  "message": "Não foi possível sincronizar o Studio: Fonte inexistente no item item_045fd033-fdf1-4de2-8f09-d1b858858fb2: source_d61ee37e-eb70-48ea-a782-96bc9792e32b.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "83d706eb-0a1b-4e4f-ad31-2af363fa0606",
+  "bootId": "27783bb9-4ef6-4dff-b632-a500e9f9911d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T19:13:51.070Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T19:11:23.119Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T19:13:51.098Z",
+  "result": "Corrigi a recuperação do Studio para esse caso.\n\nA fonte `source_d61ee37e-eb70-48ea-a782-96bc9792e32b` não existe mais, mas o item `item_045fd033-fdf1-4de2-8f09-d1b858858fb2` ainda a referenciava. Agora, ao carregar dados persistidos, o Studio remove somente camadas órfãs como essa e salva a limpeza. Fontes, cenas e camadas válidas permanecem intactas.\n\nValidação: 75 testes aprovados, incluindo o novo cenário de recuperação e persistência. O `npm test` segue impedido por duas cópias do pacote no workspace; a suíte foi executada diretamente com `node --test test/*.test.js`.\n\nAtualize o Talking Host para o Runtime recarregar o pacote. A camada quebrada deixará de aparecer.",
+  "completedAt": "2026-10-30T19:13:51.098Z"
+}

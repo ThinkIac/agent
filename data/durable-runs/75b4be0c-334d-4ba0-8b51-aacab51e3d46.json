@@ -1,0 +1,25 @@
+{
+  "id": "75b4be0c-334d-4ba0-8b51-aacab51e3d46",
+  "taskId": "75b4be0c-334d-4ba0-8b51-aacab51e3d46",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Não foi possível carregar o personagem 3D.\nTHREE.WebGLRenderer: Error creating WebGL context.\n\nPara todos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7c8baa1-f60d-40b3-ba1c-e98df2edfac1",
+  "bootId": "3f30b621-83fe-40a8-b294-e5a1cefc7740",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T23:16:38.996Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T23:14:41.543Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T23:16:39.019Z",
+  "result": "Corrigi o gerenciamento de WebGL em todos os previews 3D.\n\n- Actors e Talking Host descartam o contexto gráfico quando a aba fica oculta.\n- Ao voltar à aba, recriam somente o renderer necessário.\n- Falha de WebGL não dispara mais tentativas automáticas que esgotavam ainda mais a GPU.\n- Actors mostra diagnóstico claro para indisponibilidade gráfica.\n\nValidação:\n\n- Actors: 11 testes aprovados.\n- Talking Host: 77 testes aprovados.\n- O manifesto Android já tem aceleração de hardware ativa.\n\nLimitação: se o WebView do aparelho realmente não disponibilizar WebGL, nenhum código Three.js consegue renderizar. Reabra a tela após a atualização; com os contextos antigos liberados, os previews devem voltar.",
+  "completedAt": "2026-10-30T23:16:39.019Z"
+}

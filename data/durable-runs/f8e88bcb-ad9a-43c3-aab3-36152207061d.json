@@ -1,0 +1,24 @@
+{
+  "id": "f8e88bcb-ad9a-43c3-aab3-36152207061d",
+  "taskId": "f8e88bcb-ad9a-43c3-aab3-36152207061d",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Não queria algo tipo wiired, queria que tudo fosse via api pra usarem IA pra fazer.\nMas o editar precisa de ajudas como pra pegar os mobs e nomes certo e etc.\n\nCrie um plano completo para que Andar seja muito mais um \"engine\" do que um jogo normal",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6a3de69e-afec-4892-b904-2d212c73fe9a",
+  "bootId": "7225ec7c-f06f-4c8e-80c9-0ee3c55ec904",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T08:44:15.452Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T08:42:56.131Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T08:44:15.873Z",
+  "result": "O Andar deve virar uma plataforma para criar, publicar e jogar mundos multiplayer por comandos de IA e API. O editor visual não programa regras: ele serve para selecionar, posicionar, inspecionar e testar o que a IA criou.\n\nA tese é:\n\n> “Descreva uma experiência. A IA cria o mundo, a lógica e os personagens. Você entra com amigos, ajusta ao vivo e publica.”\n\n## Produto\n\nCada sala é um `Experience`, com:\n\n- mapa e decoração;\n- entidades: NPCs, mobs, itens, portas, veículos, áreas, objetivos;\n- lógica executável via API;\n- estado de partida e persistência;\n- permissões, versões e publicação;\n- multiplayer e eventos em tempo real.\n\nNão existe “Wired”. Existe uma API de mundo, uma IA que escreve chamadas para essa API e uma interface que torna o resultado compreensível.\n\nExemplo:\n\n> “Crie um escape room cooperativo para quatro pessoas, numa estação espacial abandonada. Quero três chaves, um robô hostil, checkpoints e uma rodada de oito minutos.”\n\nA IA cria os assets e entidades permitidas, monta a lógica, explica as regras e abre um modo de teste.\n\n## O diferencial do Andar\n\nRoblox é uma plataforma de jogos com uma ferramenta de criação ampla e complexa.\n\nAndar pode ser a plataforma de “experiências sociais criadas ao vivo”:\n\n- criar enquanto amigos estão na sala;\n- pedir alterações em linguagem natural;\n- usar agentes e NPCs inteligentes;\n- remixar uma experiência em segundos;\n- acompanhar o funcionamento da lógica sem precisar programar;\n- transformar uma sala em jogo, evento, RPG, aula, festa ou história interativa.\n\nA unidade principal não deve ser “um jogo para baixar”, mas uma sala viva para entrar agora.\n\n## Arquitetura de engine\n\n### 1. Modelo universal de entidade\n\nHoje, o Andar precisa deixar de ter tipos especiais demais, como “bola”, “arma” ou “bot” isolados.\n\nToda coisa no mundo deve ser uma entidade com componentes:\n\n| Componente | Exemplos |\n|---|---|\n| Transformação | posição, rotação, escala |\n| Renderização | modelo, cor, animação, partículas |\n| Colis",
+  "completedAt": "2026-09-10T08:44:15.873Z"
+}

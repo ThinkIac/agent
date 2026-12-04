@@ -1,0 +1,25 @@
+{
+  "id": "6e55bd56-c1c4-480d-8ae4-81ec33cccbbf",
+  "taskId": "6e55bd56-c1c4-480d-8ae4-81ec33cccbbf",
+  "sessionId": "orbit-7qfx7ayx4dat",
+  "message": "Liste todos pacotes ativos, quais são essencialmente necessários?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T03:38:31.022Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T03:37:39.687Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T03:38:31.051Z",
+  "result": "Há 60 diretórios ativos em `apps/thinkiac/packages/`, dos quais 58 são pacotes e 2 são internos: `.local` e `.logos`.\n\nO Runtime está ativo e saudável, iniciado pelo supervisor como `Agent` (PID 33068). Serviços extras: `whatsmeow` ativo; `billing` parado.\n\nPacotes ativos atualmente:\n\n```text\nactors, agent, android-device, android-shell, android-tools, artifacts,\nauth, bridge, browser, builder, canvas-generator, classification, cloud,\ncoach, code-editor, codex, cognitive-engine, cognitive-governance,\ncreative-canvas, data-builder, elevenlabs, engineer, feedback, file-manage,\nflows, hermes, identity-runtime, licitacoes, live-studio, live-studio-jornal,\nlocal-inference, main-site, mcp, memory, pkgmgr, process-manager, providers,\nproxy-router, reboot, redirect, sandbox, shell, specialists, stick-stage,\nstrike, system-monitor, tasks, terminal, thinkiac-provider,\ntiktok-live-bridge, tiktok-live-hearts, tiktok-talking-host,\ntiktok-urna-simple-live, ui-dialogs, whatsapp-agents, whatsapp-antiban,\nwhatsapp-campaign, whatsapp-manager, whatsapp-whatsmeow, wordpress-builder\n```\n\nO perfil mínimo oficial `alpha` define 24 pacotes essenciais para uma instância ThinkIac self-hosted útil:\n\n```text\nshell, agent, auth, pkgmgr, ui-dialogs,\nmemory, cognitive-engine, cognitive-governance, classification,\nspecialists, inflect, talk, variants, bags, file-manage, global-search,\nterminal, code-editor, store, tasks, agenda, flows, artifacts, openrouter\n```\n\nImportante: esse perfil não está aplicado por completo. Dos 24 essenciais, 8 estão desativados:\n\n```text\ninflect, talk, variants, bags, global-search, store, agenda, openrouter\n```\n\nE há 44 pacotes ativos fora desse perfil. Portanto, o estado atual é funcional, mas não é o conjunto mínimo coerente definido pelo próprio projeto. Em especial, desativar agora `auth`, `agent`, `shell`, `memory`, `cognitive-*`, `classification`, `specialists`, `file-manage` ou `ui-dialogs` pode quebrar o bootstrap ou a interface do Agent.\n\nOs demais pacotes ati",
+  "completedAt": "2026-11-01T03:38:31.051Z"
+}

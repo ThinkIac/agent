@@ -1,0 +1,24 @@
+{
+  "id": "a7af834d-8d06-405b-bf62-bad9ba7d2d3c",
+  "taskId": "a7af834d-8d06-405b-bf62-bad9ba7d2d3c",
+  "sessionId": "orbit-21cnxguvpx7w",
+  "message": "agent/runtime e host logos + Agent poderiam ser um? E tirar o cunho de \"Agent\" e chamar genericamente de agent?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:47:10.350Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:46:35.786Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:47:10.457Z",
+  "result": "Sim. A unificação faz sentido, desde que o Lógos continue como host e não como parte do agente.\n\nHoje, `agent/host/logos` é apenas um adaptador de 17 linhas: ele conecta o executor neutro ao `llm:call`, MCP e eventos do Lógos. Já a Agent contém o agente real, chat, sessões, memória operacional, ferramentas, provedores e interface.\n\nSugestão final:\n\n```text\nagent\n├── core              executor, loop, contexto, sessões e ferramentas\n├── host/logos        adaptador do Lógos, LLM, MCP e traces\n├── llm               providers e seleção de modelo\n├── routes            chat, upload, sessões e API\n├── views             interface do agente\n└── integrations      canais, memória, especialistas e governança\n```\n\nIsso elimina dois pacotes:\n\n- `agent/runtime` vira `agent/core`\n- `agent/host/logos` vira `agent/host/logos`\n- `agent` passa a se chamar `agent`\n\nO Lógos permanece separado e genérico. Ele fornece execução de eventos, catálogo MCP e chamada de modelo, mas não conhece chat, persona, memória ou regras do agente.\n\nHá impacto de compatibilidade considerável: encontrei consumidores diretos de `/agent/...` em `auth`, `claude`, `terminal`, `specialists` e várias views, além de eventos `agent:message` e chaves antigas de navegador. A migração segura deve criar primeiro `/agent/...` e `agent:*`, mantendo aliases de `/agent/...` e `agent:*` por uma versão. Depois removemos os aliases num release posterior.\n\nEu faria em duas fases:\n\n1. Unificar os três pacotes fisicamente em `agent`, sem alterar rotas nem eventos públicos.\n2. Migrar gradualmente `/agent` para `/agent`, `agent:*` para `agent:*` e dados locais para `agent:*`, com compatibilidade temporária.\n\nAssim reduzimos pacotes essenciais sem interromper chat, automações ou integrações existentes.",
+  "completedAt": "2026-09-23T03:47:10.457Z"
+}

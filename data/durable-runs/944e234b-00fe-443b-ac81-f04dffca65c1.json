@@ -1,0 +1,24 @@
+{
+  "id": "944e234b-00fe-443b-ac81-f04dffca65c1",
+  "taskId": "944e234b-00fe-443b-ac81-f04dffca65c1",
+  "sessionId": "orbit-nuxbws1p77ru",
+  "message": "Implemente o plano. Usando o Jev mas com fallback.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "92583c35-1ac4-4c0b-84ac-683751864523",
+  "bootId": "a6ea046f-3423-4a36-a432-ed829f498d5a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T23:13:39.911Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T23:09:03.419Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T23:13:41.179Z",
+  "result": "Implementado o MVP de reclassificação de tools no ReAct com Jev e fallback.\n\nPrincipais mudanças:\n\n- Reavaliação após falha recuperável, nova instrução ou mudança de catálogo.\n- Estado isolado por sessão e `runId`.\n- Máximo de duas consultas reativas por turno.\n- Cooldown de duas iterações.\n- Timeout real de 1.500 ms com cancelamento da requisição Jev.\n- Fallback para o classificador existente e, em último caso, para a seleção anterior ainda elegível.\n- Governança pendente ou negada não dispara alternativa.\n- Seleção vazia não reabre o catálogo inteiro.\n- Schemas continuam vindo do catálogo permitido do Aurora.\n- Estado reativo é removido ao finalizar o turno.\n- Evento `classification:reactive:decision` para observabilidade.\n\nA configuração ficou habilitada em `shadow`, portanto o Jev é consultado, mas ainda não muda as tools efetivas. Para influência controlada, o modo pode ser alterado futuramente para `assist`.\n\nValidação: 26 testes passaram, incluindo timeout, orçamento, cooldown, governança, `success:false`, tools obrigatórias e fallback.\n\nArquivos centrais:\n\n- [reactive-policy.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/reactive-policy.js)\n- [hook.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/hook.js)\n- [decision-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/classification/decision-engine.js)\n- [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js)\n- [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json)\n\nNão reiniciei o Runtime nem fiz chamada paga ao Jev. A fase de recomendação dinâmica de `AGENT.md` continua separada, conforme o blueprint.",
+  "completedAt": "2026-09-20T23:13:41.179Z"
+}

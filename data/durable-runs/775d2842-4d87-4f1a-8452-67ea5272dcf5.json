@@ -1,0 +1,25 @@
+{
+  "id": "775d2842-4d87-4f1a-8452-67ea5272dcf5",
+  "taskId": "775d2842-4d87-4f1a-8452-67ea5272dcf5",
+  "sessionId": "3d9acqwrw8iy",
+  "message": "O problema é que agora todos cortes ficam com cena cheia, acho que deveria ficar quando detectar múltiplos rostos ou nenhum, detectando 1 poderia ficar vertical direto cortado igual antes, mas centralizando artificialmente o rosto (sem exagero), o corte pode ser fixo do frame inicial ou algo assim sem acompanhar.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "042ded90-4094-4b58-8382-b667f172ce11",
+  "bootId": "0edb480d-f033-4090-83fa-e9fbdcb92ebb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T23:21:10.600Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T23:18:57.425Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T23:21:10.657Z",
+  "result": "Corrigido e validado.\n\n- O SupoClip agora reserva sempre uma camada para mídia e compacta legendas para no máximo 99 camadas, mesmo com muitas pausas.\n- Adicionei teste no limite exato: 100 camadas totais, aceito pelo parser do Creative Canvas.\n- Testes: 9/9 aprovados.\n\nTambém confirmei no banco: o erro `invalid layers` foi de um job antigo às 20:22. Dois jobs posteriores do mesmo MP4 foram concluídos com sucesso, inclusive o mais recente às 22:59. Portanto a correção está efetiva.\n\nOs dois jobs antigos presos em `transcribing` podem ser apagados pelo botão **Apagar**. O job antigo com `invalid layers` não tem mais o arquivo-fonte preservado, então não pode ser reprocessado.",
+  "completedAt": "2026-11-15T23:21:10.657Z"
+}

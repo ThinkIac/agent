@@ -1,0 +1,24 @@
+{
+  "id": "6d1b08fb-ccea-44cc-988a-128cbd40da67",
+  "taskId": "6d1b08fb-ccea-44cc-988a-128cbd40da67",
+  "sessionId": "orbit-f42ysqc3kfrc",
+  "message": "Precisamos fazer um estudo para reduzir os Tokens iniciais, hoje parece que 8k de token são gastados por vez",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:17:32.223Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:15:13.047Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:17:35.727Z",
+  "result": "O gasto inicial existe e, em alguns casos, é maior que 8k.\n\nAnalisei 1.901 traces de composição já gravadas:\n\n| Métrica | Tokens estimados |\n|---|---:|\n| Mediana por chamada | 9.625 |\n| Média | 10.353 |\n| P90 | 16.618 |\n| Maior caso | 25.109 |\n\nNesta sessão, o prompt base estimado está em **17.047 tokens**, antes de considerar o histórico da conversa e os schemas reais de tools enviados à API.\n\nPrincipais fontes nesta chamada:\n\n| Bloco | Tokens |\n|---|---:|\n| Memória da sessão | 9.615 |\n| Snapshot de todos os packages | 3.206 |\n| Skills ativas | 1.357 |\n| Personalidade e regras base | 1.336 |\n| Hooks operacionais | 340 |\n| Outros | 1.193 |\n\nA causa principal não é o catálogo resumido de runtime, que custa só cerca de 90 tokens. São principalmente memória longa sem teto efetivo e a listagem completa dos packages.\n\nPlano recomendado:\n\n1. Limitar memória injetada a 2.000 tokens  \n   Hoje `memory:session` não tem `maxTokens` no compilador. Nesta sessão isso pouparia cerca de 7,6k tokens. O correto é selecionar fatos relevantes e resumir por tópico, não apenas cortar texto no meio.\n\n2. Remover o snapshot completo do primeiro turno  \n   O agente já conhece o workspace e tem `run_shell`, `list_runtime_tools` e descoberta sob demanda. Em vez de listar todos os packages, iniciar com um índice curto, de 400 a 600 tokens, e carregar detalhes somente quando a tarefa exigir. Economia típica: 2,5k a 3k.\n\n3. Tornar skills realmente condicionais  \n   As instruções fixas de Artifacts, Inbox, Inbed e Matrix entram em toda conversa. Manter apenas o núcleo de segurança e comunicação, ativando as demais quando a intenção pedir arquivo, Inbox, busca de código ou procedimento. Economia esperada: 700 a 1.100 tokens.\n\n4. Medir também schemas de tools e histórico  \n   O `inputTrace` atual mede os blocos do system prompt, mas não separa:\n   - schemas de tools enviados ao provider;\n   - mensagens do histórico;\n   - resultados de tools.\n\n   Sem essa telemetria, o número de billing mistura tudo ",
+  "completedAt": "2026-09-22T23:17:35.727Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "8ce9c188-0b19-4572-a699-276ae7f64bb4",
+  "taskId": "8ce9c188-0b19-4572-a699-276ae7f64bb4",
+  "sessionId": "orbit-i4gau16rqnot",
+  "message": "n tem nenhum lib no npm pra isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "a74e4b1e-477b-4307-8384-b75dd60f6606",
+  "bootId": "ca53dfde-1ea7-442b-add5-0d6b9512e91f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T21:21:35.801Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T21:21:06.222Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T21:21:35.820Z",
+  "result": "Tem, mas são wrappers de APIs públicas, não uma fonte própria de dados.\n\nA opção mais próxima do que você quer é:\n\n```bash\nnpm install @devneonix/sofascore-api\n```\n\nExemplo:\n\n```ts\nimport { SofascoreRepository } from \"@devneonix/sofascore-api\";\n\nconst jogos = await SofascoreRepository.getFixtures(\n  \"football\",\n  \"2026-10-25\"\n);\n\nconsole.log(jogos);\n```\n\nEle oferece fixtures, eventos, escalações, estatísticas, odds e classificação. O README também demonstra classificação do **Brasileirão Série A**. [Pacote no GitHub](https://github.com/DevNeonix/sofascore-api)\n\nOutra alternativa sem chave é consultar diretamente os endpoints públicos do SofaScore com `fetch`, sem instalar nada:\n\n```ts\nconst response = await fetch(\n  \"https://www.sofascore.com/api/v1/sport/football/scheduled-events/2026-10-25\"\n);\n\nconst data = await response.json();\n```\n\nMas atenção: SofaScore não é uma API pública oficial. Pode mudar endpoint, bloquear requisições ou limitar uso. Para protótipo, funciona. Para produção, eu colocaria um backend com cache e usaria API-Football ou outro provedor oficial.\n\nResumo:\n\n- Sem chave e npm: `@devneonix/sofascore-api`\n- Sem dependência: `fetch` nos endpoints públicos do SofaScore\n- Produção confiável: API oficial com chave\n- Nenhuma biblioteca npm consegue fornecer dados em tempo real sozinha; ela apenas encapsula uma fonte externa.",
+  "completedAt": "2026-10-25T21:21:35.820Z"
+}

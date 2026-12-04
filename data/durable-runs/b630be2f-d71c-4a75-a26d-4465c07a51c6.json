@@ -1,0 +1,25 @@
+{
+  "id": "b630be2f-d71c-4a75-a26d-4465c07a51c6",
+  "taskId": "b630be2f-d71c-4a75-a26d-4465c07a51c6",
+  "sessionId": "h9v0bnsgs12h",
+  "message": "Quero arquitetar uma campanha de venda para esses numeros via WhatsApp, a ideia é construir um disparador não agressivo (mas configurável).\n\nA ideia é o disparador como abertura e configurar Flow para um Agente.\nO agente deve apresentar a ideia e gerir as Tasks até criar e notificar responsáveis.\n\nDeve chamar se apresentando, como João Victor Sant'Ana do ThinkIac e que tenho uma proposta para aumentar a presença digital.\n\nQuando usuário começa interagir o agente com contexto respodne:\n\nA propósta é um Website focado em descoberta por Inteligencia Artifical e sistemas de buscas (SEO, GEO, AEO, AI Metadata/Structured Data).\n\nO site segue a identidade visual da pessoa e a mensagem deve considerar o perfil da pessoa, área (por cnae) e tal.\n\nApós a apresentação, com retorno do usuário, faz uma proposta, o valor é de menos de R$12,99/mês (R$ 150,00 pago anualmente) com suporte a domínio personalizado (*.com.br, .*.online ou *.site) conforme disponibilziado.\n\nA ideia é quando o usuário demostrar interesse, a gente sugerir \"iremos trabalhar em uma proposta\" e criar a Tasks do Usuário e notificar via WhatsApp um número.\n\nCriterios de aceite:\n1. Envia uma lista .csv no formado da raspada e configura uma campanha.\n2. Usuário recebe mensagem de abertura.\n3. Ao responder, o agente ativa e descreve a proposta.\n4. Usuário demostra interesse ou desinsteresse, a gente confirma e diz que podemos construir um projeto prévio antes de fechar.\n5. Usuário aceita > Cria a tasks no Board específico > Notifica o Número configurado (novo lead chegou).\n\nDevemos criar um Board em Tasks, existe tambémem /.disabled-packages um whatsapp-campagne (ou algo assim) que faz campanha, mas não sei se ele está de acordo com o objetivo.\n\nCrie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "89c1be37-6f52-4c3d-8c38-cdac2779e82f",
+  "bootId": "9f21ecc1-34ae-4120-8224-df60cb6955eb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T17:41:35.747Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T17:39:53.760Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T17:41:35.758Z",
+  "result": "## Plano proposto\n\nHá base suficiente para montar a solução sem criar um pacote novo de imediato:\n\n- `whatsapp-manager` já oferece instâncias, conversas, envio e templates.\n- `flows` suporta gatilhos por evento, cron, webhook, nós `agent`, `condition`, `tool`, `delay` e aprovação humana.\n- `tasks` oferece boards, colunas, criação de tarefas e eventos `tasks:*`.\n- O catálogo do Flows já sugere o evento `whatsapp:message:received`.\n- Não encontrei o pacote `.disabled-packages/whatsapp-campagne` no caminho esperado, portanto não o consideraria dependência.\n\n### 1. Entrada e elegibilidade\n\nImportar o CSV mais recente como uma campanha, mantendo:\n\n- telefone normalizado;\n- razão social e nome fantasia;\n- CNAE;\n- cidade/UF;\n- origem e data da coleta;\n- status de consentimento;\n- status da campanha;\n- motivo de bloqueio ou opt-out.\n\nA lista raspada deve ser tratada apenas como base de prospecção. O disparo precisa exigir consentimento válido, relacionamento prévio ou aprovação manual conforme a política aplicável. Sem isso, o sistema deve permitir importar e revisar, mas bloquear o envio automático.\n\nEstados sugeridos:\n\n`importado → elegível → aprovado → enviado → respondeu → interessado → task criada`\n\nTambém:\n\n`opt-out`, `inválido`, `bloqueado`, `sem resposta`, `desinteressado`.\n\n### 2. Disparador configurável\n\nCriar um Flow de campanha com:\n\n1. gatilho manual ou cron;\n2. seleção da campanha;\n3. filtro de elegibilidade e opt-out;\n4. limite diário;\n5. intervalo aleatório entre mensagens;\n6. horário permitido;\n7. deduplicação por telefone e campanha;\n8. envio usando template aprovado ou mensagem autorizada;\n9. registro de sucesso, falha e resposta.\n\nA primeira mensagem deve ser curta e identificável:\n\n> Olá, [nome]. Aqui é João Victor Sant’Ana, do ThinkIac. Tenho uma ideia para ajudar a aumentar a presença digital da [empresa]. Posso explicar em uma mensagem?\n\nEla deve conter uma saída simples, por exemplo: “Se não quiser receber mensagens, responda SAIR”.\n\nO Flow deve com",
+  "completedAt": "2026-11-15T17:41:35.758Z"
+}

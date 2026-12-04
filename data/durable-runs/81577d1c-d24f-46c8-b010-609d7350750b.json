@@ -1,0 +1,23 @@
+{
+  "id": "81577d1c-d24f-46c8-b010-609d7350750b",
+  "sessionId": "orbit-33mf4mx28854",
+  "message": "Procure onde isso é injetado, legal demais.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "c6b82349-19ec-41c8-bba7-6cddc4c58723",
+  "bootId": "8e97f84b-7020-461a-a89c-d904aa70610b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-01T19:34:31.280Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-01T19:33:06.055Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-01T19:34:32.148Z",
+  "result": "Ele é injetado pelo `buildSystem()` em [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js:1243).\n\nFluxo:\n\n1. Antes de montar o prompt, `runAgent()` chama `getSummaryContext(sessionId)`.\n2. Essa função lê `session.summary`, que está persistido no arquivo da sessão: [orbit-33mf4mx28854.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/sessions/orbit-33mf4mx28854.json:638).\n3. Em `buildSystem()`, o resumo é refinado e embalado exatamente assim:\n\n```js\n`[Previous summary]\\n${tailored.summary}\\n\\n---\\n`\n```\n\nem [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js:950).\n\n4. Depois entra no compilador de contexto como fragmento `memory:session`, prioridade 80, em [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js:1021), e é renderizado no prompt final pelo template [system.inflect](/root/code/ThinkIac/apps/thinkiac/packages/aurora/prompts/system.inflect:1).\n\nA origem do conteúdo é a compactação automática: quando há mensagens suficientes, `compressIfNeeded()` pede ao modelo um resumo e grava em `session.summary`. A versão rastreável no Git está em `HEAD:apps/thinkiac/packages/aurora/memory/session.js`, linhas 101 a 136.\n\nObservação importante: esse arquivo `packages/aurora/memory/session.js` está marcado como removido no diretório atual. Não restaurei nem mudei nada. O processo em execução pode ainda tê-lo carregado antes da remoção.",
+  "completedAt": "2026-09-01T19:34:32.148Z"
+}

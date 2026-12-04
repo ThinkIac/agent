@@ -1,0 +1,25 @@
+{
+  "id": "e9945e40-bd01-4870-a8ff-b2b301c1e105",
+  "taskId": "e9945e40-bd01-4870-a8ff-b2b301c1e105",
+  "sessionId": "n7kcd0vrc8mv",
+  "message": "Gostaria de um mapa completo do Licitações, me mostra uma árvore e gráficos sobre. Gostaria de entender como ele está construído e como funciona.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d2b48f89-4103-4b81-84a2-956f8cbb84bd",
+  "bootId": "81956189-c682-48e3-b3ec-7a199be9410b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-18T18:43:22.410Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T18:41:33.388Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T18:43:22.421Z",
+  "result": "Mapeei o Licitações pelo catálogo operacional e pelas rotas expostas: são **20 ferramentas de domínio** e **58 endpoints HTTP**.\n\n```mermaid\nmindmap\n  root((Licitações))\n    Descoberta\n      Busca manual e automática\n      Alertas 2x/dia\n      PNCP\n      Portais de compras\n    Base local\n      Editais\n      Itens estimados\n      Documentos públicos\n      Exigências extraídas\n    Inteligência\n      Famílias de produtos\n      Preços estimados\n      Órgãos e localidades\n      Fornecedores históricos\n      Ranking de aderência\n    Participação\n      Sala da licitação\n      Checklist e gates\n      Margem\n      Tarefas\n      Resultado\n    Monitoramento\n      PNCP\n      Compras.gov.br\n      Licitanet\n      BLL e BNC\n      Sessões autenticadas\n    Disputa\n      Plano\n      Validação\n      Armar execução\n      Lance\n    Auditoria\n      Documentos\n      Financeira\n```\n\nO fluxo principal funciona assim:\n\n```mermaid\nflowchart LR\n  A[Fontes públicas e portais] --> B[Busca e alertas]\n  B --> C[Base local PNCP]\n  C --> D[Inteligência e combinação]\n  D --> E[Oportunidade selecionada]\n  E --> F[Documentos, margem e checklist]\n  F --> G[Plano de disputa]\n  G --> H[Armar disputa]\n  H --> I[Monitoramento e lances confirmados]\n  I --> J[Resultado e histórico]\n```\n\n### Como ele está construído\n\n| Camada | Responsabilidade |\n|---|---|\n| API | 58 rotas para configuração, busca, análise, alertas, participação, monitoramento, disputa e PNCP |\n| Regras de negócio | 20 ferramentas especializadas, que encapsulam fluxos como cálculo de margem, matching e auditoria |\n| Base local | Guarda editais, itens, documentos, análises, alertas, participações, tarefas e achados |\n| Integrações | PNCP e portais como Compras.gov.br, Licitanet, BLL e BNC |\n| Automação | Alertas são executados duas vezes ao dia; a sincronização nacional é incremental, idempotente e retomável |\n| Segurança operacional | Preparar não envia lances; o plano precisa ser validado e armado antes de uma execução explicitamente confirma",
+  "completedAt": "2026-11-18T18:43:22.421Z"
+}

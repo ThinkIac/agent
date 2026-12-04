@@ -1,0 +1,25 @@
+{
+  "id": "ef14f35f-9c98-4aef-9511-7c46a19b3184",
+  "taskId": "ef14f35f-9c98-4aef-9511-7c46a19b3184",
+  "sessionId": "3m9lz37b6dqy",
+  "message": "me manda só o texto final com o formato aceito e depois mande como fica as variações de exemplo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ada3ac7b-91c9-4874-8587-a3a2b437bb3a",
+  "bootId": "ec56a5c1-51c8-45b8-a4c3-1907d55144e5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-18T15:14:40.500Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T15:14:17.246Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T15:14:40.507Z",
+  "result": "### Texto final\n\n```text\n{#if legalNature === \"213-5 - Empresário (Individual)\"}\nOlá {{ companyName.trim().split(/\\s+/)[1].charAt(0).toUpperCase() + companyName.trim().split(/\\s+/)[1].slice(1).toLowerCase() }}!\n{:else}\nOlá, falo com {{ tradeName || companyName }}?\n{/if}\n\nSou o João Sant'Ana, também de Araruama. Quando alguém pergunta ao ChatGPT onde encontrar {{ profession }} em Araruama, será que encontra o seu negócio?\n\nAjudamos negócios locais a melhorar sua presença digital e ficar mais fáceis de encontrar, por menos de R$ 12,99 por mês.\n\n{#if ((phone || cnpj) + \"\").trim().slice(-1) % 2 === 0}\nPosso te explicar a ideia por aqui?\n{:else}\nQuer que eu te mande os preços e as condições?\n{/if}\n```\n\n### Exemplos de variação\n\n**Empresário Individual**\n\n```text\nOlá Karina!\n\nSou o João Sant'Ana, também de Araruama. Quando alguém pergunta ao ChatGPT onde encontrar cabeleireira em Araruama, será que encontra o seu negócio?\n\nAjudamos negócios locais a melhorar sua presença digital e ficar mais fáceis de encontrar, por menos de R$ 12,99 por mês.\n\nPosso te explicar a ideia por aqui?\n```\n\n**Empresa com nome fantasia**\n\n```text\nOlá, falo com Studio Bela Vida?\n\nSou o João Sant'Ana, também de Araruama. Quando alguém pergunta ao ChatGPT onde encontrar profissional de estética em Araruama, será que encontra o seu negócio?\n\nAjudamos negócios locais a melhorar sua presença digital e ficar mais fáceis de encontrar, por menos de R$ 12,99 por mês.\n\nQuer que eu te mande os preços e as condições?\n```\n\n**Empresa sem nome fantasia**\n\n```text\nOlá, falo com 70.048.387 KARINA FERREIRA DE OLIVEIRA?\n\nSou o João Sant'Ana, também de Araruama. Quando alguém pergunta ao ChatGPT onde encontrar profissional da sua área em Araruama, será que encontra o seu negócio?\n\nAjudamos negócios locais a melhorar sua presença digital e ficar mais fáceis de encontrar, por menos de R$ 12,99 por mês.\n\nPosso te explicar a ideia por aqui?\n```",
+  "completedAt": "2026-11-18T15:14:40.507Z"
+}

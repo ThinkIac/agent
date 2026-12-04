@@ -1,0 +1,24 @@
+{
+  "id": "727dec13-0d76-47a9-a12f-b6f1278afc36",
+  "taskId": "727dec13-0d76-47a9-a12f-b6f1278afc36",
+  "sessionId": "orbit-cfv8cfzgtt54",
+  "message": "Liste o que pode ser apagado",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:55:24.822Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:52:15.301Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:55:25.662Z",
+  "result": "Nenhum arquivo foi apagado nesta revisão.\n\nPode apagar já, sem afetar código ou o build mobile:\n\n| Item | Espaço | Observação |\n|---|---:|---|\n| `apps/desktop/dist` | 436 MB | Build Windows recriável |\n| `apps/thinkiac/.svelte-cache` | 28 MB | Cache recriável |\n| Lixeira dos perfis `default` e `claude` | 60 MB | Arquivos já enviados à lixeira |\n\nExigem confirmação porque descartam trabalho ou podem quebrar downloads antigos:\n\n| Item | Espaço | Risco |\n|---|---:|---|\n| `.release-runtime-v23` | 1,3 GB | Contém 29 alterações locais, inclusive arquivos novos de `pkgmgr` e `store` |\n| `node_modules` raiz | 2,5 GB | Reinstalável com `npm install`, mas o ambiente fica sem dependências até isso |\n| Releases históricas em `public/edge/runtime` e `public/pro/runtime` | 3,82 GB em 53 arquivos | Apagar versões antigas pode quebrar links de clientes ou rollback |\n| APKs históricos em `public/android` | 2,46 GB em 62 arquivos | Podem ser downloads ainda usados |\n\nReferências atuais confirmadas:\n\n- Edge atual: `thinkiac-edge-0.1.28-38.zip`\n- Pro atual: `thinkiac-pro-0.1.24.zip`\n- Android atual: `thinkiac-1.0.31-35.apk` e o alias `thinkiac.apk`\n\nHá também um manifesto antigo do Pro que ainda aponta para `0.1.8`; essa versão deve ser preservada ou o manifesto atualizado antes de qualquer limpeza histórica.\n\nA melhor limpeza grande e segura por etapas seria: apagar `desktop/dist`, caches e lixeiras, depois definir uma política de retenção para releases, por exemplo manter a atual e as duas anteriores. Isso pode liberar vários GB sem tocar no build mobile.",
+  "completedAt": "2026-09-22T23:55:25.662Z"
+}

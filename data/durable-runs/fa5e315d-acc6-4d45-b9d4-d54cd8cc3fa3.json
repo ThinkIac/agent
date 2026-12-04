@@ -1,0 +1,24 @@
+{
+  "id": "fa5e315d-acc6-4d45-b9d4-d54cd8cc3fa3",
+  "taskId": "fa5e315d-acc6-4d45-b9d4-d54cd8cc3fa3",
+  "sessionId": "orbit-cyfq8zuo947w",
+  "message": "Laya e presente estão funcional como funciona? O que esperar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cd121a92-95d8-402a-ab57-11e215a48c5d",
+  "bootId": "304e77e8-d8c0-4d97-b46b-c978122a8e1f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T01:33:04.551Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T01:29:42.988Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T01:33:04.572Z",
+  "result": "Sim, mas com uma distinção importante:\n\n- **Laya está funcional localmente.** Ele não é um chatbot. É um classificador rápido que ajuda a decidir entre agir, observar ou ficar em silêncio.\n- **Presence está implementado e testado**, mas ainda não foi comprovado ativo no Runtime persistente.\n- No primeiro boot, Presence entra em **`shadow`**. Nesse modo ele observa, registra decisões e aprende o contexto, mas **não inicia conversas**.\n\nO fluxo funciona assim:\n\n1. Presence recebe sinais permitidos, como compromisso próximo ou assunto pendente.\n2. Aplica horários, limites, cooldown e permissões.\n3. Tenta decidir por **Jev → Laya → heurística**.\n4. Se a decisão permitir contato, o Agent redige a mensagem.\n5. Hermes pode entregá-la ao aparelho, se estiver integrado.\n\nHoje, o Jev remoto está bloqueado por **HTTP 402 do OpenRouter**, então o sistema cai automaticamente para o Laya. No teste real, o Laya respondeu em aproximadamente **1,4 segundo aquecido** e escolheu silêncio com **99,94%**, mostrando comportamento conservador.\n\nO que esperar por modo:\n\n- `off`: completamente desligado.\n- `shadow`: observa, decide internamente e audita, sem falar com você.\n- `assist`: pode lembrar, preparar rascunhos e iniciar contatos autorizados.\n- `autonomous`: permite ações explicitamente autorizadas, ainda sujeitas à governança.\n\nOs limites padrão evitam incômodo: até três iniciativas por dia, oito horas entre contatos, horário silencioso das 22h às 7h e uma ação por turno.\n\nPortanto, **não espere mensagens espontâneas agora apenas porque o código existe**. Para isso, ainda precisamos ativar o pacote no Runtime, colocar em `assist`, confirmar um provider capaz de redigir e validar a entrega pelo Hermes. Até essa ativação, Laya e Presence estão funcionais localmente, mas não comprovadamente operando de forma contínua no aparelho.",
+  "completedAt": "2026-09-29T01:33:04.572Z"
+}

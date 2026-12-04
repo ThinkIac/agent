@@ -1,0 +1,24 @@
+{
+  "id": "6ac9bc3b-21ab-4e88-a545-b216d91dea2f",
+  "taskId": "6ac9bc3b-21ab-4e88-a545-b216d91dea2f",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Porquê está conectando/reconectado toda hora? fizemos uma mudana para usar Websocket mas parece estar meio quebrada",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d396e1de-9114-4881-b142-91e26a96a6d6",
+  "bootId": "3c5da35d-32cb-48ec-8932-80ea768caa33",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T11:42:35.907Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T11:39:46.492Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T11:42:36.326Z",
+  "result": "Sim, havia falhas na integração:\n\n- O WebSocket compartilhado só aceita Admin; outras contas tentavam reconectar continuamente.\n- O cliente enviava autenticação antes de o servidor estar pronto para recebê-la.\n- O indicador confundia sucesso HTTP com conexão WebSocket.\n\nCorrigi o cliente para aguardar as confirmações, espaçar tentativas e manter HTTP quando o acesso ao socket for recusado.\n\n**Validação:** 6 testes passaram, incluindo reconexão, autenticação e renderização.\n\nAlteração local concluída, ainda sem validação na sua sessão aberta. Para visitantes usarem WebSocket, falta um canal isolado do Andar com autenticação própria.",
+  "completedAt": "2026-09-10T11:42:36.326Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cce8a2a6-22af-46a1-a163-206739e58a29",
+  "taskId": "cce8a2a6-22af-46a1-a163-206739e58a29",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Agora meu boneco some, sei lá, as vezes",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "98fb1d30-9621-486f-a201-6a4943335ef0",
+  "bootId": "ad2d4ef5-b9dc-4f88-a58f-f25355e691e1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T14:51:40.654Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T14:47:59.216Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T14:51:41.698Z",
+  "result": "Corrigi o desaparecimento intermitente do avatar.\n\nCausa: durante a concorrência entre WebSocket, HTTP e reconexão, um snapshot incompleto podia chegar sem o jogador local. O cliente então removia o boneco da cena.\n\nAgora:\n\n- O avatar local é preservado enquanto permanece na mesma sala.\n- Troca ou saída de sala continua removendo corretamente o avatar.\n- Primeira pessoa continua ocultando o próprio corpo intencionalmente.\n- WebSocket, fallback HTTP e recarga preservam posição e avatar.\n\nValidação: 15 testes passaram, além do teste completo no navegador com WebSocket, HTTP e reconexão.\n\nA correção está local. Ainda precisa limpar o cache e reiniciar o Runtime para aparecer na sua sessão.",
+  "completedAt": "2026-09-10T14:51:41.698Z"
+}

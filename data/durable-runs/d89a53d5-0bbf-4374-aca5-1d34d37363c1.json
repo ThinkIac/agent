@@ -1,0 +1,24 @@
+{
+  "id": "d89a53d5-0bbf-4374-aca5-1d34d37363c1",
+  "taskId": "d89a53d5-0bbf-4374-aca5-1d34d37363c1",
+  "sessionId": "orbit-ntrtvx02h943",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5b4ca84-11c2-4658-be90-84f752ecf172",
+  "bootId": "6c119171-78a8-46da-892e-68e0551c5271",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:20:54.708Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:17:27.779Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:20:56.097Z",
+  "result": "Corrigi a origem dos dois problemas.\n\n- Especialistas não listavam porque o painel filtrava o catálogo para `Desta Casa` e personalizados. Agora lista todo o catálogo.\n- Whatsmeow estava bloqueado no motor de respostas automáticas. Agora pode usar especialista.\n- O erro de LID ocorria porque a conversa guardava `@s.whatsapp.net`, mas a conta exige `@lid`. O sidecar passa o LID recebido, e a conversa existente é migrada para ele antes de responder.\n\nValidação: 89 testes do `whatsapp-manager` passaram.\n\nLimitação: o sidecar Whatsmeow ativo ainda é um binário compilado antes da mudança. O host não tem `go` instalado para recompilá-lo aqui, então a correção de LID entra em produção após rebuild e reinício desse serviço.",
+  "completedAt": "2026-09-12T01:20:56.097Z"
+}

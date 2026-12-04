@@ -1,0 +1,25 @@
+{
+  "id": "b641bf98-bf09-4412-a2dd-7b61b9f2354d",
+  "taskId": "b641bf98-bf09-4412-a2dd-7b61b9f2354d",
+  "sessionId": "olby4153u9a8",
+  "message": "Uma hostinger kvm2 poderia oferecer quantos tenant ThinkIac de /code/think que roda em 5041 grátis? Com regras tipo o render de desligar se não interagir",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7d087133-93a8-4b93-90a1-88b4b8db1e48",
+  "bootId": "f8204041-fea4-4097-b3fa-056f73949b46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T05:05:11.872Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T05:04:22.991Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T05:05:11.883Z",
+  "result": "Sim, mas eu começaria com limite de **5 tenants ativos simultâneos** e até **20–30 tenants cadastrados** na KVM 2, assumindo que cada tenant é um processo/container isolado do ThinkIac.\n\nA KVM 2 atual entrega **2 vCPU, 8 GB RAM e 100 GB NVMe**. [Hostinger](https://www.hostinger.com/br/servidor-vps)\n\nCenário recomendado:\n\n| Estado | Quantidade segura |\n|---|---:|\n| Ativos ao mesmo tempo | 4–6 |\n| Cadastrados com auto-sleep | 20–30 |\n| Se usarem browser/Playwright, builds ou automações pesadas | 2–3 ativos |\n\nRegras práticas tipo Render:\n\n- Suspender após **15 min sem interação real**.\n- Acordar sob demanda, aceitando **10–30 s** no primeiro acesso.\n- Limite por tenant: **512 MB RAM**, **0,5 vCPU**, 1–2 GB de disco.\n- Reserva para sistema, proxy, banco e monitoramento: **2 GB RAM**.\n- Encerrar tarefas em segundo plano quando entrar em sleep; elas são o principal risco de “tenant inativo” continuar consumindo CPU.\n- Medir RAM/CPU por container e bloquear novos despertares ao passar de ~75% de RAM ou CPU sustentada.\n\nNão consegui medir o processo local em `5041`: a ferramenta de shell do Runtime falhou ao iniciar `/bin/bash`. Então estes números são estimativa conservadora, não benchmark do `/code/think`.\n\nSe todos os tenants puderem compartilhar uma única instância ThinkIac com isolamento lógico de dados, a capacidade sobe bastante: eu projetaria **20–50 tenants ativos leves**, ainda limitado por CPU e automações.",
+  "completedAt": "2026-11-14T05:05:11.883Z"
+}

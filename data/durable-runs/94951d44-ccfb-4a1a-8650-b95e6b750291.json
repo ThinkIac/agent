@@ -1,0 +1,24 @@
+{
+  "id": "94951d44-ccfb-4a1a-8650-b95e6b750291",
+  "taskId": "94951d44-ccfb-4a1a-8650-b95e6b750291",
+  "sessionId": "orbit-lvlisooftcv8",
+  "message": "de auth",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b7e53a6a-9429-4974-9f09-12ee9126a9ff",
+  "bootId": "d98d33cd-3ceb-4c6a-bef6-6e471abaae44",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T23:56:56.185Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T23:56:20.394Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T23:56:56.614Z",
+  "result": "O LocalAccess é o modo de criar usuários internos na sua própria instalação do ThinkIac, sem virar cliente comercial nem ganhar acesso administrativo.\n\nO administrador configura em `/view/auth/LocalAccess`:\n\n1. Cria um cargo, por exemplo “Equipe”, “Vendedor” ou “Cliente”.\n2. Escolhe quais apps e ações esse cargo pode usar.\n3. Define o escopo dos dados:\n   - `Próprios`: o usuário vê e altera apenas o que ele criou.\n   - `Compartilhados`: acessa itens compartilhados explicitamente com aquele cargo.\n   - `Instalação`: acessa todos os itens daquele app na instalação.\n4. Opcionalmente define esse cargo como padrão para liberar cadastro público local.\n\nA pessoa entra por `/view/auth/LocalLogin` e, se o cadastro estiver aberto, cria uma conta local. Ela recebe o cargo padrão automaticamente. A conta fica marcada como `accountType: local`, sem tenant comercial, créditos, ferramentas MCP, Terminal, código, segredos ou administração.\n\nOs dados ficam na sua instalação. Para recursos que exigem isolamento, o servidor grava proprietário e grupos compartilhados. A autorização é conferida a cada operação, sem cache, então bloquear usuário, remover cargo ou negar uma ação corta o acesso imediatamente.\n\nHoje, as superfícies efetivamente liberadas são:\n\n- Tarefas: criar, editar e excluir dentro do escopo.\n- Calculadora.\n- Foto para PDF, processada no navegador.\n- CNPJ Scraper: pesquisas, resultados, CSV e templates isolados.\n\nInbox, WhatsApp Manager e Flows ainda não estão liberados para usuários locais. O “desktop” deles é um lançador restrito de apps, não o Desktop completo.",
+  "completedAt": "2026-09-08T23:56:56.614Z"
+}

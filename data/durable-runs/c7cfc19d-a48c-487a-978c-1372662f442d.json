@@ -1,0 +1,25 @@
+{
+  "id": "c7cfc19d-a48c-487a-978c-1372662f442d",
+  "taskId": "c7cfc19d-a48c-487a-978c-1372662f442d",
+  "sessionId": "orbit-1tn2x2imkcm5",
+  "message": "Nao tem uma api ou uma lib facil e free pra ouvir eventos de uma live?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f2580f10-ba78-44af-abda-91a41d33b07a",
+  "bootId": "559787c1-efd6-4492-aecd-246825bf6ea6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T04:51:37.761Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T04:51:09.044Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T04:51:37.775Z",
+  "result": "Sim. A opção mais fácil e gratuita é a biblioteca Node.js [`tiktok-live-connector`](https://github.com/zerodytrash/TikTok-Live-Connector).\n\nEla escuta em tempo real:\n\n- comentários\n- likes\n- presentes\n- follows, shares e entradas\n- contagem de espectadores\n- batalhas\n\nEm geral basta informar `@3rthings`; não requer login nem chave para receber eventos públicos. Porém é uma integração não oficial: pode falhar por bloqueio de IP, mudanças do TikTok ou limite do serviço de assinatura gratuito.\n\nPara o ThinkIac, é a melhor alternativa à Euler: integrar como modo direto, manter reconexão automática e usar Euler só como fallback. Nossa tentativa anterior falhou porque este servidor foi bloqueado ao consultar a live, não porque a lib exija chave.\n\nTambém há uma alternativa em Python, [`TikTokLive`](https://github.com/isaackogan/TikTokLive), com os mesmos tipos de evento. Eu escolheria a Node porque a bridge atual já é JavaScript.",
+  "completedAt": "2026-10-25T04:51:37.775Z"
+}

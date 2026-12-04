@@ -1,0 +1,25 @@
+{
+  "id": "7fb6b911-21ab-42d3-8b37-fa636d145d92",
+  "taskId": "7fb6b911-21ab-42d3-8b37-fa636d145d92",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Revise toda integração de Pybot como um Provider dentro de Shell e ThinkIac e Lógos, porquê ele está dando erro no Shell sempre.\n\nEle precisa oferecer respostas do Pybot direto no Shell quando for selecionado como \"Modelo\"",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "83724c30-a4ae-4640-8ba9-100331fe22f7",
+  "bootId": "a557d1c5-e4c2-472a-b828-d61f55aba725",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T16:46:10.024Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T16:43:34.006Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T16:46:22.076Z",
+  "result": "Corrigi a causa estrutural da falha no Shell.\n\nO Provider `generic` enviava a requisição para `/pybot/openai/v1`, rota incorreta que retornava HTTP 401. Agora existe um adaptador explícito `pybot` que usa:\n\n`/pybot/openai/v1/chat/completions`\n\nValidação realizada:\n\n- 73 testes aprovados.\n- Slot resolvido como `provider: pybot`, keyless e sem `Authorization`.\n- Chamada SSE pela mesma URL montada pelo Agent: HTTP 200.\n- Elisa respondeu diretamente.\n- Stream terminou corretamente com `[DONE]`.\n- Catálogo, Tools e streaming estão declarados como suportados.\n\nA ativação foi bloqueada pela proteção do Runtime porque existem três sessões vivas em `android-shell` e `terminal`. O código está corrigido, mas o processo atual ainda precisa reiniciar.\n\n```thinkiac\n[{\"type\":\"confirm\",\"question\":\"Forçar o reinício do Runtime agora, interrompendo temporariamente as três sessões ativas, para ativar e testar a correção no Shell?\"}]\n```",
+  "completedAt": "2026-11-30T16:46:22.076Z"
+}

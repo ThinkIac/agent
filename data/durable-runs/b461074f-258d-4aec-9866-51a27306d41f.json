@@ -1,0 +1,25 @@
+{
+  "id": "b461074f-258d-4aec-9866-51a27306d41f",
+  "taskId": "b461074f-258d-4aec-9866-51a27306d41f",
+  "sessionId": "hjdu8roa16nt",
+  "message": "Crie um plano para extender logos para receber os módulos conforme já funcionam mas baseado em eventos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T00:59:58.093Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T00:58:33.197Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T00:59:58.102Z",
+  "result": "## Plano: Lógos como kernel orientado a eventos\n\nObjetivo: o Lógos mantém apenas kernel, barramento, ciclo de vida, isolamento, autoridade e Stabilizer. HTTP, WebSocket, hooks, views, tools e outros recursos passam a ser módulos comuns, descobertos em `packages/`, que registram recursos ao ouvir declarações `@register`.\n\nConsultei os contratos de eventos e rotas, a documentação do Stabilizer e a implementação atual de HTTP, hooks, WebSocket e staging em `/code/think`.\n\n### 1. Consolidar o protocolo de declarações\n\nFormalizar a declaração nova, mantendo o formato legado:\n\n```js\n/**\n * @register router /tasks\n * @method GET\n * @auth required\n */\nexport async function listTasks() {}\n```\n\nOu:\n\n```js\n/**\n * @register router\n * @name /tasks\n * @method GET\n */\n```\n\nO kernel produzirá sempre um payload serializável:\n\n```ts\ntype Registration = {\n  id: string;\n  type: string;           // router, hook, stream, view, tool…\n  name: string | null;\n  tags: Record<string, string[]>;\n  package: string;\n  file: string;\n  legacy: boolean;\n}\n```\n\nA função não entra no JSON. Ela acompanha o evento como `invoke(...)`, mediada pelo processo isolado quando necessário.\n\nCompatibilidade:\n\n- `@register_router`, `@register_hook` etc. continuam funcionando.\n- Os consumidores recebem apenas o formato normalizado.\n- Módulos desconhecidos não quebram o boot: a declaração fica diagnosticável como “sem consumidor”.\n\n### 2. Criar o ciclo transacional de recursos\n\nHoje o Lógos emite `register:<tipo>`, mas o Stabilizer ainda monta HTTP e hooks diretamente. Isso será substituído por um registro genérico de recursos.\n\nEventos novos:\n\n| Evento | Responsável | Finalidade |\n|---|---|---|\n| `resource:prepare` | Kernel | Abre uma candidata para o pacote em recarga |\n| `register:<tipo>` | Módulo externo | Recebe declaração normalizada e registra recurso na candidata |\n| `resource:validate` | Módulos | Valida recursos ainda não publicados |\n| `resource:activate` | Kernel | Faz a troca atômica da candidata |\n| ",
+  "completedAt": "2026-11-13T00:59:58.102Z"
+}

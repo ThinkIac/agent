@@ -1,0 +1,25 @@
+{
+  "id": "a1a6d35b-86ee-4f4b-9ad9-4906f64b81c1",
+  "taskId": "a1a6d35b-86ee-4f4b-9ad9-4906f64b81c1",
+  "sessionId": "orbit-mwz10wzffcli",
+  "message": "Quero fazer um gbl fazer live no Tiktok, faz sentido eu pegar um monte de live e treinar um modelo de posições?\nUm mero moral faz isso de boa?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b90f97fa-cde7-4427-bcc4-0e97349cb384",
+  "bootId": "92ce89a1-6696-4767-bb4c-9b1cd81d09be",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-28T00:52:46.865Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-28T00:52:01.694Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-28T00:52:46.893Z",
+  "result": "Sim, dá para fazer um **GLB animado apresentar uma live no TikTok**, mas eu não começaria treinando um modelo com várias lives.\n\nO caminho mais eficiente é:\n\n1. Usar um GLB com esqueleto, blendshapes faciais e lip sync.\n2. Gerar fala com LLM + TTS.\n3. Converter o áudio em movimentos da boca.\n4. Controlar corpo, rosto e mãos com animações prontas, IK e uma máquina de estados.\n5. Reagir aos comentários, presentes e entradas da live pelo TikTok Live.\n6. Transmitir a cena renderizada pelo OBS.\n\nUm modelo multimodal comum consegue decidir coisas como:\n\n- quando cumprimentar;\n- para onde olhar;\n- qual gesto executar;\n- qual emoção demonstrar;\n- quando responder ao chat.\n\nMas ele não deve produzir diretamente a posição de cada osso em todos os frames. Isso é caro, instável e tende a gerar tremores. Para movimento em tempo real, use animações determinísticas e deixe o modelo escolher comandos semânticos, como:\n\n```json\n{\n  \"speech\": \"Valeu pelo presente, João!\",\n  \"emotion\": \"happy\",\n  \"gesture\": \"wave\",\n  \"lookAt\": \"camera\"\n}\n```\n\nSe quiser copiar os movimentos de apresentadores, use inicialmente pose estimation com MediaPipe, MoveNet ou modelos de motion capture por vídeo, depois faça retargeting para o esqueleto do GLB. Só faria treinamento próprio se você quiser reproduzir um estilo corporal muito específico e já tiver dados autorizados, limpos e variados.\n\nEm resumo: **um modelo comum dá conta da personalidade e das decisões; a animação deve ficar com um motor especializado**. Isso entrega uma live muito melhor do que tentar ensinar posições corporais ao LLM.",
+  "completedAt": "2026-10-28T00:52:46.893Z"
+}

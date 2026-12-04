@@ -1,0 +1,25 @@
+{
+  "id": "44182a70-c889-41a1-8728-40615628814a",
+  "taskId": "44182a70-c889-41a1-8728-40615628814a",
+  "sessionId": "46htu4eb90z5",
+  "message": "Acho que seria crucial expor essa tool sempre, como arquitetural.\n\nPorquê ela provavelmente nunca é vista, também no pacote que existe ele ter uma breve instrução de quando usar efetivamente.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T17:56:20.037Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T17:53:20.758Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T17:56:20.047Z",
+  "result": "Implementei a exposição arquitetural de `run_parallel`.\n\n- Agora ela tem `reach: 'always'`, então não some do catálogo por classificação de intenção.\n- A descrição da tool orienta quando usar: apenas chamadas independentes, sem aninhamento, com falhas tratadas por chamada.\n- O prompt do Agent também traz a instrução curta de uso.\n\nArquivos alterados:\n\n- [builtin_tools.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/builtin_tools.js:150)\n- [runtime.inflect](/root/code/ThinkIac/apps/thinkiac/packages/agent/prompts/capabilities/runtime.inflect:10)\n\nValidação: `node --check` passou e os testes de política e catálogo passaram, 8/8. Não reiniciei o Runtime.",
+  "completedAt": "2026-11-15T17:56:20.047Z"
+}

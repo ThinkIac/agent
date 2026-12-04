@@ -1,0 +1,25 @@
+{
+  "id": "27732a91-b36f-4dad-a361-9cb0b743a660",
+  "taskId": "27732a91-b36f-4dad-a361-9cb0b743a660",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "E sobre as opções do Settings como funcionam?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T23:51:22.601Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T23:50:41.337Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T23:51:22.610Z",
+  "result": "O **Settings** reúne configurações de vários pacotes do Runtime. Para o Agent, as áreas que mais influenciam o comportamento são **Ativação de especialistas**, **Sessões**, **Providers**, **MCP** e **Governance**.\n\n**Ativação de especialistas** define como o Agent recebe ajuda de perfis especializados:\n\n| Opção | Funcionamento |\n|---|---|\n| **No prompt** | Inclui as instruções do especialista fixado no prompt da sessão. É o padrão previsto no código. |\n| **Sob demanda** | Faz uma triagem de relevância e deixa o Agent decidir quando consultar um especialista. |\n| **Observação** | Registra o resultado da triagem e permite consultas pontuais. |\n| **Automático** | Executa os especialistas selecionados pela triagem e também permite consultas pontuais. |\n\nNos modos Observação e Automático, a tela oferece um **modelo de decisão** para a triagem. Fora do modo No prompt, também podem aparecer **especialistas adicionais** para seleção. Depois de salvar, a tela informa que a mudança vale para os próximos turnos. A configuração está descrita na [tela de ativação](/root/code/ThinkIac/apps/thinkiac/packages/specialists/views/Activation.svelte).\n\n**Sessões** reúne preferências como o prefixo do identificador e o modelo padrão de novas sessões, além de opções para geração de títulos. A aba também recebe seções de outros pacotes para **privacidade Maltese** e **resumos de progresso**. As escolhas de modelo são validadas contra as pools configuradas. Veja [configurações de sessão](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/session_settings.js).\n\nAs demais abas têm estes papéis:\n\n- **Providers:** configuração dos provedores de modelos disponíveis ao Runtime.\n- **MCP:** configuração de provedores de ferramentas remotas que podem compor o catálogo do Agent e dos Flows. Estarem no catálogo não elimina as verificações de acesso.\n- **Governance:** configurações padrão de governança e aprovação. Há também uma preferência para usar um modelo na redação de mensagens de confirmação;",
+  "completedAt": "2026-11-29T23:51:22.610Z"
+}

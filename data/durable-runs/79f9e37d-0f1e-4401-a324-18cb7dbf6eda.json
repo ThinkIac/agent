@@ -1,0 +1,25 @@
+{
+  "id": "79f9e37d-0f1e-4401-a324-18cb7dbf6eda",
+  "taskId": "79f9e37d-0f1e-4401-a324-18cb7dbf6eda",
+  "sessionId": "orbit-fjwenimx39tn",
+  "message": "Implemente essa melhoria, hoje, ao mudar de aba de conversa no Shell, ele reseta, as Reasoning aparecem e somem, e casualmente ele rouba a sumarizscao de outra abas\n\nImplemente todo ajuste seguro",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e706df6d-3114-4077-b2ad-d8f89065a107",
+  "bootId": "546c4be7-57d3-4dd6-80f8-01d3d2afe199",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T18:17:42.411Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T18:14:02.268Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T18:17:42.437Z",
+  "result": "Implementado no Shell.\n\nPrincipais correções:\n\n- Respostas assíncronas antigas não sobrescrevem mais a conversa ativa.\n- Reasoning e histórico ficam isolados por `sessionId`.\n- A validação de governança não modifica mais mensagens de outra aba.\n- O histórico completo é carregado, sem o corte anterior de 100 mensagens.\n- Respostas vazias ou transitórias não apagam um cache válido.\n- Mensagens otimistas não desaparecem durante reconexões.\n- `activeTab` e `sessionId` agora são persistidos de forma consistente.\n- Adicionada regressão específica para alternância rápida entre conversas.\n\nValidação:\n\n- 32 testes do Shell aprovados.\n- 4 testes adicionais de reasoning aprovados.\n- Teste de rascunhos aprovado.\n- SSR incluído na suíte e aprovado.\n- `git diff --check` sem erros.\n\nArquivos principais: [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte), [session_activation.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/lib/session_activation.js) e [session_activation.test.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/lib/session_activation.test.js).\n\nA alteração está local e validada. Não reiniciei nem recarreguei o Runtime.",
+  "completedAt": "2026-10-09T18:17:42.437Z"
+}

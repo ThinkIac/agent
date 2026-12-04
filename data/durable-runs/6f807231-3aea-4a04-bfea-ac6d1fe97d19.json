@@ -1,0 +1,25 @@
+{
+  "id": "6f807231-3aea-4a04-bfea-ac6d1fe97d19",
+  "taskId": "6f807231-3aea-4a04-bfea-ac6d1fe97d19",
+  "sessionId": "orbit-7ky52l6n5q3z",
+  "message": "Se eu abrir o Search no Launcher e depois fechar, parece não ser trivial de abrir de novo com o Swipe anterior, também sinto que ao escolher uma letra e ele filtrar, se tiver mais de 5 ideias e eu tenta rolar pra achar o que eu quero, parece voltar para os recentes/favoritos\n\nPreciso de uma recisão",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T20:18:14.436Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T20:14:58.296Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T20:18:14.456Z",
+  "result": "Revisão concluída: o segundo problema está confirmado no código.\n\nAo rolar uma lista filtrada por letra, o arrasto para cima também é interpretado como gesto de abrir busca. Isso acontece tanto no listener global quanto na própria lista, que dispara busca para qualquer arrasto vertical ascendente. Abrir a busca limpa `_activeLetter`; sem texto digitado, a tela retorna à ordem de recentes ou favoritos. Veja [launcher_screen.dart](/root/code/ThinkIac/apps/mobile/lib/launcher_screen.dart:1312) e [launcher_screen.dart](/root/code/ThinkIac/apps/mobile/lib/launcher_screen.dart:1782).\n\nSobre reabrir a busca após fechá-la: não há bloqueio de estado explícito. O problema é a competição entre esses mesmos reconhecedores de gesto e a rolagem da lista, portanto a ativação fica inconsistente e pouco previsível.\n\nRecomendação de correção:\n\n- Separar “rolar a lista” de “abrir busca”.\n- Não limpar a letra ativa por consequência de uma rolagem.\n- Manter o swipe de busca apenas em uma área/condição inequívoca, por exemplo quando a lista está no topo e não houve rolagem, ou fora da área da lista.\n- Criar teste de interface para: escolher letra → rolar → continuar naquela letra; fechar busca → reabrir com swipe.\n\nValidação atual: `flutter test test/launcher_model_test.dart` passou com 19 testes e `flutter analyze lib/launcher_screen.dart lib/launcher_model.dart` não encontrou problemas. Esses testes ainda não cobrem o conflito de gestos da interface.",
+  "completedAt": "2026-10-15T20:18:14.456Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "899280cc-beef-4b67-992a-623404b0027e",
+  "taskId": "899280cc-beef-4b67-992a-623404b0027e",
+  "sessionId": "orbit-kcv3k6vu7a0m",
+  "message": "Por que as versões de local sempre dão:\n\nO modelo selecionado \"local:lfm2.5-350m\" falhou no pool \"thinkiac-mobile-local\"; não troquei automaticamente para outro provider. Verifique se o modelo foi baixado e se o Runtime local está online.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T19:43:44.696Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T19:41:28.329Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T19:43:44.714Z",
+  "result": "O erro igual em todas as versões é um problema de diagnóstico, não prova de que o download falhou.\n\nO Runtime transforma qualquer falha do modelo local na mesma mensagem genérica. Ela cobre três casos diferentes:\n\n- Modelo não foi reconhecido como instalado.\n- Runtime Node na porta `5040` não está online.\n- Motor nativo de inferência na porta `5042` não iniciou, não encontrou o GGUF ou falhou ao carregá-lo.\n\nNo caso do `lfm2.5-350m`, o catálogo e o arquivo estão públicos e íntegros: o GGUF tem 229 MB e responde HTTP 200. Então não há evidência de arquivo removido do servidor.\n\nA falha mais provável está entre o Runtime e o motor nativo: o chat passa por `5040`, que encaminha a inferência para `5042`. Se essa ponte falhar, a interface esconde o erro real e mostra exatamente a frase que você recebeu.\n\nTambém confirmei que o OTA público atual é `1.0.67`, mas a versão anterior divulgada era `1.0.66`. Atualizar o APK/OTA é necessário, porém só uma verificação no aparelho com os logs nativos consegue confirmar se o GGUF foi instalado e qual erro o motor retorna.\n\nO defeito a corrigir é expor no diagnóstico local:\n\n- modelos detectados em `/v1/models`;\n- saúde de `5040` e `5042`;\n- erro real de carregamento do GGUF;\n- botão de reparo que reinicia apenas o Runtime local.\n\nHoje a mensagem atual mascara tudo isso.",
+  "completedAt": "2026-10-18T19:43:44.714Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "f53cd4b9-83d8-445e-ad1c-7055b2cb83f4",
+  "taskId": "f53cd4b9-83d8-445e-ad1c-7055b2cb83f4",
+  "sessionId": "orbit-51hr3wtbf18w",
+  "message": "Tente ver o motivo das pendências",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T02:02:21.310Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T01:58:39.079Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T02:02:21.353Z",
+  "result": "Encontrei o seguinte:\n\n- Modelo local: a descoberta do modelo funciona. `models: []` no config é normal, porque o Agent lê `/v1/models` dinamicamente. A falha mais provável está no motor nativo: ele divide prompts em lotes de 512 tokens, mas não preserva a posição dos tokens entre lotes. Uma conversa real da Agent passa desse tamanho e pode falhar em “Falha ao processar o contexto local”. O teste atual cobre catálogo e prompt curto, não uma conversa real. [llama-runtime.cpp](/root/code/ThinkIac/apps/mobile/android/app/src/main/cpp/llama-runtime.cpp:74)\n\n- OTA `0.1.35`: o manifesto público, tamanho e SHA-256 batem com o ZIP local, e o ZIP passa no teste de integridade. O Runtime extraído passa no smoke test de desktop, incluindo Shell, provider, WebSocket e contrato de chat. Então não há evidência de bundle corrompido. A causa do encerramento no Android ainda depende do log nativo do aparelho, que já é gravado em `.edge-runtime.log`, mas não está acessível nesta sessão.\n\n- Orbit: no Runtime Local ele é deliberadamente desativado. O boot define `THINKIAC_EDGE_LOCAL_PROVIDER=1`, e `thinkiac-provider` retorna antes de criar a credencial, registrar o dispositivo, aplicar crédito e instalar o pool Orbit. Portanto, não é falta de crédito: nessa modalidade o Orbit simplesmente não é provisionado. [server.cjs](/root/code/ThinkIac/apps/mobile/runtime-template/server.cjs:35) e [index.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/index.js:119)\n\n- Bônus: o código de provisionamento já prevê crédito inicial de US$ 5 por instalação, não US$ 1. Ele só não é acionado no Local pela decisão acima. [index.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/index.js:18)\n\n- Terminal: o smoke confirmou apenas que, no host Linux, o PTY Android é indisponível, como esperado. Ainda não há evidência direta do terminal no aparelho.\n\nValidação executada: smoke completo do Runtime aprovado; integridade do OTA aprovada; manifesto público confirmado em `0.1.35`. A p",
+  "completedAt": "2026-09-28T02:02:21.353Z"
+}

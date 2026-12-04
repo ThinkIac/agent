@@ -1,0 +1,25 @@
+{
+  "id": "844e2bed-dbe3-4291-b083-3b916de0d55e",
+  "taskId": "844e2bed-dbe3-4291-b083-3b916de0d55e",
+  "sessionId": "orbit-bcbva676tvjw",
+  "message": "O que podemos apagar pra buildar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2d39262a-6498-4446-8500-f7b017c10465",
+  "bootId": "8f266690-5ea8-4b90-8e89-18f0bddabd0b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T20:08:47.079Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T20:05:23.346Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T20:08:47.123Z",
+  "result": "Temos um conjunto seguro de artefatos regeneráveis que libera cerca de **6,8 GB**, levando o espaço livre de **8,3 GB para aproximadamente 15,1 GB**, o mínimo estimado para tentar o build:\n\n| Candidato | Tamanho | Motivo |\n|---|---:|---|\n| `apps/mobile/build` | 3,1 GB | Build Flutter ignorado pelo Git |\n| `node_modules` da raiz | 2,5 GB | Reinstalável pelo lockfile |\n| `apps/mobile/.local-runtime-dist` | 1,1 GB | Arquivos ZIP de versões locais geradas |\n| `apps/mobile/.dart_tool` | 55 MB | Cache Flutter regenerável |\n| `/root/.cache` e `/root/.npm` | 96 MB | Caches regeneráveis |\n\nHá mais **4,3 GB** potencialmente recuperáveis:\n\n- `apps/thinkiac/public/android/thinkiac/runtime`: 2,6 GB de cópias dos ZIPs do runtime.\n- `apps/mobile/.local-models`: 1,7 GB de modelos baixados, recuperáveis por novo download.\n\nNão recomendo apagar agora:\n\n- `/var/lib/docker`: 6,4 GB, pois todos os containers e imagens estão ativos.\n- `apps/thinkiac/.disabled-packages`: 13 GB, pois pode conter capacidades desativadas deliberadamente.\n- `apps/thinkiac/packages/terminal/profiles`: 12 GB, pois contém perfis e dados de agentes.\n- `.git`: 2,9 GB; não há lixo recuperável reportado.\n- Arquivos modificados em `apps/thinkiac/public`.\n\nMinha recomendação é apagar primeiro apenas o conjunto seguro de **6,8 GB** e reavaliar. Isso chega no limite mínimo, mas não nos 25 GB ideais.\n\nPosso apagar agora esses cinco diretórios de cache/build regeneráveis?",
+  "completedAt": "2026-09-29T20:08:47.123Z"
+}

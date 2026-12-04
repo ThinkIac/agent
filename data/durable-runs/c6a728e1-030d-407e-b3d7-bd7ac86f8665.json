@@ -1,0 +1,25 @@
+{
+  "id": "c6a728e1-030d-407e-b3d7-bd7ac86f8665",
+  "taskId": "c6a728e1-030d-407e-b3d7-bd7ac86f8665",
+  "sessionId": "ym7zsff27xu8",
+  "message": "Me de um panorama geral do estado atual do estudio de vídeo e o modelo atual de protocolos que podem ser executados pelo mesmo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e7588239-56c9-4e2e-9f39-2b5d02add930",
+  "bootId": "eeff27b3-1dec-4e82-b176-e80abd509df2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-12T16:01:38.751Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-12T16:00:08.279Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-12T16:01:38.766Z",
+  "result": "## Panorama atual do Estúdio de Vídeo\n\nO menu **Estúdio de Vídeo** abre o pacote `video-automation`. O código local prevê este fluxo:\n\n1. **Tema:** uma caixa para descrever a ideia do vídeo.\n2. **História:** escolha de formato, duração, texto opcional, imagem de referência ou fundo e links de vídeos de referência.\n3. **Prévia:** lista editável de cenas, player com linha do tempo e controles de texto, duração, tema visual, transição, áudio, SVG e movimentos.\n4. **Render:** aprovação e geração local do MP4, com acompanhamento do progresso e player do resultado.\n5. **Biblioteca:** permite reabrir vídeos recentes e voltar às cenas salvas. Ela usa `localStorage`, então fica neste navegador, não na conta nem no servidor.\n\nA geração da história e do storyboard chama a LLM configurada no Runtime. A pesquisa de mídia pode usar Pexels quando configurado, e há integrações opcionais com vidIQ e Adobe. Essas integrações não são necessárias para o render local.\n\n## Protocolos que o pacote executa\n\nO protocolo de cena combina **narração, legenda, prova visual de um catálogo SVG, câmera, personagem, áudio, direção visual e linha do tempo**. A linha do tempo divide a cena em beats ligados a trechos da narração; cada beat pode conter elementos, estados de ação, IDs de continuidade e partes SVG.\n\nOs movimentos semânticos aceitos são `rise`, `slide-left`, `slide-right`, `fade`, `zoom`, `drift`, `orbit`, `pulse`, `shake`, `assemble` e `detach`. O tema visual pode ser alerta, cinemático, corporativo, editorial ou tecnologia. Há também presets para câmera, personagem, layout, transição, efeitos e áudio, sujeitos aos catálogos e validações do pacote.\n\nO render não depende da API de geração de vídeo do OpenRouter: monta cenas com **HTML/CSS, SVG, Puppeteer e FFmpeg**, em MP4 vertical 1080×1920, com narração e mixagem de áudio. **O OpenRouter ainda aparece como opção de TTS**; o padrão é `edge-tts`, com possibilidade de fallback. Portanto, a geração visual é local, mas a configuração de voz ",
+  "completedAt": "2026-11-12T16:01:38.766Z"
+}

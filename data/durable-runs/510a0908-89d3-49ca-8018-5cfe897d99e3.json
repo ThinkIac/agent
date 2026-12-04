@@ -1,0 +1,25 @@
+{
+  "id": "510a0908-89d3-49ca-8018-5cfe897d99e3",
+  "taskId": "510a0908-89d3-49ca-8018-5cfe897d99e3",
+  "sessionId": "berlgmbkasr5",
+  "message": "Nenhum model está aparecendo no Inputbar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b791b9d9-a00a-4348-acf7-638a7140ad99",
+  "bootId": "67f2fe1e-3b0a-49af-8e94-e0d7b39a3d11",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-02T16:32:04.876Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-02T16:28:45.773Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-02T16:32:04.916Z",
+  "result": "Corrigi a causa da lista vazia.\n\nA rota da Inputbar usava o evento opcional `models:picker`, sem fornecedor ativo, e devolvia zero modelos. Ela agora usa o catálogo canônico e atualizado do Runtime em [index.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/index.js:108).\n\nValidação: 8 testes aprovados, incluindo o seletor e a exibição dos modelos.\n\nO catálogo vivo confirmou que há modelos disponíveis. Se não aparecer após atualizar a página, o processo do Runtime precisará ser reiniciado para recarregar o módulo backend.",
+  "completedAt": "2026-12-02T16:32:04.916Z"
+}

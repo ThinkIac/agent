@@ -1,0 +1,24 @@
+{
+  "id": "6a7582b0-bb59-439e-bca8-7f233f343a53",
+  "taskId": "6a7582b0-bb59-439e-bca8-7f233f343a53",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "FCM?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:36:44.841Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:36:22.951Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:36:45.837Z",
+  "result": "FCM é o Firebase Cloud Messaging, o push do Google para Android.\n\nEle resolve o caso em que o app está fechado ou o WebSocket Hermes morreu:\n\n```text\nRuntime/Hermes → FCM → Android acorda o app → Flutter exibe notificação\n```\n\nPara integrar, faltaria:\n\n- Flutter: `firebase_messaging`, obter e renovar o `fcmToken`.\n- Hermes: registrar o token vinculado ao `deviceId` pareado.\n- Servidor Hermes: credencial Firebase e envio de push quando o aparelho estiver offline.\n- App: receber payload, mostrar notificação no canal Android e enviar `ack` ao Hermes.\n\nPara notificações da Aurora, o ideal é um payload pequeno, com `notificationId`, título, texto, prioridade e expiração. O conteúdo completo permanece no Runtime.\n\nFCM não substitui Hermes. Eles se complementam:\n\n- Hermes: tempo real quando o app ou serviço está vivo.\n- FCM: acorda e avisa quando não está.\n\nTambém não usaria FCM para TTS automático: push deve gerar uma notificação, e a fala só ocorrer quando o app estiver ativo ou por uma ação explícita do usuário.",
+  "completedAt": "2026-09-20T20:36:45.837Z"
+}

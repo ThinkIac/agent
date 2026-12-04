@@ -1,0 +1,25 @@
+{
+  "id": "182ad003-258d-4b99-833f-5bec60ca3432",
+  "taskId": "182ad003-258d-4b99-833f-5bec60ca3432",
+  "sessionId": "orbit-9uxpelrs287h",
+  "message": "No modo jornal: \nSalvar cria uma cópia local. Ela permanece disponível mesmo que a lista de notícias mude.\n0 salvos\nConverting circular structure to JSON --> starting at object with constructor 'Scriba' | property '_tenants' -> object with constructor 'Object' | property 'actors' -> object with constructor 'Object' | ... | property 'actor' -> object with constructor 'Object' --- property '_scriba' closes the circle\nNenhum rascunho salvo ainda.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "21730ac4-2fcc-424d-953f-79d825424556",
+  "bootId": "51666d14-b25e-426b-bdc9-49541ed6554d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T18:27:46.286Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T18:26:03.607Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T18:27:46.312Z",
+  "result": "Corrigi o salvamento de rascunhos no modo Jornal.\n\nA causa era o envio de objetos internos da fonte de notícias, que podem conter referências circulares do Runtime. Agora a interface cria um payload editorial seguro, contendo somente título, fonte, link, texto, status e URLs de imagem, antes de chamar a API.\n\nTambém apliquei essa proteção ao editar e publicar rascunhos.\n\nValidação aprovada:\n\n- 5 testes do pacote passaram.\n- Inclui teste específico com referência circular.\n- Renderização SSR aprovada.\n- `node --check index.js` aprovado.\n\nA alteração está em `packages/live-studio-jornal`. Recarregue a view do Jornal e tente salvar novamente.",
+  "completedAt": "2026-10-30T18:27:46.312Z"
+}

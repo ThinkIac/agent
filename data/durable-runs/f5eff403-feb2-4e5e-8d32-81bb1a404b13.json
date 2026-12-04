@@ -1,0 +1,25 @@
+{
+  "id": "f5eff403-feb2-4e5e-8d32-81bb1a404b13",
+  "taskId": "f5eff403-feb2-4e5e-8d32-81bb1a404b13",
+  "sessionId": "08nzp5wlgxq5",
+  "message": "Tem haver com o pacote suggetions?\n\nCrie o plano do primeiro pacote, estude tudo e veja como ele funciona via eventos como logos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T00:33:13.286Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T00:30:48.182Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T00:33:13.297Z",
+  "result": "Sim, mas `suggestions` não existe como pacote instalado. Ele pode virar apenas a interface que mostra propostas do `harness-lab`, não sua dependência ou seu motor.\n\nO primeiro pacote é `harness-lab`: um laboratório isolado para testar variantes controladas de harness e devolver evidência, sem alterar produção automaticamente.\n\nO Harness² faz isso em três atos:\n\n```text\nbaseline executada\n  → Propose: gera variantes do harness\n  → Probe: executa cada variante na mesma tarefa\n  → Compose: compara trajetórias e produz uma candidata\n```\n\nEle trata como editáveis prompt, guardrails, memória, guia de tools, subagentes, skills, scripts e plugins. A proposta só é aceita se respeitar uma superfície de arquivos permitida e passar validações antes do rollout. [Repositório oficial](https://github.com/google-research/harness2) e [implementação da recursão](https://github.com/google-research/harness2/blob/main/harness2/core/recursion.py).\n\nPara o ThinkIac, a V1 deve limitar a superfície a:\n\n- bloco adicional de prompt\n- especialista selecionado\n- conjunto permitido de ferramentas\n- contexto de memória declarado\n\nNada de editar `AGENT.md`, skills, arquivos ou permissões durante o experimento.\n\n## Plano: `harness-lab`\n\n### 1. Contrato e isolamento\n\nCriar `apps/thinkiac/packages/harness-lab/` com experimentos persistidos em diretório próprio.\n\nCada experimento congela:\n\n```json\n{\n  \"task\": \"identificador ou entrada normalizada\",\n  \"baseline\": \"configuração original\",\n  \"variants\": [\"prompt-a\", \"specialist-b\"],\n  \"sessionId\": \"sessão de origem\",\n  \"model\": \"provider/model\",\n  \"toolAllowlist\": [\"...\"],\n  \"limits\": {\n    \"maxVariants\": 2,\n    \"maxTurns\": 8,\n    \"maxCostUsd\": 0.05,\n    \"timeoutMs\": 120000\n  }\n}\n```\n\nAs variantes recebem um `experimentId` e `variantId`. Nunca compartilham memória mutável entre si.\n\n### 2. Eventos próprios\n\nO Lógos já oferece `emit`, `pipeline` e `veto`, com dono, prioridade, schemas opcionais e governança por entrega. O `harness-lab` deve publicar soment",
+  "completedAt": "2026-11-04T00:33:13.297Z"
+}

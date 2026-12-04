@@ -1,0 +1,23 @@
+{
+  "id": "9d346fa8-c7dd-403c-b239-2da6995f84d8",
+  "sessionId": "orbit-fn339c1r60g1",
+  "message": "Você testou? O que isso faz? qual proposta?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a901bf9a-9e6e-42f3-a4a1-784f6e3a1ceb",
+  "bootId": "1c27402a-db5b-4f45-9394-0cc39c83f3f9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T07:15:13.072Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T07:14:36.201Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T07:15:15.712Z",
+  "result": "Não. Eu tentei rodar a simulação agora, mas este ambiente não tem Icarus Verilog, Verilator nem Vivado instalados. Portanto, nenhum teste foi efetivamente executado aqui.\n\nO que existe é um esqueleto de referência do PRISM-FPGA:\n\n- Um filtro FIR de 4 coeficientes `[1, 2, 2, 1]`, que processa amostras de 16 bits em streaming.\n- Uma máquina de estados que, ao solicitar troca, bloqueia novas entradas, espera a saída pendente terminar, isola o cartucho, sinaliza início de configuração e volta a operar ao receber sucesso ou erro.\n- Um testbench que pretende validar o filtro, o isolamento e o tratamento de falha.\n- Um arquivo de “fluxo Vivado” que é apenas uma lista de instruções comentadas, não automatiza a reconfiguração parcial.\n- Uma bridge de ICAP que também é uma interface simulada: ela não instancia ICAPE2, PCAP, PS7, DMA, criptografia, XDC ou carregador de bitstream.\n\nA proposta é provar a arquitetura de “cartuchos de hardware”: manter a infraestrutura fixa na FPGA e trocar, em tempo de execução, um módulo interno compatível, como filtro DSP, AES ou acelerador de IA. Mas, no estado atual, não é ainda um circuito físico completo nem gera bitstreams parciais reais.\n\nPara torná-lo demonstrável de verdade, faltam Vivado compatível, uma Zybo Z7-20, constraints da placa, design PS7/PCAP, DMA ou I/O AXI, definição física da partição reconfigurável, módulos alternativos e validação em hardware.",
+  "completedAt": "2026-09-02T07:15:15.712Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "7bf78eea-cb2e-4b58-92a4-c58093100c73",
+  "taskId": "7bf78eea-cb2e-4b58-92a4-c58093100c73",
+  "sessionId": "orbit-3xe9t93uusq4",
+  "message": "Idealizar Wake UP em Access de apps/mobile que ao chamar abre o aplicativo.\n\nPensei em uma ideia onde o usuário grava uma palavra X vezes e a gente usa ela, é possível? Qual o nativo de se fazer?\n\nQuero explorar a feature Flag hoje desligada para quando ligar, invés de abrir e focar o app, ele abrir e o flutjante",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:58:50.706Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:56:50.831Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:58:52.543Z",
+  "result": "Sim, é possível, mas eu separaria em dois níveis.\n\nO app já consegue abrir um package Android diretamente com `launchPackage`. A flag nova deve mudar somente o destino após o gatilho:\n\n```text\nWake UP detectado\n  → abre o app-alvo\n  → flag desligada: app fica em primeiro plano\n  → flag ligada: mostra o flutuante do ThinkIac sobre o app\n```\n\nO flutuante é o caminho nativo mais correto: uma `TYPE_APPLICATION_OVERLAY`, autorizada explicitamente pelo usuário. Assim ele continua no Instagram, WhatsApp ou outro app, com uma bolha pequena para conversar, executar comandos ou expandir a Aurora. [Android: overlays](https://developer.android.com/reference/android/view/WindowManager.LayoutParams)\n\nSobre gravar uma palavra X vezes: dá para criar um detector de palavra personalizado, treinado localmente com várias amostras do usuário. Eu usaria isso como “gatilho de voz”, não autenticação, pois uma gravação pode dispará-lo.\n\nA melhor arquitetura seria:\n\n- Cadastro: palavra, 10 a 20 gravações, teste de ruído e sensibilidade.\n- Detector local e leve, sem enviar áudio contínuo ao Runtime.\n- Ao reconhecer: vibra ou toca um sinal curto, abre o app escolhido e exibe o flutuante.\n- Depois do gatilho, a conversa normal começa por toque ou pressionar para falar.\n- Controles: ligar/desligar, sensibilidade, pausa por horário, app-alvo e histórico local de ativações.\n\nImportante: o `SpeechRecognizer` padrão não serve bem para escuta contínua, pois o próprio Android alerta sobre bateria, banda e possível envio de áudio remoto. [SpeechRecognizer](https://developer.android.com/reference/android/speech/SpeechRecognizer) Para uma palavra personalizada, o ideal é um motor de keyword spotting local integrado ao app.\n\nSe a intenção for “sempre ouvindo” com comportamento semelhante a “Ok Google”, existe uma limitação relevante: isso é nativo de verdade quando o app vira o assistente de voz selecionado do sistema, via `VoiceInteractionService`. [VoiceInteractionService](https://developer.android.com/",
+  "completedAt": "2026-09-21T04:58:52.543Z"
+}

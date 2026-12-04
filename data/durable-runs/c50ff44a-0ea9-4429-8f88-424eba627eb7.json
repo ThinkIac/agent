@@ -1,0 +1,25 @@
+{
+  "id": "c50ff44a-0ea9-4429-8f88-424eba627eb7",
+  "taskId": "c50ff44a-0ea9-4429-8f88-424eba627eb7",
+  "sessionId": "orbit-af6p5wulpadi",
+  "message": "Chromium é pesado e demora pra builda, tem algum projeto mobile que tenha um navegador mínimo Open Source? Que dê pra usar com patchs?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T01:13:23.485Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T01:10:45.334Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T01:13:23.498Z",
+  "result": "Sim. Para Android, a opção mais leve e prática é criar um navegador próprio em cima do `Android System WebView`.\n\nVocê não compila o Chromium: o app usa a engine já instalada e atualizada pelo sistema. Assim seus patches ficam no que interessa, como UI, abas, bloqueio de requisições, downloads, permissões, gestos e integração com o Runtime.\n\nEu seguiria esta ordem:\n\n1. **Base própria mínima com WebView**  \n   Melhor custo-benefício. Um app Kotlin/Compose pequeno, com `WebView`, barra de endereço, voltar/avançar, abas e uma camada de interceptação de rede.  \n   Como referência de estrutura enxuta: [MinimalBrowser](https://github.com/Joao-Serrao/MinimalBrowser). Ele compila com Gradle comum e requer Android 7+.\n\n2. **Fork de um browser WebView mais completo**  \n   Se quiser partir com bookmarks, downloads, histórico e controles de privacidade. [browser-1](https://github.com/hoadn/browser-1) é simples, baseado em WebView e sem arquitetura excessiva. Avaliaria a atividade do projeto antes de usá-lo como base definitiva.\n\n3. **GeckoView, se precisa fugir do WebView/Chromium**  \n   É a engine do Firefox empacotada como dependência Android. Você não compila o Firefox todo para desenvolver o app, mas o APK e a integração ficam bem mais pesados que WebView. A Mozilla oferece [GeckoView](https://mozilla.github.io/geckoview/consumer/docs/geckoview-quick-start) e um [Reference Browser](https://github.com/mozilla-mobile/reference-browser) para referência. Bom para maior independência, extensões e controle da engine, ruim para um navegador realmente mínimo.\n\nNão recomendo Ladybird nem um fork de Chromium para esse objetivo: ambos ainda trazem custo alto de build, manutenção e compatibilidade mobile.\n\nA ressalva central: com WebView você pode aplicar patches no **navegador**, mas não na **engine Chromium**. Para alterar layout, comportamento, segurança na camada do app, bloqueadores e bridge Runtime, é ideal. Para alterar parser, renderer, JavaScript ou rede do motor, aí só GeckoV",
+  "completedAt": "2026-10-18T01:13:23.498Z"
+}

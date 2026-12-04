@@ -1,0 +1,25 @@
+{
+  "id": "888d4abd-3dfb-4b88-8e66-8d4848821688",
+  "taskId": "888d4abd-3dfb-4b88-8e66-8d4848821688",
+  "sessionId": "orbit-lmukdnscit1f",
+  "message": "Vamos planejar essa parte de retomar dowload e toda mecanica para download seguro e anotar alguns outros pontos mais relativos.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T18:19:10.855Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T18:18:09.790Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T18:19:10.873Z",
+  "result": "Planejamento fechado. O foco deve ser modelos e ZIP do Runtime, que hoje já têm SHA-256, staging e troca atômica, mas descartam o parcial em qualquer falha.\n\n1. Criar um downloader retomável compartilhado, sem novo pacote:\n   - parcial e metadados privados por artefato;\n   - identidade vinculada a URL, tamanho, SHA-256, ETag e versão do catálogo;\n   - `Range: bytes=<offset>-` para retomar;\n   - aceitar retomada somente com `206` e `Content-Range` coerente;\n   - se o servidor responder `200`, ETag mudar ou o catálogo mudar, descartar somente aquele parcial e reiniciar com segurança;\n   - recalcular o hash do parcial antes de acrescentar bytes, pois o estado incremental do SHA não deve ser confiado em disco.\n\n2. Preservar a instalação transacional:\n   - modelo só recebe `.installed` após todos os arquivos, tamanhos e hashes validarem;\n   - versão anterior continua utilizável até a promoção do staging;\n   - falha de rede preserva o staging;\n   - falha de integridade, caminho inválido ou catálogo incompatível remove o parcial correspondente;\n   - bloquear duas instalações simultâneas do mesmo modelo.\n\n3. Checar espaço antes e durante:\n   - calcular bytes restantes mais margem de segurança;\n   - consultar espaço disponível no volume privado via Android `StatFs`;\n   - exigir margem como 256 MB ou 10% do download, o que for maior;\n   - classificar falta de espaço separadamente, sem apagar download recuperável.\n\n4. Melhorar a tela Modelos:\n   - mostrar “Retomar”, bytes baixados, percentual, velocidade e estimativa;\n   - oferecer cancelar, que interrompe a rede mas mantém o parcial;\n   - erros específicos: sem rede, timeout, espaço insuficiente, servidor sem Range, checksum inválido e catálogo alterado;\n   - retomada fica por ação explícita do usuário, sem consumir dados móveis silenciosamente.\n\n5. Aplicar o mesmo mecanismo ao ZIP OTA do Runtime:\n   - hoje ele também baixa sempre do zero e remove o `.part` em falhas;\n   - a extração, backup e rollback já existentes permanece",
+  "completedAt": "2026-10-18T18:19:10.873Z"
+}

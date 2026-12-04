@@ -1,0 +1,25 @@
+{
+  "id": "1a78c5c8-48c4-4530-a6b1-04e58341871a",
+  "taskId": "1a78c5c8-48c4-4530-a6b1-04e58341871a",
+  "sessionId": "f29jm14b56lg",
+  "message": "Certo, uma pergunta, quando dá erro, isso fica nítido? Tem um em suposto wisper, mas como se já tem os cortes?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f62aeefb-87b1-4239-ab33-17abee3cd3ee",
+  "bootId": "8875fc75-f0b2-4267-9fbb-f9a187d62ff6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 3,
+    "reason": "assistant-final",
+    "at": "2026-11-16T04:45:57.156Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T04:44:56.468Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T04:45:57.285Z",
+  "result": "Sim, quando ocorre um erro, **isso fica totalmente nítido** na interface. \n\nSobre a sua dúvida em relação ao Whisper e aos cortes:\n1. **Ordem do Pipeline:** O Whisper roda **antes** dos cortes. Ele transcreve todo o áudio e gera o mapeamento exato de cada palavra com seu segundo de início e fim (`timestamps`).\n2. **Dependência:** O algoritmo de seleção de trechos (`selectHighlights`) **depende 100% da transcrição do Whisper** para saber onde estão as frases e os ganchos de impacto. \n3. **O que acontece se o Whisper falhar?** Se o Whisper der erro (por falha no Python, áudio corrompido ou timeout), o job inteiro **interrompe imediatamente na etapa de transcrição**, o status muda para **`failed` (Erro)**, a mensagem exata do erro aparece em destaque vermelho na tela com um botão **\"Tentar novamente\"**, e **nenhum corte é gerado**, pois sem o Whisper não é possível calcular onde cortar.",
+  "completedAt": "2026-11-16T04:45:57.285Z"
+}

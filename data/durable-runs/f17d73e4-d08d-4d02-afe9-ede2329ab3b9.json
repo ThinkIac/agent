@@ -1,0 +1,23 @@
+{
+  "id": "f17d73e4-d08d-4d02-afe9-ede2329ab3b9",
+  "sessionId": "orbit-tr9az4rx6cyq",
+  "message": "A ideia é lógos ser um lançador inteligente, todos @register_* ou features assim fosse um module extra",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T07:58:37.134Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T07:58:12.159Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T07:58:37.971Z",
+  "result": "Exatamente. O Lógos deve deixar de “ter features” e virar só o lançador inteligente:\n\n```text\nlogos\n  → lê manifest/configuração\n  → resolve módulos e dependências\n  → aplica ordem, políticas e isolamento\n  → inicia, observa, recarrega e desliga módulos\n```\n\nTudo que hoje é `@register_*`, decorator, infraestrutura ou feature deve viver em módulo independente, inclusive os básicos.\n\n```text\n@thinkiac/module-runtime-core\n  contratos de Module, lifecycle, dependency graph e contexto\n\n@thinkiac/module-events\n  @register_hook, eventos, subscriptions e pipeline\n\n@thinkiac/module-routes\n  @register_router, HTTP, middlewares e handlers\n\n@thinkiac/module-tools\n  @register_tool, catálogo, validação e execução\n\n@thinkiac/module-commands\n  @register_command e CLI dos pacotes\n\n@thinkiac/module-views\n  @register_view, Svelte, SSR, HMR, widgets e assets\n\n@thinkiac/module-websocket\n  sessões, streams, push e broadcast\n\n@thinkiac/module-database\n  conexão, tenancy, migrations e handles\n\n@thinkiac/module-storage\n  storage mesh e providers como S3\n\n@thinkiac/module-mcp\n  catálogo, transporte e exposição de MCP tools\n\n@thinkiac/module-discovery\n  scanner de pacotes, decorators, manifestos e cache\n\n@thinkiac/module-authority\n  grants, identidade do módulo e auditoria\n\n@thinkiac/module-observability\n  logs, métricas, diagnósticos e inventário\n\n@thinkiac/module-stabilizer\n  checkpoint, reload, crash guard e rollback\n\n@thinkiac/module-legacy-compat\n  fachada temporária para imports antigos de `logos`\n```\n\nCada módulo declara algo próximo disso:\n\n```json\n{\n  \"id\": \"@thinkiac/module-tools\",\n  \"requires\": [\"runtime-core\", \"events\"],\n  \"provides\": [\"tools\"],\n  \"entry\": \"./index.js\"\n}\n```\n\nE cada pacote de produto passa a declarar dependências, sem importar o Lógos inteiro:\n\n```json\n{\n  \"runtime\": {\n    \"requires\": [\"tools\", \"events\", \"views\"]\n  }\n}\n```\n\nAssim, `@register_tool` não é mais uma capacidade intrínseca do Lógos. É uma API oferecida somente quando `module-tools` está instalado e habi",
+  "completedAt": "2026-09-05T07:58:37.971Z"
+}

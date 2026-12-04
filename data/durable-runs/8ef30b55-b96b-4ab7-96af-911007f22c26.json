@@ -1,0 +1,25 @@
+{
+  "id": "8ef30b55-b96b-4ab7-96af-911007f22c26",
+  "taskId": "8ef30b55-b96b-4ab7-96af-911007f22c26",
+  "sessionId": "orbit-v5emzmsocuxj",
+  "message": "Agora precisamos focar explicitamente no supervisor do runtime, a gente precisa manter ele vivo sempre, quando abriu a primeira vez mantém vivo, depois aceito notificação usa ela pra manter vida, inclusive depois de ativar adb se der pra dar privilégios nesse sentido, seria bom, o runtime não pode cair, o logos em 5040 nunca.\n\nE a tela inicial de download deve ser igual o Loading em Sigma, mas deve ir subindo em formato de onda até o topo 100% e embaixo falando que está baixando e lá embaixo a versão do ota, algo bem clean e sutil, depois de baixar, abre direto o Launcher",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c16832e-4787-40b2-b730-e65e8ba22793",
+  "bootId": "d4a782e3-4242-4d40-8558-0055223f8102",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T21:17:32.469Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T21:07:13.098Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T21:17:32.498Z",
+  "result": "Implementado.\n\n- Supervisor do Runtime fica persistente após o primeiro boot saudável.\n- Porta `127.0.0.1:5040` passa a ter recuperação contínua com espera progressiva de 1 s até 5 min, sem desistir após três tentativas.\n- Fechar a tarefa do Flutter não derruba o serviço isolado.\n- Reinício do aparelho restaura o Runtime já instalado, sem depender de ser Launcher ou Assistente.\n- A pausa explícita continua cancelando a recuperação, para atualização ou interrupção intencional.\n- Ao ativar ADB, o app tenta incluir somente o ThinkIac na exceção de otimização de bateria. Falhas de OEM não quebram a ponte.\n- Removi o ativador manual de boot das configurações. Agora o estado é informativo: supervisão automática.\n\nA tela de OTA agora ocupa a tela inteira, com onda subindo até 100%, Sigma, porcentagem, estado do download e versão OTA. Ao finalizar e validar o Runtime, abre diretamente o Launcher.\n\nArquivos principais:\n\n- [RuntimeRestartReceiver.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/RuntimeRestartReceiver.kt)\n- [EdgeRuntimeService.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/EdgeRuntimeService.kt)\n- [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt)\n- [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart)\n- [runtime_recovery_test.dart](/root/code/ThinkIac/apps/mobile/test/runtime_recovery_test.dart)\n\nValidação aprovada:\n\n- `flutter analyze`\n- `flutter test test/runtime_recovery_test.dart`: 14 testes aprovados\n\nNão gerei APK nem reiniciei serviços.",
+  "completedAt": "2026-10-08T21:17:32.498Z"
+}

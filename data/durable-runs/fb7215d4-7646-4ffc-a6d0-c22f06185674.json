@@ -1,0 +1,24 @@
+{
+  "id": "fb7215d4-7646-4ffc-a6d0-c22f06185674",
+  "taskId": "fb7215d4-7646-4ffc-a6d0-c22f06185674",
+  "sessionId": "orbit-3mam2ixgwash",
+  "message": "Precisamos tornar terminal compatível com ThinkIac mobile em apps/mobile, o que sugere? O pacote precisa funcionar em caso de vps Linux ou na versão atual mobile",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T14:43:15.468Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T14:41:56.660Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T14:43:17.817Z",
+  "result": "Sugiro manter uma única interface do Terminal, mas com backends diferentes conforme o ambiente.\n\n| Ambiente | Backend | Capacidade |\n|---|---|---|\n| VPS Linux | `node-pty` + `/bin/bash` | Terminal Linux completo |\n| Mobile conectado à VPS | Mesmo terminal da VPS via WebSocket | Terminal Linux completo |\n| Runtime local Android | Adaptador Android próprio | Shell restrito ao sandbox do app |\n| iOS local | Sem terminal inicialmente | Apenas console e diagnósticos |\n\nHoje o terminal local não funciona no Android porque:\n\n- `terminal/index.js` importa `node-pty` diretamente.\n- Assume `/bin/bash`.\n- `executeInline()` também depende de shell Linux.\n- O bundle mobile não inclui o pacote `terminal`.\n- O catálogo mobile atualmente o classificaria como `unsupported`.\n- O xterm.js vem de CDN, portanto falha sem internet.\n\nA interface, por outro lado, já está bem encaminhada para celular: teclado auxiliar, suporte a touch, ajuste ao teclado virtual, reconexão e persistência de abas já existem.\n\nArquitetura recomendada:\n\n```text\nTerminal UI\n    |\nterminal protocol\n    |\n    +-- LinuxPtyProvider       VPS, node-pty, bash\n    |\n    +-- AndroidPtyProvider     runtime local, sandbox Android\n    |\n    +-- ConsoleProvider        fallback sem shell interativo\n```\n\nO contrato do provider pode ser pequeno:\n\n```js\n{\n  capabilities(),\n  start({ id, cols, rows, profileId }),\n  write(id, data),\n  resize(id, cols, rows),\n  kill(id)\n}\n```\n\nDecisões importantes:\n\n- Remover o `require('node-pty')` do topo e carregá-lo somente no provider Linux.\n- Detectar capacidades no servidor, não pelo navegador.\n- Criar `/terminal/capabilities` retornando algo como `pty`, `shell`, `resize`, `profiles`, `inlineCommands` e `platform`.\n- No Android, mostrar claramente “Terminal local” e o caminho do sandbox.\n- Não transformar a ponte ADB privilegiada em shell arbitrário. Isso quebraria o modelo de segurança atual.\n- Empacotar xterm.js e addon-fit no próprio pacote para funcionar offline.\n- Preservar exatamente ",
+  "completedAt": "2026-09-19T14:43:17.817Z"
+}

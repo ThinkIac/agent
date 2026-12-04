@@ -1,0 +1,25 @@
+{
+  "id": "97c30b37-e75b-40c5-b741-ba059a61c8bc",
+  "taskId": "97c30b37-e75b-40c5-b741-ba059a61c8bc",
+  "sessionId": "e4o14am80l1h",
+  "message": "A partir daí abra OpenRouter ou OpenAI e configure seu provider e modelo preferido.\n\n---\n\n2. Instalar Pacotes\n\nEm ThinkIac/instagram-bridge e Thinkiac/flows você encontra os pacotes necessários.\n\nCole isso no seu Shell:\n\"*Prompt para o agent instalar ambos pacotes via Git (ou similar) em /packages\"\n\nIsso ira disponivilizar:\n\n1. Flows em Apps, o icone aparece por padrão no Menu do sidebar direito no Shell.\n2. Em Settings > Integrations aparece a configuração para conectar seu App Meta e conectar seu Instagram.\n\n---\n\nApós esses passos, peça ao agente de Shell sua automação conforme sua necessidade.\n\nVocê pode ouvir mensagens e responder, seja de forma estática ou via agentes especialistas, também pode ouvir e responder comentários.\n\nAlem disso, Instagram Bridge se xonfigurado com permissoes suficiente pode postar, comentar, ler dados de acordo com GraphAPI da Meta através de eventos de Lógos reconheicdos pelo ThinkIac.\n\n---\n\nPreciso reescrever esse cara como um tutorial do TabsNews mas como referência mais adequada, links, ajustes, e etc. Você tem todos recursos para explorar entender e ajustar, recrie esse cara para TabsNew mas também uma versão que irá virar tipo um artigo mais híbrido no medium",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e712d475-70c1-492e-a240-87c67b9950f3",
+  "bootId": "844d903a-6a6b-403a-97eb-f53876a7e55d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T17:18:05.825Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T17:15:29.682Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T17:18:05.846Z",
+  "result": "Reescrevi com ajustes de precisão: o `instagram-bridge` atual instala o pacote como `instagram`, funciona em modo mock sem token e, hoje, cobre leitura de mídia, geração, agendamento e publicação de imagem única. Não promete automação de DMs ou comentários. O `flows` cria automações por eventos, webhooks, cron e execução manual.\n\n## Versão para TabNews\n\n# Como instalar Flows e Instagram Bridge no ThinkIac\n\nQuer criar automações que geram, aprovam, agendam e publicam conteúdo no Instagram? Neste guia, vamos instalar dois pacotes do ecossistema ThinkIac:\n\n- **Flows**: editor visual para automações, gatilhos, webhooks e fluxos com agentes.\n- **Instagram Bridge**: kit para importar posts, analisar estilo, gerar rascunhos e publicar imagens via API do Instagram.\n\nAntes de tudo, configure um provedor de IA em **Settings → Providers**. Você pode usar [OpenRouter](https://openrouter.ai/developers) ou [OpenAI](https://developers.openai.com/api/docs/quickstart). Escolha um modelo adequado ao seu orçamento e ao tipo de automação que pretende criar.\n\n> Nunca cole tokens de API em prompts, código ou repositórios. Configure-os apenas na área de credenciais do ThinkIac.\n\n## Instale os pacotes\n\nPeça ao agente do Shell para instalar os pacotes. Você pode colar este prompt:\n\n```text\nInstale os pacotes Flows e Instagram Bridge no runtime ThinkIac.\n\nOrigem:\n- Instagram Bridge: https://github.com/ThinkIac/instagram-bridge.git\n- Flows: repositório ThinkIac, diretório apps/thinkiac/packages/flows\n\nRegras:\n1. Use o gerenciador de pacotes do ThinkIac ou Git em staging.\n2. Instale os destinos como packages/instagram e packages/flows.\n3. Não sobrescreva um pacote já existente sem me informar.\n4. Valide package.json, dependências e carregamento do runtime.\n5. Ao final, informe versões instaladas, status de ativação e qualquer ajuste pendente.\n```\n\nO fluxo recomendado é instalar, revisar e só então habilitar os pacotes. Assim, automações novas não começam a escutar eventos ou chamar APIs sem su",
+  "completedAt": "2026-11-14T17:18:05.846Z"
+}

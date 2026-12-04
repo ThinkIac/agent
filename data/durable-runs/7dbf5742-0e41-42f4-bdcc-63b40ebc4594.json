@@ -1,0 +1,24 @@
+{
+  "id": "7dbf5742-0e41-42f4-bdcc-63b40ebc4594",
+  "taskId": "7dbf5742-0e41-42f4-bdcc-63b40ebc4594",
+  "sessionId": "orbit-9xyr12k9urqk",
+  "message": "não está retornando dados, quanto tento ler o edital de qualquer aba",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e26b719e-d03a-4698-81e3-66939131121a",
+  "bootId": "5a48d5b4-fd82-4a5a-9ae9-6e72c6662ad5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T22:15:39.633Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T22:10:16.061Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T22:15:39.645Z",
+  "result": "Corrigi a falha na leitura dos editais.\n\nCausa identificada:\n\n- A análise consumia todo o limite de 30 segundos e o gateway podia encerrar a requisição sem entregar dados.\n- Quando o tempo acabava, anexos já encontrados eram removidos da resposta.\n\nAlterações:\n\n- A análise agora retorna dados parciais em até aproximadamente 18 segundos.\n- Todos os anexos encontrados permanecem disponíveis no leitor.\n- Documentos ainda não processados aparecem como leitura pendente, com o link preservado.\n\nValidação:\n\n- Reprodução real: retornou 2 de 2 anexos em 18 segundos, ambos disponíveis para abertura.\n- 45 testes aprovados, incluindo a nova regressão para anexos lentos.\n\nArquivos alterados:\n\n- [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js)\n- [core.test.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/test/core.test.js)\n\nA correção está local. Não recarreguei o pacote no Runtime, pois isso exige aviso prévio conforme a política de reinicialização.",
+  "completedAt": "2026-09-28T22:15:39.645Z"
+}

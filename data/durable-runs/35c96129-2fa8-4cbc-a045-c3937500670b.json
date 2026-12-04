@@ -1,0 +1,25 @@
+{
+  "id": "35c96129-2fa8-4cbc-a045-c3937500670b",
+  "taskId": "35c96129-2fa8-4cbc-a045-c3937500670b",
+  "sessionId": "orbit-984ejguc9qii",
+  "message": "O que é FSM, me explique isso mais completamente.\nE qual real ganho da coisa?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-19T00:36:39.801Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-19T00:36:04.085Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-19T00:36:39.822Z",
+  "result": "FSM significa *Finite State Machine*, ou máquina de estados finitos.\n\nÉ uma forma explícita de representar um processo que:\n\n1. Está sempre em um estado conhecido.\n2. Recebe eventos.\n3. Decide se o evento é permitido.\n4. Muda para outro estado.\n5. Executa efeitos associados à transição.\n\nA estrutura básica é:\n\n```text\nestado atual + evento\n        ↓\nregra de transição\n        ↓\nnovo estado + efeitos\n```\n\n## Exemplo simples\n\nImagine uma execução de agente no ThinkIac:\n\n```text\ncreated\n  ↓ iniciar planejamento\nplanning\n  ↓ precisa de autorização\nawaiting_approval\n  ↓ aprovação concedida\nauthorized\n  ↓ executar\nexecuting\n  ↓ resultado OK\nsucceeded\n```\n\nTambém existem caminhos de erro:\n\n```text\nexecuting → failed\nexecuting → recoverable\nexecuting → cancelled\nrecoverable → executing\n```\n\nA máquina não deveria permitir qualquer caminho arbitrário. Por exemplo:\n\n```text\ncreated → succeeded\nfailed → succeeded\ncancelled → executing\n```\n\nEssas transições seriam inválidas.\n\n## O que compõe uma FSM\n\n### Estados\n\nRepresentam situações válidas do sistema:\n\n```ts\ntype ExecutionState =\n  | \"created\"\n  | \"planning\"\n  | \"awaiting_approval\"\n  | \"authorized\"\n  | \"executing\"\n  | \"succeeded\"\n  | \"failed\"\n  | \"recoverable\"\n  | \"cancelled\";\n```\n\n### Eventos\n\nRepresentam fatos ou comandos:\n\n```ts\ntype ExecutionEvent =\n  | \"start_planning\"\n  | \"request_approval\"\n  | \"approve\"\n  | \"start_execution\"\n  | \"complete\"\n  | \"fail\"\n  | \"retry\"\n  | \"cancel\";\n```\n\n### Transições\n\nDefinem quais eventos são permitidos em cada estado:\n\n```ts\nconst transitions = {\n  created: {\n    start_planning: \"planning\",\n  },\n  planning: {\n    request_approval: \"awaiting_approval\",\n  },\n  awaiting_approval: {\n    approve: \"authorized\",\n  },\n  authorized: {\n    start_execution: \"executing\",\n  },\n  executing: {\n    complete: \"succeeded\",\n    fail: \"failed\",\n    retry: \"recoverable\",\n  },\n};\n```\n\n### Guardas\n\nSão condições que precisam ser verdadeiras antes da transição:\n\n```text\nawaiting_approval + approve\n```\n\nSó deve a",
+  "completedAt": "2026-10-19T00:36:39.822Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "4c94c1e4-97a1-41c3-8b66-99f2e9f83dad",
+  "taskId": "4c94c1e4-97a1-41c3-8b66-99f2e9f83dad",
+  "sessionId": "orbit-x8vlecy9dfrv",
+  "message": "O fundo fica sumindo e aparecendo, em preto, deveria preservar as ultimas escolhas e também to sentindo um delay enorme para falar no fullscreen, alem de, falar com fala de homem.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f0246d1e-3bf5-420a-8d1c-5d95e109fb19",
+  "bootId": "b5fd54d3-f21a-4764-a3c8-f297bf08108d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-26T03:53:17.053Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-26T03:51:19.151Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-26T03:53:17.075Z",
+  "result": "Corrigi os três problemas:\n\n- O fundo permanece visível durante sincronizações e trocas de aba. Ele só desaparece quando “Remover” for acionado explicitamente.\n- A fala pendente acompanha a prioridade do fullscreen, sem ser descartada durante a troca de liderança.\n- O OpenRouter agora tem limite de 8 segundos. Se demorar, troca automaticamente para a voz nativa.\n- O prompt exige timbre inequivocamente feminino.\n- O fallback prioriza nomes femininos, rejeita vozes masculinas conhecidas e ajusta o timbre.\n- Fila, personagem, fundo e enquadramento anteriores são preservados.\n\nValidação: 26 testes aprovados, incluindo SSR, persistência do fundo e transição de fala para fullscreen.\n\nArquivos alterados:\n\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/views/Index.svelte)\n- [tts.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/lib/tts.js)\n- [view-ssr.test.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/test/view-ssr.test.js)\n\nA mudança está local. Não reiniciei o Runtime. O modelo gratuito do OpenRouter não oferece garantia de latência, então o limite de 8 segundos evita travar a live, mas a voz gerada ainda depende da interpretação do modelo. O pacote continua não rastreado pelo Git.",
+  "completedAt": "2026-10-26T03:53:17.075Z"
+}

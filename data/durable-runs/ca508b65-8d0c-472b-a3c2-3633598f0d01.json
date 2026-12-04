@@ -1,0 +1,25 @@
+{
+  "id": "ca508b65-8d0c-472b-a3c2-3633598f0d01",
+  "taskId": "ca508b65-8d0c-472b-a3c2-3633598f0d01",
+  "sessionId": "orbit-n6uvkist810x",
+  "message": "Hoje ao criar uma conta ele fica com uma versao antiga da imagem docker com pacotes atrasados, como atualizar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T23:15:22.880Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T23:13:55.861Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T23:15:22.900Z",
+  "result": "O cadastro usa o `ReleaseBundle` ativo. Ele fixa a imagem por digest, então alterar apenas uma tag Docker não atualiza novos tenants.\n\nFluxo correto:\n\n1. Gerar e publicar a nova imagem no registry.\n2. Obter o digest publicado.\n3. Criar e promover um novo `ReleaseBundle` no canal `stable`, com esse digest e o manifesto de pacotes atual.\n4. Marcar o bundle antigo como inativo.\n5. Reiniciar somente o Runtime Cloud para aplicar a configuração, se estiver no modo legado por `CLOUD_ENV_TENANT_IMAGE`.\n6. A reposição do pool baixa a imagem nova, descarta instâncias pré-criadas incompatíveis e cria novas. Contas já existentes não são alteradas.\n\nEvidência no código: `cloud/actions/instance.js` resolve o bundle `stable` promovido antes de criar o tenant; `ensureCurrentImage()` faz o pull nos hosts antes da reposição do pool. O registry também recomenda referência imutável `@sha256`, nunca `:latest`.\n\nNo momento, a API expõe apenas consulta de bundles, não uma rota de promoção. Para eu efetivamente atualizar, preciso da imagem ou versão que deve virar a nova release e da autorização para publicar e reiniciar o Runtime Cloud.",
+  "completedAt": "2026-10-05T23:15:22.900Z"
+}

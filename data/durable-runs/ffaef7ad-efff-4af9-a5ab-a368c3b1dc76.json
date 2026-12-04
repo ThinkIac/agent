@@ -1,0 +1,24 @@
+{
+  "id": "ffaef7ad-efff-4af9-a5ab-a368c3b1dc76",
+  "taskId": "ffaef7ad-efff-4af9-a5ab-a368c3b1dc76",
+  "sessionId": "orbit-9wt29ocn9pc8",
+  "message": "Gostaria de criar um Flow que roda: Um Board exclusivo com suas colunas Toda vez que um Card chega no final desse Board, um agente busca em outros Board as próximas tarefas Então eu movo o primeiro manual, ele detecta na primeira coluna e cria um plano, depois move para próxima coluna, nessa coluna quando chegar implementa a melhoria através de uma Branch, depois um modelo melhor testa e faz Code Review, ou volta comentando para o agente ajustar ou aprova e passa, chegando no final, outro agente sai procurando a próxima. Como sugere algo assim e quais modelos? Usaríamos specialiste pra cada etapa?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:20:11.309Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:18:43.137Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:20:11.732Z",
+  "result": "Sim. Eu montaria isso como uma **linha de produção orientada a eventos**, usando um Board exclusivo como máquina de estados e especialistas pequenos, cada um responsável por uma etapa.\n\nO workspace já tem boa parte da base necessária:\n\n- `tasks:moved` como gatilho quando um card muda de coluna.\n- Colunas com automação `refine` e `implement`.\n- Flows duráveis, com retomada após reinício.\n- Nó `human_approval`.\n- Especialistas personalizados com prompt, allowlist de tools, modelo e fallback.\n- Tasks com comentários, `resolution` e vínculo com `sessionId`.\n\n## Board de orquestração\n\nEu usaria estas colunas:\n\n| Coluna | Responsável | Resultado |\n|---|---|---|\n| `Entrada manual` | Usuário | Card selecionado para processamento |\n| `Planejamento` | Especialista Planner | Plano, critérios de aceite e riscos |\n| `Pronto para implementar` | Flow | Validação do plano |\n| `Implementação` | Especialista Implementer | Branch criada e código alterado |\n| `Testes` | Especialista Tester | Testes executados e diagnóstico |\n| `Code Review` | Especialista Reviewer | Aprovação ou lista de correções |\n| `Aprovação humana` | Usuário | Decisão sobre merge |\n| `Concluído` | Flow | Card finalizado |\n| `Bloqueado` | Flow/usuário | Falha, permissão ou revisão manual |\n\nO card não deveria carregar apenas texto. O Flow deveria manter um contexto operacional como:\n\n```json\n{\n  \"taskId\": \"...\",\n  \"sourceBoardId\": \"...\",\n  \"sourceTaskId\": \"...\",\n  \"branch\": \"flow/task-123\",\n  \"planVersion\": 2,\n  \"attempt\": 1,\n  \"reviewStatus\": \"pending\",\n  \"artifacts\": [],\n  \"lastError\": null\n}\n```\n\nEsse contexto pode ficar em artefatos ou na descrição estruturada do card. Eu evitaria criar uma nova tabela antes de validar o fluxo.\n\n## Separaria em quatro Flows\n\n### 1. Intake\n\nGatilho: `tasks:moved`.\n\nQuando um card entra em `Entrada manual`:\n\n1. Verifica se pertence ao Board de automação.\n2. Adquire uma chave de idempotência usando `taskId + coluna + versão`.\n3. Move para `Planejamento`.\n4. Executa o especialista ",
+  "completedAt": "2026-09-23T03:20:11.732Z"
+}

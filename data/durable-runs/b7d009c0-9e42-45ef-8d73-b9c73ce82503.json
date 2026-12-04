@@ -1,0 +1,25 @@
+{
+  "id": "b7d009c0-9e42-45ef-8d73-b9c73ce82503",
+  "taskId": "b7d009c0-9e42-45ef-8d73-b9c73ce82503",
+  "sessionId": "orbit-v40xbctas45q",
+  "message": "Mcp.svelte n deveria ser Index ou Home ou declado como o view princiapl para virar app?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f2336e6d-fe7f-4324-866f-00e3ab0c48e4",
+  "bootId": "cd602426-90ab-4ae3-9fbe-0d5b331d3339",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T03:12:31.150Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T03:11:25.076Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T03:12:31.169Z",
+  "result": "Sim. Do jeito atual, `Mcp.svelte` é acessível como view secundária (`/view/agent/Mcp`), mas não é a entrada do app e não aparece naturalmente como um aplicativo independente.\n\nNão deve substituir `agent/views/Index.svelte`, porque ele preserva links antigos e redireciona ao Shell. Também não deve substituir `Home.svelte`, que é a interface do chat.\n\nO desenho correto é criar um pacote próprio, por exemplo:\n\n```text\npackages/mcp/\n  package.json\n  index.js\n  views/Index.svelte\n```\n\nAssim MCP vira um app descoberto pelo Runtime, com entrada em `/view/mcp/Index`, menu próprio e configuração global isolada do Agent. A lógica já criada em `agent/mcp_providers.js` pode continuar como backend compartilhado ou ser movida para o novo pacote.\n\nPortanto: você está certo. A implementação atual funciona como tela técnica, mas não atende completamente à ideia de “virar app”.",
+  "completedAt": "2026-10-23T03:12:31.169Z"
+}

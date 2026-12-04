@@ -1,0 +1,23 @@
+{
+  "id": "3f949d82-0834-4cf3-988a-7125d4f8b1c7",
+  "sessionId": "orbit-fgcq3hlfrts2",
+  "message": "Certo, agora eu preciso de uma forma de mandar mensagem unitárias direto também, não apenas por campanha.\n\nDepois de conectar via Meta API, ele deu um erro 500 e tive que apertar para gerar qr ai conectou, ou seja, tem que ajustar essa parte do fluxo.\n\nImplementar uma forma de mandar mensagem e fazer um chat 100% útil como WhatsApp Web com os recursos essenciais.\n\nAo tentar escolher o CSV deve abrir o File Picker quando ele existir.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1c5deaa4-aab9-427a-b38e-94f3bfe9aec0",
+  "bootId": "62bc0796-3168-45a3-bb71-9326afeb27bb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T04:21:40.652Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T04:20:47.075Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T04:21:41.526Z",
+  "result": "Encontrei dois problemas que explicam o fluxo Meta cair no QR:\n\n- A listagem de instâncias ainda usa o gerenciador Baileys, perdendo `provider: meta_cloud`.\n- A view declara `let window`, ocultando o objeto do navegador e podendo gerar erro 500 ao carregar.\n\nBlueprint final:\n\n```mermaid\nflowchart LR\n  UI[WhatsApp Manager] --> INST[Lista unificada de instâncias]\n  UI --> NEW[Nova conversa]\n  NEW --> CONV[Cria ou reabre conversa pelo número]\n  CONV --> SEND[Envio unitário]\n  SEND --> META[Meta Cloud API]\n  SEND --> BAILEYS[WhatsApp QR]\n  META --> WEBHOOK[Webhook: recebimento e status]\n  WEBHOOK --> CONV\n```\n\n1. Corrigir a lista de instâncias para preservar provedor, IDs Meta e status. Instâncias Meta nunca terão controles de QR, proxy ou anti-ban.\n\n2. Corrigir o erro de renderização da tela removendo a variável que oculta `window`.\n\n3. Adicionar “Nova conversa”:\n   - selecionar uma instância conectada;\n   - informar nome opcional e telefone com DDI;\n   - criar ou abrir a conversa existente;\n   - enviar texto unitário imediatamente.\n\n4. Consolidar o chat:\n   - pesquisa de conversas;\n   - mensagens recebidas e enviadas;\n   - estados enviando, enviado, entregue, lido e falhou;\n   - reenvio de falhas;\n   - anexos para Baileys;\n   - aviso e envio por template quando a Meta exigir mensagem iniciada pela empresa.\n\n5. CSV:\n   - tornar o controle um botão explícito que aciona o seletor nativo de arquivos;\n   - manter o campo de arquivo acessível e aceitar CSV/TXT;\n   - mostrar erros de arquivo e quantidade carregada.\n\n6. Testes:\n   - instância Meta continua identificada como Meta após recarregar;\n   - nova conversa normaliza o número e não duplica conversa;\n   - envio unitário usa o provedor correto;\n   - QR só aparece para Baileys;\n   - seletor de CSV é acionado pelo botão;\n   - renderização SSR da view não acessa `window`.\n\nConfirma este escopo para eu criar os testes e implementar?",
+  "completedAt": "2026-09-02T04:21:41.526Z"
+}

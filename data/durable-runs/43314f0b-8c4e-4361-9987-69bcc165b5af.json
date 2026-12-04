@@ -1,0 +1,25 @@
+{
+  "id": "43314f0b-8c4e-4361-9987-69bcc165b5af",
+  "taskId": "43314f0b-8c4e-4361-9987-69bcc165b5af",
+  "sessionId": "orbit-54kwk1xbnqy2",
+  "message": "Legal, me manda o comando pra rodar no linux e conectar ele",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f2336e6d-fe7f-4324-866f-00e3ab0c48e4",
+  "bootId": "cd602426-90ab-4ae3-9fbe-0d5b331d3339",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T03:13:20.164Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T03:12:39.614Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T03:13:20.212Z",
+  "result": "No Linux novo, rode:\n\n```bash\ncurl -fsSL https://vpn.thinkiac.xyz/vpn/setup.sh -o /tmp/thinkiac-vpn.sh && sudo bash /tmp/thinkiac-vpn.sh --tenant SEU-TENANT\n```\n\nTroque `SEU-TENANT` pelo nome do seu tenant, em minúsculas, por exemplo `thinkiac`.\n\nNa primeira conexão, o script mostra uma `network key`. Guarde-a. Para adicionar os próximos devices ao mesmo tenant:\n\n```bash\ncurl -fsSL https://vpn.thinkiac.xyz/vpn/setup.sh -o /tmp/thinkiac-vpn.sh && sudo bash /tmp/thinkiac-vpn.sh --tenant SEU-TENANT --network-key SUA_NETWORK_KEY\n```\n\nPor padrão ele conecta apenas à rede VPN `10.10.0.0/16`.",
+  "completedAt": "2026-10-23T03:13:20.211Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "92ebf4da-953c-4318-99ac-c0266534407b",
+  "taskId": "92ebf4da-953c-4318-99ac-c0266534407b",
+  "sessionId": "4cuacdiwvvge",
+  "message": "Como funciona WhatsApp Campagne?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "089b77ec-3325-402b-801f-1e7c93083bda",
+  "bootId": "54a72193-75ea-4960-8bf0-e560079c0202",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T21:12:38.860Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T21:10:50.208Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T21:12:38.939Z",
+  "result": "O `whatsapp-campaign` é uma extensão de disparos que usa o `whatsapp-manager` como camada de entrega.\n\nFluxo principal:\n\n1. A interface importa uma lista `.csv`, `.tsv` ou `.txt`.\n2. Cada telefone é normalizado para conter apenas dígitos. Números entre 8 e 15 dígitos são aceitos.\n3. Você escolhe uma instância WhatsApp aberta e escreve uma mensagem.\n4. A campanha é criada como `draft` e iniciada imediatamente.\n5. Para cada contato, o sistema:\n   - substitui variáveis como `{{nome}}`;\n   - cria uma intenção de entrega;\n   - envia o evento `whatsapp:delivery:requested`;\n   - aguarda o intervalo configurado;\n   - registra a resposta do gerenciador.\n6. Eventos posteriores atualizam o contato como `sent`, `delivered`, `read` ou `failed`.\n\nEstados:\n\n- Campanha: `draft`, `running`, `paused`, `completed`, `cancelled`\n- Contato: `pending`, `queued`, `sent`, `failed`\n\nDetalhes importantes da implementação atual:\n\n- O intervalo mínimo é de 3 minutos entre mensagens.\n- O backend suporta várias instâncias e distribui os contatos em rodízio, mas a tela atual seleciona apenas uma.\n- A mensagem atualmente enviada é somente texto.\n- As variáveis vêm das colunas da lista. Por exemplo, `{{nome}}` usa a coluna `nome`.\n- Ao pausar, o envio corrente pode terminar antes de o loop parar.\n- Uma campanha é considerada concluída quando não restam contatos `pending`; contatos falhos não impedem essa conclusão.\n- No boot, campanhas que estavam `running` tentam ser retomadas.\n- Sem o `whatsapp-manager` respondendo aos eventos, as instâncias não aparecem ou as entregas são recusadas.\n\nA implementação está em:\n\n- [Interface da campanha](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/views/Index.svelte)\n- [Rotas de criação, execução e progresso](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/routes/campaigns.js)\n- [Motor de envio](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/core/engine.js)\n- [Modelo de dados](/root/code/ThinkIac/apps/thinkiac/packages/wha",
+  "completedAt": "2026-11-15T21:12:38.939Z"
+}

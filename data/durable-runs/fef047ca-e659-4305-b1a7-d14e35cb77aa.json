@@ -1,0 +1,25 @@
+{
+  "id": "fef047ca-e659-4305-b1a7-d14e35cb77aa",
+  "taskId": "fef047ca-e659-4305-b1a7-d14e35cb77aa",
+  "sessionId": "b32f7w8thigh",
+  "message": "E se eu quisesse pegar um áudio e depois precisar o tempo em que as palavras aparecem?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T19:13:25.375Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T19:13:00.483Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T19:13:25.415Z",
+  "result": "Sim. Para áudio puro, usamos STT com timestamps por palavra, também chamado de alinhamento forçado.\n\nO resultado pode ser:\n\n```json\n{\n  \"texto\": \"Olá, como você está?\",\n  \"palavras\": [\n    { \"palavra\": \"Olá\", \"inicio\": 0.12, \"fim\": 0.48, \"confianca\": 0.99 },\n    { \"palavra\": \"como\", \"inicio\": 0.62, \"fim\": 0.89, \"confianca\": 0.98 },\n    { \"palavra\": \"você\", \"inicio\": 0.91, \"fim\": 1.25, \"confianca\": 0.97 },\n    { \"palavra\": \"está\", \"inicio\": 1.28, \"fim\": 1.66, \"confianca\": 0.96 }\n  ]\n}\n```\n\nCom isso, dá para gerar legendas sincronizadas, destacar cada palavra enquanto ela é falada, cortar trechos por texto ou associar o áudio a elementos de um vídeo.\n\nA precisão prática depende do áudio. Em voz limpa, sem música alta e com boa gravação, costuma ser muito boa, geralmente em dezenas de milissegundos. Para máxima precisão, transcrevemos primeiro e depois refinamos os tempos com alinhamento acústico usando fonemas.",
+  "completedAt": "2026-11-08T19:13:25.415Z"
+}

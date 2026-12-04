@@ -1,0 +1,24 @@
+{
+  "id": "6a6c68df-dc86-422f-b425-46f7e9b116ed",
+  "taskId": "6a6c68df-dc86-422f-b425-46f7e9b116ed",
+  "sessionId": "orbit-jtg35hvrs198",
+  "message": "Quero apagar Logos_App_Shell que não vai rolar mais, mas antes peguei as features e veja se não estamos largando nada para trás",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "061283cb-9eaf-4222-9a2b-c1b7c8e2165c",
+  "bootId": "abe5822b-67d9-49f1-8a1d-ff391d76ae7d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-16T18:38:44.687Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-16T18:36:56.768Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-16T18:38:45.990Z",
+  "result": "Auditoria concluída. Não apaguei ainda.\n\nO `Lógos App Shell` tem 21 arquivos, 212 KB e nenhuma build publicada encontrada. Só há um cadastro ativo no Flutter Studio, já com alteração pendente no seu worktree.\n\nFuncionalidades próprias:\n\n- WebView configurada no build para qualquer pacote hospedado.\n- Restrição de navegação a uma única origem HTTPS.\n- Indicador de carregamento, voltar pelo histórico e tela nativa de erro com tentativa novamente.\n- Sem cache, offline, bridge nativa, notificações ou sincronização.\n\nNão há uso externo além do cadastro. O ThinkIac Mobile cobre WebView e bem mais integrações nativas; Edge e Pro cobrem WebView do runtime local. O ponto que não existe como produto ativo é somente o modelo genérico de APK por pacote e origem HTTPS.\n\nTambém encontrei um defeito: o perfil padrão do Flutter Studio passa `APP_NAME` e `ENTRY_URL`, mas este projeto exige `APP_ID`, `APP_TITLE`, `START_URL` e `ALLOWED_ORIGIN`. Portanto, pelo catálogo atual, ele não construiria corretamente sem configuração manual.\n\nMinha recomendação: remover a pasta `prototypes/logos_app_shell` e somente sua linha no `registry.json`; manter o suporte genérico `flutter-webview-shell` do Flutter Studio, pois o teste ainda o cobre e ele pode servir a outro projeto depois. Não há funcionalidade essencial a migrar.",
+  "completedAt": "2026-09-16T18:38:45.990Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "920edeae-4fbe-47e5-8df1-6a23c4b1fd10",
+  "taskId": "920edeae-4fbe-47e5-8df1-6a23c4b1fd10",
+  "sessionId": "orbit-shwichzcukz4",
+  "message": "Implemente esse ajuste, antes olhe o Bridge de Google que tinha para logar e aceitar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T04:02:53.644Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T03:57:44.149Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T04:02:53.657Z",
+  "result": "Implementei o uso do Google Bridge para o Places.\n\n- O Scraper propaga o usuário titular da busca ao evento.\n- O Bridge pede `cloud-platform` no consentimento e consulta Places com o token criptografado, sem expor token ou chave.\n- O enriquecedor usa essa consulta como caminho principal; `GOOGLE_MAPS_API_KEY` continua apenas como fallback legado.\n- A View mantém somente o switch e agora informa a necessidade de reconectar a conta Google.\n- Auditoria registra `google-bridge` como fonte.\n\nArquivos centrais: [Bridge Places](/root/code/ThinkIac/apps/thinkiac/packages/gmail-bridge/lib/places.js), [OAuth](/root/code/ThinkIac/apps/thinkiac/packages/gmail-bridge/lib/oauth.js), [enriquecedor](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-contact-enricher/lib/public-contact.js).\n\nValidação aprovada: 6 testes do enriquecedor, 11 do Google Bridge e 4 regressões do Scraper.\n\nPara operar: habilite Places API (New) e faturamento no projeto Google Cloud, depois reconecte a conta no Google Bridge para aceitar o novo escopo. Não reiniciei nem publiquei o Runtime.",
+  "completedAt": "2026-10-11T04:02:53.657Z"
+}

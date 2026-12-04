@@ -1,0 +1,25 @@
+{
+  "id": "e60b8a28-58be-41ba-abad-3e515f89b382",
+  "taskId": "e60b8a28-58be-41ba-abad-3e515f89b382",
+  "sessionId": "orbit-j92lz6cixq28",
+  "message": "Faz sentido tirar o tenant-auth e fazer auth já ter esse comportamento?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T02:50:51.187Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T02:50:04.451Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T02:50:51.207Z",
+  "result": "Sim. A melhor arquitetura é eliminar o pacote separado `tenant-auth`, mas não centralizar as sessões de todos os tenants na mesma base do gateway.\n\n`auth` deve ser o único pacote e conter dois perfis:\n\n- `auth` central: cadastro, cobrança, provisionamento, identidade global e SSO.\n- `auth` no tenant: login local, sessão local, usuários/equipes daquele ambiente, papéis, permissões e gate de acesso.\n\nHoje o `tenant-auth` duplica justamente isso: hash de senha, sessão, usuários, papéis, `accessGate`, hook `auth:check`, login e SSO. Ele já compartilha regras e fluxo com `auth`, mas está em outro pacote e outro schema.\n\nA separação importante é de dados e implantação, não de código:\n\n```text\npackages/auth\n  ├─ central/     gateway e conta ThinkIac\n  ├─ tenant/      runtime instalado no ambiente do cliente\n  └─ shared/      principal, sessão, RBAC, SSO e autorização\n```\n\nCada tenant continuaria com seu banco e cookies próprios. Assim, uma falha ou exclusão de tenant não afeta usuários dos demais, e o ambiente pode autenticar mesmo se o gateway central estiver indisponível.\n\nNão recomendo mover a autenticação do tenant para o banco central como regra, porque isso criaria dependência de rede, cookies entre domínios e um ponto único de falha. O que faz sentido é mover o código do `tenant-auth` para `auth/tenant`, mantendo o mesmo comportamento isolado por instância.\n\nA migração precisa preservar:\n\n- rotas atuais `/tenant-auth/*` temporariamente, como compatibilidade;\n- schema e usuários já existentes em cada tenant;\n- SSO de curta duração;\n- permissões por pacote e capacidades;\n- recebimento do onboarding pelo tenant.\n\nEntão, sim: eu faria `tenant-auth` deixar de existir como pacote. `auth` passa a ser a única implementação, com modo central e modo tenant.",
+  "completedAt": "2026-11-01T02:50:51.207Z"
+}

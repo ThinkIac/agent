@@ -1,0 +1,24 @@
+{
+  "id": "718da68f-bdc2-4cce-a04f-1127a3181968",
+  "taskId": "718da68f-bdc2-4cce-a04f-1127a3181968",
+  "sessionId": "orbit-9rehy21bm28t",
+  "message": "Análise o pkgmgr e ajuste as publicações de pacote",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:39:25.444Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:36:13.846Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:39:29.613Z",
+  "result": "Ajustei o fluxo de publicação do `pkgmgr`.\n\nPrincipais correções:\n\n- Backend agora retorna um recibo estável em `publication`, mantendo os campos antigos por compatibilidade.\n- Upload e publicação de pacote instalado usam exatamente o mesmo contrato.\n- A interface reconhece respostas diretas e envelopes `data` ou `result`, inclusive aninhados.\n- Uma publicação sem nome ou versão não pode gerar recibo de sucesso.\n- A mensagem incorreta sobre release não identificada deixa de ocorrer nas respostas válidas.\n\nValidação:\n\n- 60 testes do `pkgmgr` aprovados.\n- Compilação Svelte aprovada.\n- `git diff --check` sem erros.\n- Nenhum pacote foi republicado durante os testes.\n\nArquivos principais: [publish-cli.js](/root/code/ThinkIac/apps/thinkiac/packages/pkgmgr/lib/publish-cli.js:38), [index.js](/root/code/ThinkIac/apps/thinkiac/packages/pkgmgr/index.js:1240) e [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/pkgmgr/views/Index.svelte:31).\n\nA alteração está local. O Runtime precisa ser recarregado para usar o novo contrato.",
+  "completedAt": "2026-09-21T04:39:29.613Z"
+}

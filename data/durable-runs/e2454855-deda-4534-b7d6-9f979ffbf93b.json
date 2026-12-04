@@ -1,0 +1,25 @@
+{
+  "id": "e2454855-deda-4534-b7d6-9f979ffbf93b",
+  "taskId": "e2454855-deda-4534-b7d6-9f979ffbf93b",
+  "sessionId": "ry9kpbrdv8v7",
+  "message": "Quando eu tento usar o Harness via OpenRoutsr ou algum provider tradicional, o agent esquece praticamente da mensagem acima.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7379cc0-176b-4037-b3be-deec44605520",
+  "bootId": "0e6942fd-f15f-44f6-ba73-7544bc712022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-06T03:57:14.314Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-06T03:53:32.937Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-06T03:57:14.330Z",
+  "result": "Encontrei uma causa concreta para o esquecimento: o limite de histórico está configurado em **3.000 tokens** e, ao ultrapassá-lo, o Harness descartava turnos inteiros, incluindo mensagens anteriores do usuário.\n\nAlterei a compactação em [bag_context.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/bag_context.js) para preservar as mensagens do usuário e as respostas textuais. Quando necessário, ela omite chamadas e resultados antigos de ferramentas e avisa o modelo dessa omissão. O turno atual e seus resultados permanecem completos.\n\nOs 14 testes executados passaram, incluindo testes de preservação do histórico e da montagem das requisições para provedores. A alteração está **local**: ainda não confirmei seu carregamento pelo Runtime nem fiz uma conversa real com o OpenRouter. Se o texto preservado ultrapassar a janela do modelo, a requisição ainda poderá falhar por excesso de contexto.",
+  "completedAt": "2026-11-06T03:57:14.330Z"
+}

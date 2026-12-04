@@ -1,0 +1,25 @@
+{
+  "id": "5630c5e9-1931-4dfa-8094-48cb30087b4c",
+  "taskId": "5630c5e9-1931-4dfa-8094-48cb30087b4c",
+  "sessionId": "orbit-beky706i13cd",
+  "message": "o que foi feito?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "79eeb918-afb2-4d66-87b0-124a7b26661f",
+  "bootId": "562b475f-d4f7-44e4-9128-56d744bc2e7f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:35:17.569Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:26:01.778Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:35:17.583Z",
+  "recoveredAt": "2026-09-26T04:33:30.832Z",
+  "result": "Foi feita uma revisão ampla e há uma implementação local significativa, mas a versão ainda não está comprovada como “100% funcional”.\n\nO que existe atualmente em `apps/mobile`:\n\n- Versão elevada para `1.0.37+42`.\n- Runtime local com instalação OTA, inicialização offline quando já instalado, diagnóstico, reparo, backups e restauração.\n- Correções no ciclo de parar/reiniciar o processo Node isolado.\n- Integração inicial de modelos locais Laya/ONNX e GGUF.\n- Alinhamento do ONNX Runtime em `1.24.3` para evitar conflito de ABI/JNI com Sherpa.\n- Launcher, assistente Android, wake word e shell flutuante em diferentes níveis de implementação.\n- Instalação de APKs e abertura de outros aplicativos.\n- Novos testes para runtime, bridge, modelos, assistente, voz, overlay e safe area.\n- Um APK release de aproximadamente 84 MB foi gerado em 23/09.\n\nEstado real:\n\n- Há cerca de 700 linhas alteradas em arquivos rastreados e muitos arquivos novos ainda não versionados.\n- O último relatório formal de QA é da versão `1.0.16+20`, portanto não valida a atual `1.0.37+42`.\n- O relatório antigo aprovou análise, 29 testes e build, mas não teve aparelho conectado.\n- Não encontrei evidência de homologação atual em Android real.\n- A falha de `Crypt` do Terminal não está documentada como reproduzida e resolvida.\n- Também não existe ainda uma matriz demonstrando quais pacotes funcionam, falham no build ou dependem de recursos incompatíveis com Android.\n\nEm resumo: houve bastante desenvolvimento de infraestrutura e recuperação do OTA, mas a revisão completa solicitada ficou sem o fechamento essencial. A versão atual é uma candidata local, não uma versão 100% validada. Também não fiz novas alterações nesta resposta; apenas auditei o estado existente.",
+  "completedAt": "2026-09-26T04:35:17.583Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "771fe827-7f40-4703-aaac-81f0aa4eebd8",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "No nosso hardware atual qual seia o tempo?\n\nConsidere que eu quero ouvir, passar por Aurora e depois gear faar com pocket tts",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T03:45:52.786Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T03:44:17.539Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T03:45:53.132Z",
+  "result": "No hardware atual, a conversa por voz funcionaria, mas não seria instantânea.\n\nMedi o Pocket TTS agora: para gerar 4,1 s de fala, ele levou 3,9 s. O primeiro áudio saiu em 0,26 s, mas o player espera os 4 s de buffer que configuramos para evitar cortes.\n\nPara uma fala sua de 5 segundos:\n\n- Você fala: 5 s\n- STT local com whisper.cpp base/tiny: estimativa de 1 a 4 s\n- Aurora via DeepSeek/OpenRouter: cerca de 1 a 5 s para resposta curta\n- Pocket TTS até começar a tocar: cerca de 4 s com o buffer atual\n\nNa prática, depois de você terminar de falar, a resposta deve começar em aproximadamente 6 a 13 segundos. Somando seu tempo falando, dá algo entre 11 e 18 segundos desde apertar o microfone.\n\nO ponto limitante é que temos apenas 2 vCPUs e 8 GB RAM. O Pocket TTS ocupa cerca de 5 GB já carregado. Para STT local, eu usaria Whisper.cpp com modelo `base` quantizado ou `tiny` para manter a máquina estável. O `small` já ficaria mais sujeito a lentidão e disputa de CPU.\n\nSe a prioridade for conversa mais natural, podemos reduzir o buffer para 2,5 ou 3 s depois de validar estabilidade.",
+  "completedAt": "2026-09-06T03:45:53.132Z"
+}

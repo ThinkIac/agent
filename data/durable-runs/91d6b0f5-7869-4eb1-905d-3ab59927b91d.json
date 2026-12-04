@@ -1,0 +1,25 @@
+{
+  "id": "91d6b0f5-7869-4eb1-905d-3ab59927b91d",
+  "taskId": "91d6b0f5-7869-4eb1-905d-3ab59927b91d",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Teste a API, crie uma chave coloque um valor e vê se funciona, também vê se o Provider que auto cria chave ele já está compatível com o novo Provider",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "85983977-1ea5-4d01-9e04-bd57ecbfd439",
+  "bootId": "6a1252ee-fb30-4d8a-9754-f11c00598499",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:13:02.822Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:01:22.717Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:13:02.850Z",
+  "recoveredAt": "2026-09-26T04:07:09.503Z",
+  "result": "Funcionou de ponta a ponta.\n\n- Criei uma chave real `tiac.*`.\n- Adicionei aproximadamente US$ 1,00 de crédito.\n- `/v1/models` respondeu `200` com apenas `orbit`.\n- `/v1/chat/completions` respondeu `200`, modelo `orbit`, conteúdo `OK`.\n- O consumo foi registrado: saldo `999995` micros e gasto `5` micros.\n- Carregar somente a chave configurou automaticamente endpoint, provider e modelo.\n- A chave funcional ficou armazenada no pool gerenciado, sem ser exposta no chat.\n\nTambém corrigi o provisionador automático:\n\n- agora reutiliza o pool canônico `thinkiac-default`;\n- migra instalações antigas de `/billing/v1` para `/thinkiac-provider/v1`;\n- troca `auto` por `orbit`;\n- desativa pools legados duplicados sem apagá-los;\n- mantém somente `orbit` no catálogo.\n\nValidação final:\n\n- Providers: 9/9 testes aprovados.\n- ThinkIac Provider: 6/6 testes aprovados.\n- Chave armazenada voltou a autenticar com HTTP `200`.\n- A chave da tentativa malsucedida foi revogada.\n- Não reiniciei o Runtime.",
+  "completedAt": "2026-09-26T04:13:02.850Z"
+}

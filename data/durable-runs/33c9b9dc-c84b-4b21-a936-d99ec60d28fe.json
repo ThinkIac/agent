@@ -1,0 +1,25 @@
+{
+  "id": "33c9b9dc-c84b-4b21-a936-d99ec60d28fe",
+  "taskId": "33c9b9dc-c84b-4b21-a936-d99ec60d28fe",
+  "sessionId": "orbit-ezvh3vvr04pt",
+  "message": "Implemente o ajuste de ponta a ponta. conforme a gente conversou.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "95514478-9ef0-49a4-948d-7f84fbe1e28d",
+  "bootId": "64826d37-fb96-40cd-9730-b8a98414e0d1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T04:27:40.408Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T04:02:47.647Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T04:27:40.450Z",
+  "result": "Implementei o ajuste ponta a ponta na versão `1.0.70+76`.\n\nPrincipais correções:\n\n- Removido o fallback enganoso `Concluido.` do Agent.\n- JNI agora retorna resultado estruturado.\n- Motivos propagados: `eos`, `max_tokens`, `cancelled` e `error`.\n- `finish_reason` OpenAI agora diferencia `stop` e `length`.\n- Resposta vazia gera `local_empty_completion`.\n- Falhas durante streaming não terminam com `[DONE]` de sucesso.\n- Cancelamento ou erro invalida o cache nativo.\n- Diagnóstico inclui tokens, duração, velocidade e último motivo de término.\n- Flutter, servidor Android e Runtime interpretam o mesmo contrato.\n\nValidação:\n\n- 5 testes do gateway aprovados.\n- Kotlin debug e release aprovados.\n- `llama.cpp` compilado em ARM64, debug e release.\n- APK release assinado.\n- `git diff --check` aprovado.\n- Build completo aprovado.\n\nAPK:\n\n[app-release.apk](/root/code/ThinkIac/apps/mobile/build/app/outputs/apk/release/app-release.apk)\n\n- Versão: `1.0.70`\n- Version code: `76`\n- Tamanho: 171.423.092 bytes\n- SHA-256: `76aac121584584061718cda53501a97745135ecb72430de796086686e7213f88`\n\nNão instalei o APK nem reiniciei o Runtime. A correção está compilada e validada localmente, mas ainda precisa ser instalada e testada com um GGUF real no aparelho para homologar geração vazia, cancelamento e limite de tokens.",
+  "completedAt": "2026-10-21T04:27:40.450Z"
+}

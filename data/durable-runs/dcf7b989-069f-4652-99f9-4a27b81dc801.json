@@ -1,0 +1,25 @@
+{
+  "id": "dcf7b989-069f-4652-99f9-4a27b81dc801",
+  "taskId": "dcf7b989-069f-4652-99f9-4a27b81dc801",
+  "sessionId": "0yn4cfzm15g7",
+  "message": "Quais recursos ui-modal oferece? E como eles são acionados?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "19631b56-188c-40a0-843c-90fb85f56f83",
+  "bootId": "53872226-5433-47ad-bfe3-2778b9601e34",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T00:18:55.461Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T00:17:51.142Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T00:18:55.515Z",
+  "result": "Não existe um pacote `ui-modal` no Runtime. O recurso correspondente é o pacote `ui-dialogs`, versão `1.0.0`.\n\nEle oferece:\n\n- `askConfirm(msg, opts?)`: resolve `true` ou `false`.\n- `askPrompt(msg, default?, opts?)`: resolve uma string ou `null` ao cancelar.\n- `askAlert(msg, opts?)`: resolve quando o alerta é fechado.\n\nComo acionar:\n\n```svelte\n<script>\n  import Dialogs, {\n    askConfirm,\n    askPrompt,\n    askAlert\n  } from '../../ui-dialogs/views/components/Dialogs.svelte';\n\n  async function remover() {\n    if (!await askConfirm('Remover este item?', { danger: true })) return;\n    // ação\n  }\n</script>\n\n<Dialogs />\n```\n\nO componente `<Dialogs />` deve ser montado uma vez na view. As funções podem ser chamadas diretamente, sem prop drilling.\n\nOpções disponíveis: `title`, `confirmLabel`, `cancelLabel`, `danger`, `placeholder` e `selectOnly`.\n\nTambém há fila para chamadas simultâneas, `Esc` cancela e `Enter` confirma. O pacote existe principalmente porque `window.confirm()`, `prompt()` e `alert()` são bloqueados silenciosamente em iframes sem `allow-modals`.\n\nEvidências: [AGENT.md](/root/code/ThinkIac/apps/thinkiac/packages/ui-dialogs/AGENT.md) e [package.json](/root/code/ThinkIac/apps/thinkiac/packages/ui-dialogs/package.json).",
+  "completedAt": "2026-11-17T00:18:55.515Z"
+}

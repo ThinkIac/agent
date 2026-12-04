@@ -1,0 +1,25 @@
+{
+  "id": "bf88d760-d943-42bd-9741-60d727539ce5",
+  "taskId": "bf88d760-d943-42bd-9741-60d727539ce5",
+  "sessionId": "alg0qg199unh",
+  "message": "Mcp não deve ter um view, enquanto instalado deve criar uma aba em Sustém de Auth e oferecer ali os recursos \n\nVia protocolo schema ui, mas deve simplificar para não ter nenhuma coisa de sxport, apenas insere o mcp pra usar com Tools nativa, o mcp não tem view própria apenas insere a aba",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "f85c486f-4366-4df6-a9a9-2e797d2d862f",
+  "bootId": "ba2be83c-a2cc-454f-a64e-6de92103a96e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T22:00:13.226Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T21:58:39.172Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T22:00:13.292Z",
+  "result": "Implementado.\n\n- MCP não tem mais página ou menu próprio.\n- Instalado, ele cria a aba `MCP` dentro de System/Auth.\n- A aba usa UI Schema e gerencia servidores, chave, ativação, sincronização e remoção.\n- Exports, tokens, chaves de exportação e rotas `/mcp/export` foram removidos.\n- Tools sincronizadas continuam entrando no catálogo nativo do Runtime e Flows.\n\nValidação aprovada:\n\n- 2 testes do MCP.\n- 2 testes do contrato UI Schema.\n- Compilação SSR das surfaces Svelte.\n- Sintaxe do backend MCP.\n\nArquivos centrais: [MCP backend](/root/code/ThinkIac/apps/thinkiac/packages/mcp/index.js), [manifesto](/root/code/ThinkIac/apps/thinkiac/packages/mcp/package.json), [surface MCP](/root/code/ThinkIac/apps/thinkiac/packages/ui-schema/views/McpSurface.svelte).",
+  "completedAt": "2026-11-01T22:00:13.292Z"
+}

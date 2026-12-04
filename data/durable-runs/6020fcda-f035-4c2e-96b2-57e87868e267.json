@@ -1,0 +1,24 @@
+{
+  "id": "6020fcda-f035-4c2e-96b2-57e87868e267",
+  "taskId": "6020fcda-f035-4c2e-96b2-57e87868e267",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Qual configuração atual?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T13:31:30.214Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T13:28:59.783Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T13:31:30.227Z",
+  "result": "A configuração atual é:\n\n- API pública: `https://thinkiac.cloud/thinkiac-provider/v1`\n- Modelo público único: `orbit`\n- Consulta real a `/v1/models`: HTTP `200`, retornando apenas `orbit`.\n- Pool instalado automaticamente: `thinkiac-default`, ativo e gerenciado, com chave de instalação registrada.\n\nPor trás do `orbit`, hoje existe apenas um upstream HTTP realmente elegível:\n\n- `openai-compatible-api`\n- Modelo padrão: `gpt-5.6-luna`\n- Modelos cadastrados: `codex-auto-review`, `gpt-5.5`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-sol`.\n\nNa prática, pedidos de texto e tools vão para esse pool. Como todos os modelos dele não têm métricas de custo, latência ou qualidade cadastradas, a escolha fica praticamente empatada; `gpt-5.6-luna` tende a vencer por ser o modelo padrão do pool.\n\nLimitação atual: o upstream elegível não declara suporte a visão nem resposta estruturada. Portanto, chamadas ao `orbit` com imagem ou `response_format` não terão modelo compatível e devem falhar.\n\nTambém há pools OpenRouter e Pekpik marcados como habilitados, mas suas chaves estão desativadas, então não entram no roteamento. O Codex CLI está ativo para o Runtime local, mas é excluído do `orbit` por segurança.",
+  "completedAt": "2026-09-26T13:31:30.227Z"
+}

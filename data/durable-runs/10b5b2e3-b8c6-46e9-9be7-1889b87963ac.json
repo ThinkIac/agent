@@ -1,0 +1,23 @@
+{
+  "id": "10b5b2e3-b8c6-46e9-9be7-1889b87963ac",
+  "sessionId": "orbit-thocnwv573t5",
+  "message": "Flow é resistente a reset? SE um fluxo cair na metade, ele volta?\nTipo, pensei em um evento que espera 1 dia pra acontecer depois, se cair, perde?\n\nTipo ouvi x evento, ai depois de 7 dias ou sei lá, quero mandar um e-mail, mas e se resetar no periodo?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T18:20:18.999Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T18:19:46.162Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T18:20:19.916Z",
+  "result": "Hoje, não completamente.\n\n- Um `schedule` de data única é persistido em `data/workflows.json`. Se o runtime cair e voltar depois da data, ele dispara no próximo boot/tick e se auto-desativa. Então, para “execute em 7 dias”, o agendamento único não se perde.\n- Um nó `delay` não é durável: ele usa `setTimeout`, tem limite de 60 segundos e um reset interrompe a espera.\n- Eventos emitidos enquanto o runtime está desligado também se perdem, pois o bus é em memória.\n- Runs ficam registrados como `running`, mas não há retomada do grafo a partir do nó onde parou. Aprovações humanas pendentes também não sobrevivem ao reset, porque a espera fica em memória.\n- Cron recorrente volta a funcionar após reiniciar, mas não recompõe execuções que deveriam ter ocorrido durante a indisponibilidade.\n\nPara seu caso, o desenho seguro é: ao ouvir o evento, persistir uma tarefa com `dueAt = agora + 7 dias`; um executor recorrente verifica tarefas vencidas, envia o e-mail e grava uma chave de idempotência/status `sent`. Assim, depois de reset, ele retoma pelo estado persistido e não envia duas vezes.\n\nO Flows atual ainda não fornece essa “espera durável” como nó nativo. Posso implementar uma fila de delays persistida, com retomada no boot e entrega idempotente.",
+  "completedAt": "2026-09-02T18:20:19.916Z"
+}

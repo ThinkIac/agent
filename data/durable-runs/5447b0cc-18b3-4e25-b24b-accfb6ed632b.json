@@ -1,0 +1,25 @@
+{
+  "id": "5447b0cc-18b3-4e25-b24b-accfb6ed632b",
+  "taskId": "5447b0cc-18b3-4e25-b24b-accfb6ed632b",
+  "sessionId": "orbit-50uicv8eojsn",
+  "message": "O Tiktok Talking Head deve ganhar refatoração completa, quero oferecer um protocolo similar ao OBS, com cenas, sources e tudo mais, Cris um plan",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bd329c7-8bfd-43e3-97f4-4b1c7fa3bf18",
+  "bootId": "a8c7086e-ba66-4b13-854d-85b569765db8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-27T20:24:10.477Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-27T20:22:17.600Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-27T20:24:10.502Z",
+  "result": "# Plano: TikTok Talking Host Studio Protocol\n\nA refatoração deve transformar o pacote em um estúdio de transmissão extensível, inspirado no modelo mental do OBS, sem tentar copiar toda a API do OBS.\n\nO resultado será um protocolo próprio e versionado, com cenas, fontes, composição em camadas, transições, áudio, automações e uma saída de transmissão independente.\n\n## Diagnóstico atual\n\nHoje o pacote possui:\n\n- Uma única cena compartilhada em memória.\n- Cenas de presentes embutidas na configuração do host.\n- Avatar, fundo, chroma, música, microfone e câmera controlados diretamente pela view.\n- Sincronização entre abas via `BroadcastChannel`.\n- Rotas simples como `scene`, `config`, `replies` e `speech`.\n- Uma view `Index.svelte` com 1.272 linhas e muitas responsabilidades.\n- Persistência parcial no banco, `localStorage` e IndexedDB.\n- Saída vertical 9:16 com eleição da aba responsável pelo áudio.\n- Integração TikTok para comentários, membros e presentes.\n\nA base atual está saudável: os 41 testes existentes passaram.\n\n## Modelo conceitual\n\n```text\nStudio\n├── Scene Collection\n│   ├── Scene\n│   │   ├── Scene Item\n│   │   │   └── Source\n│   │   └── Transition\n│   └── Scene\n├── Preview\n├── Program\n├── Audio Mixer\n├── Automation Rules\n└── Outputs\n```\n\n### Entidades principais\n\n| Entidade | Responsabilidade |\n|---|---|\n| `StudioProject` | Configuração global do estúdio |\n| `SceneCollection` | Coleção ordenada de cenas |\n| `Scene` | Composição visual reutilizável |\n| `Source` | Conteúdo visual, sonoro ou interativo |\n| `SceneItem` | Instância de uma fonte dentro de uma cena |\n| `Transition` | Troca entre Preview e Program |\n| `AudioBus` | Canal de áudio com volume, mute e monitoramento |\n| `AutomationRule` | Liga um evento TikTok a uma ação |\n| `Output` | Destino de renderização ou transmissão |\n| `RuntimeState` | Estado efêmero da transmissão |\n| `Command` | Operação atômica enviada ao estúdio |\n\n## Tipos de fontes iniciais\n\n### Visuais\n\n- `talking-head`\n- `image`\n- `video`\n-",
+  "completedAt": "2026-10-27T20:24:10.502Z"
+}

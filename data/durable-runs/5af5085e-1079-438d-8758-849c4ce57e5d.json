@@ -1,0 +1,24 @@
+{
+  "id": "5af5085e-1079-438d-8758-849c4ce57e5d",
+  "taskId": "5af5085e-1079-438d-8758-849c4ce57e5d",
+  "sessionId": "orbit-8w5y6il0vsrf",
+  "message": "Revise a implementação do PekPik em relação as chaves grátis, hoje não consigo usar como Provider confiável no Shell com Aurora",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:18:19.167Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:14:16.433Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:18:21.236Z",
+  "result": "Revisei e corrigi a integração.\n\n- A chave compartilhada anterior estava em HTTP 429.\n- O atualizador encontrou e salvou uma nova chave gratuita. Chat simples está respondendo HTTP 200 com `smart-chat`.\n- A chamada com `tools` não concluiu em 30 segundos. Portanto, as chaves gratuitas não são confiáveis para o Shell da Aurora.\n- Removi a declaração falsa de suporte a tools em PekPik. Agora Aurora não seleciona esse pool para tarefas do Shell, evitando travamentos e falhas de execução.\n- PekPik permanece disponível apenas como chat experimental.\n\nValidação: 31 testes passaram, incluindo atualização de chave, catálogo de modelos e failover.\n\nArquivos ajustados: [index.js](/root/code/ThinkIac/apps/thinkiac/packages/pekpik/index.js), [refresh.test.js](/root/code/ThinkIac/apps/thinkiac/packages/pekpik/refresh.test.js), [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json).\n\nPara o Shell usar a mudança, falta recarregar o Runtime. Para ter PekPik como provider confiável com ferramentas, seria necessário uma chave própria e validar tool calling do modelo antes de habilitá-lo.",
+  "completedAt": "2026-09-22T23:18:21.236Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "f52a63b3-bc56-497d-97ef-bdbf40ae0f2b",
+  "sessionId": "orbit-2848ykte4ns7",
+  "message": "Certo. lá diz que: https://thinkiac.cloud/whatsapp-manager/meta/webhook do Webhooks para seu app. Saiba como configurar o Webhooks.\nURL de callback\n\n\nOu seja ta errado?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b3b9646b-1ca9-44a3-b0d6-3d0db79393ac",
+  "bootId": "060a2b34-27da-434c-b1b3-8aead79f6768",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T18:52:42.870Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T18:52:13.169Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T18:52:44.063Z",
+  "result": "Não. A URL está correta:\n\n`https://thinkiac.cloud/whatsapp-manager/meta/webhook`\n\nO problema que identifiquei não é o endereço, mas o processamento do `POST` que a Meta envia depois da validação. O link recebe o desafio inicial via `GET`; para validar, o token configurado na Meta precisa ser exatamente igual ao Verify Token salvo no WhatsApp Manager. Já as mensagens chegam por `POST` e precisam passar pela assinatura HMAC com o App Secret.\n\nPortanto, mantenha essa URL. A correção necessária continua sendo preservar o corpo bruto do webhook para validar a assinatura e impedir que a instância Meta seja reconectada como se fosse Baileys.",
+  "completedAt": "2026-09-04T18:52:44.063Z"
+}

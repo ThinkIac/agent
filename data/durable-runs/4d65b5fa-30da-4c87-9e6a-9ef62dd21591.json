@@ -1,0 +1,25 @@
+{
+  "id": "4d65b5fa-30da-4c87-9e6a-9ef62dd21591",
+  "taskId": "4d65b5fa-30da-4c87-9e6a-9ef62dd21591",
+  "sessionId": "orbit-0fjwb1hcha8j",
+  "message": "**Que tipo de entrega você quer?** (1/3)\n\nPlano ou estratégia\n\n---\n\n**Qual problema isso deve resolver e para quem?** (2/3)\n\nVersão local estável sem cair sempre\n\n---\n\n**Qual prioridade deve guiar a primeira versão?** (3/3)\n\nFuncionalidade",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T01:25:33.278Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T01:24:36.608Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T01:25:33.302Z",
+  "result": "## Plano de saúde do ThinkIac Mobile Local\n\nObjetivo principal: manter o Runtime local disponível sem reinícios causados por lentidão transitória, com recuperação automática quando houver uma falha real e diagnóstico suficiente para identificar a origem.\n\n### P0. Corrigir falsos positivos do watchdog\n\nPrioridade imediata.\n\n- Criar um endpoint de saúde mínimo, como `/__health`, retornando JSON pequeno.\n- Parar de usar a página completa da Shell, que pode chegar a 4 MB, como sonda frequente.\n- Implementar estados explícitos:\n  - `starting`\n  - `online`\n  - `degraded`\n  - `recovering`\n  - `failed`\n  - `paused`\n- Uma falha isolada passa o estado para `degraded`, sem encerrar o processo.\n- Confirmar a indisponibilidade com uma segunda sonda antes de reiniciar.\n- Usar uma janela contínua de falha, inicialmente 30 segundos, em vez de três tentativas em aproximadamente 750 ms.\n- Executar sondas em intervalo normal de 5 segundos, reduzindo gasto de CPU e bateria.\n- Garantir apenas um monitor ativo por processo.\n- Cancelar o monitor de forma determinística durante pausa ou encerramento solicitado.\n\nAceite:\n\n- Pausas induzidas de 1, 3, 5 e 10 segundos não reiniciam o Runtime.\n- Processo realmente encerrado é detectado e recuperado.\n- Pausa manual não dispara recuperação automática.\n\n### P1. Tornar cada queda explicável\n\nRegistrar eventos estruturados em um buffer local limitado:\n\n- versão do APK e bundle;\n- PID e tempo de atividade;\n- início e fim de cada boot;\n- duração e resultado das sondas;\n- estado anterior e novo estado;\n- falhas consecutivas e tempo total indisponível;\n- motivo do encerramento do Node;\n- código de saída;\n- memória do processo;\n- motivo do sistema quando disponível;\n- tentativa e atraso de recuperação.\n\nA tela de diagnóstico deve permitir copiar ou exportar esses dados, removendo tokens e credenciais.\n\nAceite:\n\n- Toda reinicialização informa uma causa concreta.\n- O histórico sobrevive à recriação do processo.\n- Logs possuem limite de tamanho e rotação.\n-",
+  "completedAt": "2026-10-11T01:25:33.302Z"
+}

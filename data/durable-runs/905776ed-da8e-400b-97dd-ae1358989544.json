@@ -1,0 +1,24 @@
+{
+  "id": "905776ed-da8e-400b-97dd-ae1358989544",
+  "taskId": "905776ed-da8e-400b-97dd-ae1358989544",
+  "sessionId": "orbit-cfv8cfzgtt54",
+  "message": "Vamos revisar o que Pro pode ter que apps/mobile não tem, se for apenas Shizuku, podemos fazer o mesmo processo, apagar ele.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:28:22.610Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:27:05.557Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:28:27.745Z",
+  "result": "Não é apenas Shizuku. Não apaguei o Pro.\n\nO `apps/mobile` já supera o Pro em voz, recuperação do Runtime, ponte Wireless ADB, terminal limitado, `cognitive-engine` e experiência Flutter mais atual. Porém o Pro ainda empacota estes recursos que não estão no bundle do mobile:\n\n| Recurso exclusivo do Pro | Situação |\n|---|---|\n| Desktop e controles do Desktop | Ausente no bundle mobile |\n| Agenda | Existe no workspace, falta incluir no mobile |\n| Calculadora | Só existe dentro do Pro |\n| Biblioteca de mídia | Existe no workspace, falta incluir |\n| Foto para PDF | Existe no workspace, falta incluir |\n| Editor de planilhas | Existe no workspace, falta incluir |\n| Configuração local do OpenRouter | Existe no workspace, falta incluir |\n| Shizuku real | Exclusivo do Pro |\n| Device Admin e modo launcher HOME | Exclusivos do Pro |\n\nA substituição de Shizuku pelo mobile é intencional: ele usa Wireless ADB autorizado, sem instalar ou depender do Shizuku. Mas Shizuku não é o único diferencial.\n\nO Pro ocupa 2,6 GB, dos quais 1,2 GB são `build`, 909 MB são `dist` e 412 MB são o runtime gerado. Ele é totalmente ignorado pelo Git, então apagar sem migração não terá recuperação via repositório.\n\nPlano seguro antes de removê-lo:\n\n1. Incluir no bundle do mobile os sete pacotes reaproveitáveis.\n2. Decidir se a Calculadora deve ser migrada do Pro ou substituída.\n3. Decidir se Desktop, Device Admin e modo launcher são requisitos reais do mobile.\n4. Validar o Runtime local e o APK.\n5. Só então remover Pro, builds, caches, releases e seu registro no Flutter Studio.\n\nSe quiser, sigo com a migração dos recursos reaproveitáveis primeiro, mantendo Shizuku, Device Admin e launcher fora do mobile por enquanto.",
+  "completedAt": "2026-09-23T00:28:27.745Z"
+}

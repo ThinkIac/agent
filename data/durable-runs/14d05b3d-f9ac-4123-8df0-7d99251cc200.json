@@ -1,0 +1,25 @@
+{
+  "id": "14d05b3d-f9ac-4123-8df0-7d99251cc200",
+  "taskId": "14d05b3d-f9ac-4123-8df0-7d99251cc200",
+  "sessionId": "3d9acqwrw8iy",
+  "message": "Preciso melhorar a detecção de rostos.\n\nO problema é que agora todos cortes ficam com cena cheia, acho que deveria ficar quando detectar múltiplos rostos ou nenhum, detectando 1 poderia ficar vertical direto cortado igual antes, mas centralizando artificialmente o rosto (sem exagero), o corte pode ser fixo do frame inicial ou algo assim sem acompanhar.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "042ded90-4094-4b58-8382-b667f172ce11",
+  "bootId": "0edb480d-f033-4090-83fa-e9fbdcb92ebb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T23:34:32.280Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T23:30:55.375Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T23:34:32.324Z",
+  "result": "Ajustei o enquadramento facial do SupoClip.\n\n- Um único rosto confiável no início do clip: recorte vertical preenchido, centralizado de forma fixa no rosto, com só 6% de respiro.\n- Dois ou mais rostos, rosto incerto ou nenhum rosto: cena inteira com fundo desfocado.\n- O enquadramento não acompanha a pessoa durante o clip, evitando oscilações.\n- A decisão usa os primeiros frames, não exige mais identificar “falante dominante” durante todo o trecho.\n\nValidação concluída:\n\n- 10/10 testes do SupoClip passaram.\n- Script Python compilou.\n- O novo filtro vertical foi executado pelo FFmpeg contra um vídeo local de 480 segundos sem erro.\n\nNão reiniciei o Runtime. A mudança entra nos próximos clips quando o processo carregar a atualização.",
+  "completedAt": "2026-11-15T23:34:32.324Z"
+}

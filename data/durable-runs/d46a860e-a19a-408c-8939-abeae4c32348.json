@@ -1,0 +1,24 @@
+{
+  "id": "d46a860e-a19a-408c-8939-abeae4c32348",
+  "taskId": "d46a860e-a19a-408c-8939-abeae4c32348",
+  "sessionId": "orbit-p4o0l6qghe8z",
+  "message": ".logos as vezes infla e fica enorme, como lidar com isso? Precisa de um coletor de lixo em logos inteiro",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T00:04:32.040Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T00:02:20.312Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T00:04:54.813Z",
+  "result": "Sim, vale criar um coletor central para `.logos`, mas não uma limpeza cega.\n\nDiagnóstico atual:\n\n- `.logos` ocupa 2,7 MB.\n- Os logs já possuem rotação limitada a 3 arquivos de aproximadamente 1 MiB.\n- Existem 364 arquivos `.tmp` órfãos no supervisor.\n- Esses temporários vêm das gravações atômicas de `intent.json` e `owner.json`.\n- O pacote `clear` não cobre `.logos` e, por segurança, nem deveria decidir sozinho o que é estado descartável.\n\nA solução correta seria um `logos gc` no núcleo:\n\n- `logos gc inspect`: inventário por categoria, idade, quantidade e bytes.\n- `logos gc run`: remove somente itens classificados como seguros.\n- Grace period para temporários, por exemplo 1 hora.\n- Limite máximo removido por execução.\n- Lock exclusivo para não disputar com supervisor ou Runtime.\n- Dry-run como padrão.\n- Relatório persistido da última coleta.\n- Política declarada por produtor, em vez de padrões genéricos perigosos.\n\nClassificação inicial:\n\n- Automático: `.tmp` antigos, sockets mortos, locks cujo processo não existe, logs excedentes.\n- Condicional: caches de tasks, staging abandonado, compilações antigas.\n- Protegido: `intent.json`, owner ativo, bancos, checkpoints referenciados e qualquer estado sem política registrada.\n\nTambém precisa corrigir a origem: a função `atomic()` deve apagar o temporário em caso de falha. O GC resolve resíduos antigos, mas não deve mascarar o vazamento contínuo.\n\nMinha recomendação é colocar o motor no `packages/logos`, integrar os produtores por políticas e expor pela CLI. O problema atual ainda é pequeno em bytes, mas os 364 temporários já comprovam que a coleta central é necessária.",
+  "completedAt": "2026-09-19T00:04:54.813Z"
+}

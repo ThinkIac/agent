@@ -1,0 +1,25 @@
+{
+  "id": "48807f2a-7676-4ada-83ac-89ee8084d8b1",
+  "taskId": "48807f2a-7676-4ada-83ac-89ee8084d8b1",
+  "sessionId": "cak6wxx55b4z",
+  "message": "O que tem em gateway-runtime-build, em aab-build em especial (que da pra resolver), em .backup e -packages, em .aurora, .johankit, .terminal-profiles, e .claude e quais pesos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c98f1e09-a46a-4d34-9f38-f498415ca05c",
+  "bootId": "e2531f55-2b8b-4a2e-8ba1-7ad896c00847",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T22:01:31.516Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T21:59:50.297Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T22:01:31.557Z",
+  "result": "Mapa detalhado, sem alterar nada:\n\n| Pasta | Peso | Conteúdo | Situação |\n|---|---:|---|---|\n| `gateway-runtime-build` | 18 MB | `apps/runtime`: runtime Node, Dockerfile e configuração Aurora; `packages/logos` e `packages/scriba` | Código e infraestrutura, pequeno |\n| `aab-build` | 48 MB | Projeto Flutter multiplataforma: Android, iOS, Web, Linux, macOS, Windows, `lib/` e testes | 45 MB são cache de build recriável |\n| `.backup` | 73 MB | Backup do ThinkIac (com Git), servidor Nginx/Portainer, patches e refactor de Logos | Preservar até validar necessidade |\n| `.backup-packages` | 499 MB | Snapshot de pacotes e app ThinkIac | Maior parte é `apps/thinkiac/packages/analytics` (437 MB), parece dados/artefatos e não cache simples |\n| `.aurora` | 96 KB | 22 workspaces efêmeros `orbit-*` da CLI Aurora | Muito pequeno |\n| `.johankit` | 8 KB | Somente `config.json` | Configuração pequena |\n| `.terminal-profiles` | 820 MB | Perfis isolados `default`, `ras`, `second` | Principal área a investigar |\n| `.claude` | 39 MB | Histórico de projetos, plugins, file-history, jobs, planos e sessões | Dados da ferramenta, sem ganho grande |\n\nSobre `aab-build`, há uma limpeza segura possível de aproximadamente **45 MB**:\n\n- `.dart_tool/`: 40 MB, cache Flutter ignorado pelo Git.\n- `android/.gradle/`: 5,4 MB, cache Gradle ignorado pelo Git.\n- `android/.kotlin/`: 8 KB, cache Kotlin.\n\nO repositório está limpo, no commit `9b923b9` de 23/07/2026. Esses caches serão gerados novamente no próximo build. Não há arquivo `.aab` ou APK grande guardado ali.\n\nEm `.terminal-profiles`:\n\n- `second`: 579 MB, dos quais **531 MB** são `.pub-cache` do Flutter/Dart.\n- `default`: 235 MB, dos quais **233 MB** são `.claude`.\n- `ras`: 7 MB.\n- Há também perfis aninhados dentro de `second/.terminal-profiles` ocupando 29 MB, aparentando cópias de outros perfis.\n\nA maior oportunidade clara é limpar ou consolidar o cache `.pub-cache` do perfil `second`, mas isso fará dependências Flutter/Dart serem baixadas novamente. A",
+  "completedAt": "2026-11-30T22:01:31.557Z"
+}

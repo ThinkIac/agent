@@ -1,0 +1,26 @@
+{
+  "id": "bddda988-6a50-4ce8-8514-e337a1970ed4",
+  "taskId": "bddda988-6a50-4ce8-8514-e337a1970ed4",
+  "sessionId": "orbit-um5yxk73zbh1",
+  "message": "As fotos ainda aparece na listagem de contagem, o comportamento de teste insere nulo, mas ao tentar comentar 22, ele não aceita, também queria resetar pra testar o outro lado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "50cfd627-1346-49be-a708-8bc264899528",
+  "bootId": "4d8040b1-df0a-4db9-9b5c-edf03c319f2f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-16T21:04:24.925Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-16T21:00:49.022Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-16T21:04:24.952Z",
+  "recoveredAt": "2026-10-16T21:02:24.985Z",
+  "result": "Ajustado no `tiktok-urna-live`.\n\n- A lista do placar não exibe mais fotos, mesmo após haver votos. Os retratos ficam só na confirmação do voto.\n- Todos os controles de simulação usam agora o mesmo eleitor de teste:\n  1. Teste 100 likes ou presente, gerando Nulo.\n  2. Clique em “Comentar 22”.\n  3. Os votos Nulos desse teste migram para o 22.\n- A primeira escolha continua bloqueando a outra, como ocorre com um eleitor real.\n- O botão agora é “Redefinir teste”, disponível mesmo com a live ativa. Ele zera a contagem e mantém a sessão pronta para testar imediatamente o outro lado.\n\nValidação aprovada: 12 testes, incluindo conversão de Nulo, reset ativo e SSR. Não reiniciei nenhum serviço. Se a tela atual não recarregar sozinha, atualize a página.",
+  "completedAt": "2026-10-16T21:04:24.952Z"
+}

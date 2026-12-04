@@ -1,0 +1,25 @@
+{
+  "id": "e0c9727b-2942-4b12-9f6f-ef1c5f6a1938",
+  "taskId": "e0c9727b-2942-4b12-9f6f-ef1c5f6a1938",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "E depois podemos raspar a internet atras de BUs postados, como? e como assim, pq apenas os enviado a plataforma? tem que esperar eles publicar pra depois pegar a chave, tipo isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:59:05.377Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:58:10.300Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:59:05.388Z",
+  "result": "Não é preciso esperar o TSE publicar o resultado nem “pegar a chave” de cada BU.\n\nA chave pública e a especificação para validar os QR Codes devem ser obtidas da documentação eleitoral oficial, publicada para o pleito. Elas servem para verificar qualquer BU daquela eleição. O cidadão publica ou envia apenas a imagem do BU, não uma chave.\n\nO que precisa acontecer antes da apuração independente é uma destas duas coisas:\n\n1. Alguém fotografa o BU impresso e envia diretamente à sua plataforma.\n2. Alguém publica a imagem em uma fonte pública, e sua plataforma a encontra depois.\n\nNo segundo caso, sim: você só consegue coletar aquele BU depois que alguém o publicou publicamente. Mas isso é publicação da pessoa, não publicação oficial do TSE.\n\nFluxo seguro:\n\n```text\nPost público com imagem de BU\n        ↓\nColeta autorizada pela API/plataforma\n        ↓\nDetectar e ler todos os QR Codes da imagem\n        ↓\nReconstruir e validar assinatura com as chaves públicas do pleito\n        ↓\nDeduplicar pela identidade criptográfica do BU\n        ↓\nSomar na base cidadã independente\n```\n\nA coleta deve priorizar envio direto e parcerias, não depender de raspagem:\n\n- aplicativo ou site para a pessoa escanear e enviar;\n- botão de compartilhamento a partir do Boletim na Mão;\n- formulário para fiscais, partidos, observadores e jornalistas;\n- canais públicos próprios, como Telegram, Mastodon, sites parceiros;\n- monitoramento de posts públicos, quando a plataforma permitir por API e termos de uso.\n\nPara redes como Instagram, X, Facebook, TikTok e WhatsApp, “raspar tudo” é frágil e pode violar termos, limites técnicos ou regras de proteção de dados. O ideal é usar APIs autorizadas, buscas públicas permitidas e convites para que a pessoa encaminhe o BU ao canal oficial. WhatsApp, por exemplo, não é uma fonte pública para varredura geral.\n\nE não basta achar uma foto com aparência de BU. O coletor precisa:\n\n- manter URL, data, plataforma e hash da imagem;\n- extrair o QR sem usar OCR para os votos;\n-",
+  "completedAt": "2026-10-05T21:59:05.388Z"
+}

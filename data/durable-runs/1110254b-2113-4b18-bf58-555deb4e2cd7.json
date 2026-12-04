@@ -1,0 +1,23 @@
+{
+  "id": "1110254b-2113-4b18-bf58-555deb4e2cd7",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "REceitaWS ta funfando? então sim",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "86429457-201f-4e1f-aeae-5917cac7ed4f",
+  "bootId": "22c8cef2-52c0-4e14-9efc-3e1b3262f2ba",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T21:38:59.814Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T21:36:55.254Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T21:39:00.850Z",
+  "result": "Sim, a ReceitaWS está respondendo daqui: HTTP 200, com CNPJ, razão social e situação ativa.\n\nCorrigi o fluxo:\n\n- Timeout de 15 s agora começa só após a vez do provedor chegar, não durante a espera de quota.\n- Ao receber 402 da CNPJá, o job passa a preferir ReceitaWS nos próximos CNPJs.\n- CNPJá deixa de ser tentada novamente nesse job após esse bloqueio.\n- Mantidos retries e fallbacks.\n\nValidação: 19 testes aprovados e consulta real à ReceitaWS aprovada.\n\nMudanças em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-scraper/lib/core.js) e [detail-page.test.js](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-scraper/detail-page.test.js).",
+  "completedAt": "2026-09-02T21:39:00.850Z"
+}

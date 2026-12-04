@@ -1,0 +1,25 @@
+{
+  "id": "87de3c67-a968-4228-9de1-71a3ca4e1407",
+  "taskId": "87de3c67-a968-4228-9de1-71a3ca4e1407",
+  "sessionId": "orbit-75jjqvw8i34e",
+  "message": "A ideia eh que local rode todo tipode de modelo, tem llm, decisao, embeddings, tts e stt ate agora, o que falta",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-22T09:03:59.605Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-22T09:03:07.482Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-22T09:03:59.622Z",
+  "result": "Para cobrir praticamente todos os tipos de modelos locais, ainda faltam estas famílias:\n\n| Prioridade | Família | Função | Viabilidade em Android 8 GB |\n|---|---|---|---|\n| Alta | Visão multimodal | Entender imagens, screenshots e câmera | Boa com VLM pequeno |\n| Alta | OCR e documentos | Extrair texto, tabelas e estrutura de PDFs | Muito boa |\n| Alta | Reranker | Reordenar resultados recuperados pelos embeddings | Excelente |\n| Alta | Geração de imagem | Criar e editar imagens | Boa com SD 1.5 quantizado |\n| Média | Detecção e segmentação | Identificar, localizar e recortar objetos | Muito boa |\n| Média | Tradução | Tradução direta sem depender do LLM geral | Excelente |\n| Média | Áudio generativo | Música, efeitos sonoros e ambientes | Limitada, mas possível |\n| Média | Voz para voz | Conversão de voz, timbre e clonagem controlada | Possível com modelos pequenos |\n| Baixa | Vídeo | Gerar, editar ou compreender sequências longas | Compreensão possível, geração pouco prática |\n| Baixa | Modelos 3D | Criar malhas, profundidade e reconstruções | Experimental |\n\nEu estruturaria o Runtime local nestas categorias:\n\n1. **Linguagem**\n   - LLM\n   - decisão e classificação\n   - embeddings\n   - reranker\n\n2. **Visão**\n   - VLM para compreensão de imagens\n   - OCR\n   - detecção de objetos\n   - segmentação\n   - geração e edição de imagens\n   - estimativa de profundidade\n\n3. **Áudio**\n   - STT\n   - TTS\n   - identificação de locutor\n   - separação de voz e ruído\n   - conversão ou clonagem de voz\n   - geração de música e efeitos\n\n4. **Vídeo**\n   - reconhecimento de cenas e ações\n   - busca semântica em vídeo\n   - geração, futuramente\n\n5. **Modelos auxiliares**\n   - tradução\n   - moderação e segurança\n   - detecção de conteúdo sensível\n   - modelos de recompensa ou avaliação\n   - compressão e resumo especializado\n\nPara 8 GB, a próxima sequência mais útil seria:\n\n1. **Reranker**, melhora muito o RAG e custa pouca memória.\n2. **VLM pequeno**, libera câmera, screenshots e compreensão v",
+  "completedAt": "2026-10-22T09:03:59.622Z"
+}

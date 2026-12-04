@@ -1,0 +1,24 @@
+{
+  "id": "d18dc6b1-6c0b-4670-9f44-770cce5a9ced",
+  "taskId": "d18dc6b1-6c0b-4670-9f44-770cce5a9ced",
+  "sessionId": "orbit-tbi98r2681ab",
+  "message": "Como funciona o Radar de licitações? \nResuma o algoritimo do funcionamento, o algoritimo de busca de itens e separação de editais.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T13:05:31.192Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T13:04:45.540Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T13:05:31.358Z",
+  "result": "O Radar consulta licitações em duas fontes públicas: PNCP e Compras.gov.br. Ele busca oportunidades com disputa próxima, aplica filtros e apresenta uma lista única de editais relevantes.\n\nFluxo principal:\n\n1. Normaliza os filtros:\n   - termos de uma lista controlada, como “uniforme”, “EPI” e “informática”;\n   - UF;\n   - prazo para a disputa, entre 1 e 180 dias;\n   - valor mínimo por item;\n   - fontes e modalidade, quando informadas.\n\n2. Consulta cada fonte por UF, com até 5 páginas de 10 registros.\n\n3. Mantém somente editais:\n   - com identificador e data de disputa válidos;\n   - cuja disputa esteja entre hoje e o prazo definido;\n   - na UF e modalidade escolhidas;\n   - cujo objeto do edital contenha ao menos um dos termos, quando houver termos selecionados.\n\n4. Deduplica resultados das duas fontes pelo identificador PNCP. Assim, o mesmo edital publicado no PNCP e no Compras.gov.br aparece uma única vez.\n\n5. Limita a 40 candidatos, busca os itens de cada um no PNCP, filtra, ordena pelo maior valor de referência e retorna no máximo 15 oportunidades.\n\nBusca de itens:\n\n- Primeiro, o Radar encontra candidatos pelo texto do objeto geral do edital.\n- Depois consulta os itens daquele edital no endpoint oficial do PNCP.\n- Um item é compatível se sua descrição contém algum termo selecionado e seu valor atende ao mínimo definido.\n- O valor mínimo é avaliado por item, não pelo valor total do edital.\n- Quando existem itens compatíveis, o valor mostrado é o maior valor entre eles.\n- Se os detalhes dos itens não estiverem disponíveis, há fallback para o valor estimado total do edital. Isso evita perder uma oportunidade por falha temporária, mas reduz a precisão do filtro por item.\n\nSeparação de editais e alertas:\n\n- Cada edital é identificado principalmente por `numeroControlePNCP`; sem ele, usa a combinação CNPJ do órgão, ano e sequencial da compra.\n- Esse identificador elimina duplicatas entre as fontes.\n- Em alertas salvos, cada perfil mantém sua própria lista de IDs já vistos",
+  "completedAt": "2026-09-28T13:05:31.358Z"
+}

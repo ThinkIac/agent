@@ -1,0 +1,25 @@
+{
+  "id": "8d6b9a34-55c4-463b-83ae-a236383059d2",
+  "taskId": "8d6b9a34-55c4-463b-83ae-a236383059d2",
+  "sessionId": "orbit-gjwortbbea0g",
+  "message": "Esses nao, em .disabled-packages, o que tem de pesado?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T21:03:23.434Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T21:02:33.738Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T21:03:23.472Z",
+  "result": "Em `.disabled-packages` há cerca de **6,0 GB**. Os maiores são:\n\n| Pacote | Espaço | Conteúdo pesado |\n|---|---:|---|\n| `sadtalker` | 2,5 GB | Modelos de IA, pesos e ambiente Python |\n| `pocket-tts` | 1,2 GB | Ambiente Python com PyTorch |\n| `.legacy-before-public-base` | 879 MB | Cópia legada, principalmente Chrome/Puppeteer e banco do analytics |\n| `cognitive-perception` | 453 MB | Banco local `.database` |\n| `wordpress-builder` | 377 MB | Cache do Chrome/Puppeteer |\n| `contract-lab` | 365 MB | Toolchain Foundry para Solidity |\n| `flutter-studio` | 87 MB | APKs gerados antigos |\n| `observability` | 57 MB | Banco local |\n| `embeddings` | 44 MB | Banco local |\n\nA maior oportunidade é apagar pacotes desativados inteiros:\n\n- `sadtalker` + `pocket-tts`: libera **3,7 GB**, mas remove modelos e dependências locais desses recursos.\n- `.legacy-before-public-base`: libera **879 MB**. Parece ser somente uma cópia histórica de pacotes, boa candidata após confirmar que não há necessidade de restauração local.\n- `wordpress-builder`: libera **377 MB**; o Chrome é baixável novamente.\n- `contract-lab`: libera **365 MB**; a toolchain também pode ser reinstalada.\n- `flutter-studio/data/artifacts`: libera cerca de **87 MB**, APKs históricos.\n\nNão apaguei nada. Minha recomendação inicial: `sadtalker`, `pocket-tts`, a pasta legada e o cache do `wordpress-builder`, somando aproximadamente **5 GB**.",
+  "completedAt": "2026-10-06T21:03:23.472Z"
+}

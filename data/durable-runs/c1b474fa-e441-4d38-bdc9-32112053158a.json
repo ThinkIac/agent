@@ -1,0 +1,25 @@
+{
+  "id": "c1b474fa-e441-4d38-bdc9-32112053158a",
+  "taskId": "c1b474fa-e441-4d38-bdc9-32112053158a",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Devemos revisar também que as vezes ele fala pela metade, eu queria um Provider de voz com streaming, para tentar ter melhor resposta, aí sugeri ajustes para pegar partes e gerar,aí começou a quebrar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T04:08:00.434Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T04:02:58.847Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T04:08:00.452Z",
+  "result": "Revisei e corrigi o streaming de voz.\n\nA causa da fala incompleta era dupla:\n\n- O app ignorava o texto final do Runtime quando já tinha recebido tokens, mantendo uma resposta parcial.\n- O último trecho sem pontuação não entrava na fila de TTS ao receber `done`.\n\nAgora:\n\n- O `done` do Runtime é a resposta autoritativa e substitui tokens parciais.\n- O provider de voz enfileira apenas frases completas durante o stream e fala o restante ao concluir.\n- Cada turno reinicia cursor e fila de voz, cancelando áudio pendente do turno anterior.\n- Se a resposta final corrigir o texto transmitido, o segmentador se sincroniza novamente.\n\nArquivos principais: [turn_controller.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_controller.dart), [assistant_voice.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/assistant_voice.dart), [speech_segments.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/speech_segments.dart).\n\nValidação:\n\n- `flutter test test/speech_segments_test.dart test/assistant_turn_controller_test.dart`: 12 testes aprovados.\n- `flutter analyze` nos arquivos alterados: sem problemas.\n\nNão gerei APK ou OTA nesta etapa. Ainda falta homologar a fala contínua em aparelho Android real.",
+  "completedAt": "2026-10-11T04:08:00.452Z"
+}

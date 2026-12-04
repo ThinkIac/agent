@@ -1,0 +1,25 @@
+{
+  "id": "2043d635-acc0-4656-8d25-a18644434666",
+  "taskId": "2043d635-acc0-4656-8d25-a18644434666",
+  "sessionId": "orbit-dt3bbt9apr9d",
+  "message": "Eu gostaria de separar WhatsApp Manager de WhatsApp Campagne (nao sei se esta escrito certo, mas ajustes).\n\nO WhatsApp plugin de campanha deve ser uma extensao que usa o protocolo central agnostico por providers para enviar campanhas.\n\nEm essencia deve ser o mesm o que ja existe, mas separado, se ele existir, funcina, senao, apenas o WhatsApp Manager.\n\nEu gostaria tambem de usar o FilePicker do front para escolher antes de upload direto na primeira etapa.\n\nNo WhatsApp Manger nao deve ter nada sobre campanha, eles devem se conhecer via protocolo logos com depencencias de eventos e a si no package do pacote. Crie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T19:16:12.729Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T19:12:54.073Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T19:16:12.763Z",
+  "result": "Plano criado. Sugiro o nome `whatsapp-campaign`, em inglês, para manter consistente com os pacotes existentes.\n\nEstado atual confirmado:\n\n- `whatsapp-manager` hoje contém toda a campanha: banco, fila, engine, rotas, tools, retomada no boot e UI.\n- A tela abre o seletor nativo automaticamente no primeiro passo. Será substituído pelo `FilePicker` compartilhado.\n- O `FilePicker` já permite escolher arquivo existente ou enviar um novo antes de confirmar a seleção.\n- O Manager já possui um roteador agnóstico de providers, com Baileys, Evolution, WhatsMeow e Meta Cloud.\n\n## Arquitetura alvo\n\n```text\nwhatsapp-campaign\n  │\n  │ logosDependencies: whatsapp-manager\n  │ eventos Lógos versionados\n  ▼\nwhatsapp-manager\n  │\n  │ providerRouter\n  ▼\nBaileys | Evolution | WhatsMeow | Meta Cloud\n```\n\nO `whatsapp-manager` não terá referência, import, rota, tela, banco ou menu de campanha. Ele continua funcionando sozinho como gerenciador de instâncias, conversas, templates, mídia e envio individual.\n\n`whatsapp-campaign` será opcional. Se estiver instalado, aparece como app próprio e executa campanhas. Se não estiver, nada no Manager quebra ou fica ocultamente dependente dele.\n\n## Contrato central por eventos\n\nCriar um protocolo público, versionado e sem dependência de provider:\n\n| Evento | Emissor | Consumidor | Finalidade |\n|---|---|---|---|\n| `whatsapp:delivery:requested` | Campaign | Manager | Solicita texto, mídia ou template para uma instância |\n| `whatsapp:delivery:accepted` | Manager | Campaign | Confirma ID do provider e aceitação |\n| `whatsapp:delivery:failed` | Manager | Campaign | Informa falha normalizada e retentável ou terminal |\n| `whatsapp:delivery:status` | Manager | Campaign | Atualiza entrega, leitura ou falha assíncrona |\n| `whatsapp:instance:changed` | Manager | Campaign | Informa mudança relevante de disponibilidade/capacidade |\n| `whatsapp:campaign:migration-requested` | Campaign | Manager | Solicita exportação única de campanhas legadas |\n| `whatsapp:campaign:migr",
+  "completedAt": "2026-10-06T19:16:12.763Z"
+}

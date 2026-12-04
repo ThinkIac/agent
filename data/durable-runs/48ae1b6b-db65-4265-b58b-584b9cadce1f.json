@@ -1,0 +1,23 @@
+{
+  "id": "48ae1b6b-db65-4265-b58b-584b9cadce1f",
+  "sessionId": "orbit-wm72k4fpit7j",
+  "message": "StructuredInput não está funcionando?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T09:44:18.574Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T09:43:09.968Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T09:44:20.161Z",
+  "result": "Sim. Há uma quebra de contrato.\n\nO front só reconhece exatamente:\n\n```thinkiac\n[\n  { \"type\": \"confirm\", \"question\": \"...\", \"confirmLabel\": \"Confirmar\" }\n]\n```\n\nMas o histórico mostra o agente emitindo ` ```StructuredInput `, `<StructuredInput>`, JSON comum e campos como `pergunta`/`opcoes`. Esses formatos não são convertidos no formulário. Além disso, sem `type`, o componente fica vazio.\n\nTambém não há teste específico cobrindo reconhecimento e renderização desse protocolo. O erro recente de `ui-analytics/schema.prisma` é outro problema, não a causa disso.\n\nPosso corrigir o parser para aceitar os formatos legados e normalizá-los, além de adicionar testes.",
+  "completedAt": "2026-09-06T09:44:20.161Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c0b4165d-29b8-439d-ac72-1f6b10dc787e",
+  "taskId": "c0b4165d-29b8-439d-ac72-1f6b10dc787e",
+  "sessionId": "orbit-18l4akk9k2mv",
+  "message": "Continue com esse ajuste",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:33:01.361Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:27:46.055Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:33:02.825Z",
+  "result": "Corrigi o fluxo completo de reconexão ADB local.\n\nPrincipais ajustes:\n\n- Reconexão mDNS agora roda em fila separada.\n- `status()` responde imediatamente com `reconnecting`, sem aguardar até 24 segundos.\n- Porta ADB persistida nunca é reutilizada automaticamente.\n- Endpoint só é salvo após uma sessão ADB validada.\n- Falha da ponte local não cai no SSH de `10.10.1.5`.\n- Ativação manual não é sobrescrita por uma reconexão simultânea.\n- Token `THINKIAC_ANDROID_BRIDGE_TOKEN` confirmado no Runtime Node.\n\nArquivos:\n\n- [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt)\n- [android_bridge_reconnect.test.mjs](/root/code/ThinkIac/apps/mobile/test/android_bridge_reconnect.test.mjs)\n- [bridge.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/bridge.js)\n\nValidação:\n\n- `flutter analyze`: sem problemas\n- Flutter: 34 testes aprovados\n- `android-device`: 30 testes aprovados\n- Contratos de reconexão: 3 testes aprovados\n- APK debug compilado com sucesso\n\nAPK gerado:\n\n`/root/code/ThinkIac/apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`\n\nA reprodução real da troca de porta ADB ainda precisa ser confirmada em um aparelho físico. A alteração está local e ainda não foi publicada como release.",
+  "completedAt": "2026-09-21T04:33:02.825Z"
+}

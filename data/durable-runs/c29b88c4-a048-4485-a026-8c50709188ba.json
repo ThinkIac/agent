@@ -1,0 +1,24 @@
+{
+  "id": "c29b88c4-a048-4485-a026-8c50709188ba",
+  "taskId": "c29b88c4-a048-4485-a026-8c50709188ba",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Quais preços?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T19:28:32.960Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T19:27:44.255Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T19:28:35.308Z",
+  "result": "Para testar com um número novo e SIP auto-hospedado, eu estimaria:\n\n| Item | Custo |\n|---|---:|\n| Asterisk/FreePBX | Grátis |\n| Servidor já existente | R$ 0 adicional, se tiver capacidade |\n| VPS dedicada, se precisar | cerca de R$ 30 a R$ 80/mês |\n| Número brasileiro DID | R$ 10 a R$ 30/mês |\n| Tronco SIP, 1 chamada simultânea | R$ 40/mês no modelo tarifado |\n| Chamadas saindo para fixo | cerca de R$ 0,05/min |\n| Chamadas saindo para celular | cerca de R$ 0,25/min |\n| GPT Realtime | variável por áudio e uso |\n\nPara uma implantação mínima, eu reservaria **R$ 50 a R$ 120/mês**, antes do consumo de IA e minutos de saída.\n\nA parte mais relevante é o GPT Realtime. O preço atual do `gpt-realtime` é:\n\n- áudio recebido pela IA: US$ 32 por 1 milhão de tokens\n- áudio falado pela IA: US$ 64 por 1 milhão de tokens\n- texto de entrada e saída: US$ 4 e US$ 16 por 1 milhão, geralmente pouco relevante perto do áudio\n\nComo a conversa tem pausas, interrupções e proporções variáveis de fala, não dá para prometer um valor fixo por minuto sem um teste real. Para planejar, eu começaria com um teto de **US$ 0,10 a US$ 0,25 por minuto de ligação atendida pela IA**, mais a telefonia. [Preço oficial do GPT Realtime](https://developers.openai.com/api/docs/models/gpt-realtime)\n\nExemplo conservador: 100 chamadas de 3 minutos no mês, total de 300 minutos.\n\n- SIP + DID: cerca de R$ 50 a R$ 70/mês\n- IA: cerca de US$ 30 a US$ 75\n- Total aproximado: **R$ 220 a R$ 500/mês**, dependendo do câmbio, tempo de fala da IA e chamadas transferidas para celular.\n\nSe você desviar seu TIM para esse número, o serviço Siga-me é gratuito, mas a TIM cobra cada chamada desviada como uma ligação normal para o destino. [TIM Siga-me](https://www.tim.com.br/ajuda/perguntas-frequentes/tudo-sobre-tim/facilidades/siga-me)\n\nPara referência concreta de provedor brasileiro: a SipVoip anuncia DID por R$ 9,90/mês e um canal SIP tarifado por R$ 39,90/mês; entrada é ilimitada nesse plano. [Tabela SipVoip](https://sipvoip.com.br/)",
+  "completedAt": "2026-09-15T19:28:35.308Z"
+}

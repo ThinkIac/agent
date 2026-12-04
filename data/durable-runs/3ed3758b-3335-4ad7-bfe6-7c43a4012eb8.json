@@ -1,0 +1,24 @@
+{
+  "id": "3ed3758b-3335-4ad7-bfe6-7c43a4012eb8",
+  "taskId": "3ed3758b-3335-4ad7-bfe6-7c43a4012eb8",
+  "sessionId": "orbit-iauf98ao7ezm",
+  "message": "Poderia ter Tools específica para Jev? Para o agente usar Jev como quiser?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:06:38.606Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:05:44.667Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:06:39.620Z",
+  "result": "Sim. Faz sentido expor Jev como ferramentas específicas, mas não como uma ferramenta irrestrita para escolher ou autorizar ações.\n\nHoje ele está acoplado ao `classification` para sugerir uma tool entre candidatas elegíveis. Podemos ampliar para o agente consultar decisões tipadas em qualquer ponto do raciocínio, mantendo validação local.\n\nEu criaria estas tools:\n\n- `jev_decide`: recebe estado sanitizado e perguntas tipadas (`choice`, `score`, `noul`); devolve decisão, probabilidades, confiança, versão e latência.\n- `jev_compare`: escolhe entre estratégias ou planos já definidos pelo agente.\n- `jev_score`: pontua risco, urgência, relevância ou completude em escala limitada.\n- `jev_status`: informa disponibilidade, modelo configurado, modo e fallback local.\n- `jev_feedback`: registra resultado real ou revisão humana para formar o dataset offline.\n\nExemplo seguro:\n\n```js\njev_decide({\n  state: {\n    task: \"Organizar e-mails de cobrança\",\n    candidates: [\"classificar\", \"criar tarefa\", \"pedir confirmação\"]\n  },\n  questions: {\n    nextStep: {\n      type: \"choice\",\n      criteria: {\n        classificar: \"Identificar categoria e prioridade\",\n        criarTarefa: \"Registrar ação pendente\",\n        pedirConfirmação: \"Solicitar decisão do usuário\"\n      }\n    },\n    urgency: { type: \"score\", min: 0, max: 1 },\n    needsHuman: { type: \"noul\" }\n  }\n})\n```\n\nO agente ganha liberdade para perguntar, mas não para enviar candidatos inventados ou usar a resposta como permissão. O contrato deve:\n\n- limitar tamanho de estado, opções e número de perguntas;\n- remover segredos, dados brutos de tools e credenciais;\n- aceitar escolhas somente entre critérios enviados;\n- registrar decisão, confiança, resultado final e feedback;\n- cair para experiência local quando Jev estiver offline;\n- nunca expor uma tool como `jev_execute` ou `jev_authorize`.\n\nHá uma base adequada para isso: o `classification` já possui o decisor, a detecção do slot Jev e o histórico local. Eu transformaria esse núcleo em u",
+  "completedAt": "2026-09-20T20:06:39.620Z"
+}

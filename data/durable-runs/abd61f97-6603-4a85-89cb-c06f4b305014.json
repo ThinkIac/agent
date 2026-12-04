@@ -1,0 +1,25 @@
+{
+  "id": "abd61f97-6603-4a85-89cb-c06f4b305014",
+  "taskId": "abd61f97-6603-4a85-89cb-c06f4b305014",
+  "sessionId": "orbit-u7cusqzollut",
+  "message": "Rode os Suíte de Testes e encontre os que falham",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T05:48:43.296Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T05:43:12.472Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T05:48:43.322Z",
+  "result": "A suíte completa terminou com 8 suítes aprovadas e 7 reprovadas.\n\nFalhas que bloqueiam a execução:\n\n- `logos` e `cognitive-governance`: conflito de workspaces npm. O pacote `tiktok-talking-host` existe em:\n  - `packages/tiktok-talking-host`\n  - `apps/thinkiac/packages/tiktok-talking-host`\n\n- `v1-ui:browser`: arquivo obrigatório ausente:\n  `packages/desktop/test/shell-shortcuts.browser.test.js`\n\n- `desktop-control:vitest`: arquivo obrigatório ausente:\n  `packages/desktop-control/lib/control.test.js`\n\nFalhas de testes executados:\n\n- `auth:node`, 53/55 passaram:\n  - [email-verification-access.test.js](/root/code/ThinkIac/apps/thinkiac/packages/auth/email-verification-access.test.js:4) ainda exige `provisionTenant(user.id)`, mas o cadastro atual explicitamente não provisiona tenant.\n  - [permissions.test.js](/root/code/ThinkIac/apps/thinkiac/packages/auth/permissions.test.js:47) espera a mensagem “permissão inválida”, mas a implementação retorna `Invalid permission.`\n\n- `auth:vitest`, 38/40 passaram:\n  - [signup-flow.test.js](/root/code/ThinkIac/apps/thinkiac/packages/auth/signup-flow.test.js:58) e linha 102 esperam `tenantStatus: 'ready'`; o fluxo atual retorna `null` ou `undefined`, coerente com a remoção do provisionamento automático.\n\n- `agent:node`, 467/471 passaram:\n  - [inputbar_v3.test.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/test/inputbar_v3.test.js:48) tenta abrir `cognitive-governance/views/Index.svelte`, que não existe.\n  - [package_contributions.test.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/test/package_contributions.test.js:78) não inclui os novos imports estáticos dos pacotes `auth` e `mcp` no contrato de fronteira.\n  - [theme_scrollbar_contract.test.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/test/theme_scrollbar_contract.test.js:8) e linha 32 tentam abrir arquivos ausentes do Desktop: `views/Index.svelte` e `views/components/AppFrame.svelte`.\n\nA execução foi somente de leitura e não alterou arquivos.",
+  "completedAt": "2026-11-01T05:48:43.322Z"
+}

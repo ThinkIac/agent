@@ -1,0 +1,25 @@
+{
+  "id": "e701dd3d-e7ab-4954-8761-c572b4e1a15b",
+  "taskId": "e701dd3d-e7ab-4954-8761-c572b4e1a15b",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Então antes de desativar, precisamos migrar todos arquivos para .type",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "545aff60-9ea1-47fe-91fe-df4ff419b883",
+  "bootId": "485567aa-d98c-46e8-a0b9-ab14ae271e44",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:04:45.822Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T17:53:11.966Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:04:57.862Z",
+  "result": "Migrei todo o código próprio do `openai` e do `openai-vault` para `.type`, incluindo rotas, bibliotecas, importador de sessões e testes. As views continuam em Svelte e o schema do Vault permanece em Prisma. O empacotamento confirmou zero arquivos `.js` ou `.cjs` nos dois pacotes. [OpenAI](/root/code/ThinkIac/apps/thinkiac/packages/openai) · [Vault](/root/code/ThinkIac/apps/thinkiac/packages/openai-vault)\n\n**17 testes passaram.** Validei o registro das 25 rotas, a importação da chave pelo hook de inicialização em um Vault SQLCipher e as chamadas OpenAI e Codex com transportes simulados. Também rodei o importador de sessões duas vezes com dados de teste. A segunda execução preservou o histórico já importado.\n\nO `openai-bridge` segue ativo. Antes do desligamento, ainda falta validar na geração ativa a migração da chave, as chamadas autenticadas e a retomada de uma sessão Codex.",
+  "completedAt": "2026-12-01T18:04:57.862Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cdc17490-d66d-4e7a-921b-faecff1a23ba",
+  "taskId": "cdc17490-d66d-4e7a-921b-faecff1a23ba",
+  "sessionId": "orbit-rbi7nhw3lkgc",
+  "message": "A resposta foi:\n\nO modelo selecionado \"orbit\" falhou no pool \"thinkiac-default\"; não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool.\n\nO fluxo está completo, gera chave já com saldo e etc?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T17:18:47.729Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T17:17:03.097Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T17:18:47.751Z",
+  "result": "Não está completo para a promessa “baixou e já pergunta sem configurar”.\n\nO que está confirmado:\n\n- O OTA cria uma chave `tiac.*` exclusiva por instalação.\n- O pool `thinkiac-default` com modelo `orbit` é criado antes do request remoto.\n- O registro no servidor concede crédito inicial de `5.000.000` micros, equivalente ao bônus configurado de US$ 5.\n- O endpoint público está ativo. Testei uma chave de instalação existente sem expô-la: `GET /v1/models` respondeu `200` e retornou `orbit`.\n- Os 3 testes de provisionamento, registro e crédito inicial passaram.\n\nO erro não indica ausência de pool nem endpoint indisponível. Ele acontece depois: o `orbit` autenticou, mas o gateway público não conseguiu atender a chamada por um upstream elegível.\n\nHá fragilidade na configuração atual do gateway: ela mantém rotas antigas para pools desativados ou que já não existem, além de rotas para providers cujas chaves podem estar inválidas. O Runtime não troca automaticamente para outro provider quando a rota escolhida falha, exatamente como a mensagem informou.\n\nPortanto:\n\n```text\nOTA 0.1.37\n  → cria chave e provider localmente\n  → registra e credita a instalação\n  → chama orbit\n  → gateway seleciona upstream\n  → upstream falha\n  → primeira pergunta falha\n```\n\nA correção necessária agora é no serviço central, não no APK/OTA:\n\n1. Limpar o gateway do `orbit` e manter apenas upstreams realmente ativos.\n2. Definir um upstream HTTP primário validado por chamada real.\n3. Adicionar fallback entre rotas compatíveis em caso de erro temporário.\n4. Criar smoke pós-publicação que registre uma chave temporária, confirme saldo e execute uma conversa real antes de promover a atualização.\n\nNão alterei a configuração central nem publiquei novo OTA nesta revisão.",
+  "completedAt": "2026-10-06T17:18:47.751Z"
+}

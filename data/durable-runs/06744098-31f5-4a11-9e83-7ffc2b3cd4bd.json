@@ -1,0 +1,23 @@
+{
+  "id": "06744098-31f5-4a11-9e83-7ffc2b3cd4bd",
+  "sessionId": "orbit-umezi97lqjz0",
+  "message": "As janelas devem perder a mecanica de fixar no desktop modo work.\n\nO menu do botão direito deve ser igual no Canvas Work ou no Modo UI.\nSobre o mesmo contrato.\n\nDevem incluir uma página como Widget, no caso um app (Index ou Home exposto como app).\n\nQuando mudar para canvas, deve ficar só mais transparente para sinalizar isso, mas deve continuar encima.\n\nDetalhe no z-index do botão direito que hoje no mdo ui fica embaixo do esboçar",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b3b9646b-1ca9-44a3-b0d6-3d0db79393ac",
+  "bootId": "060a2b34-27da-434c-b1b3-8aead79f6768",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T18:12:35.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T18:11:40.442Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T18:12:36.356Z",
+  "result": "Mapeei o comportamento atual. Hoje janelas têm `workPin` com Canvas, UI Workspace e Sobreposição; ao fixar, saem do Dock. Widgets já usam superfícies parecidas, mas o menu de contexto nasce no Canvas e o modo UI só o encaminha durante edição. Há também um conflito real de camadas: o menu usa `z-index: 9998`, abaixo dos controles de “Esboçar/Editar UI”.\n\nBlueprint proposto:\n\n1. Remover a mecânica de fixar de janelas no Work:\n   - remover botão, submenu e estados de nova pinagem;\n   - janelas continuam janelas normais no canvas;\n   - itens antigos persistidos como fixados serão migrados de volta a janelas, preservando tamanho e posição tanto quanto possível.\n\n2. Consolidar o menu de botão direito:\n   - um único contrato de menu para Canvas Work e Modo UI;\n   - incluir Widgets e Apps, onde uma view exposta pelo app, `Index` ou `Home`, pode ser adicionada como widget;\n   - corrigir a camada para o menu sempre abrir acima de “Esboçar”, molduras de edição e itens incorporados.\n\n3. Manter widgets nas três superfícies:\n   - Canvas;\n   - UI do Workspace;\n   - Sobreposição.\n   - Ao mover um widget para Canvas, ele permanece acima da superfície do canvas e apenas recebe transparência visual leve, sem desaparecer atrás do canvas.\n\n4. Preservação e validação:\n   - manter apps abertos, widgets existentes, arraste, redimensionamento e troca de superfície;\n   - atualizar testes de estado, contrato de canvas e camadas;\n   - executar a suíte focada do Desktop.\n\nConfirma esse plano, incluindo a migração automática das janelas já fixadas para janelas normais?",
+  "completedAt": "2026-09-04T18:12:36.356Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "54a7f063-33f6-43dc-a6e6-8db4599c99a4",
+  "taskId": "54a7f063-33f6-43dc-a6e6-8db4599c99a4",
+  "sessionId": "orbit-0ajsswq4mpu2",
+  "message": "De onde vem o GPT Live no InputBar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T00:37:01.654Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T00:36:09.884Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T00:37:01.709Z",
+  "result": "O “GPT Live” não é nativo da InputBar. Ele é uma contribuição do pacote `codex`.\n\n- Registro: [codex/package.json](/root/code/ThinkIac/apps/thinkiac/packages/codex/package.json:23), no `manifest.inputbar`, com `id: \"gpt-live\"` e view `Live`.\n- A InputBar busca os apps em `/apps/list` e transforma cada `manifest.inputbar` em um ícone/ação: [inputbar_bootstrap.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/lib/inputbar_bootstrap.js:181).\n- Ao clicar, a barra abre a view do pacote em vez de enviar uma mensagem ao chat: [InputBar2.svelte](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/InputBar2.svelte:245).\n- A interface de voz é [Live.svelte](/root/code/ThinkIac/apps/thinkiac/packages/codex/views/Live.svelte:1). Ela pede microfone, cria WebRTC e solicita ao backend uma sessão.\n- O backend usa a chave do pool `openai-api` ou `OPENAI_API_KEY`, e pede à OpenAI o modelo `gpt-live-1` por padrão: [codex/index.js](/root/code/ThinkIac/apps/thinkiac/packages/codex/index.js:29).\n\nEm resumo: `Codex package → manifest.inputbar → descoberta pela InputBar → Live.svelte → /codex/live/session → OpenAI GPT Live`. Não vem do modelo de chat selecionado nem do OpenRouter.",
+  "completedAt": "2026-11-01T00:37:01.709Z"
+}

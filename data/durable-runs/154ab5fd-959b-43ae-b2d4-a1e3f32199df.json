@@ -1,0 +1,25 @@
+{
+  "id": "154ab5fd-959b-43ae-b2d4-a1e3f32199df",
+  "taskId": "154ab5fd-959b-43ae-b2d4-a1e3f32199df",
+  "sessionId": "orbit-0fjwb1hcha8j",
+  "message": "Nessa versão o que sumiu foi os apps do Android, também sinto um delay ao tentar abrir algo só Runtime, parece travar e sinto meu celular quente, como se tivesse processando sempre em Background, o runtime não deveria ser tão pesado!?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T02:49:38.293Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T02:48:19.117Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T02:49:38.314Z",
+  "result": "Você está certo: o Runtime ocioso não deveria aquecer o celular nem atrasar o Launcher.\n\nEncontrei duas regressões prováveis na 1.0.50+56:\n\n- Apps Android: a versão passou a converter os ícones de até 400 apps para PNG/Base64 no thread principal. Se isso demora ou excede o canal Android, o Launcher captura o erro e substitui a lista inteira por vazia. Isso explica tanto o sumiço quanto parte do travamento.\n- Consumo em segundo plano: o Runtime agora permanece ativo, inicia após reiniciar o aparelho e executa uma sonda HTTP com leitura de memória e gravação em disco a cada 5 segundos. A sonda isolada é pequena, mas manter Node, supervisor e registros sempre acordados não é adequado para o modo ocioso.\n\nAlém disso, o carregamento do catálogo Runtime aguarda a enumeração pesada dos apps Android. Por isso abrir “algo só Runtime” também sofre o atraso.\n\nNão consegui medir CPU e bateria diretamente porque o aparelho não apareceu no ADB; a lista retornou vazia. Portanto, o diagnóstico do código é forte, mas o consumo real ainda não foi quantificado.\n\nA correção indicada é:\n\n1. Remover Base64 dos ícones e carregá-los sob demanda.\n2. Enumerar apps fora do thread principal.\n3. Não apagar a lista inteira quando um ícone falhar.\n4. Carregar apps Runtime independentemente dos apps Android.\n5. Parar gravações de diagnóstico em sondas saudáveis.\n6. Reduzir a frequência da sonda quando o Runtime estiver estável.\n7. Tornar a inicialização após boot opcional, deixando o Runtime dormir quando não estiver sendo usado.\n\nEsta APK não deve ser considerada saudável para uso prolongado até essas regressões serem corrigidas. Não alterei arquivos nem gerei outra APK nesta investigação.",
+  "completedAt": "2026-10-11T02:49:38.314Z"
+}

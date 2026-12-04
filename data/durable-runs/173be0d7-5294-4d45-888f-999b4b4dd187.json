@@ -1,0 +1,23 @@
+{
+  "id": "173be0d7-5294-4d45-888f-999b4b4dd187",
+  "sessionId": "orbit-abax4nyyneay",
+  "message": "Crie um plano de implementação completo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T17:51:40.654Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T17:49:48.018Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T17:51:41.846Z",
+  "result": "O plano é evoluir o **Instagram Suíte como fonte de dados e ações para o agente do ThinkIac**. Ele deve conseguir descobrir contas, navegar por conteúdos e conversas, consultar métricas e agir usando tools, com eventos disponíveis para os Flows.\n\nVou considerar dois tipos de pergunta: dúvidas sobre a conta conectada serão respondidas com dados do pacote; dúvidas gerais sobre Instagram serão tratadas pelo agente com pesquisa e fontes atuais. A API não oferece acesso irrestrito a qualquer informação do Instagram.\n\nEste é o plano completo proposto. Os recursos citados no histórico ainda precisam ser conferidos no código, e cada capacidade da Meta precisa ser validada na documentação oficial antes da implementação.\n\n### 1. Mapear o que existe e validar os contratos\n\nAntes de alterar código:\n\n- Ler os contratos canônicos de views, rotas, tools, eventos, LLM e integrações do ThinkIac.\n- Inspecionar o pacote atual, seus consumidores e testes.\n- Conferir como o Runtime descobre tools, publica eventos e integra apps ao Desktop.\n- Validar na documentação da Meta os tipos de login, permissões, endpoints e limitações aplicáveis.\n\nEntregar uma matriz com cada capacidade, seu suporte real, permissões necessárias e restrições. Ações anteriormente propostas, como curtir comentários ou marcar conversa como vista, só entram como disponíveis se houver suporte confirmado.\n\n**Compatibilidade:** preservar configuração por ambiente, precedência das contas de ambiente, contas persistidas, view, webhook, nomes públicos de tools e eventos. Mudanças de contrato deverão ser aditivas ou oferecer compatibilidade explícita.\n\n### 2. Consolidar a estrutura interna\n\nEstender o pacote existente com responsabilidades claras:\n\n```text\nView / Tools / Rotas\n        ↓\nServiços de contas, conteúdo, conversas e métricas\n        ↓\nCliente da API do Instagram\n\nWebhook\n   ↓\nValidação → normalização → persistência → eventos do Runtime\n```\n\nTools e rotas devem chamar os mesmos serviços. Webhooks e consultas deve",
+  "completedAt": "2026-09-05T17:51:41.846Z"
+}

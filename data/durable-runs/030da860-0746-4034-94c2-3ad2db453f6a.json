@@ -1,0 +1,25 @@
+{
+  "id": "030da860-0746-4034-94c2-3ad2db453f6a",
+  "taskId": "030da860-0746-4034-94c2-3ad2db453f6a",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Agora a incorporação de view no Tiktok Talking Host precisa emitir som e também um evento, o mecanismo deve poder ouvir eventos e reproduzir ações, como movimentar a boca do actor",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "15df7165-4774-439a-ba92-abaeb098f9bc",
+  "bootId": "acad4fd5-c6c6-43ab-ba52-89c6c45c5117",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T16:32:27.315Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T16:29:49.557Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T16:32:27.345Z",
+  "result": "Implementado no TikTok Talking Host.\n\n- Views incorporadas podem solicitar reprodução de áudio via `postMessage`.\n- O áudio toca somente no canvas com liderança, evitando duplicação entre Preview e Program.\n- Views podem emitir eventos personalizados.\n- Cada fonte `app-view` aceita vínculos JSON entre eventos e ações de outras Sources.\n- Actors agora respondem a `mouth.start` e `mouth.stop`.\n- Eventos automáticos `audio.started`, `audio.ended` e `audio.error` permitem sincronizar a boca com o som.\n- Mensagens são aceitas somente do iframe correspondente.\n- O protocolo foi documentado em [STUDIO_PROTOCOL.md](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/STUDIO_PROTOCOL.md).\n\nExemplo de vínculo:\n\n```json\n[\n  {\n    \"event\": \"audio.started\",\n    \"sourceId\": \"source_actor_lumi\",\n    \"action\": \"mouth.start\"\n  },\n  {\n    \"event\": \"audio.ended\",\n    \"sourceId\": \"source_actor_lumi\",\n    \"action\": \"mouth.stop\"\n  }\n]\n```\n\nValidação: 68 testes do pacote aprovados, incluindo renderer, eventos, áudio, Studio e SSR.\n\nA alteração está local. Não reiniciei nem recarreguei o Runtime.",
+  "completedAt": "2026-10-30T16:32:27.345Z"
+}

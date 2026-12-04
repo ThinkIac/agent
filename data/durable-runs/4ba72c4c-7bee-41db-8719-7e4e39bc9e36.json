@@ -1,0 +1,25 @@
+{
+  "id": "4ba72c4c-7bee-41db-8719-7e4e39bc9e36",
+  "taskId": "4ba72c4c-7bee-41db-8719-7e4e39bc9e36",
+  "sessionId": "orbit-wtr1icdm5nnx",
+  "message": "service.createProject is not a function\n\nTem que pode escolher o providers e o modelo, deve ter como apagar os projetos, editar e tal",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "58c9720c-4d59-4678-a96b-54802ae70ad1",
+  "bootId": "a354dae1-40c0-4689-81bc-f7a097ecd548",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-31T04:08:16.838Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-31T04:04:11.722Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-31T04:08:16.867Z",
+  "result": "Corrigido no Stick Stage.\n\n- `service.createProject` agora também está exportado diretamente pelo módulo.\n- Criação permite escolher Provider e Modelo, ou deixar automático.\n- A escolha é enviada ao Runtime como `pool` e `model`.\n- Projetos podem ser editados. Alterar roteiro, duração, provider ou modelo gera nova versão.\n- Projetos podem ser apagados, com confirmação em dois cliques.\n- Edição e exclusão ficam bloqueadas enquanto houver render em andamento.\n\nValidação aprovada: 5 testes, incluindo SSR, criação, edição, exclusão e fila.\n\nO `npm test` global não pôde iniciar por um conflito externo de workspaces duplicados em `tiktok-talking-host`; a suíte do Stick Stage foi executada diretamente e passou.\n\nNão reiniciei o Runtime.",
+  "completedAt": "2026-10-31T04:08:16.867Z"
+}

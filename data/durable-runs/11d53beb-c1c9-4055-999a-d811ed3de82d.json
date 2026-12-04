@@ -1,0 +1,24 @@
+{
+  "id": "11d53beb-c1c9-4055-999a-d811ed3de82d",
+  "taskId": "11d53beb-c1c9-4055-999a-d811ed3de82d",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6c906723-77f5-4d45-a8ad-2cfaa4967aa1",
+  "bootId": "1c048308-2b4f-4103-b8aa-4f63ba1bc5dc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-14T21:51:13.416Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-14T21:47:14.971Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-14T21:51:16.267Z",
+  "result": "A integração GPT‑Live ficou implementada como caminho padrão do `voice-turn`.\n\n- WebRTC direto com `gpt-live-1`.\n- Chave mantida exclusivamente no backend.\n- Reutiliza `OPENAI_API_KEY` ou o pool `openai-api` da Aurora.\n- Delegação client-side envia ações, tarefas e governança ao Runtime.\n- Resultados retornam à conversa Live.\n- Transcrições agora são associadas à delegação por timestamp, evitando misturar falas anteriores.\n- Anúncios só são confirmados após o término estimado da fala.\n- Pocket TTS/OpenRouter permanecem como fallback.\n- 35 testes passaram.\n- `git diff --check` passou.\n\nBloqueios reais:\n\n- Não encontrei uma chave OpenAI API salva. O pool `openai-api` existe, mas está vazio. Login/assinatura do Codex não fornece uma API key reutilizável.\n- O teste de navegador não rodou porque o Chrome exigido pelo Puppeteer não está instalado.\n- Portanto, o fluxo real com a OpenAI ainda não foi ativado nem validado acusticamente.\n\nA API oficial confirma o contrato usado: criação em `POST /v1/live/sessions`, resposta SDP WebRTC e delegação `client`. [OpenAI Live API](https://developers.openai.com/api/reference/typescript/resources/live/methods/create), [delegação GPT‑Live](https://developers.openai.com/api/docs/guides/live-delegation).",
+  "completedAt": "2026-09-14T21:51:16.267Z"
+}

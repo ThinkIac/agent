@@ -1,0 +1,24 @@
+{
+  "id": "636396e9-12c1-49ee-8af5-70d977ab5a14",
+  "taskId": "636396e9-12c1-49ee-8af5-70d977ab5a14",
+  "sessionId": "orbit-30e0s82h3xo0",
+  "message": "Implemente",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T21:58:20.142Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T21:51:02.009Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T21:58:20.162Z",
+  "result": "Implementado o núcleo do blueprint.\n\nPrincipais entregas:\n\n- Protocolo neutro `AgentProfileV1` no `agent-runtime`.\n- Specialists publicados como presets opcionais.\n- Importação por snapshot, sem vínculo rígido com o Specialist.\n- Porta visual `tools` no Agent.\n- Um nó `Tool Binding` para cada tool escolhida.\n- Parâmetros com modos `IA` e `Fixo`.\n- Valores fixos, incluindo `false`, `0`, `\"\"` e `null`, prevalecem no backend.\n- Campos fixos são removidos do schema mostrado ao modelo.\n- Bindings não participam do agendamento normal do Flow.\n- Templates `{{trigger.*}}` são resolvidos antes da chamada.\n- Identidade do Agent e binding chega à governança.\n- Remoção e duplicação preservam corretamente vínculos e IDs.\n- Workflows antigos com `toolNames` são materializados visualmente.\n- Remover o Agent remove seus bindings.\n- Flow continua funcionando sem Specialists instalado.\n\nArquivos centrais:\n\n- [agent-profile.js](/root/code/ThinkIac/apps/thinkiac/packages/agent-runtime/lib/agent-profile.js)\n- [agent-bindings.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/agent-bindings.js)\n- [Editor.svelte](/root/code/ThinkIac/apps/thinkiac/packages/flows/views/Editor.svelte)\n- [graph-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/graph-engine.js)\n- [llm.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/llm.js)\n- [Specialists adapter](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/agent-profile.js)\n\nValidação:\n\n- 49 testes aprovados.\n- Renderização SSR de todas as views do Flow aprovada.\n- Testes novos cobrem protocolo, bindings, valores falsy, templates, scheduler e duplicidade.\n- `git diff --check` passou nos arquivos alterados.\n\nAinda não inclui a interface avançada de comparação entre revisões do Specialist nem o diff visual de mudança de schema. O snapshot, a edição independente e a execução híbrida já estão funcionais.",
+  "completedAt": "2026-09-24T21:58:20.162Z"
+}

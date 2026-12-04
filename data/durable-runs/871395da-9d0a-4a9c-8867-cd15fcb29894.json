@@ -1,0 +1,23 @@
+{
+  "id": "871395da-9d0a-4a9c-8867-cd15fcb29894",
+  "sessionId": "orbit-thocnwv573t5",
+  "message": "sim!",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T19:55:47.097Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T19:49:11.231Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T19:55:48.204Z",
+  "result": "Implementado no pacote `flows`.\n\n- Novo opt-in `executionMode: \"durable\"` no editor, padrão continua `best-effort`.\n- Checkpoint persistido após cada nó confirmado.\n- `delay` durável vira `waiting + wakeAt`, sem `setTimeout`; retoma após reboot.\n- Runs interrompidos em `running` são recuperados no boot.\n- Nós já concluídos não rodam novamente.\n- Tools recebem `idempotencyKey` estável por `runId:nó`.\n- O snapshot do Flow é guardado no run, protegendo retomadas contra edições posteriores.\n\nArquivos principais: [graph-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/graph-engine.js), [runner.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/runner.js), [Editor.svelte](/root/code/ThinkIac/apps/thinkiac/packages/flows/views/Editor.svelte).\n\nValidação: 12 testes aprovados, incluindo retomada de delay e não repetição de efeito confirmado.",
+  "completedAt": "2026-09-02T19:55:48.204Z"
+}

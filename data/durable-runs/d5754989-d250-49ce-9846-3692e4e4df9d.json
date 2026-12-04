@@ -1,0 +1,24 @@
+{
+  "id": "d5754989-d250-49ce-9846-3692e4e4df9d",
+  "taskId": "d5754989-d250-49ce-9846-3692e4e4df9d",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "Feito? O que falta?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "43b7bb40-0d7a-479e-a23d-a2e35ff52ad5",
+  "bootId": "81723f34-4e31-4a99-b795-22fb1cb5fd84",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T13:46:50.230Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T13:45:28.089Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T13:46:51.478Z",
+  "result": "Ainda não considero concluído.\n\nO núcleo foi implementado e os 28 testes atuais passaram, incluindo o teste de navegador. Já existem:\n\n- `ack` contextual por streaming\n- movimentos `ack`, `clarify`, `progress`, `result`, `repair` e `social`\n- remoção das frases genéricas\n- progresso de tarefas por revisão\n- streaming da resposta por frases para o TTS\n- fila ordenada de falas\n- correção dos rótulos de tarefas\n- documentação inicial do protocolo\n\nAinda falta:\n\n- Testar no navegador especificamente a sequência `ack → progress → result`.\n- Validar com OpenRouter e Pocket TTS reais.\n- Implementar de fato a prioridade indicada por `interruptible`. O campo existe, mas o widget ainda não o utiliza.\n- Tornar resultados diretos, reparos e pedidos de esclarecimento recuperáveis após interrupção. Hoje essa garantia só está completa para anúncios de tarefas.\n- Endurecer o parser do streaming JSON contra fragmentação, escapes e respostas malformadas.\n- Evitar progresso técnico genérico como “uma etapa foi concluída”; ainda não é progresso plenamente semântico.\n- Limpar e revisar os arquivos gerados em `.svelte-cache-test`.\n- Verificar latência, sobreposição de voz e barge-in com microfone e alto-falante reais.\n\nResultado validado: 28 de 28 testes passaram em aproximadamente 28,6 segundos.\n\nEstado honesto: a arquitetura principal está pronta, mas faltam robustez, semântica de interrupção e validação ponta a ponta antes de considerar o ciclo inteiro finalizado.",
+  "completedAt": "2026-09-12T13:46:51.478Z"
+}

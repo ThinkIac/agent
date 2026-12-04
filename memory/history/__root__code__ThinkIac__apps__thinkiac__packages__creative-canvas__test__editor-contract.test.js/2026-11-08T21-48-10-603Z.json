@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-08T21-48-10-603Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/test/editor-contract.test.js",
+  "timestamp": "2026-11-08T21:48:10.603Z",
+  "session_id": "1bc2kljy2lad",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { readFileSync } from 'node:fs'\nimport { join } from 'node:path'\n\nconst root = new URL('..', import.meta.url).pathname\nconst stage = readFileSync(join(root, 'views/CanvasStage.svelte'), 'utf8')\nconst index = readFileSync(join(root, 'views/Index.svelte'), 'utf8')\n\ntest('canvas usa a página canônica do CreativeSpec ao montar e recarregar', () => {\n  assert.match(stage, /const page = spec\\.pages\\?\\.\\[0\\]/)\n  assert.match(stage, /page\\.canvas\\?\\.background/)\n  assert.match(stage, /page\\.layers \\|\\| \\[\\]/)\n  assert.doesNotMatch(stage, /spec\\.canvas\\.background/)\n  assert.doesNotMatch(stage, /for \\(const layer of spec\\.layers\\)/)\n})\n\ntest('criação abre imediatamente, salva depois do mount e camadas são clicáveis', () => {\n  assert.match(index, /screen='editor'.*setTimeout\\(\\(\\)=>\\{stage\\?\\.reload\\(\\);void persist\\(true\\)\\}/s)\n  assert.match(index, /on:click=\\{\\(\\)=>stage\\?\\.selectLayer\\(layer\\.id\\)\\}/)\n  assert.doesNotMatch(index, /background:\\{type:'solid',color:'#2563eb'/)\n})\n\ntest('botão principal abre o seletor de formato antes de criar', () => {\n  const home = readFileSync(join(root, 'views/ProjectHome.svelte'), 'utf8')\n  assert.match(home, /function openPicker\\(\\)/)\n  assert.match(home, /on:click=\\{openPicker\\}>[\\s\\S]*?Novo criativo/)\n  assert.match(home, /dispatch\\('create', \\{ template, \\.\\.\\.dimensions \\}\\)/)\n})\n"
+}

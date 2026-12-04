@@ -1,0 +1,25 @@
+{
+  "id": "9aa57925-ed31-415d-9a0a-d1450136faf7",
+  "taskId": "9aa57925-ed31-415d-9a0a-d1450136faf7",
+  "sessionId": "orbit-6rqhvvh2fepd",
+  "message": "The publication response did not identify the release. The package was not republished; Todos pacotes tentados publicar em pkgmgr da isso",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T23:10:53.985Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T23:06:49.634Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T23:10:54.602Z",
+  "result": "Corrigido no `pkgmgr`.\n\nA falha era única para todos os pacotes: o publish concluía, mas a UI não encontrava `name` e `version` quando o Runtime encapsulava a resposta em `body` ou `payload`. Ela interpretava isso como falha e mostrava que não houve republicação.\n\nA leitura agora aceita `body`, `payload`, `data`, `result` e `response`, preservando o recibo da release. Validação: 61 testes do `pkgmgr` passaram.\n\nA reinicialização via PM2 não foi aplicada porque não existe um processo `Aurora` nesse PM2. A alteração está no workspace ativo; atualize a página do Pacotes e tente publicar novamente.",
+  "completedAt": "2026-10-06T23:10:54.602Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "17a3bb5c-6ff3-42dd-8874-56b61c9354bb",
+  "taskId": "17a3bb5c-6ff3-42dd-8874-56b61c9354bb",
+  "sessionId": "orbit-36ohcwc6hj6e",
+  "message": "Oferecemos Qwen de diferentes tamanhos para o usuário baixar no apps/mobile, gostaria de pensar em LFM ThinkIng e Instruct e modelos projetados para borda e com bom desempenho mobile em 8gb, 4gb as vezes",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T05:21:14.287Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T05:20:02.589Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T05:21:14.314Z",
+  "result": "Eu adicionaria a família LFM, mas como alternativa complementar ao Qwen, não como substituição imediata.\n\nProposta de catálogo mobile:\n\n| Perfil do aparelho | Modelo | Papel |\n|---|---|---|\n| 4 GB RAM | LFM2.5-350M Q4_K_M | Assistente leve, comandos, respostas curtas e baixa latência |\n| 4 a 6 GB RAM | LFM2.5-1.2B-Instruct Q4_K_M | Melhor padrão para chat, instruções e uso de tools |\n| 8 GB RAM | LFM2.5-1.2B-Thinking Q4_K_M | Raciocínio local opcional, mais lento e com maior consumo |\n| 8 GB RAM, modo avançado | LFM2.5-2.6B Q4_K_M | Qualidade maior, download e consumo térmico maiores |\n\nMinha recomendação prática:\n\n- Definir `LFM2.5-1.2B-Instruct` como recomendado em aparelhos com 6 GB ou mais. Ele foi feito para edge, já tem GGUF e a Liquid o posiciona para instruções e tool use.\n- Manter Qwen 2.5 0.5B como opção ultraleve e Qwen 2.5 1.5B como alternativa forte para português e uso geral.\n- Disponibilizar `LFM2.5-1.2B-Thinking` somente como download opcional. Não deve ser o padrão: respostas com raciocínio tendem a gastar mais bateria, demorar mais e gerar texto interno que não melhora toda tarefa.\n- Em aparelhos de 4 GB, evitar anunciar 1.2B ou 2.6B como recomendados. O peso cabe quantizado, mas o Android, o Runtime, o contexto e o cache reduzem bastante a margem real.\n- Para 8 GB, o 1.2B Instruct deve continuar como padrão. O 2.6B é um modo “qualidade”, não padrão, por calor, RAM e velocidade.\n\nO runtime atual já aceita isso sem arquitetura nova: o catálogo usa GGUF e transforma cada modelo instalado em provider local. Hoje há Qwen 0.5B, Qwen 3 0.6B e Qwen 2.5 1.5B em Q4_K_M. A próxima mudança pode só acrescentar os artefatos LFM e metadados no catálogo.\n\nEu evitaria LFM2 antigo: a própria Liquid marca 350M, 1.2B e 2.6B dessa geração como depreciados. A linha certa é LFM2.5. GGUF em `Q4_K_M` é também a recomendação oficial de equilíbrio entre tamanho e qualidade. Antes de torná-lo padrão, vale rodar o smoke de tools e um conjunto curto de prompts em pt-BR, porque",
+  "completedAt": "2026-10-08T05:21:14.314Z"
+}

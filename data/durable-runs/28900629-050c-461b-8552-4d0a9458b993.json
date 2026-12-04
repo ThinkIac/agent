@@ -1,0 +1,25 @@
+{
+  "id": "28900629-050c-461b-8552-4d0a9458b993",
+  "taskId": "28900629-050c-461b-8552-4d0a9458b993",
+  "sessionId": "fs8wiqt0e4fy",
+  "message": "Toda edição de Crrative Canvas resulta em tela preta com um shapes de círculo, meio que ignora tudo que já tem e aparece esse.\n\nA IA parece não ter contexto todo do protocolo ou algo do tipo, por que?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T15:32:04.200Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T15:30:03.818Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T15:32:04.240Z",
+  "result": "Sim. A IA não está recebendo contexto completo em muitos casos.\n\nHá dois defeitos no fluxo de edição:\n\n- O documento atual é convertido em JSON e cortado em 50.000 caracteres antes de ir para a IA. Como imagens e vídeos ficam embutidos em base64, uma única mídia pode consumir esse limite. O restante das camadas deixa de existir para o modelo, sem aviso.\n- O prompt orienta a IA a editar `pages[0].canvas` e `pages[0].layers`, mas o protocolo também tem cópias de `canvas` e `layers` no nível superior. Ao normalizar a resposta, o app prioriza essas cópias superiores. Se a IA alterar só `pages[0]`, a alteração pode ser ignorada ou sobrescrita.\n\nO círculo e o fundo preto são os valores padrão do normalizador quando a resposta da IA vem incompleta ou fora do trecho de contexto disponível. Portanto, não é só comportamento do modelo: há uma inconsistência real entre o contexto enviado e a forma como a resposta é interpretada.\n\nNão alterei o código porque você perguntou a causa. A correção seria enviar uma versão resumida do documento, sem base64, e unificar a fonte de verdade entre `pages[0]` e os aliases do topo.",
+  "completedAt": "2026-11-10T15:32:04.239Z"
+}

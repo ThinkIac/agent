@@ -1,0 +1,24 @@
+{
+  "id": "2c40ce0a-215b-420a-8ea9-e2a097e0ed5f",
+  "taskId": "2c40ce0a-215b-420a-8ea9-e2a097e0ed5f",
+  "sessionId": "orbit-4jvn9q4w8sk9",
+  "message": "Qual realidade de https://ollaya.dev/ para usarmos internamente, como pacote que provém esses modelos, também queria pensar no ambiente Flutter em apps/mobile",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-27T21:10:03.258Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-27T21:08:38.813Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-27T21:10:03.314Z",
+  "result": "A realidade: Ollaya é promissor para decisões rápidas e locais, mas não é um substituto de LLM nem um runtime Android pronto.\n\nEle serve modelos de decisão tipada: recebe texto/JSON e perguntas `choice`, `score` ou `noul`, devolvendo probabilidades calibradas em uma passada. Não gera texto, não faz chat e não executa tools. A API é compatível com TypeSafe (`/v1/systemone`), e a nativa é `/api/decide`. Está em beta, é Apache-2.0, mas cada peso mantém sua licença. [Docs](https://ollaya.dev/docs) · [API](https://ollaya.dev/docs/api) · [repositório](https://github.com/ollaya-dev/ollaya)\n\nPara o ThinkIac, eu o trataria como uma camada de “Sistema 1”:\n\n```text\nAgent / regras governadas\n        │\n        ├─ decisão tipada → Ollaya\n        │    roteamento, classificação, risco, relevância,\n        │    triagem, confiança e limiares\n        │\n        └─ geração / tools → provedor LLM atual\n```\n\nBons primeiros usos internos:\n\n- classificar intenção e urgência de entradas;\n- decidir se uma ação deve ser `safe`, `needs_confirmation` ou `blocked`;\n- selecionar especialista, ferramenta ou cadeia curta;\n- filtrar relevância de memória/contexto;\n- guardrails locais com `qwen3guard`.\n\nNão usaria para decidir permissões destrutivas sozinho: a probabilidade deve ser sinal auxiliar, com limiar conservador e regra determinística de fallback.\n\nMinha recomendação é um pacote novo e estreito, `ollaya`, não colocá-lo em `providers`. O pacote `providers` representa pools OpenAI/chat; misturar os dois esconderia que seus contratos são incompatíveis. Esse pacote teria:\n\n- cliente de decisão tipada e validação de schema;\n- catálogo explícito de modelos, licença, limites, idioma e evidência;\n- adaptadores `local-daemon` e `remote-private`;\n- política de fallback determinístico quando indisponível;\n- métricas por decisão: modelo, latência, confiança, limiar e resultado, sem registrar conteúdo sensível por padrão.\n\nNo Flutter, a situação é ainda melhor do que parecia: o app já tem uma base de Laya",
+  "completedAt": "2026-09-27T21:10:03.314Z"
+}

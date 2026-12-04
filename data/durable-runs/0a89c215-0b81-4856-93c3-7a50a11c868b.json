@@ -1,0 +1,25 @@
+{
+  "id": "0a89c215-0b81-4856-93c3-7a50a11c868b",
+  "taskId": "0a89c215-0b81-4856-93c3-7a50a11c868b",
+  "sessionId": "xdbdfj6j9r7j",
+  "message": "São compativeis? queria me basear em Tosea.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "82793a02-5130-463c-bf14-27d07167edb0",
+  "bootId": "396b0c4d-0f94-4fad-8089-77257d69d4d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T21:17:07.654Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T21:16:34.751Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T21:17:07.712Z",
+  "result": "Sim, **é possível usar a base maior com o detector da Tosea**, mas ela precisa ser convertida para o formato dele. A própria Tosea fornece um script para reconstruir e ampliar as referências a partir do dataset Zenodo. As 11 referências atuais já foram geradas dessa base. [Fonte: repositório da Tosea](https://github.com/ToseaAI/llm-fingerprint-detector#bundled-sample-references)\n\nA ressalva está no **protocolo de coleta**: os dados Zenodo foram produzidos com perguntas próximas, mas não idênticas às usadas pelo detector da Tosea ao testar um modelo ao vivo. Por isso, a Tosea marca essa comparação como `protocolMismatch` e considera o resultado **indicativo**. Ampliar a base pode mostrar mais candidatos, mas não transforma o melhor candidato em identificação confirmada. [Fonte: referências da Tosea](https://github.com/ToseaAI/llm-fingerprint-detector/blob/main/data/reference-fingerprints.sample.json)\n\nPara seguir sua preferência, faz sentido manter o motor e o conversor da Tosea como base, ampliar os candidatos com o Zenodo e usar referências coletadas pelo próprio detector em endpoints confiáveis para verificações mais fortes e para habilitar a renomeação. Ainda não confirmei quantos registros da base maior são aproveitáveis nem fiz essa importação.",
+  "completedAt": "2026-11-16T21:17:07.712Z"
+}

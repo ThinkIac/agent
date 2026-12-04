@@ -1,0 +1,24 @@
+{
+  "id": "ef1ee4eb-7391-4f6b-b823-f6caafdd4839",
+  "taskId": "ef1ee4eb-7391-4f6b-b823-f6caafdd4839",
+  "sessionId": "orbit-pu3zey5mxjpy",
+  "message": "Preciso criar um pacote que ensina o agente usar Bash direto invés de tools em alguns casos, também em dar contextos como diretórios e tal direto no prompt, o que sugere?  É que o Provider Codex no Aurora usa muito Bash, quando ativo OpenRouter ele fica mais nas tools mesmo, parece menos eficaz mesmo se for o mesmo modelo.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5d650647-8974-4b91-b34c-e16aec7c63cd",
+  "bootId": "be0740ef-ef04-4f1f-904a-b0e29d69fb93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-16T17:14:00.470Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-16T17:12:20.485Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-16T17:14:02.125Z",
+  "result": "Sua leitura está correta: o mesmo modelo pode se comportar de forma bem diferente porque o Codex CLI traz um harness próprio. Ele já conhece o diretório atual, entende que está em um workspace e foi treinado por prompt para usar shell como instrumento principal. No OpenRouter, o modelo recebe o catálogo enorme de tools do Aurora e tende a escolher a ferramenta mais específica disponível.\n\nEu criaria um pacote chamado `workspace-operator`, não apenas um “prompt de Bash”.\n\nEle teria três responsabilidades:\n\n1. Injetar contexto operacional real no prompt:\n\n```text\nWorkspace: /root/code/ThinkIac/apps/thinkiac\nPackage root: /root/code/ThinkIac/apps/thinkiac/packages\nShell: bash\nGit root: /root/code/ThinkIac\nCurrent package: aurora\nRelevant paths:\n- packages/aurora\n- packages/engineer\n```\n\n2. Ensinar uma política de escolha:\n\n```text\nUse Bash quando:\n- procurar arquivos ou texto;\n- inspecionar Git;\n- executar testes, builds e linters;\n- consultar vários arquivos;\n- realizar uma transformação mecânica;\n- encadear operações locais relacionadas.\n\nUse tools específicas quando:\n- a operação pertence a um serviço externo;\n- existe contrato semântico importante;\n- a ação exige confirmação ou governança;\n- a tool fornece dados que o shell não possui;\n- a operação precisa emitir eventos do Runtime.\n```\n\n3. Reduzir o catálogo oferecido ao modelo durante tarefas de código. Esse é o ponto mais importante. Só adicionar “prefira Bash” ao prompt ajuda, mas o OpenRouter continuará vendo centenas de tools atraentes.\n\nO modo de engenharia deveria expor principalmente:\n\n```text\nrun_shell\nread_file\npatch_file\nwrite_file\nlist_dir\nsearch_code\nrun_runtime_tool\n```\n\nAs demais seriam descobertas sob demanda por `list_runtime_tools` e executadas por `run_runtime_tool`.\n\nO pacote pode usar o hook já existente `agent:prompt:compose`, como `bags` e `memory` fazem. Eu colocaria algo próximo disto:\n\n```js\nexport async function onPromptCompose(payload) {\n  /**\n   * @register_hook agent:prompt:compose\n  ",
+  "completedAt": "2026-09-16T17:14:02.125Z"
+}

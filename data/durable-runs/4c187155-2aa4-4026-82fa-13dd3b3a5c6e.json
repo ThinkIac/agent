@@ -1,0 +1,25 @@
+{
+  "id": "4c187155-2aa4-4026-82fa-13dd3b3a5c6e",
+  "taskId": "4c187155-2aa4-4026-82fa-13dd3b3a5c6e",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Sem preview ainda, não é funcional",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "522b3135-0fdf-4942-a462-4d368b425fc6",
+  "bootId": "effd9a5f-5aa0-4930-8e95-fe2a83831abe",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T22:50:34.720Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T22:43:48.698Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T22:50:34.736Z",
+  "result": "Corrigi a prévia de forma funcional.\n\nCausa real: o Actors carregava o TalkingHead pelo `esm.sh`, tornando o preview dependente da CDN. O pacote local nem declarava essa dependência.\n\nAlterações:\n\n- TalkingHead instalado e empacotado localmente no Actors.\n- Removida a dependência do `esm.sh`.\n- Desativados imports automáticos de módulos lipsync inexistentes.\n- SSR preservado.\n- MetaPerson convertido testado diretamente no Chromium.\n\nValidação:\n\n- Canvas renderizado em `800 × 520`.\n- Nenhum erro no navegador.\n- GLB MetaPerson real carregado.\n- 11 testes aprovados.\n- `git diff --check` aprovado.\n\nA tela aberta precisa ser recarregada para receber o novo bundle.",
+  "completedAt": "2026-10-30T22:50:34.736Z"
+}

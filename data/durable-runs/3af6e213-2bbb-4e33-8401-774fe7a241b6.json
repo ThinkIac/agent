@@ -1,0 +1,26 @@
+{
+  "id": "3af6e213-2bbb-4e33-8401-774fe7a241b6",
+  "taskId": "3af6e213-2bbb-4e33-8401-774fe7a241b6",
+  "sessionId": "orbit-9lk0g1hoyezj",
+  "message": "Isso é perfeito, crie um plano.\n\nA intenção por exemplo é usar em System, invés de Redirect ter um .svelte próprio que usa iframe, ele passar os campos do formulário, actions, alvo e etc a gente consegue fazer ele renderizar o form no mesmo padrão de todos e replicar toda view lá dentro.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48a7e77d-4991-491d-95c0-4ac8725e8a24",
+  "bootId": "16bafa5a-d069-4c80-bd64-e9bd8651cf5d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T15:01:57.531Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T14:51:44.126Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T15:01:57.546Z",
+  "recoveredAt": "2026-11-01T14:57:59.389Z",
+  "result": "Sim. O plano deve criar um renderer declarativo interno, sem acoplar a arquitetura a `iframe` nem exigir atualizar o Runtime de Svelte 4 para Svelte 5. Hoje o `System` descobre `manifest.systemTab`, mas sempre monta a view declarada num iframe; o `Redirect` é um caso inicial perfeito para migração.\n\n## Objetivo\n\nPermitir que um pacote declare uma tela administrativa em JSON, e o System a renderize com componentes Svelte nativos e o tema comum:\n\n```json\n{\n  \"kind\": \"form\",\n  \"title\": \"Roteamento\",\n  \"description\": \"Defina a página inicial.\",\n  \"load\": \"redirect.state\",\n  \"sections\": [],\n  \"actions\": []\n}\n```\n\nO pacote continua dono dos dados e das rotas. O System passa a ser dono da estrutura visual, formulários, feedback, loading, erros, confirmação e tema.\n\n## Fase 1: contrato mínimo\n\nCriar um pacote compartilhado, por exemplo `packages/ui-schema`, com:\n\n- Schema validado no backend, sem HTML, JavaScript, URLs arbitrárias ou handlers serializados.\n- Componentes iniciais: `section`, `card`, `text`, `notice`, `form`, `field`, `select`, `textarea`, `toggle`, `table`, `stat`, `tabs` e `actions`.\n- Campos condicionais simples, como `visibleWhen: { field: \"homepageMode\", equals: \"direct\" }`.\n- Ações por identificador permitido, por exemplo `redirect.saveHomepage`, com payload formado apenas pelos campos declarados.\n- Estados padronizados de carregamento, erro, sucesso, confirmação destrutiva e botão ocupado.\n\nNão usaria `@json-render/svelte` como fundação agora: o workspace está em Svelte 4.2.0, enquanto a opção citada exige Svelte 5. Uma camada interna pequena resolve o caso real e mantém o upgrade futuro aberto.\n\n## Fase 2: extensão do `systemTab`\n\nEvoluir o manifesto, preservando o formato atual:\n\n```json\n{\n  \"systemTab\": {\n    \"id\": \"redirect\",\n    \"label\": \"Redirect\",\n    \"view\": \"Home\",\n    \"order\": 60\n  }\n}\n```\n\nPara:\n\n```json\n{\n  \"systemTab\": {\n    \"id\": \"redirect\",\n    \"label\": \"Redirect\",\n    \"order\": 60,\n    \"renderer\": \"schema\",\n    \"schema\": \"system/redirect",
+  "completedAt": "2026-11-01T15:01:57.546Z"
+}

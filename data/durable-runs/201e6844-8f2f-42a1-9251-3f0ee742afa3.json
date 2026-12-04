@@ -1,0 +1,25 @@
+{
+  "id": "201e6844-8f2f-42a1-9251-3f0ee742afa3",
+  "taskId": "201e6844-8f2f-42a1-9251-3f0ee742afa3",
+  "sessionId": "e8qteh8qo6b9",
+  "message": "WhatsApp Conector ao tentar conectar aparece: Cannot read properties of null (reading 'message')",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "fbf0cb48-fae2-4e9e-bf1a-9fb0b176f4c9",
+  "bootId": "3fb98c5b-8221-4b5c-b2f9-3ddb72dc54ca",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-12T01:12:22.178Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-12T01:09:39.899Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-12T01:12:22.190Z",
+  "result": "Corrigi o erro de leitura de `message` em resposta JSON `null`.\n\nAlterações:\n- [whatsmeowApi.js](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/core/whatsmeowApi.js): normaliza respostas nulas antes de acessar `message` ou `error`.\n- [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-connector/views/Index.svelte): protege a interface contra resposta nula.\n- [whatsmeow-api.test.js](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/test/whatsmeow-api.test.js): cobre respostas `null` com HTTP 503 e 200.\n\nValidação:\n- Testes específicos: 7 aprovados.\n- View do conector compilada para SSR com sucesso.\n- A suíte completa teve 5 falhas preexistentes por `db` do Lógos indisponível e pacote `whatsapp-campaign` ausente; o novo teste passou.\n\nNão reiniciei nem publiquei nenhum pacote.",
+  "completedAt": "2026-11-12T01:12:22.190Z"
+}

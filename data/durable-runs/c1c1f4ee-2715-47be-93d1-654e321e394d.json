@@ -1,0 +1,25 @@
+{
+  "id": "c1c1f4ee-2715-47be-93d1-654e321e394d",
+  "taskId": "c1c1f4ee-2715-47be-93d1-654e321e394d",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Olhe para essa task no Board, ela será que já se resolve com esse contexto? Eficiência: reduzir redescoberta de informações e contratos no Agent",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T23:55:31.754Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T23:54:49.734Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T23:55:31.766Z",
+  "result": "**Eu manteria a task no Backlog.** A ativação de especialistas explica **quem pode fazer uma consulta e quando**. A task pede que o Agent **reutilize o resultado de uma consulta anterior enquanto ele continuar válido**, inclusive após compactação ou retomada.\n\nLi a descrição completa no Board **Sistema → Backlog**. O caso de referência relata duas consultas ao contrato do Canvas e três listagens de vozes. Em **Automático**, um especialista poderia fazer uma dessas consultas antes da primeira chamada ao modelo principal, mas isso, por si só, não evita que o Agent consulte a mesma fonte de novo. Em **Sob demanda**, muda quem decide quando consultar, e a questão do reaproveitamento continua em aberto. [Implementação da ativação](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/specialist_activation.js:116)\n\nO contexto atual ajuda a formular a investigação. Para aceitar a task, ainda falta demonstrar que o Agent recupera o contrato e o catálogo quando continuam válidos, refaz a consulta quando versão, permissão, configuração ou disponibilidade mudam e reduz chamadas e tokens sem perder qualidade. O Board pede essa comparação com a linha de base no caso do vídeo 3D, em outro domínio e numa retomada pós-compactação.\n\nConferi a task e o código de ativação. A causa das consultas repetidas segue em aberto, pois não reproduzi o caso do vídeo. O Board ficou sem alterações e o Bag retornou conflito de revisão ao registrar a avaliação.",
+  "completedAt": "2026-11-29T23:55:31.766Z"
+}

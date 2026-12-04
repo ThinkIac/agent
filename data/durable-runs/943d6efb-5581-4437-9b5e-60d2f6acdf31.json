@@ -1,0 +1,23 @@
+{
+  "id": "943d6efb-5581-4437-9b5e-60d2f6acdf31",
+  "sessionId": "orbit-thocnwv573t5",
+  "message": "O ideia seria ser idepodente, se cair no meio do flow, ele da continuidade.\nEmbora podia ter um fluxo que persiste um agendamento de outro evento (fluxo itnerno)",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T19:43:27.322Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T19:43:13.598Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T19:43:28.220Z",
+  "result": "Sim, essa é a arquitetura certa: um Flow durável, retomável e idempotente.\n\nCada execução precisaria persistir:\n\n- o `runId`, estado e nó atual\n- entradas e saídas de cada nó concluído\n- esperas e agendamentos com `wakeAt`\n- tentativas, erros e chave de idempotência por efeito externo\n\nApós reset, o executor procura runs pendentes ou interrompidas e continua do último nó confirmado. Um nó de espera de 7 dias vira um registro persistido, não um `setTimeout`.\n\nPara e-mail, a garantia prática é “ao menos uma vez”, com idempotência: antes de enviar, registra uma chave única; ao retomar, verifica se aquela entrega já foi concluída. Isso evita duplicação mesmo se houver queda no meio.\n\nE sim, um Flow poderia criar um agendamento que dispara outro Flow interno. Exemplo: evento `cliente.criado` cria uma execução futura de `enviar-followup-7-dias`, com payload e referência ao evento original.\n\nQuer que eu monte o blueprint dessa camada durável para o pacote `flows`?",
+  "completedAt": "2026-09-02T19:43:28.220Z"
+}

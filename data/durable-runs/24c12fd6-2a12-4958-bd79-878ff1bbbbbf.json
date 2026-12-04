@@ -1,0 +1,24 @@
+{
+  "id": "24c12fd6-2a12-4958-bd79-878ff1bbbbbf",
+  "taskId": "24c12fd6-2a12-4958-bd79-878ff1bbbbbf",
+  "sessionId": "orbit-lll5dvfmjfxm",
+  "message": "O agente está indo muito direto ao ponto, e a abordagem é ruim.\n\nEle deve \"Oi, como posso ajudar\" ou algo assim.\nEle deve antes de direcionar para o dono sempre perguntar se tem mais alguma dúvida que possa tirar antes de passar o contato, e não precisa mandar o link, manda o número com (Gabriel) na frente.\n\nSe o cara mandar uma mensagem vaga, deve seguir um fluxo falando que você foi contratado para encontrar imobiliárias para ajudar na venda dos imóveis. Mas ele não deve mandar um texto enorme, o sistema deve reconhece \"---\" como mensagens separadas e deve também ter online e typing.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "077c9c71-1f31-4c81-a446-0b5833359756",
+  "bootId": "3468449b-9ef2-4776-825f-607cbcef2bae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T23:14:28.410Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T23:12:25.865Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T23:14:28.439Z",
+  "result": "Atualizei o atendimento da GB1:\n\n- Inicia de forma acolhedora: “Oi! Como posso ajudar?”\n- Mensagens vagas recebem uma explicação curta sobre a busca por corretores e imobiliárias.\n- Tira todas as dúvidas possíveis antes de encaminhar.\n- Antes do contato, pergunta se pode esclarecer mais alguma coisa.\n- Só depois envia: `Gabriel: 11 98672-3965`\n- Não envia links.\n- `---` em linha própria divide a resposta em mensagens separadas.\n- Exibe `online`, depois `digitando`, e termina como pausado.\n- Mantém o acúmulo de mensagens por 7 segundos.\n- Continua proibido inventar informações, negociar ou fechar acordos.\n\nValidação: Flow com 12 nós e 11 conexões, JSON válido e 5 testes relacionados aprovados. Nenhuma mensagem real foi enviada.\n\nUm teste antigo e independente de bridges continua falhando porque o workspace encontra apenas `whatsmeow`, sem `baileys` e `evolution`.",
+  "completedAt": "2026-09-24T23:14:28.439Z"
+}

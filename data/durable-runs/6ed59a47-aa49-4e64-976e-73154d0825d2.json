@@ -1,0 +1,25 @@
+{
+  "id": "6ed59a47-aa49-4e64-976e-73154d0825d2",
+  "taskId": "6ed59a47-aa49-4e64-976e-73154d0825d2",
+  "sessionId": "08nzp5wlgxq5",
+  "message": "Me explica como ele realmente funciona e qual próximo passo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T00:50:03.882Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T00:49:18.751Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T00:50:03.929Z",
+  "result": "Ele já executa experimentos reais, mas ainda não consegue declarar uma vencedora em produção.\n\nFluxo atual:\n\n```text\nrunHarnessExperiment\n  → congela plano e limites\n  → roda baseline sem tools\n  → roda cada variante, uma por vez e sem tools\n  → emite eventos Lógos\n  → grava recibo com hashes e métricas\n  → cria proposta somente se houver evidência objetiva\n```\n\nCada variante pode mudar apenas:\n\n- `promptBlock`\n- `specialistId`\n- `memoryContext`\n- `model`\n\nEla recebe a mesma tarefa da baseline e é chamada pelo executor real do agente (`runAgentTask`), com `toolNames: []`. Portanto não pode editar arquivos, chamar shell, mudar dados ou interferir na outra variante.\n\nEventos Lógos emitidos:\n\n- `harness-lab:experiment-created`\n- `harness-lab:variant-started`\n- `harness-lab:variant-finished`\n- `harness-lab:evidence-ready`\n- `harness-lab:proposal-created`\n\nOs eventos carregam IDs, hashes, duração, custo, checks e estado. Não carregam a tarefa, prompt ou resposta em texto aberto. O recibo completo, também sem esse conteúdo, vai para `harness-lab/data/experiments/<id>.json`.\n\nA escolha é conservadora:\n\n```text\nchecks aprovados + custo dentro do teto → awaiting_review\nsem custo ou sem check objetivo → human_review_required\ncusto acima do teto ou check falho → failed\n```\n\nHoje há duas limitações concretas:\n\n1. O executor atual não devolve `costUsd`.\n2. O adaptador do `harness-lab` devolve `checks: []`.\n\nLogo, uma execução real sempre termina em `human_review_required`. Isso é intencionalmente seguro, mas ainda não produz uma recomendação automática útil. Também não há promoção: o hook `harness-lab:promotion-requested` veta qualquer alteração.\n\nO próximo passo certo é o `replay-evaluator`, como ponte de evidência. Ele deve:\n\n1. Receber a condição de aceite da tarefa, por exemplo teste, build, arquivo esperado ou assert.\n2. Executá-la de modo isolado para baseline e candidata.\n3. Normalizar uso do modelo em tokens e `costUsd`.\n4. Entregar `checks` e custo ao `harness-lab`.\n5. ",
+  "completedAt": "2026-11-04T00:50:03.929Z"
+}

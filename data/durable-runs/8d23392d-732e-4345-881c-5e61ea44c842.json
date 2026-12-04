@@ -1,0 +1,28 @@
+{
+  "id": "8d23392d-732e-4345-881c-5e61ea44c842",
+  "taskId": "8d23392d-732e-4345-881c-5e61ea44c842",
+  "sessionId": "orbit-eyxmedvgfuc6",
+  "message": "Desktop pesa em pc ruinzao, como seria um estudo para performance total em Dekstop Mode?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T21:22:23.361Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T21:15:07.163Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T21:22:23.399Z",
+  "recoveredAt": "2026-10-06T21:18:33.110Z",
+  "error": "This operation was aborted",
+  "failedAt": "2026-10-06T21:18:37.972Z",
+  "result": "Sim. O Desktop Mode tem boa base funcional, mas hoje há custos que vão pesar bastante em PC fraco, especialmente com várias janelas e widgets.\n\nO estudo deve começar com um perfil real, sem otimização às cegas:\n\n| Cenário | Métricas | Meta para PC fraco |\n|---|---|---|\n| Desktop vazio | carregamento, RAM, FPS idle | abrir em até 2,5 s e manter 30 FPS |\n| 3 apps abertas | CPU, RAM, travamentos | 30 FPS estáveis |\n| 6 apps abertas | memória, troca de janela | sem congelamento acima de 300 ms |\n| Pan e zoom no Work | frame time e input delay | resposta abaixo de 100 ms |\n| Retorno após aba inativa | CPU em background | quase zero CPU |\n\nO que já aparece como prioridade no código:\n\n- O wallpaper é embutido no bundle e tem cerca de 122 KB. Não é o maior problema isolado, mas deve ser carregado sob demanda e em resolução adequada.\n- O `WorkCanvas` mantém todas as janelas no DOM, escondendo as de outros workspaces com `display:none`. Com apps em iframe, isso pode manter consumo de memória e processamento mesmo fora de vista.\n- Há múltiplos `iframe`s para apps, widgets e documentos Canvas. Esta é provavelmente a maior fonte de RAM e CPU, pois cada iframe pode iniciar sua própria UI, polling e conexão.\n- O canvas redesenha uma grade complexa com `repeating-linear-gradient` e máscara radial, recalculada ao mover câmera ou zoom. Em GPU integrada antiga, isso pode gerar queda perceptível de FPS.\n- Há `backdrop-filter: blur(...)` em barras, menus, minimapa, notificações e controles. Blur é caro, sobretudo quando cobre conteúdo que muda.\n- Eventos de `pointermove` atualizam câmera e estado diretamente, sem limitação por `requestAnimationFrame`. Pan, seleção e colaboração podem causar muitas atualizações por segundo.\n- O Desktop faz polling: catálogo de apps a cada 30 s, alertas a cada 20 s, snapshot de workspace a cada 5 s, além de atualização de relógio. Isoladamente é pequeno, mas deve pausar em aba oculta.\n- O caminho crítico inicial importa a tela inteira, incluindo component",
+  "completedAt": "2026-10-06T21:22:23.399Z"
+}

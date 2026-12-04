@@ -1,0 +1,24 @@
+{
+  "id": "41f36ded-dc8b-43ec-b3cf-96f25eca22c2",
+  "taskId": "41f36ded-dc8b-43ec-b3cf-96f25eca22c2",
+  "sessionId": "orbit-m95gjn2u4pz0",
+  "message": "Remova os pools free e desabilitado, deixe apenas um open router (organizado), ajuste pekpik e identifique osbdemais que sobrarem",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "0feb9e80-31db-4792-8388-fe3f804d10b4",
+  "bootId": "cce6ae61-5245-4716-b3c5-232ec2d917ea",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 7,
+    "reason": "assistant-final",
+    "at": "2026-09-17T17:16:00.074Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T17:12:51.814Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T17:16:02.466Z",
+  "result": "Organizei o `packages/aurora/aurora.config.json`: **de 19 para 5 pools**, todos habilitados.\n\n| Pool | Integração | Modelo padrão |\n|---|---|---|\n| `thinkiac-default` | Gateway ThinkIac | `auto` |\n| `deepseek` | API direta DeepSeek | `deepseek-v4-flash` |\n| `openrouter-primary` | OpenRouter | `stealth/union-alpha` |\n| `Pekpik` | API Pekpik, adaptador OpenAI-compatible | `claude-opus-4-7` |\n| `codex-engineer` | Codex CLI | `gpt-5.6-terra` |\n\n**Alterações**\n- Removidos os 7 pools `free-*` e os outros 6 desabilitados.\n- OpenRouter unificado com **2 chaves distintas e 7 modelos**, sem duplicação. Modelos `:free` foram preservados no catálogo.\n- Pekpik recebeu ID, peso e modelo padrão. Corrigido o endpoint de chat para `/v1/chat/completions`, mantendo domínio e credencial.\n- Demais seções preservadas, incluindo ELM e MCP.\n\n**Validação:** JSON válido, 9 testes aprovados e configuração recarregada pelo Runtime. Backup criado. Não fiz chamadas externas para testar autenticação ou disponibilidade dos modelos.",
+  "completedAt": "2026-09-17T17:16:02.466Z"
+}

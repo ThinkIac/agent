@@ -1,0 +1,25 @@
+{
+  "id": "4ca4dd1e-77c1-4879-b62f-6c91cde6dfa3",
+  "taskId": "4ca4dd1e-77c1-4879-b62f-6c91cde6dfa3",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Qual diferença entre o type e o module no @register? também notei o \"exports\" é obrigatório?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T02:27:34.037Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T02:26:55.215Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T02:27:34.048Z",
+  "result": "**`module` declara o provedor; `type` declara o tipo de recurso que ele interpreta.**\n\n| Registro | Responsabilidade |\n|---|---|\n| `@register module notifications` | Define o módulo, suas dependências e seu ciclo de vida: instalação, início e encerramento. |\n| `@register type notification` | Define como interpretar e registrar declarações do tipo `notification`. |\n| `@register notification welcome` | Declara um recurso concreto entregue ao provedor desse tipo. |\n\nUm módulo pode oferecer vários tipos. O mesmo pacote pode declarar módulos, definir tipos e consumir recursos. A extensão **`.type`** identifica o arquivo CoffeeScript e não significa que todo arquivo precisa declarar `@register type`.\n\nSobre **`exports`**: o comentário fornece os metadados, mas o Lógos também precisa encontrar a função correspondente.\n\n```coffee\n###\n# @register notification welcome\n###\nexports.welcome = (nome) ->\n  \"Olá, #{nome}!\"\n```\n\nAqui:\n\n- O bloco declara o recurso `notification` chamado `welcome`.\n- `exports.welcome` disponibiliza seu handler ao carregador.\n\n**É necessário exportar o handler no modelo atual; escrever literalmente `exports.nome =` não é a única forma CommonJS.** Também é possível definir a função e exportá-la:\n\n```coffee\n###\n# @register notification welcome\n###\nwelcome = (nome) ->\n  \"Olá, #{nome}!\"\n\nmodule.exports = { welcome }\n```\n\nUma função apenas local, sem exportação, não é descoberta pelo scanner que conferi.\n\nIsso é diferente de exigir `createRuntimeModule`: você exporta uma função comum, e o `@register` informa seu papel. Se a intenção for registrar funções locais somente pelo comentário, precisamos acrescentar essa associação automática ao compilador.\n\n**Limite da conferência:** a cópia disponível em `/code/think` ainda contém o scanner anterior ao PR #47. Confirmei nela a descoberta por funções exportadas, mas não validei nesta consulta essas duas formas no compilador `.type` do PR.",
+  "completedAt": "2026-11-25T02:27:34.048Z"
+}

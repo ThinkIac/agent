@@ -1,0 +1,23 @@
+{
+  "id": "d5102db7-960b-4ef6-89c7-c0a8439d2be4",
+  "sessionId": "orbit-elga9pmdr19a",
+  "message": "Sugira melhoria no protocolo Engineer e os prompt parts",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "64cf53eb-a8d5-4dcb-9ec1-3887efe7f77b",
+  "bootId": "d052a01a-8cc7-44a4-8554-70ac9a3f5ab8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T22:57:20.930Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T22:56:50.244Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T22:57:21.617Z",
+  "result": "Eu melhoraria o Engineer para manter o rigor sem transformar toda alteração em um processo pesado. Pelo protocolo enviado, o principal problema é exigir o mesmo fluxo para ajustes simples e mudanças de arquitetura.\n\nMinhas sugestões:\n\n| Área | Melhoria |\n|---|---|\n| Escopo | Classificar a tarefa como ajuste pontual, mudança funcional ou mudança estrutural. Escalar documentação e validação conforme impacto. |\n| Blueprint | Exigir plano curto para mudanças funcionais e plano detalhado apenas para mudanças estruturais. |\n| Aprovação | Pedir confirmação quando houver ambiguidade relevante, remoção de capacidade ou ação irreversível. A execução já solicitada não precisa de nova aprovação a cada fase. |\n| Testes | Exigir evidência proporcional ao risco. Bug pede reprodução e regressão; ajuste visual pode usar compilação e validação no navegador. |\n| Documentação | Ler os contratos pertinentes uma vez por tarefa e consultar novamente quando o escopo mudar. |\n| Preservação | Manter a regra atual, registrando comportamentos observáveis e consumidores afetados, sem inventariar partes irrelevantes. |\n| Conclusão | Distinguir código alterado, testes aprovados e versão aceita pelo Runtime. Rejeição do Stabilizer impede declarar a publicação concluída. |\n\nPara os **prompt parts**, eu separaria responsabilidades e condições de ativação:\n\n- **Base permanente:** identidade, idioma, honestidade, autorização e critérios de conclusão.\n- **Contexto da sessão:** diretório, sessão ativa e capacidades disponíveis, fornecidos pelo host.\n- **Engineer sob demanda:** carregado quando houver trabalho de desenvolvimento.\n- **Contratos por capacidade:** views, rotas, dados e eventos entram apenas quando forem relevantes.\n- **Memória selecionada:** decisões e preferências relacionadas à tarefa. Heartbeats e consultas de estatísticas não deveriam ocupar memória durável.\n- **Recibos operacionais:** status, pacote, candidato, erro e próxima ação. Um recibo antigo precisa ter validade explícita para n",
+  "completedAt": "2026-09-08T22:57:21.617Z"
+}

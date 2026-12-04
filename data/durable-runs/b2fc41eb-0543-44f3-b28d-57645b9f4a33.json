@@ -1,0 +1,23 @@
+{
+  "id": "b2fc41eb-0543-44f3-b28d-57645b9f4a33",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Crio o plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T00:29:16.287Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T00:28:04.640Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T00:29:16.601Z",
+  "result": "## Blueprint: validação operacional do `runtime.stability`\n\nObjetivo: validar o supervisor em execução real, inicialmente sem recuperação automática, e somente depois habilitar `reload` nos pacotes seguros.\n\n### 1. Estabelecer a linha de base\n\nAntes do reinício:\n\n- Executar os testes do monitor e o `test:all`.\n- Consultar o impacto do reinício, incluindo sessões e pacotes críticos.\n- Registrar o estado atual de Aurora, CNPJ Scraper e Upgrade.\n- Verificar se `.logos/health.json` está ausente ou válido.\n- Não modificar alterações paralelas já existentes no worktree.\n\nCritério: testes verdes e nenhum bloqueio operacional para reiniciar.\n\n### 2. Reiniciar e observar em modo `report`\n\nReiniciar o runtime uma única vez, preservando:\n\n- Aurora em `recovery: \"report\"`.\n- CNPJ Scraper em `recovery: \"report\"`.\n- Upgrade em `recovery: \"report\"`.\n\nApós o boot, consultar `runtime_status`, `runtime_package_diagnostics` e `/__health`.\n\nFluxo esperado:\n\n```mermaid\nflowchart LR\n    A[Reinício autorizado] --> B[active + unknown]\n    B --> C[Primeiras sondas]\n    C --> D[healthy]\n    C --> E[degraded]\n    C --> F[unhealthy]\n    D --> G[Observação]\n    E --> G\n    F --> G\n```\n\nCritério: os três pacotes permanecem `active`, recebem sondas e alcançam um estado de saúde coerente.\n\n### 3. Janela de observação\n\nObservar por pelo menos 30 minutos, cobrindo vários ciclos de 30 segundos.\n\nRegistrar:\n\n- Transições de saúde.\n- Horário da última sonda.\n- Falhas e sucessos consecutivos.\n- Eventos `package:health_changed`.\n- Ausência de sondas sobrepostas.\n- Conteúdo sanitizado e permissões do ledger.\n- Uso de CPU e memória do supervisor.\n- Falsos positivos causados por autenticação ou middleware das rotas.\n\nCritério: nenhuma recuperação ocorre em `report`, nenhuma credencial aparece no ledger e não há oscilação injustificada.\n\n### 4. Testes de falha controlada\n\nNão provocar falhas diretamente nos pacotes reais. Criar testes isolados que exercitem:\n\n- Resposta `degraded`.\n- Resposta `unhealthy`.\n- ",
+  "completedAt": "2026-09-06T00:29:16.601Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "88d46e6d-0051-4de0-94bd-f3a665b56bf2",
+  "sessionId": "orbit-5d81hcfyql93",
+  "message": "Crie o máximo de granularidade possivel.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e749bbce-c412-400c-9207-74478fc6f3d6",
+  "bootId": "63595b4a-2e44-4264-a82c-9ee29761b8b8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-08T20:44:10.103Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-08T20:43:15.999Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-08T20:44:10.442Z",
+  "result": "Sim. O blueprint passa a prever **permissões por pacote, ação e recurso**, com escopo de dados independente. Um cargo pode permitir consultar uma caixa específica sem permitir enviar, excluir ou configurar essa caixa.\n\n| Pacote | Permissões separadas |\n|---|---|\n| **CNPJ Scraper** | Criar pesquisa, executar, acompanhar, cancelar, consultar resultados, exportar, excluir; criar, editar, usar e excluir templates; compartilhar pesquisas |\n| **Inbox** | Visualizar caixas autorizadas, ler mensagens, consultar e baixar anexos, marcar como lida, organizar, criar rascunho, enviar, responder, encaminhar, excluir; criar campanhas, editar, iniciar, pausar e consultar resultados |\n| **WhatsApp Manager** | Visualizar instâncias autorizadas, ler conversas, enviar texto, enviar mídia, baixar mídia, gerenciar contatos; criar, editar, iniciar e interromper campanhas; conectar e desconectar instâncias |\n| **Flows** | Visualizar, criar, duplicar, editar, excluir, executar, cancelar, ativar e desativar; configurar agendamentos, eventos e webhooks; consultar execuções, logs e resultados; compartilhar |\n\nCada concessão terá quatro dimensões:\n\n| Dimensão | Exemplo |\n|---|---|\n| Ação | `inbox.messages.send` |\n| Recurso | Somente a caixa Atendimento |\n| Escopo | Próprios ou compartilhados com o cargo Suporte |\n| Efeito | Permitir ou negar explicitamente |\n\n**Criar, usar e compartilhar são permissões distintas.** Poder usar uma caixa, instância ou credencial não permite revelar seu segredo, alterar sua configuração ou conceder acesso a terceiros. A administração de credenciais e permissões permanece exclusiva do administrador inicialmente.\n\nNo **Flows**, editar e executar também serão independentes. O funcionário poderá construir automações quando autorizado, mas cada etapa precisará respeitar suas permissões sobre o pacote, a ação e o recurso de destino.\n\nExecuções agendadas terão um responsável identificado e permissões revalidadas a cada execução. Bloquear esse responsável ou revogar seu a",
+  "completedAt": "2026-09-08T20:44:10.442Z"
+}

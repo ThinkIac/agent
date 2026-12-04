@@ -1,0 +1,25 @@
+{
+  "id": "8a7a970a-213b-40f2-9329-9de6db753de8",
+  "taskId": "8a7a970a-213b-40f2-9329-9de6db753de8",
+  "sessionId": "orbit-p7tkz9r1k28p",
+  "message": "Conectei um usuario e dei like nele e nao apareceu na view",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7fc46b75-8e6f-4922-8df8-1468645eb648",
+  "bootId": "77b2fd00-3627-4586-a7bc-812e68e300c1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T19:58:13.485Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T19:56:01.238Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T19:58:13.501Z",
+  "result": "Corrigi o caminho do evento no código local.\n\nO source agora ouve `tiktok-live:event`, o canal canônico que o bridge realmente entrega, e filtra apenas `type: \"like\"`. Antes ele dependia do canal específico `tiktok-live:like`, que não era o padrão seguido pelos demais consumidores.\n\nValidação aprovada:\n\n- 4 testes do `tiktok-live-hearts`\n- Teste real: um like do bridge vira evento consumível pela view\n- `git diff --check` sem erros\n\nAinda é necessário recarregar apenas o pacote `tiktok-live-hearts` para a instância ativa registrar o novo hook. Não reiniciei nada.",
+  "completedAt": "2026-10-30T19:58:13.501Z"
+}

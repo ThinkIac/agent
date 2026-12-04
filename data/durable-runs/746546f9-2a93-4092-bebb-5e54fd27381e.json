@@ -1,0 +1,25 @@
+{
+  "id": "746546f9-2a93-4092-bebb-5e54fd27381e",
+  "taskId": "746546f9-2a93-4092-bebb-5e54fd27381e",
+  "sessionId": "orbit-lmw7wf1z1fho",
+  "message": "E qual lógica está sendo usada para ler os editais?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5e92ff6d-873c-47b2-b0d3-fe187d66cc57",
+  "bootId": "f03c5eb0-ad0a-4c35-b683-785794949610",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-03T03:14:17.636Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-03T03:12:59.060Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-03T03:14:17.650Z",
+  "result": "A lógica atual é uma triagem documental determinística, baseada em texto extraído e expressões regulares. Não há chamada de LLM para “entender” semanticamente o edital nesse fluxo.\n\n1. O Radar consulta o PNCP, obtém os dados estruturados do edital, itens e lista de anexos.\n\n2. Baixa cada documento publicado e tenta extrair texto:\n\n   • PDF: usa `pdftotext`  \n   • ZIP: abre PDFs, TXT, CSV, HTML e DOCX, inclusive ZIPs internos até três níveis  \n   • Limite de 12 MB por arquivo  \n   • Marca como `lido`, `sem_texto_extraivel`, `indisponivel` ou `pendente`\n\n   Implementação em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:609).\n\n3. Classifica o documento pelo título e tipo, por exemplo:\n\n   • edital  \n   • termo de referência  \n   • impugnação  \n   • recurso  \n   • pedido de esclarecimento\n\n4. Procura exigências por padrões de texto, como:\n\n   • habilitação jurídica  \n   • regularidade fiscal e trabalhista  \n   • qualificação técnica  \n   • balanço e qualificação econômica  \n   • declarações  \n   • amostras, catálogos e fichas técnicas\n\n5. Procura cláusulas específicas usando regras regex para prazo de proposta, entrega, garantia, pagamento, reajuste, penalidades, julgamento, consórcio, subcontratação, recursos e impugnações. Para cada ocorrência, salva trechos de evidência e uma ação recomendada. Isso está em [core.js](/root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:728).\n\n6. Extrai alguns dados-chave, como validade da proposta, prazo de entrega, pagamento, garantia e valor estimado.\n\n7. Compara com até três editais semelhantes, mas lê somente um documento representativo de cada processo. Essa comparação serve como referência histórica, não como regra definitiva.\n\n8. Cruza as exigências encontradas com os documentos da empresa. O cruzamento atual é por categoria e validade:\n\n   • `atende`: há documento disponível e válido  \n   • `vencido`: existe, mas está vencido  \n   • `pendente`: não há documento correspondente\n\n   Essa",
+  "completedAt": "2026-10-03T03:14:17.650Z"
+}

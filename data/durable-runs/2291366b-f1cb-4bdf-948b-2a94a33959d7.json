@@ -1,0 +1,25 @@
+{
+  "id": "2291366b-f1cb-4bdf-948b-2a94a33959d7",
+  "taskId": "2291366b-f1cb-4bdf-948b-2a94a33959d7",
+  "sessionId": "orbit-a9qejmdx1hcp",
+  "message": "Não consegui achar o PocketTTS na tela de modelos para baixar e usar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T15:57:30.262Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T15:54:02.067Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T15:57:30.291Z",
+  "result": "Corrigido no código do mobile.\n\nO PocketTTS agora aparece em `Access > Models > Voz`, com:\n\n- `Baixar PocketTTS`\n- tamanho e RAM estimada\n- remoção do modelo\n- botão `Configurar voz`, que abre a gravação ou seleção da referência\n\nA causa era simples: ele estava disponível somente em `Voice`, não no catálogo de `Models`.\n\nValidação aprovada:\n\n- `flutter analyze lib/access/model_access.dart lib/main.dart`\n- 8 testes de voz aprovados\n\nArquivos alterados: [model_access.dart](/root/code/ThinkIac/apps/mobile/lib/access/model_access.dart) e [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart).\n\nA APK `1.0.64` já publicada não contém esse ajuste. Ainda é necessário gerar e publicar uma nova APK para ele aparecer no aparelho.",
+  "completedAt": "2026-10-18T15:57:30.291Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "b257eed1-8e73-4f77-a1db-c850fb4b38c6",
+  "sessionId": "orbit-fgcq3hlfrts2",
+  "message": "Vamos nessa.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a901bf9a-9e6e-42f3-a4a1-784f6e3a1ceb",
+  "bootId": "1c27402a-db5b-4f45-9394-0cc39c83f3f9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T04:59:59.760Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T04:56:31.614Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T05:00:01.178Z",
+  "result": "Implementado.\n\nA causa provável foi corrigida: o runtime não preservava o corpo bruto necessário para validar a assinatura HMAC da Meta. Agora o webhook valida os bytes originais.\n\nTambém:\n\n- Mensagem aceita pela Meta aparece como “aceita pela Meta · aguardando entrega”, não como entregue.\n- Status entregue, lida e falha só mudam após webhook.\n- Painel Meta mostra diagnóstico do último webhook autenticado e de rejeições de assinatura.\n- Nenhum payload, token ou segredo é salvo no diagnóstico.\n\nValidação aprovada: 369 testes do Lógos e 36 do WhatsApp Manager.\n\nFalta apenas reiniciar o runtime para aplicar a mudança compartilhada do Lógos. Não consegui solicitar o reinício pelo endpoint local porque ele exige sessão autenticada. Após reiniciar, envie uma mensagem de teste e confira o painel da instância Meta.",
+  "completedAt": "2026-09-02T05:00:01.178Z"
+}

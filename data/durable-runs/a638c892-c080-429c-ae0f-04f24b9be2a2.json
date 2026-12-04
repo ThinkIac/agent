@@ -1,0 +1,25 @@
+{
+  "id": "a638c892-c080-429c-ae0f-04f24b9be2a2",
+  "taskId": "a638c892-c080-429c-ae0f-04f24b9be2a2",
+  "sessionId": "orbit-75jjqvw8i34e",
+  "message": "O que falta em relação ao plano de BLUEPRINT-RUNTIME-MODELOS-MULTIMODAIS.md?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-22T10:22:12.846Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-22T10:21:20.664Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-22T10:22:12.867Z",
+  "result": "Ainda falta a maior parte do plano multimodal. O estado real é: fundação parcialmente implementada, reranker funcional e OCR de imagem implementado, mas sem validação física. As demais famílias estão apenas declaradas no catálogo como indisponíveis.\n\n## Situação por fase\n\n| Fase | Estado | O que falta |\n|---|---|---|\n| 0. Medição e limites | Não iniciada | Matriz de aparelhos, benchmark reproduzível, RSS, temperatura, energia, estabilidade, limites de admissão e validação de licenças |\n| 1. Fundação comum | Parcial | Broker completo de recursos, autorização por pacote, artefatos consumíveis, Biblioteca/Playground completos, unificação do instalador de voz e regressão integral |\n| 2. Visão leve | Parcial | OCR está presente; faltam detecção, segmentação, VLM, profundidade e conjuntos reais de regressão |\n| 3. Imagem | Ausente | Diffusion, text-to-image, img2img, inpainting e upscale |\n| 4. Áudio | Ausente | Diarização, redução de ruído, separação, conversão de voz, efeitos e música |\n| 5. Vídeo | Ausente | Compreensão, busca e animação curta de imagem |\n| 6. Auxiliares e 3D | Ausente | Moderação, segurança, avaliação, tradução pelo serviço comum e reconstrução 3D |\n\n## Pendências da fundação\n\n- `resourceBudget` é recebido, mas não aplicado.\n- As políticas `prefer-local` e `remote-allowed` são aceitas, mas não há fallback remoto implementado nem confirmação de envio de dados.\n- O pacote chamador pode virar apenas `\"unknown\"`. Não há autorização que limite cada pacote às tarefas declaradas.\n- A rota `POST /local-inference/run` não está marcada com autenticação, ao contrário das rotas de jobs.\n- O broker serializa operações pesadas e descarrega GGUF, mas não aplica RAM, temperatura, bateria ou energia como regras de admissão.\n- Não há interface formal `EngineAdapter`; existem executores JavaScript e caminhos nativos específicos.\n- O cancelamento nativo cobre llama.cpp. OCR do ML Kit não tem cancelamento cooperativo durante o processamento.\n- Jobs não retomam execução. E",
+  "completedAt": "2026-10-22T10:22:12.867Z"
+}

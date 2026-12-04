@@ -1,0 +1,23 @@
+{
+  "id": "f879c814-91f0-43b8-bad5-538c9d1afca7",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "É que não está enriquecendo, cancelei pq todos tão assim",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T20:48:45.780Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T20:47:17.145Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T20:48:46.849Z",
+  "result": "Você tinha razão: o enriquecimento atual falha para CNPJs recentes.\n\nValidei os mesmos CNPJs da fila:\n\n- OpenCNPJ: `404` para os dois primeiros.\n- BrasilAPI: `403 Forbidden` neste servidor.\n- CNPJá: `200` para todos, inclusive empresas abertas em julho de 2026.\n- ReceitaWS: `200` para todos também.\n\nO CNPJá oferece dados cadastrais, contatos, CNAEs e sócios, com atualização de até 45 dias e limite de 5 consultas/minuto. [Documentação](https://cnpja.com/api/open) O ReceitaWS gratuito também funciona, mas tem limite menor e usa cache. [Documentação](https://receitaws.com.br/api)\n\nPlano:\n\n1. CNPJá como fonte principal.\n2. ReceitaWS como fallback.\n3. OpenCNPJ e BrasilAPI como fallbacks finais.\n4. Ajustar o ritmo para respeitar 5 consultas/minuto.\n5. Mostrar no log qual fonte respondeu e o motivo preciso quando não houver dados.\n6. Adicionar testes com os formatos reais dessas APIs.\n\nConfirma que aplico?",
+  "completedAt": "2026-09-02T20:48:46.849Z"
+}

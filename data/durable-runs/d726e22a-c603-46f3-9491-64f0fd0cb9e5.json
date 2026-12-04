@@ -1,0 +1,25 @@
+{
+  "id": "d726e22a-c603-46f3-9491-64f0fd0cb9e5",
+  "taskId": "d726e22a-c603-46f3-9491-64f0fd0cb9e5",
+  "sessionId": "vh9kwv694s9n",
+  "message": "PyBot chama Tools? Poderia ser usado como modelo de um especialista? E quais otimizações compatíveis com ThinkIac da pra integrar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "61d0ec2d-6ddd-4813-a2d9-d701911389de",
+  "bootId": "4531a92c-59e6-4183-9fc1-2a2c36cba5a1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T05:56:16.950Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T05:55:28.015Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T05:56:28.985Z",
+  "result": "Sim, pode ser usado como “modelo” de um Specialist, mas precisamos distinguir o PyBot original do pacote que portamos.\n\n### PyBot chama Tools?\n\nO PyBot original não implementa function calling nem executa ferramentas externas como um agente moderno. Seus módulos Python analisam a mensagem, consultam memória/conhecimento e propõem respostas; o árbitro escolhe uma delas. O projeto é baseado em regras, regex e tabelas, sem modelo neural. [Repositório oficial](https://github.com/huggingface/pybot)\n\nNosso pacote já possui a base correta para acrescentar isso: uma proposta pode representar texto ou uma ação estruturada. Contudo, o ciclo completo ainda precisa ser conectado:\n\n```text\nmensagem\n   ↓\nmódulos propõem texto ou tool_call\n   ↓\nárbitro escolhe uma proposta\n   ↓\nProvider devolve tool_calls\n   ↓\nagente ThinkIac executa a Tool autorizada\n   ↓\nresultado volta como role: \"tool\"\n   ↓\nPyBot interpreta e produz a resposta final\n```\n\nA Tool deve ser executada somente depois da arbitragem. Isso evita que módulos perdedores causem efeitos externos.\n\n### Pode ser modelo de um Specialist?\n\nSim. Arquiteturalmente, o melhor encaixe é publicar cada bot criado no estúdio como um modelo de um Provider local:\n\n```text\nSpecialist\n  provider: pybot\n  model: elisa:v1\n  tools: [projects.search, memory.recall]\n```\n\nO Provider receberia:\n\n- `messages`\n- `tools`\n- `tool_choice`\n- parâmetros do modelo publicado\n\nE devolveria uma resposta compatível:\n\n```json\n{\n  \"choices\": [{\n    \"message\": {\n      \"role\": \"assistant\",\n      \"content\": null,\n      \"tool_calls\": [{\n        \"id\": \"call_...\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"projects.search\",\n          \"arguments\": \"{\\\"query\\\":\\\"PyBot\\\"}\"\n        }\n      }]\n    }\n  }]\n}\n```\n\nNa rodada seguinte, o motor receberia o resultado da Tool e continuaria a conversa. Esse é também o ciclo normalmente usado em APIs de tool calling: solicitação estruturada, execução externa e mensagem `role: \"tool\"` com o resultado. [Do",
+  "completedAt": "2026-11-30T05:56:28.985Z"
+}

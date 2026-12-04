@@ -1,0 +1,25 @@
+{
+  "id": "9dae4658-13e9-48fa-a3f4-d2618406f8ab",
+  "taskId": "9dae4658-13e9-48fa-a3f4-d2618406f8ab",
+  "sessionId": "vdt9472sxwio",
+  "message": "Implemente esses novos nums pr",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T03:33:00.784Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T03:27:25.148Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T03:33:00.800Z",
+  "result": "Implementei o suporte a hooks declarativos no executor isolado. As fases `before`, `transform` e `after` recebem o evento e o ID do fluxo, e o cancelamento chega ao `AbortSignal` do processo filho.\n\n- [ThinkIac PR #64](https://github.com/ThinkIac/ThinkIac/pull/64) integra os hooks e adiciona o teste de ponta a ponta ao CI.\n- [isolated-runtime PR #2](https://github.com/ThinkIac/isolated-runtime/pull/2) transporta contexto e cancelamento via IPC. O PR #64 depende dele.\n\nPassaram 10 testes do executor, 4 de integração e 17 do ThinkIac, além do build e do teste de inicialização e encerramento do kernel. Os dois PRs estão abertos, com validação remota pendente.",
+  "completedAt": "2026-11-27T03:33:00.800Z"
+}

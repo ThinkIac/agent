@@ -1,0 +1,24 @@
+{
+  "id": "fd43596f-a8d8-4738-af71-5756e1cef679",
+  "taskId": "fd43596f-a8d8-4738-af71-5756e1cef679",
+  "sessionId": "orbit-sp70axuk1u4o",
+  "message": "Zero touch? Como é?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T21:33:05.337Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T21:32:16.025Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T21:33:06.480Z",
+  "result": "Zero-touch é o provisionamento automático de aparelhos corporativos.\n\nFunciona assim:\n\n1. A empresa compra celulares compatíveis de um revendedor autorizado.\n2. O revendedor vincula os aparelhos à conta Android zero-touch da empresa.\n3. No portal zero-touch, a empresa escolhe o sistema de gerenciamento e configura o modo Device Owner.\n4. O aparelho é entregue ainda lacrado.\n5. Ao ligar e conectar à internet, ele consulta o Google.\n6. O Android baixa o controlador de políticas, configura o Device Owner e aplica as regras automaticamente.\n\nMesmo depois de uma restauração de fábrica, o aparelho consulta o Google e volta a ser gerenciado enquanto continuar vinculado à empresa.\n\nPara o app criado pelo Flutter Studio, há uma exigência importante: gerar o APK com `DeviceAdminReceiver` não basta. Para aparecer diretamente no zero-touch como DPC próprio, o aplicativo precisa estar publicado no Google Play e homologado/integrado como solução EMM compatível. Os DPCs selecionáveis no portal são os reconhecidos pelo serviço zero-touch. [Documentação do fluxo](https://developers.google.com/zero-touch/guides/customer/emm)\n\nO caminho mais simples para o ThinkIac seria:\n\n- Agora: provisionamento por QR Code para instalar o app como Device Owner.\n- Depois: integração com Android Management API, usando o Android Device Policy do Google.\n- Escala empresarial: integração e homologação EMM/zero-touch própria.\n\nPortanto, zero-touch não é uma opção adicional no APK. É uma infraestrutura de cadastro do aparelho, portal empresarial, Google Play e gerenciamento remoto. Para testes e instalações pequenas, QR Code é bem mais acessível. Para centenas de aparelhos enviados diretamente aos clientes, zero-touch faz bastante sentido. [Visão geral oficial](https://developers.google.com/zero-touch/guides/overview)",
+  "completedAt": "2026-09-15T21:33:06.480Z"
+}

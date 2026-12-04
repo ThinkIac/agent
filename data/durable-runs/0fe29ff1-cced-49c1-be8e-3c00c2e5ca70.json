@@ -1,0 +1,25 @@
+{
+  "id": "0fe29ff1-cced-49c1-be8e-3c00c2e5ca70",
+  "taskId": "0fe29ff1-cced-49c1-be8e-3c00c2e5ca70",
+  "sessionId": "orbit-36ohcwc6hj6e",
+  "message": "O OTA do apps/mobile já tem o ThinkIac providers que configura um provedor automático já?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0d1d0092-afd8-4827-9206-43d796f1a28c",
+  "bootId": "1c23f2e6-eb9a-4249-97aa-6d68fc25a9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T01:28:56.349Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T01:28:21.999Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T01:28:56.365Z",
+  "result": "Sim, mas é o provedor local, não o ThinkIac Orbit remoto.\n\nO OTA já entrega e configura automaticamente o pool:\n\n- `thinkiac-mobile-local`\n- provider: `thinkiac-edge`\n- URL local: `http://127.0.0.1:5040`\n- sem chave/API credential\n- modelos descobertos no armazenamento do aparelho\n\nNa inicialização Android, o runtime define `THINKIAC_EDGE_LOCAL_PROVIDER=1` e o `thinkiac-provider` evita deliberadamente o auto-provisionamento do Orbit remoto. Isso preserva boot offline e impede que credenciais cloud sejam incluídas no OTA.\n\nO estado privado do provider e o `agent.config.json` também sobrevivem a atualizações OTA. Portanto: o OTA deixa o provider local pronto automaticamente; o provedor cloud automático não é ativado no mobile.",
+  "completedAt": "2026-10-06T01:28:56.365Z"
+}

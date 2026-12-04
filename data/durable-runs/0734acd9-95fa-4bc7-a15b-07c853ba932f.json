@@ -1,0 +1,25 @@
+{
+  "id": "0734acd9-95fa-4bc7-a15b-07c853ba932f",
+  "taskId": "0734acd9-95fa-4bc7-a15b-07c853ba932f",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Ele é capaz de chamar funções?\nEu pensei em migrar como um pacote separado, como um estúdio para criar novos que viram Providers adaptados para conversar (entra no lugar do modelo) e depois poder associar ao Specialists como um modelo comum.\n\nÉ viável?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9505016a-1cc8-49b1-ad27-3f2597ef6ba6",
+  "bootId": "9dbc8e78-c77c-407b-887c-32b168490ab1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T02:53:41.412Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T02:52:53.655Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T02:53:41.763Z",
+  "result": "Sim, **é viável**, e entendi melhor sua proposta: o estúdio criaria motores conversacionais especializados, publicaria cada um como um “modelo” de um Provider local e permitiria selecioná-los no Specialists. Isso aproveita a forma como o ThinkIac já configura modelos e ferramentas.\n\nSobre chamar funções, há duas coisas diferentes:\n\n- **Funções Python internas:** sim. O PyBot é código Python; seus módulos executam funções para interpretar mensagens e propor respostas.\n- **Ferramentas externas no formato de um modelo com function calling:** não encontrei evidência de que o PyBot original ofereça esse protocolo. A descrição do projeto apresenta módulos que propõem respostas e um árbitro que escolhe entre elas. Seria preciso acrescentar uma camada que decida quando solicitar uma ferramenta, monte os argumentos e interprete o resultado. [Fonte: repositório do PyBot](https://github.com/huggingface/pybot).\n\nNo ThinkIac, o caminho que examinei favorece sua ideia. O catálogo de [Providers](/root/code/ThinkIac/apps/thinkiac/packages/providers/providers.js:213) já aceita um endpoint compatível com OpenAI e uma lista de modelos. O [Specialists](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/executor.js:22) seleciona um modelo e envia ao agente uma lista permitida de ferramentas. Portanto, o pacote novo poderia disponibilizar um serviço local compatível, com cada especialista publicado aparecendo como um modelo.\n\nO fluxo seria assim:\n\n1. No estúdio, você cria e testa um motor especializado, com regras, conhecimento, exemplos e ações previstas.\n2. Publica uma versão, que passa a ter um identificador de modelo no Provider local.\n3. No Specialists, escolhe esse Provider e modelo e configura as ferramentas permitidas.\n4. Quando uma regra exigir uma ferramenta, o motor retorna uma chamada estruturada. O agente do ThinkIac executa a ferramenta autorizada e devolve o resultado ao motor para compor a resposta.\n\nA parte decisiva é o passo 4: **compatibilidade de API não cria ",
+  "completedAt": "2026-11-30T02:53:41.763Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "6ac97ae3-fe4c-4214-9188-88f4697c08cd",
+  "taskId": "6ac97ae3-fe4c-4214-9188-88f4697c08cd",
+  "sessionId": "k0j4hqdjg0e8",
+  "message": "Versão em /Think está ENOENT: no such file or directory, open '/code/think/packages/agent/data/durable-runs/8df5eb0b-62a5-475a-aee6-92de52b4df40.json.d8c71127-34e1-41a3-a5cd-c08ed9a51e3b.tmp'",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T05:55:50.241Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T05:52:54.595Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T05:55:50.248Z",
+  "result": "Corrigido e publicado em `main`: `1d76d61`.\n\n- Restaurei `/code/think/packages/agent/data/durable-runs` com permissão restrita.\n- O gravador agora recria essa pasta antes de cada escrita atômica, evitando novo `ENOENT` caso ela suma após o processo iniciar.\n- Adicionei teste de regressão para esse cenário.\n\nValidação: 11 testes do armazenamento durável passaram e o branch está sincronizado com `origin/main`.",
+  "completedAt": "2026-11-13T05:55:50.248Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "5cd01c08-d437-46ae-9d06-b91b68060533",
+  "taskId": "5cd01c08-d437-46ae-9d06-b91b68060533",
+  "sessionId": "orbit-0lestuc25xya",
+  "message": "https://github.com/Loukious/TikTokStreamKeyGenerator\n\nQual engenharia desse cara?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c503f02-f703-4e63-baa2-393456b86a0c",
+  "bootId": "a8c9e66e-fc5a-4b6f-b8b7-2fb8c6cf9934",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T21:18:07.486Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T21:14:48.512Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T21:18:07.512Z",
+  "result": "É engenharia reversa aplicada, com bastante integração de sistemas.\n\nEle não “gera uma chave” do zero. O software usa uma sessão TikTok já autenticada, cria uma sala LIVE, obtém o RTMP real e coloca um proxy local entre o OBS e o TikTok:\n\n```text\nOBS → proxy RTMP/FFmpeg local → metadados e assinatura → TikTok LIVE\n```\n\nO diferencial técnico está em cinco frentes:\n\n- Engenharia reversa de protocolo: reproduz fluxos do TikTok LIVE Studio, parâmetros de cliente, perfis de dispositivo e assinaturas de requisições.\n- Engenharia de streaming: recebe RTMP do OBS, injeta o caminho de metadados exigido pelo TikTok e reenvia ao destino real via FFmpeg.\n- Emulação de cliente: perfis separados para desktop e Android, identificadores de instalação, fingerprints e fluxos distintos de criação de LIVE.\n- Produto desktop: aplicação Python/PySide6 com login, importação de cookies, chat, gifts, campanhas, configurações e atualizações.\n- Operação resiliente: workers para não travar a UI, tratamento tipado de erros, reconexão, relatórios entre processos e testes.\n\nA parte mais sofisticada não está toda aberta. O repositório declara que as assinaturas sensíveis de requisição e de frames são feitas por uma API hospedada via RapidAPI, não pelos algoritmos no código público. Então ele provavelmente domina muito bem a integração e o protocolo observado, mas mantém o núcleo mais valioso, a assinatura antiabuso do TikTok, como serviço privado. [README do projeto](https://github.com/Loukious/TikTokStreamKeyGenerator)\n\nMinha leitura: é trabalho de um engenheiro de integração e reverse engineering experiente, provavelmente com boa vivência em tráfego HTTP, aplicações desktop e streaming. Não é uma arquitetura elegante no sentido de produto corporativo comum, pois o arquivo principal tem mais de 5 mil linhas, mas é engenharia prática forte em uma superfície difícil e instável.\n\nA fragilidade central é estrutural: depende de endpoints e mecanismos internos do TikTok. Uma mudança no protocolo, nas a",
+  "completedAt": "2026-10-17T21:18:07.512Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "355cff85-cd0d-450d-b5a1-d886d8858942",
+  "taskId": "355cff85-cd0d-450d-b5a1-d886d8858942",
+  "sessionId": "orbit-5wkbcjiawxaf",
+  "message": "Pensando em interfaces globais, desde celular, televisões, celular dobráveis, notebooks, computadores e tudo mais.\n\nComo seria o framework unificador?\nEu pensei em Brightscript do Roku pela fato de ser algo ligado a dispositivos de controle, sem touch por exemplo, mas que é uma base sólida para teclado e mouse.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ff3560aa-7b6f-4c97-ab00-38b22c10a516",
+  "bootId": "2a041b5b-1f19-4dff-aa17-1a4d35ccb89a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-16T17:07:07.220Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-16T17:05:55.291Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-16T17:07:07.239Z",
+  "result": "Eu usaria BrightScript como inspiração de interação, não como base tecnológica: ele força uma interface previsível para controle remoto, foco, teclado e estados explícitos. Isso é excelente para TV e também melhora desktop. Mas, sozinho, é limitado para mobile, gráficos modernos e ecossistema.\n\nO framework unificador deveria ser orientado a “capacidades”, não a tipos de aparelho.\n\n```text\nAplicação declarativa\n        ↓\nModelo de intenção e navegação\n        ↓\nSistema de foco + entradas normalizadas\n        ↓\nLayout responsivo por capacidade\n        ↓\nRenderizadores: mobile, TV, desktop, web, wearable…\n```\n\nA ideia central: a mesma tela descreve objetivos e hierarquia, e o Runtime adapta interação e composição.\n\n| Camada | Responsabilidade |\n|---|---|\n| Intenção | “abrir item”, “voltar”, “selecionar”, “buscar”, não “clicar em X” |\n| Entrada | Touch, mouse, teclado, controle, voz, gesto, leitor de tela |\n| Foco | Ordem explícita de navegação para controle/teclado |\n| Layout | Compacto, expandido, duas colunas, múltiplas janelas, dobrável |\n| Renderização | Componentes nativos ou uma superfície gráfica comum |\n\nExemplo de um componente:\n\n```ts\n<Collection\n  items={movies}\n  selection=\"focusable\"\n  onActivate={openMovie}\n  layout={{\n    compact: \"list\",\n    medium: \"grid\",\n    large: \"grid-with-details\",\n    tv: \"horizontal-rails\"\n  }}\n/>\n```\n\nNo celular, ele responde a toque e swipe.  \nNo notebook, a mouse, teclado e atalhos.  \nNa TV, usa foco visível, setas, OK e Back.  \nEm um dobrável aberto, pode virar lista à esquerda e detalhes à direita.\n\nOs princípios que eu fixaria:\n\n- Foco é cidadão de primeira classe, nunca um remendo para TV.\n- Toda ação tem equivalente sem touch.\n- “Voltar” é uma regra de navegação global e consistente.\n- Componentes expõem semântica, não apenas pixels: `selectable`, `dismissible`, `primaryAction`, `dangerous`.\n- Layout usa largura, altura, proporção, dobradiça, distância de visualização e método de entrada, não apenas breakpoints.\n- Acess",
+  "completedAt": "2026-10-16T17:07:07.239Z"
+}

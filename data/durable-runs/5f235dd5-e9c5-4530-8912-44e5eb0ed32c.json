@@ -1,0 +1,24 @@
+{
+  "id": "5f235dd5-e9c5-4530-8912-44e5eb0ed32c",
+  "taskId": "5f235dd5-e9c5-4530-8912-44e5eb0ed32c",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Porquê ele demora muito? Será que podemos pensar na hipótese de ele já criar pré etapas, como Abrir o Instagram pode ser reaproveitado de forma dinâmica e inteligente por device?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T17:11:39.594Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T17:10:48.194Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T17:11:42.013Z",
+  "result": "Sim. A demora vem principalmente do fato de que hoje “abrir o Instagram” não é uma ação nativa. O agente precisa:\n\n1. Consultar o aparelho.\n2. Capturar a tela.\n3. Interpretar visualmente.\n4. Tocar nas coordenadas.\n5. Capturar novamente para confirmar.\n6. Repetir isso até chegar ao perfil.\n\nO código atual confirma que o Android oferece apenas ações básicas como `status`, `screenshot`, `tap` e `key`. Não existe ainda uma ação direta `abrir aplicativo`: [index.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/index.js) e [thinkiac-android-bridge](/root/code/ThinkIac/apps/thinkiac/packages/android-device/remote/thinkiac-android-bridge).\n\nA melhor solução seria criar primitivas reutilizáveis por aparelho, por exemplo:\n\n```text\nandroid_open_app(device, \"instagram\")\nandroid_ensure_screen(device, \"instagram.profile\")\nandroid_read_metric(device, \"followers\")\n```\n\n“Abrir Instagram” seria executado diretamente pelo package Android, provavelmente `com.instagram.android`, sem depender da posição do ícone. O sistema confirmaria qual app ficou em primeiro plano e somente recorreria à navegação visual se a ação direta falhasse.\n\nPara ficar dinâmico e inteligente, cada device poderia manter um perfil contendo:\n\n- Aplicativos instalados e seus package names.\n- Tamanho, densidade e orientação da tela.\n- Versão dos aplicativos.\n- Última tela conhecida e horário da observação.\n- Receitas já validadas naquele aparelho.\n- Taxa de sucesso e duração média de cada receita.\n\nO reaproveitamento precisa ser de intenções e estados, não de coordenadas fixas. Coordenadas quebram quando muda o aparelho, a resolução ou o layout do Instagram.\n\nCom essa estrutura, a próxima consulta de seguidores começaria do último estado confiável. Se o Instagram já estivesse aberto no perfil, pularia todas as pré-etapas. Se estivesse fechado, usaria a ação direta de abertura. Isso deve remover várias rodadas de modelo, screenshot e ADB, que hoje são a parte mais lenta.\n\nMinha recomendação é implementar ",
+  "completedAt": "2026-09-15T17:11:42.013Z"
+}

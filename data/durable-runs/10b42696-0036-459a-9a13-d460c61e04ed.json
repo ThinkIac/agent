@@ -1,0 +1,24 @@
+{
+  "id": "10b42696-0036-459a-9a13-d460c61e04ed",
+  "taskId": "10b42696-0036-459a-9a13-d460c61e04ed",
+  "sessionId": "orbit-n8nwbpb2t3bq",
+  "message": "Não precisa ser agrupado por pacotes em si, senão houver baixado apenas o recurso não é disponível no Runtime, a ideia é que ao baixar ele ofereça o recurso como um Provider configurado, como o LLM selecionável no InputBar\n\nO usuário tem que poder entrar e baixar, embora alguns sejam recomendados.\n\nO critério de aceite é baixar um modelo previamente e usar direto no Runtime como ponte rodando LLM local, integrado com Laya para suprir Jev quando também baixado.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:15:40.288Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:14:37.657Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:15:41.189Z",
+  "result": "Entendido. A unidade correta é o recurso instalado, não um pacote fechado.\n\n## Arquitetura revisada\n\nCada modelo ou motor aparece individualmente no catálogo. O download instala o recurso e registra automaticamente um Provider no Runtime.\n\n```text\nCatálogo\n   |\n   | download individual\n   v\nRecurso instalado\n   |\n   v\nProvider local registrado\n   |\n   +> InputBar\n   +> Tasks\n   +> Aurora\n   +> Jev\n```\n\n## Estados do recurso\n\n| Estado | Comportamento |\n|---|---|\n| Disponível no catálogo | Pode ser visualizado e baixado |\n| Recomendado | Recebe destaque, mas não é obrigatório |\n| Baixando | Exibe progresso, tamanho e cancelamento |\n| Instalado | Registra suas capacidades no Runtime |\n| Validado | Pode ser selecionado e executado |\n| Incompatível | Continua instalado, mas não é oferecido ao Runtime |\n| Removido | Provider e capacidades deixam de estar disponíveis |\n\nUm recurso não baixado não deve aparecer como Provider selecionável.\n\n## Tipos de recurso\n\nCada recurso declara suas capacidades independentemente:\n\n```json\n{\n  \"id\": \"local-tool-llm\",\n  \"name\": \"LLM local com Tools\",\n  \"type\": \"llm\",\n  \"capabilities\": [\"text\", \"tools\"],\n  \"runtime\": [\"android\"],\n  \"format\": \"gguf\",\n  \"recommended\": true,\n  \"provider\": {\n    \"id\": \"local:local-tool-llm\",\n    \"protocol\": \"openai-compatible\"\n  }\n}\n```\n\nOutros exemplos:\n\n| Tipo | Capacidades |\n|---|---|\n| Laya | `decision`, `routing` |\n| LLM local | `text`, `tools` |\n| Supertonic | `tts`, `streaming` |\n| OCR futuro | `ocr`, `document-extraction` |\n\n## Registro como Provider\n\nDepois da instalação e validação:\n\n1. O Runtime registra `local:<resource-id>`.\n2. O Provider expõe protocolo compatível com o fluxo atual.\n3. O modelo aparece no seletor do InputBar.\n4. Tasks podem referenciá-lo por um identificador estável.\n5. O Provider informa capacidades reais, como `tools`.\n6. A remoção do recurso desregistra o Provider.\n7. Configurações que apontavam para ele ficam indisponíveis, sem fallback silencioso.\n\nA seleção pode ser persisti",
+  "completedAt": "2026-09-23T00:15:41.189Z"
+}

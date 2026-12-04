@@ -1,0 +1,24 @@
+{
+  "id": "d615a780-79d7-487c-94c2-22875a4c5277",
+  "taskId": "d615a780-79d7-487c-94c2-22875a4c5277",
+  "sessionId": "orbit-48dm0pwl8s8r",
+  "message": "O projeto ThinkIac no Flutter já tem a versão Local implementada? O normal, sem ser os Edge ou pro",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "3223f9db-9f7c-4b3f-b3e6-d98a87dcdbb4",
+  "bootId": "45f67680-0fdc-44ff-99a7-673b4333c1ec",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 2,
+    "reason": "assistant-final",
+    "at": "2026-09-17T01:47:57.677Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T01:47:20.427Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T01:47:58.715Z",
+  "result": "Já tenho a resposta com base no código. Resumo do que existe em `apps/mobile` (o app Flutter principal, `webview_app` v1.0.5+10):\n\n**A versão Local \"normal\" (Node.js embarcado no aparelho) não está ativa. Ela existiu e foi desativada.**\n\nEvidências no código:\n\n- `pubspec.yaml`: a dependência `node_flutter` está comentada, com o aviso \"Estratégia mudou para online-only (runtime em thinkiac.cloud). O Node.js local embarcado ficou fora de uso\".\n- `lib/main.dart` (linhas 29 a 32): \"O Node.js local embarcado (node_flutter) foi DESATIVADO\", import comentado e os assets `nodejs-project` marcados como órfãos.\n- `lib/main.dart` (linhas 610 a 626): bloco inteiro do boot local mantido só como comentário, \"caso o modo local volte a ser avaliado\".\n\nO que está implementado e funcionando hoje:\n\n- **Cloud**: WebView do runtime publicado em thinkiac.cloud. É o modo padrão do app.\n- **Local (estilo Edge/Pro)**: a tela de escolha inicial tem a opção Local, que baixa um runtime via manifesto HTTPS, valida SHA-256, instala o ZIP e supervisiona a porta `127.0.0.1:5040` (`edge_service.dart`, `runtime_installer.dart`, `runtime_manifest.dart`). Isso está coberto por testes em `test/local_runtime_test.dart`, todos passando na estrutura atual.\n\nOu seja: a infraestrutura de runtime local por download existe e é testada, mas é a mesma abordagem dos protótipos `thinkiac_edge` e `thinkiac_pro` (que também estão no repositório, em `prototypes/`). O que não existe ativo é o modo totalmente local com Node.js rodando dentro do app.\n\nSe quiser reativar o modo local embarcado, o caminho está documentado nos próprios comentários do `main.dart`, mas dependeria de reavaliar o `node_flutter`, que estava fora de uso por decisão de estratégia. Quer que eu detalhe o que seria necessário para reativá-lo?",
+  "completedAt": "2026-09-17T01:47:58.715Z"
+}

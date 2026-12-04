@@ -1,0 +1,25 @@
+{
+  "id": "0ff35e57-2bcd-44ab-b89f-aa3a6eeda530",
+  "taskId": "0ff35e57-2bcd-44ab-b89f-aa3a6eeda530",
+  "sessionId": "rygueah3c1n2",
+  "message": "Ambos rodam local e tem boa espectativa para rodar em qualquer máquina? \nIsso me fez deixar eles fora por um período, ativei agora, mas considerando voltar atrás de novo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7d087133-93a8-4b93-90a1-88b4b8db1e48",
+  "bootId": "f8204041-fea4-4097-b3fa-056f73949b46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T05:24:03.694Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T05:22:52.859Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T05:24:03.719Z",
+  "result": "Não há boa expectativa de ambos funcionarem “em qualquer máquina” sem pré-requisitos.\n\n- OCR é local, mas depende de binários do sistema: Tesseract, Poppler (`pdftotext`, `pdftoppm`, `pdfinfo`) e LibreOffice. Nesta máquina os cinco foram detectados e o OCR está pronto. Em instalações limpas, especialmente Windows/macOS, isso pode falhar ou ter cobertura parcial até instalar essas dependências.\n- Embeddings não é local por si só. Ele chama o provider configurado pelo Agent. Pode usar Ollama local, mas exige um modelo de embedding baixado. Nesta máquina há Ollama, porém nenhum modelo de embedding instalado; uma verificação real retornou `available: false`. Portanto, hoje ele cai na busca textual, sem vetores.\n\nA afirmação anterior de que os vetores estavam operacionais não se sustenta para o estado atual. O pacote preserva o funcionamento quando embeddings falham, mas não entrega busca semântica.\n\nMinha recomendação seria voltar atrás no “Default obrigatório”:\n\n| Pacote | Recomendação |\n|---|---|\n| OCR | Instalado e descobrível por padrão, mas desativado por capacidade até o diagnóstico confirmar dependências. |\n| Embeddings | Opt-in ou ativado automaticamente apenas quando houver provider HTTP válido ou Ollama com modelo de embeddings local. |\n\nAssim você mantém a funcionalidade disponível sem prometer portabilidade que ela não tem. Para tornar Embeddings realmente local e confiável, seria preciso provisionar, junto ao ThinkIac, um modelo de embeddings Ollama compatível. Para OCR, um instalador ou imagem de runtime que inclua seus binários.",
+  "completedAt": "2026-11-14T05:24:03.719Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dql7v02itmv6",
+  "messages": [
+    {
+      "role": "user",
+      "content": "quero uma definição dos especialistas do thinkiac, como funciona, baseado em que e como se integra a outras coisas na arquitetura em geral",
+      "metadata": {
+        "timestamp": "2026-11-29T20:04:00.239Z",
+        "timezone": "America/Sao_Paulo",
+        "receivedAt": "2026-11-29T20:03:59.482Z"
+      },
+      "createdAt": "2026-11-29T20:03:59.482Z"
+    },
+    {
+      "role": "user",
+      "content": "quero uma definição dos especialistas do thinkiac, como funciona, baseado em que e como se integra a outras coisas na arquitetura em geral e uma definição da ada no think e a Ada que estou usando nos videos",
+      "metadata": {
+        "timestamp": "2026-11-29T20:57:31.699Z",
+        "timezone": "America/Sao_Paulo",
+        "receivedAt": "2026-11-29T20:57:30.886Z"
+      },
+      "createdAt": "2026-11-29T20:57:30.887Z"
+    },
+    {
+      "content": "## Especialistas no ThinkIac\n\nUm especialista é um perfil de agente para uma conversa ou tarefa: define instruções, ferramentas permitidas e, opcionalmente, provedor/modelo e fallback.\n\nEle pode nascer de duas fontes:\n\n- **Genérico**: qualquer pacote que tenha um `AGENT.md` vira um especialista automaticamente.\n- **Personalizado**: criado no catálogo, combinando prompt próprio com um ou mais `AGENT.md`.\n\nO prompt final é composto nesta ordem:\n\n```text\nPrompt próprio do especialista\n        +\nAGENT.md dos pacotes escolhidos, na ordem definida\n```\n\nAlém da persona, o especialista pode ter uma allowlist de tools. Ela reduz quais capacidades chegam ao modelo naquele turno, mas não remove as verificações normais de permissão e governança do Agent.\n\nQuando fixado em uma sessão, todos os turnos daquela sessão passam a usar seu prompt, tools e eventual modelo configurado. Se ele for removido, a sessão se recupera para “sem especialista”.\n\nArquiteturalmente:\n\n```text\nPacotes com AGENT.md ─┐\n                      ├─ Specialists: catálogo e composição\nEspecialistas custom ─┘\n                              │\n                              ▼\n                    Sessão do Agent\n                              │\n      prompt + tools filtradas + modelo/fallback\n                              │\n                              ▼\n         classificação, permissões e execução\n                              │\n                              ▼\n               Runtime, pacotes e integrações\n```\n\nA base técnica é o conteúdo dos `AGENT.md`, o catálogo persistido dos perfis personalizados e o ciclo central do `agent`. A classificação escolhe tools candidatas; o especialista limita o catálogo; a política de execução ainda valida cada chamada. Portanto, especialista não é um “agente paralelo com privilégios próprios”: é uma configuração controlada do agente principal.\n\nReferências implementadas: [catálogo](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/catalog.js), [descoberta de AGENT.md](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/discovery.js) e [ciclo do Agent](/root/code/ThinkIac/apps/thinkiac/packages/agent/README.md).\n\n## Ada no ThinkIac\n\nA **Ada do ThinkIac**, tecnicamente, é a personagem-base do **Ada Studio**: uma família de personagens SVG geométricos, monocromáticos e animáveis. Ela não é, por si, um LLM, uma especialista nem uma voz.\n\nO Ada Studio permite definir:\n\n- Forma, faceplate e olhos como camadas independentes.\n- Expressão, nome, fala, escala e inclinação.\n- Animações como falar, piscar, flutuar, pular, caminhar, girar e metamorfosear.\n- Exportação em SVG, JSON e protocolo de animação.\n- Histórias verticais que viram uma especificação compatível com Creative Canvas.\n\nA integração é de mídia e criação visual:\n\n```text\nAda Studio\n  └─ personagem + movimentos SVG\n       └─ Ada Story / Thin\n            └─ Creative Canvas\n                 └─ edição, timeline e produção de vídeo\n```\n\nEla possui um formato publicado chamado `ada-story`, com endpoint próprio para gerar uma história animada vertical. O Studio é deliberadamente local: não requer banco, processo persistente ou rede para montar o personagem. Veja [Ada Studio](/root/code/ThinkIac/apps/thinkiac/packages/ada-studio/README.md) e o [adaptador de histórias](/root/code/ThinkIac/apps/thinkiac/packages/ada-studio/lib/story.js).\n\n## A “Ada” dos seus vídeos\n\nHá uma distinção importante: o pacote de vídeos ao vivo, **TikTok Talking Host**, usa um host com **avatar 3D configurável**, voz, TTS, memória curta de conversa, cenas, automações e integração com eventos do TikTok. Ele é tecnicamente independente do Ada Studio.\n\nO código padrão desse host o chama de **Lumi** e usa um modelo `.glb` de avatar. Se você o chama de Ada nos vídeos, isso provavelmente é a identidade configurada do host, e não a Ada SVG do Ada Studio.\n\n```text\nTikTok / comentários\n        │\n        ▼\nTalking Host\n  ├─ prompt de conversa + memória\n  ├─ geração de resposta\n  ├─ TTS: OpenRouter, ElevenLabs ou navegador\n  ├─ avatar 3D configurável\n  └─ cenas, automações e transmissão\n```\n\nEm resumo:\n\n| Elemento | O que é | Papel |\n|---|---|---|\n| Especialista | Perfil operacional do Agent | Define contexto, tools e modelo |\n| Ada Studio | Personagem SVG e animação 2D | Criação visual e histórias animadas |\n| Ada dos vídeos | Persona/apresentadora do host de vídeo, se assim configurada | Fala, avatar, cenas e interação ao vivo |\n\nNão encontrei evidência no código de que o host de vídeo esteja automaticamente conectado à Ada Studio. A ligação pode existir no seu uso criativo, mas hoje não parece ser uma integração nativa obrigatória.",
+      "model": "gpt-5.6-terra",
+      "provider": "codex-cli",
+      "role": "assistant",
+      "createdAt": "2026-11-29T20:58:51.301Z"
+    }
+  ],
+  "summary": null,
+  "created_at": "2026-11-29T16:51:40.931Z",
+  "title": "Definição dos especialistas e Ada",
+  "title_message_count": 3,
+  "title_generated_at": "2026-11-29T20:59:45.488Z"
+}

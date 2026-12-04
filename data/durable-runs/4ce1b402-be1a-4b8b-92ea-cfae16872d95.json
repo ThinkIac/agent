@@ -1,0 +1,24 @@
+{
+  "id": "4ce1b402-be1a-4b8b-92ea-cfae16872d95",
+  "taskId": "4ce1b402-be1a-4b8b-92ea-cfae16872d95",
+  "sessionId": "orbit-5v0r2vvhvdwa",
+  "message": "Certo, mas ainda não consigo baixar o OTA aparece\n\nBad state: Não foi possível obter uma versão do Runtime para reparar ou atualizar.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T18:50:58.192Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T18:47:58.411Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T18:50:58.234Z",
+  "result": "Corrigido e publicado.\n\nA causa era o catálogo Laya inválido no manifesto OTA: faltava um arquivo que o APK antigo exigia, então ele rejeitava toda a versão do Runtime.\n\nAgora o manifesto OTA está válido e o Runtime `0.1.29` pode baixar normalmente. Tente novamente em Local ou Reparar.\n\nTambém publiquei o APK corrigido:\n\n[Baixar ThinkIac 1.0.34 (39)](https://thinkiac.cloud/android/thinkiac/thinkiac-1.0.34-39.apk)\n\nValidação concluída:\n\n- Manifesto público acessível e válido.\n- ZIP do Runtime com SHA-256 conferido.\n- APK público baixado e SHA-256 conferido.\n- 20 testes Flutter passaram e a análise estática não encontrou problemas.\n\nPor segurança de compatibilidade, os modelos foram removidos temporariamente do manifesto OTA. Assim que o APK novo estiver instalado, o catálogo pode voltar por um endpoint separado, sem jamais bloquear atualizações do Runtime.",
+  "completedAt": "2026-09-23T18:50:58.234Z"
+}

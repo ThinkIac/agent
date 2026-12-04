@@ -1,0 +1,23 @@
+{
+  "id": "5de57f15-56f4-44cf-ad9e-32fb9b0413ea",
+  "sessionId": "orbit-9yl8kndznfl9",
+  "message": "Sim, o usuário escolhe a mensagem de /start que vai para todos, mas responde Aurora apenas para o usuário ativo; Deve ter como ativar para todos desde que seja um speciaist (se o pacote estiver disponivel). Deve com contar com eventos para ouvir mesnagens que chegam (até de não aceitos) e tools para enviar mensagem (cujo um numero pode ser padrão, e se tiver 1 sempre ele)",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "16091a59-5326-4239-8a1e-788dee69b85c",
+  "bootId": "9106fa81-2d0a-497f-8035-d2d8f3e2e695",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T01:39:49.342Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T01:38:45.228Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T01:39:50.059Z",
+  "result": "## Blueprint final\n\nVou ampliar o pacote `telegram` preservando o ativador individual atual.\n\n```mermaid\nflowchart TD\n    M[Mensagem recebida] --> E[Evento telegram:message:received]\n    E --> C{Comando /start?}\n    C -->|Sim| S[Mensagem inicial configurável para todos]\n    C -->|Não| A{Chat ativado?}\n    A -->|Sim| AU[Aurora]\n    A -->|Não| G{Atendimento público habilitado<br/>com especialista válido?}\n    G -->|Sim| SP[Especialista selecionado]\n    G -->|Não| X[Mensagem observada, sem resposta]\n```\n\nA implementação terá:\n\n- Mensagem de `/start` configurável pela interface e enviada a qualquer usuário, mesmo não ativado.\n- Chats ativados individualmente continuam conversando exclusivamente com a Aurora.\n- Opção “Atender todos” somente disponível quando o pacote `specialists` estiver instalado e houver um especialista válido selecionado.\n- Chats não ativados conversam somente com esse especialista público.\n- Se o pacote ou especialista desaparecer, o atendimento público será desligado com segurança. Não haverá fallback automático para a Aurora.\n- Evento `telegram:message:received` para toda mensagem recebida, inclusive de chats bloqueados, contendo IDs, texto, comando, dados básicos do remetente e estado de autorização.\n- Eventos adicionais para mensagem enviada e falha de envio.\n- Tool `telegramSendMessage`, aceitando `chatId` opcional.\n- Um chat poderá ser definido como destinatário padrão.\n- Se existir exatamente um chat observado, ele será escolhido automaticamente.\n- Com vários chats e nenhum padrão, a tool exigirá `chatId`, evitando envio ao destinatário errado.\n- A tool usará apenas o token armazenado no backend e nunca o exporá.\n- A tela ganhará configurações para mensagem inicial, atendimento público, especialista e destinatário padrão.\n\nCompatibilidade:\n\n- Ativação individual, sessões, comandos, rate limit e autenticação interna com Aurora permanecem.\n- Chats novos continuam bloqueados por padrão.\n- O modo público será opt-in.\n- Nenhuma mensagem recebida s",
+  "completedAt": "2026-09-07T01:39:50.059Z"
+}

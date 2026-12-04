@@ -1,0 +1,24 @@
+{
+  "id": "a99c09ed-1d43-4239-acba-769230b21bb6",
+  "taskId": "a99c09ed-1d43-4239-acba-769230b21bb6",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Há algo pra fazer pra melhorar o ping?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "98fb1d30-9621-486f-a201-6a4943335ef0",
+  "bootId": "ad2d4ef5-b9dc-4f88-a58f-f25355e691e1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T14:58:17.647Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T14:57:37.344Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T14:58:19.967Z",
+  "result": "Sim. O ping de 50 a 70 ms já é aceitável para o Andar. O que mais pode melhorar agora é o atraso interno da engine, não necessariamente a internet.\n\nHoje encontrei:\n\n- Movimento enviado a cada 50 ms, equivalente a 20 Hz.\n- Física autoritativa executada a 30 Hz.\n- Atualizações são publicadas junto ao ciclo da física.\n- Ping mostrado é o RTT real do WebSocket.\n- Heartbeat ocorre a cada 2 segundos, mas não interfere na movimentação.\n- Alguns snapshots ainda comparam e serializam estruturas inteiras, o que pode causar picos.\n- Uma fila compartilhada no servidor pode atrasar movimento quando outra operação fica pesada.\n\nAs melhorias mais importantes seriam:\n\n1. Criar uma fila exclusiva para movimento e combate, separada de scripts, persistência e edição de quartos.\n2. Enviar snapshots compactos binários ou deltas por entidade, evitando serialização completa.\n3. Medir separadamente ping, jitter, perda de pacotes, atraso da fila do servidor e FPS.\n4. Adaptar a interpolação ao jitter. Com 50 ms estáveis, usar buffer menor; com conexão instável, aumentar gradualmente.\n5. Priorizar o último comando de movimento e descartar atualizações obsoletas.\n6. Aplicar interest management, enviando apenas jogadores e objetos próximos.\n7. Reduzir trabalho por frame e detectar travadas do navegador, que hoje podem parecer problema de ping.\n8. Aproximar geograficamente o servidor dos jogadores. Essa é a única mudança que reduz de verdade o RTT físico.\n\nMinha recomendação é implementar primeiro telemetria detalhada e a fila exclusiva de tempo real. Isso mostrará se seus travamentos vêm da rede, do servidor ou da renderização e também beneficia corrida, tiro e qualquer quarto programado pelo SDK.",
+  "completedAt": "2026-09-10T14:58:19.967Z"
+}

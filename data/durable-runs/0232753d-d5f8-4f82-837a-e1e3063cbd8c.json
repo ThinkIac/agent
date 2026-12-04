@@ -1,0 +1,23 @@
+{
+  "id": "0232753d-d5f8-4f82-837a-e1e3063cbd8c",
+  "sessionId": "orbit-9yl8kndznfl9",
+  "message": "É isso mesmo, implemente, mas considere que specialists com tools unristrected não podem, senão dá todo oder a qualquer usuario publico, então ele deve avisar (esse não pode por isso).",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "16091a59-5326-4239-8a1e-788dee69b85c",
+  "bootId": "9106fa81-2d0a-497f-8035-d2d8f3e2e695",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T01:47:56.813Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T01:42:43.597Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T01:47:57.197Z",
+  "result": "Implementado e recarregado somente o pacote `telegram`.\n\nPrincipais mudanças:\n\n- `/start` configurável e disponível para todos.\n- Chats ativados continuam usando Aurora.\n- Atendimento público usa apenas especialista com allowlist explícita.\n- Especialistas com tools `unrestricted` são bloqueados no backend e sinalizados na interface.\n- Eventos para mensagens recebidas, enviadas e falhas.\n- Tool `telegramSendMessage` com destinatário explícito, padrão ou automático quando existir somente um chat.\n- Nova aba “Atendimento” na interface.\n\nValidação: 29 testes aprovados e Stabilizer confirmou hot-reload com 3 checks verdes.\n\nArquivos principais: [handler.js](/root/code/ThinkIac/apps/thinkiac/packages/telegram/handler.js), [routes.js](/root/code/ThinkIac/apps/thinkiac/packages/telegram/routes.js), [tools.js](/root/code/ThinkIac/apps/thinkiac/packages/telegram/tools.js) e [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/telegram/views/Index.svelte).",
+  "completedAt": "2026-09-07T01:47:57.197Z"
+}

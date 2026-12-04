@@ -1,0 +1,24 @@
+{
+  "id": "e7987ccd-fe98-432f-8761-2ee73618e017",
+  "taskId": "e7987ccd-fe98-432f-8761-2ee73618e017",
+  "sessionId": "orbit-5v0r2vvhvdwa",
+  "message": "O modelo selecionado \"local:qwen2.5-0.5b\" falhou no pool \"thinkiac-mobile-local\"; não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool\n\nEle não aparece no cloud, deve ser agnóstico, e ao clicar tem local deve sempre reabrir se já tiver rodando, ele sempre tenta reiniciar",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T20:00:09.212Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T19:55:00.379Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T20:00:09.367Z",
+  "result": "Corrigi o fluxo local.\n\n- Segundo toque em Local agora reabre a Shell já ativa, sem parar a porta 5040.\n- O Qwen estava sendo baixado em `runtime/models`, mas o motor procurava em `models`. O app agora usa o mesmo diretório do Runtime e migra modelos antigos sem duplicar os pesos.\n- O pool local não usa chave nem cota. A mensagem de falha agora indica download do modelo e Runtime local, em vez de sugerir credenciais.\n- Testes: 24 Flutter, 15 Node e análise estática aprovados.\n\nArquivos principais: [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart), [runtime_installer.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_installer.dart), [llm.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/llm.js).\n\nO modelo ainda não pode aparecer como selecionável no Cloud de forma funcional: o Cloud não tem acesso direto aos pesos no Android. Para ele ser realmente agnóstico, preciso criar uma ponte autenticada Cloud → Hermes → aparelho → motor local, com status de disponibilidade. Quer que eu implemente essa ponte?",
+  "completedAt": "2026-09-23T20:00:09.367Z"
+}

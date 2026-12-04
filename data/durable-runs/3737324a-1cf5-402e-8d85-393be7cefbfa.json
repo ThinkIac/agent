@@ -1,0 +1,24 @@
+{
+  "id": "3737324a-1cf5-402e-8d85-393be7cefbfa",
+  "taskId": "3737324a-1cf5-402e-8d85-393be7cefbfa",
+  "sessionId": "orbit-knkp2khxvtfh",
+  "message": "Ótimo, um novo evento deve poder:\n\nSer aceito\nSempre aceito no Fluxo Atual (ou como você explicou)\nPermitir Pacote (sempre para pacote)\n\nE ele deve ser preparado até para novos pacotes sem o padrão que nunca declararam oque ouvem ou emitem, um pacote tecnicamente pode sempre emitir, mas apenas os declarados são passados para os demais\n\nCada aprove desse deve assinar esse evento de forma segura, crie um plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T06:38:46.630Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T06:37:47.261Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T06:38:46.651Z",
+  "result": "Faz sentido. O centro da política será a entrega entre pacotes, não impedir a emissão em si.\n\nUm pacote legado, sem declarar nada, ainda pode emitir eventos. Porém, esses eventos não atravessam para outro pacote, pois nenhum assinante externo é elegível sem declaração e autorização.\n\n```text\nPacote A emite evento\n        ↓\nLógos cria envelope atribuído ao pacote e ao fluxo\n        ↓\nLógos localiza assinantes declarados\n        ↓\nPara cada entrega A → B, verifica contrato + consentimento\n        ↓\nEntrega, solicita aprovação, ou bloqueia\n```\n\n## Decisões de aprovação\n\nCada tentativa nova de entrega entre pacotes terá três escolhas:\n\n| Escolha | Escopo | Validade |\n|---|---|---|\n| Aceitar uma vez | Uma entrega específica | Consumida após a entrega |\n| Sempre no fluxo atual | Mesmo evento entre os mesmos pacotes, naquele fluxo | Expira ao encerrar o fluxo |\n| Permitir pacote | Mesmo emissor, receptor e evento declarado | Persiste até revogação ou alteração relevante do contrato |\n\nA permissão persistente será estrita. Exemplo:\n\n```text\nagenda@contrato-abc\n  publica agenda:event-created\n  para ntfy@contrato-def\n  que declarou ouvir agenda:event-created\n```\n\nEla não libera `agenda:*`, nem libera outro pacote, nem continua válida se uma atualização alterar a declaração, o schema ou o hash efetivo do contrato.\n\nEventos do próprio pacote podem ser recebidos por ele mesmo quando declarados no seu contrato, sem consentimento interpacote.\n\n## Assinatura segura de cada aprovação\n\nCada aprovação gerará um recibo de autoridade, assinado pelo host com uma chave assimétrica protegida pelo Runtime. A interface do usuário não recebe nem manipula a chave privada.\n\nO recibo assina uma representação canônica da decisão, incluindo:\n\n```json\n{\n  \"receiptVersion\": 1,\n  \"decision\": \"allow-once | allow-flow | allow-package\",\n  \"issuer\": \"identidade-do-usuario\",\n  \"source\": {\n    \"package\": \"agenda\",\n    \"artifactIntegrity\": \"sha512-...\",\n    \"contractHash\": \"...\"\n  },\n  \"target\": {\n    \"pack",
+  "completedAt": "2026-09-23T06:38:46.651Z"
+}

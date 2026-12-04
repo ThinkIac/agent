@@ -1,0 +1,25 @@
+{
+  "id": "824b7444-53cc-4177-b7cc-2fc0a58282e3",
+  "taskId": "824b7444-53cc-4177-b7cc-2fc0a58282e3",
+  "sessionId": "orbit-mwz10wzffcli",
+  "message": "Isso é o que temos, mas ainda acho artificial, eu queria mas não consegui pensei no Maximo, por isso entrou a ideia de pegar lives e treinar baseado em identiicação de posição, gerar um pequeno modelo de movimentação natural!?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b90f97fa-cde7-4427-bcc4-0e97349cb384",
+  "bootId": "92ce89a1-6696-4767-bb4c-9b1cd81d09be",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-28T00:54:56.759Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-28T00:54:34.588Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-28T00:54:56.774Z",
+  "result": "Faz sentido, e é justamente o caminho para sair da sensação de “animação acionada por botões”.\n\nMas eu não treinaria um modelo para prever posição crua dos ossos frame a frame a partir de lives. Ele pode tremer, perder equilíbrio e ficar ruim quando precisa falar, olhar para a câmera ou interagir.\n\nEu usaria as lives autorizadas assim:\n\n1. Extrair pose corporal, mãos e rosto em sequência.\n2. Retargetear para o esqueleto do seu GLB.\n3. Limpar e segmentar movimentos: fala tranquila, reação, comemoração, leitura de chat, olhar lateral, etc.\n4. Treinar um modelo pequeno de movimento condicionado ao contexto: emoção, ritmo da fala, intenção e pose anterior.\n5. Misturar a saída dele com IK e limites físicos, preservando pés no chão, mãos coerentes e olhar direcionado.\n\nO modelo não precisa inventar tudo. Ele pode escolher e variar micro movimentos naturais continuamente: mudar apoio do corpo, respirar, pequenos gestos de mão, inclinação da cabeça e pausas. Isso é o que normalmente falta em um avatar que parece artificial.\n\nUm modelo comum consegue decidir “estou feliz, falando rápido e respondendo alguém”; o modelo de movimento converte isso numa sequência corporal viva. O áudio ainda deve influenciar principalmente rosto, boca, cabeça e ritmo.\n\nA parte difícil não é o tamanho do modelo, é ter vídeos com poses boas, variadas e com direito de uso. Se você tiver algumas dezenas de horas de lives autorizadas e um GLB bem rigado, dá para criar um primeiro modelo de estilo. Começaria treinando apenas o tronco, cabeça e braços, mantendo a base de pernas em animação/IK. É muito mais viável e já muda bastante a naturalidade.",
+  "completedAt": "2026-10-28T00:54:56.774Z"
+}

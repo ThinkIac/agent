@@ -1,0 +1,24 @@
+{
+  "id": "3a600645-eb47-4076-9e3a-6a78e94edc13",
+  "taskId": "3a600645-eb47-4076-9e3a-6a78e94edc13",
+  "sessionId": "orbit-f42ysqc3kfrc",
+  "message": "Implemente esses ajustes",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:25:22.099Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:19:25.684Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:25:22.732Z",
+  "result": "Implementados os ajustes para reduzir tokens iniciais:\n\n- Memória limitada a 2.000 tokens.\n- Snapshot inicial reduzido para um índice compacto, limitado a 600 tokens.\n- Artifacts, Inbox, Inbed e Matrix agora são carregadas conforme relevância.\n- Histórico limitado a 3.000 tokens, removendo turnos antigos completos sem separar chamadas de tools dos resultados.\n- Telemetria adicionada por chamada para:\n  - system prompt\n  - histórico\n  - resultados de tools\n  - schemas de tools\n  - total estimado\n- Corrigida a contabilidade do histórico, que antes comparava bytes como se fossem tokens.\n- O turno atual permanece completo mesmo quando excede o orçamento, evitando perda de contexto durante uma operação.\n\nValidação:\n\n- 52 testes passaram.\n- Sintaxe dos arquivos centrais aprovada.\n- JSON de configuração válido.\n- `git diff --check` sem erros.\n\nPrincipais arquivos: [agent.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js), [bag_context.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/bag_context.js), [input_trace.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/input_trace.js) e [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json).\n\nAs alterações estão locais e testadas. Ainda não há medição de produção posterior à reinicialização do Runtime.",
+  "completedAt": "2026-09-22T23:25:22.732Z"
+}

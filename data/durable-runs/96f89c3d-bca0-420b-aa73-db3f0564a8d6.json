@@ -1,0 +1,23 @@
+{
+  "id": "96f89c3d-bca0-420b-aa73-db3f0564a8d6",
+  "sessionId": "orbit-ckwijf8hqedl",
+  "message": "Tem como considerar as versões além dos conflitos?\nDesativa, ao reativar mostra as versões e se pá com sistema e conflitos",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T18:42:54.044Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T18:42:05.930Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T18:42:55.592Z",
+  "result": "Sim. A melhor solução é transformar a pasta de desativados em um histórico versionado, em vez de um único slot por pacote.\n\nQuando desativar `code-editor@1.2.0`, o pkgmgr preserva uma entrada como:\n\n```text\n.disabled-packages/code-editor/1.2.0/\n```\n\nSe já existir uma cópia desativada, por exemplo `1.1.0`, ambas convivem. Se tiver a mesma versão, o pkgmgr compara a identidade do conteúdo:\n\n- Igual: trata como operação já concluída, sem duplicar.\n- Diferente: preserva ambas como conflito, com identificador e data.\n- Não remove nada automaticamente.\n\nAo reativar, o pkgmgr mostra uma tela ou diálogo com as versões disponíveis, incluindo:\n\n- versão;\n- data de desativação;\n- origem e integridade, quando conhecidas;\n- indicação de conflito;\n- versão atualmente ativa, se houver;\n- opção de reativar uma versão específica.\n\nO fluxo ficaria assim:\n\n```mermaid\nflowchart TD\n  A[Desativar pacote ativo] --> B{Há versões desativadas?}\n  B -->|Não| C[Arquiva a versão ativa]\n  B -->|Sim| D{Mesma versão e mesmo conteúdo?}\n  D -->|Sim| E[Operação idempotente]\n  D -->|Não| F[Arquiva como versão ou conflito]\n  C --> G[Registro de histórico]\n  F --> G\n  G --> H[Pacote desativado]\n\n  I[Reativar pacote] --> J[Lista versões arquivadas]\n  J --> K[Usuário escolhe uma versão]\n  K --> L{Já existe versão ativa?}\n  L -->|Não| M[Ativa versão escolhida]\n  L -->|Sim| N[Exibe conflito e exige decisão]\n```\n\nTambém manteria um `state.json` interno, auditável, com histórico de operações e conflitos. Isso permite rollback e evita inferir estado apenas pelos nomes de pastas.\n\nHá uma decisão importante: se a versão ativa e a selecionada forem diferentes, sugiro nunca substituir automaticamente. O pkgmgr deve pedir que o usuário escolha entre manter a ativa, desativá-la e reativar a escolhida, ou cancelar.\n\nConfirma esse Blueprint: histórico local por versão, conflitos preservados e seleção explícita na reativação?",
+  "completedAt": "2026-09-03T18:42:55.592Z"
+}

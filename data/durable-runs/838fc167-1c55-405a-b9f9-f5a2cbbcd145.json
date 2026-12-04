@@ -1,0 +1,23 @@
+{
+  "id": "838fc167-1c55-405a-b9f9-f5a2cbbcd145",
+  "sessionId": "orbit-8oawn0clxb4b",
+  "message": "Estabilidade: 1 ponto é que remover arquivos não é validado, ele valida o que entra mas não o que saí.\nAlguns pacotes parecem ainda não regenerar sozinho, ao criar um novo ou algo assim, precisa revisar.\nDeve revisar todas features, mostrando todas faces, implementações.\n\nA ideia original é migrar toda feature @register para um módulo externo, assim como a maioria das features, enquanto lógos é minimo.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5285ce2f-dc3b-408a-931d-725e5cd04534",
+  "bootId": "01837d80-dc83-4918-b8e9-fd8bab1b0c45",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T03:22:48.030Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T03:21:37.430Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T03:22:49.897Z",
+  "result": "Encontrei o problema central: Lógos detecta e ativa pacotes novos, mas não tem fluxo equivalente para remoção. O watcher só reage a adições; ao apagar um pacote, seus handlers podem continuar montados até reiniciar.\n\nTambém confirmei que a arquitetura já permite levar quase todos os `@register_*` para módulos externos. O núcleo deve manter apenas bus, registry, container, parser, autoridade, effect scopes e stabilizer. HTTP, tools, hooks, commands, views, MCP, env, storage e similares já são módulos substituíveis.\n\nBlueprint proposto:\n\n1. Corrigir o ciclo de vida de remoção: detectar pasta ou `package.json` removido, validar impacto, desmontar rotas, tools, hooks, streams, serviços e scopes, encerrar watcher, limpar contratos e emitir `package:removed`. Pacotes críticos exigirão confirmação/força.\n2. Completar a descoberta de pacotes: testar criação por pasta, `package.json` tardio, criação durante boot, ativação manual e falhas de validação.\n3. Auditar todos os módulos e superfícies: registradores, rotas, tools, hooks, commands, views, MCP, banco, WebSocket, storage, processos e HMR.\n4. Migrar recursos residentes que não pertencem ao kernel para módulos externos, preservando compatibilidade e fallback seguro.\n5. Criar uma matriz de estabilidade por feature, com contrato, responsável, estados de falha, teste e caminho de recuperação.\n6. Executar a suíte de Lógos e adicionar testes de remoção, recriação, reload e isolamento.\n\nHá alterações pendentes no workspace, inclusive pacotes `agenda` e `agenda-plus` removidos. Vou preservá-las integralmente.\n\nConfirma esse plano para eu começar pela fase de testes e pela correção do ciclo de remoção?",
+  "completedAt": "2026-09-02T03:22:49.897Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bc1ba960-ee00-4e21-9498-c41182eb7c00",
+  "taskId": "bc1ba960-ee00-4e21-9498-c41182eb7c00",
+  "sessionId": "msogqj8b0qy0",
+  "message": "O que tem pesado no nosso server e que da pra limpar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c98f1e09-a46a-4d34-9f38-f498415ca05c",
+  "bootId": "e2531f55-2b8b-4a2e-8ba1-7ad896c00847",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T22:51:08.649Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T22:49:16.131Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T22:51:08.677Z",
+  "result": "O peso principal é disco: 78 GB usados de 96 GB, com 19 GB livres (81%). Não executei limpezas.\n\nPrioridades de limpeza:\n\n| Área | Tamanho | Pode limpar? |\n|---|---:|---|\n| Perfis do Terminal | 8,5 GB | Sim, com critério. Há 11 cópias do Codex somando 3,17 GB, incluindo versões antigas. |\n| Pacotes desabilitados | 1,7 GB | Sim, após confirmar que não serão reativados. `video-automation` sozinho ocupa 806 MB. |\n| Artefatos de vídeo | 877 MB | Sim, se forem exports e testes já entregues. |\n| Uploads de projetos | 1,0 GB | Possível, mas são dados de trabalho e exigem seleção manual. |\n| Caches do usuário de teste | 1,4 GB | Candidatos seguros: cache npm (644 MB) e Puppeteer (697 MB), serão baixados novamente se necessários. |\n| Cache PNPM global | 1,7 GB | Limpável, mas dependências precisarão ser baixadas novamente. |\n| Logs do sistema | 465 MB | Dá para reter só um período recente e liberar algumas centenas de MB. |\n| Docker | 4,1 GB de imagens ativas | Não é foco: só 204 MB estão marcados como recuperáveis. |\n\nNão recomendo remover sem decisão específica:\n\n- Modelos locais em `public/android/.../runtime`: 7 GB, parecem ativos no produto.\n- Dados operacionais do agente: 720 MB, incluindo banco de eventos de 697 MB.\n- Registro Git: 2,9 GB. É histórico do repositório; limpeza traz pouco ganho seguro.\n- Registry local: 1,6 GB, pode estar sendo usado para pacotes.\n\nO melhor ganho com menor risco é revisar os perfis do Terminal, remover versões antigas do Codex, limpar caches e apagar pacotes desabilitados. Isso pode liberar algo entre 4 e 7 GB, dependendo das versões e pacotes que forem mantidos.\n\nSe quiser, faço essa limpeza conservadora em seguida e te mostro exatamente o que será removido antes de apagar.",
+  "completedAt": "2026-11-30T22:51:08.677Z"
+}

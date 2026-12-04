@@ -1,0 +1,25 @@
+{
+  "id": "9ab6dabe-ccb2-4fad-b8e5-025b12bd0005",
+  "taskId": "9ab6dabe-ccb2-4fad-b8e5-025b12bd0005",
+  "sessionId": "orbit-9lk0g1hoyezj",
+  "message": "Existe alguma lib minima e útil para pegar JSON e transformar em svelte?\nPEnsei em criar um pacote que oferece como eventos converter e gerar views para evitar iframe em alguns lugares.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T14:48:11.598Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T14:45:14.170Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T14:48:11.611Z",
+  "result": "Sim. A opção mais alinhada é o [`@json-render/svelte`](https://json-render.dev/docs/api/svelte), do Vercel Labs.\n\nEle recebe uma especificação JSON e transforma em componentes Svelte reais, registrados previamente por você. Assim, evita iframe e também evita executar JSX, HTML ou código arbitrário vindo do JSON.\n\n```bash\npnpm add @json-render/core @json-render/svelte zod\n```\n\nA arquitetura que eu recomendaria para um pacote interno é:\n\n```text\nJSON da view\n  → validação com Zod\n  → catálogo permitido de componentes\n  → renderer Svelte\n  → eventos por nomes permitidos\n  → handlers do Runtime\n```\n\nExemplo do contrato:\n\n```json\n{\n  \"root\": \"card-1\",\n  \"elements\": {\n    \"card-1\": {\n      \"type\": \"Card\",\n      \"props\": { \"title\": \"Confirmar ação\" },\n      \"children\": [\"button-1\"]\n    },\n    \"button-1\": {\n      \"type\": \"Button\",\n      \"props\": {\n        \"label\": \"Executar\",\n        \"action\": \"runtime.execute\"\n      }\n    }\n  }\n}\n```\n\nO JSON só descreve estrutura e dados. `Card`, `Button`, `Input`, `Table` e afins vivem no bundle Svelte, e `runtime.execute` é resolvido por uma whitelist de handlers. Isso é importante para não transformar a feature em execução remota de código.\n\nPara o pacote, eu separaria três APIs simples:\n\n- `render(spec, registry)` para converter JSON em árvore Svelte.\n- `validate(spec, catalog)` para recusar tipos, props e eventos desconhecidos.\n- `on(action, handler)` para conectar eventos a ações do Runtime.\n\n`@json-render/svelte` já entrega boa parte disso, incluindo catálogo tipado, renderer, estado, validação e streaming de UI. Ele exige Svelte 5 e Zod 4. [Documentação](https://json-render.dev/docs/api/svelte)\n\nSe sua necessidade for apenas formulários vindos de JSON Schema, e não telas livres, vale olhar `jsonforms-svelte` ou `svelte-jsonschema-form`. Para views genéricas, cards, grids, botões, gráficos e ações, eu iria de `json-render` ou criaria uma camada pequena sobre ele com o protocolo do ThinkIac.",
+  "completedAt": "2026-11-01T14:48:11.611Z"
+}

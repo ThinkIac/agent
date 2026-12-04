@@ -1,0 +1,23 @@
+{
+  "id": "7cc6ebf5-3c19-40f0-bd4b-2d35328a504b",
+  "sessionId": "orbit-0pnj2t7u91ys",
+  "message": "Devido a complexidade do dom, em aguns momentos no Workspace/Desktop as janeas ficam seecionadas completamente azuis, como lidar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "762797b7-0c77-4533-b256-0b7a0ff41397",
+  "bootId": "7899e8a3-f0a9-462f-92d9-64d62c02fbf4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T22:49:28.847Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T22:48:36.675Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T22:49:29.690Z",
+  "result": "Isso parece seleção nativa de texto do navegador, não estado das janelas. No Desktop, a barra de título já usa `user-select: none`, mas o canvas e os fluxos de pan/redimensionamento não bloqueiam a seleção de forma global.\n\nA solução correta é bloquear seleção somente durante gestos do Desktop:\n\n- Ao iniciar pan, mover janela, resize ou marquee: `preventDefault`, `setPointerCapture()` e ativar `isManipulating`.\n- Enquanto ativo, cancelar `selectstart` e aplicar `user-select: none` no canvas.\n- Ao receber `pointerup` ou `pointercancel`, remover esse estado de forma garantida.\n- Manter seleção habilitada dentro dos iframes das aplicações, para copiar texto continuar funcionando normalmente.\n\nEvitaria aplicar `user-select: none` em todo o Desktop permanentemente, pois isso quebra cópia de texto dentro das janelas. O bloqueio precisa pertencer apenas ao gesto de manipulação do Workspace.",
+  "completedAt": "2026-09-03T22:49:29.690Z"
+}

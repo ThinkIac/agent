@@ -1,0 +1,23 @@
+{
+  "id": "79ded63b-80ba-423c-929d-29d7c735941b",
+  "sessionId": "orbit-fhv5h02mvsib",
+  "message": "Como assim no Hero declara campos, como seria?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T05:56:16.691Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T05:55:43.193Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T05:56:19.849Z",
+  "result": "No `Hero.svelte`, os campos seriam `props` normais do componente. O builder usa um schema ao lado para saber quais props pode exibir e editar visualmente.\n\n```svelte\n<!-- blocks/Hero.svelte -->\n<script>\n  export let title = 'Seu título';\n  export let subtitle = 'Uma descrição curta';\n  export let ctaLabel = 'Começar';\n  export let background = '#181818';\n  export let alignment = 'left';\n</script>\n\n<section\n  class:centralized={alignment === 'center'}\n  style:background={background}\n>\n  <p>{subtitle}</p>\n  <h1>{title}</h1>\n  <button>{ctaLabel}</button>\n</section>\n\n<style>\n  section { padding: 80px 32px; color: white; }\n  .centralized { text-align: center; }\n</style>\n```\n\nE o schema descreve como cada campo aparece no inspector:\n\n```js\n// blocks/Hero.schema.js\nexport default {\n  name: 'Hero',\n  component: 'Hero.svelte',\n  fields: {\n    title: { type: 'text', label: 'Título' },\n    subtitle: { type: 'textarea', label: 'Subtítulo' },\n    ctaLabel: { type: 'text', label: 'Texto do botão' },\n    background: { type: 'color', label: 'Fundo' },\n    alignment: {\n      type: 'select',\n      label: 'Alinhamento',\n      options: ['left', 'center']\n    }\n  }\n}\n```\n\nQuando o usuário arrasta um Hero para a página, ela salva apenas os valores:\n\n```json\n{\n  \"id\": \"hero-inicial\",\n  \"type\": \"Hero\",\n  \"props\": {\n    \"title\": \"Construa algo incrível\",\n    \"subtitle\": \"Uma página editável visualmente.\",\n    \"ctaLabel\": \"Criar projeto\",\n    \"background\": \"#181818\",\n    \"alignment\": \"center\"\n  }\n}\n```\n\nEntão o canvas renderiza conceitualmente:\n\n```svelte\n<Hero {...pageBlock.props} />\n```\n\nAlterar o título no painel atualiza `props.title` no JSON, e o Hero muda no canvas imediatamente. O código Svelte permanece real, limpo e versionável. O JSON guarda somente a composição e configuração da página.\n\nTambém podemos permitir um campo especial para “CSS avançado” ou regras visuais, mas eu começaria com propriedades controladas. Isso evita que o editor gere estilos inválidos ou quebrem o componen",
+  "completedAt": "2026-09-03T05:56:19.849Z"
+}

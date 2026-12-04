@@ -1,0 +1,25 @@
+{
+  "id": "967793ab-f61e-4b7b-8009-2d8ec3121e8a",
+  "taskId": "967793ab-f61e-4b7b-8009-2d8ec3121e8a",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "Implemente isso.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T21:49:22.550Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T21:41:19.199Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T21:49:22.567Z",
+  "result": "Implementado o isolamento de pacotes Lógos no Android.\n\n- Cada pacote abre em uma tarefa própria nos Aplicativos Recentes.\n- Tocar novamente no mesmo pacote reutiliza sua tarefa.\n- Cada tarefa possui WebView, histórico e estado próprios.\n- O título do pacote aparece nos Recentes.\n- Limite de oito tarefas para controlar memória.\n- A Activity não depende da tela Flutter ou da WebView da Shell.\n- Todas continuam compartilhando o mesmo `EdgeRuntimeService`.\n- Ao restaurar uma tarefa, ela reativa o Runtime e aguarda o health check.\n- Falhas mostram “Tentar novamente” e “Voltar ao Launcher”.\n- Links externos são encaminhados ao ThinkIac Browser.\n- Somente URLs locais em `127.0.0.1:5040` são aceitas.\n- Android Back navega no histórico e depois fecha somente aquela tarefa.\n- Outros sistemas continuam usando a WebView Flutter anterior.\n\nArquivos principais:\n\n- [RuntimePackageActivity.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/RuntimePackageActivity.kt)\n- [MainActivity.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/MainActivity.kt:290)\n- [AndroidManifest.xml](/root/code/ThinkIac/apps/mobile/android/app/src/main/AndroidManifest.xml:114)\n- [runtime_package_activity.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_package_activity.dart)\n- [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:916)\n- [runtime_package_activity_test.dart](/root/code/ThinkIac/apps/mobile/test/runtime_package_activity_test.dart)\n\nValidação aprovada:\n\n- Compilação Kotlin release.\n- `flutter analyze` sem problemas.\n- 18 testes de Runtime, Launcher e tarefas documentais.\n- `git diff --check` sem erros.\n\nA mudança está somente no workspace. Não reiniciei o Runtime, não instalei APK e não validei visualmente os cartões dos Recentes no aparelho físico. Nesta primeira versão, os cartões usam o título individual do pacote e o ícone padrão do ThinkIac.",
+  "completedAt": "2026-10-21T21:49:22.567Z"
+}

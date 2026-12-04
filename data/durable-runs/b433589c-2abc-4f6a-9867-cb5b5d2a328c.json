@@ -1,0 +1,25 @@
+{
+  "id": "b433589c-2abc-4f6a-9867-cb5b5d2a328c",
+  "taskId": "b433589c-2abc-4f6a-9867-cb5b5d2a328c",
+  "sessionId": "yxdh33vopvfe",
+  "message": "Faz sentido criar um pacote do igflare? Para ser tipo o Instagram Bridge?\n\nhttps://www.tabnews.com.br/matheusjoliveira/como-fiz-um-cliente-typescript-para-a-api-privada-do-instagram-tirando-o-protocolo-do-apk",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "19631b56-188c-40a0-843c-90fb85f56f83",
+  "bootId": "53872226-5433-47ad-bfe3-2778b9601e34",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T00:10:34.488Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T00:09:40.828Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T00:10:34.562Z",
+  "result": "Sim, faz sentido, mas eu não criaria outro pacote nem misturaria diretamente com o Bridge atual.\n\nMinha recomendação:\n\n- Manter `instagram-suite` como integração oficial da Meta, baseada em OAuth e Graph API.\n- Criar um adaptador opcional, por exemplo `instagram-private-client`, usando `igflare`.\n- Expor apenas capacidades experimentais e claramente separadas, sem compartilhar tokens, sessões ou pressupor compatibilidade com a API oficial.\n- Integrar ao Bridge somente atrás de uma interface de provider, caso exista uma necessidade concreta.\n\nO motivo é que são produtos tecnicamente diferentes:\n\n| Bridge atual | Igflare |\n|---|---|\n| API oficial da Meta | Protocolo privado do app Android |\n| OAuth | Login com usuário, senha, desafios e sessão |\n| Contas profissionais | Potencialmente contas comuns |\n| Contrato documentado | Endpoints, queries e IDs sujeitos a mudanças |\n| Mais adequado para produção | Experimental e sujeito a bloqueio |\n\nO artigo relata mais de 100 chamadas, mas também confirma os riscos: login via Bloks, queries persistidas que mudam entre builds, sessões por dispositivo e possibilidade de restrição da conta. [Artigo sobre o igflare](https://www.tabnews.com.br/matheusjoliveira/como-fiz-um-cliente-typescript-para-a-api-privada-do-instagram-tirando-o-protocolo-do-apk)\n\nO `instagram-suite` já é explicitamente desenhado para a Graph API, OAuth, webhooks, contas profissionais e ferramentas normalizadas em [README.md](/root/code/ThinkIac/apps/thinkiac/packages/instagram-suite/README.md). A Meta também mantém uma API oficial para contas Business e Creator, com permissões próprias para mídia, comentários, mensagens e publicação. [Documentação oficial da Meta](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/v21.0/)\n\nConclusão: vale explorar o `igflare` como um pacote separado e experimental se o objetivo for suportar recursos ausentes na API oficial. Para o produto principal, o risco operacional e de segurança é ",
+  "completedAt": "2026-11-17T00:10:34.562Z"
+}

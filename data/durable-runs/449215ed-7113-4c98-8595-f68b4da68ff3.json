@@ -1,0 +1,25 @@
+{
+  "id": "449215ed-7113-4c98-8595-f68b4da68ff3",
+  "taskId": "449215ed-7113-4c98-8595-f68b4da68ff3",
+  "sessionId": "orbit-qh322vsyg5hq",
+  "message": "Crie um plano para evoluir JNI com llama.cpp e GGUF\nBackend CPU otimizado e import de GGUFF\n\nchat template nativo do modelo depende, o runtime tem o esquema de agent.md que faz sentido ser aproveitado.\n\nkv incremental é bom, a gente não pensa nisso, além de controle de inferencia configuravel e diagnostico completo do backend, do runtime ao flutter.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T18:24:27.434Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T18:22:11.743Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T18:24:27.457Z",
+  "result": "## Plano de evolução: Edge JNI, llama.cpp e GGUF\n\nA base é boa e já está parcialmente pronta:\n\n- `llama.cpp` está fixado em uma revisão e compilado para `arm64-v8a`, CPU/NEON com KleidiAI.\n- JNI já carrega GGUF, gera tokens e permite cancelamento.\n- O Runtime expõe modelos locais em `/v1/models` e `/v1/chat/completions`.\n- A lacuna central é que o prompt é montado manualmente, o contexto é recriado a cada turno e o streaming do Runtime ainda espera a resposta completa.\n\nO trabalho deve preservar a API OpenAI local e o acesso direto Flutter atual.\n\n| Fase | Entrega | Resultado |\n|---|---|---|\n| 1. Contrato unificado | `LocalInferenceRequest`, `GenerationConfig`, `ModelMetadata`, `BackendStatus` | Flutter, Runtime e JNI passam a usar o mesmo modelo de dados |\n| 2. Metadados e importação GGUF | Importador seguro, leitura de metadados e registro local | Usuário instala um `.gguf` sem depender do catálogo remoto |\n| 3. Template nativo | `llama_chat_apply_template` no JNI | Qwen, LFM, Gemma, Llama e outros usam o formato declarado pelo próprio modelo |\n| 4. Contexto incremental | Sessões nativas com KV cache | Turnos seguintes processam apenas a parte nova da conversa |\n| 5. Inferência configurável | Sampling, contexto e limites por perfil | Controle real de qualidade, velocidade e memória |\n| 6. Streaming ponta a ponta | JNI → loopback → Runtime → Agent/Flutter | Tokens chegam ao chat sem aguardar a conclusão inteira |\n| 7. Diagnóstico completo | Estado do modelo, CPU, memória, cache e desempenho | Suporte consegue localizar gargalos do aparelho ao Runtime |\n| 8. Benchmark e proteção térmica | Perfis CPU, métricas e política de degradação | Performance previsível sem pressionar o aparelho além do aceitável |\n\n### 1. Contrato entre as camadas\n\nCriar um contrato versionado, sem expor detalhes JNI ao restante do sistema:\n\n```text\nRuntime / Flutter\n  messages + agentContext + generationConfig + sessionId\n                         ↓\nLocalInferenceServer :5042\n                 ",
+  "completedAt": "2026-10-18T18:24:27.457Z"
+}

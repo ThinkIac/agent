@@ -1,0 +1,23 @@
+{
+  "id": "23d902f6-c7da-4334-997c-84c8e4c5a32f",
+  "sessionId": "orbit-5t2gf5v71oyv",
+  "message": "Sim!",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T13:20:12.695Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T13:18:56.493Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T13:20:13.046Z",
+  "result": "## Blueprint: grupos de permissões declarados por pacote\n\nCada pacote poderá declarar, no próprio `package.json`, grupos reutilizáveis e suas permissões. Exemplo para o Inbox:\n\n```json\n{\n  \"manifest\": {\n    \"permissionGroups\": [\n      {\n        \"id\": \"operador\",\n        \"label\": \"Operador\",\n        \"permissions\": [\n          \"email-manager.mailbox.read\",\n          \"email-manager.mailbox.write\",\n          \"email-manager.campaign.read\"\n        ]\n      },\n      {\n        \"id\": \"gestor\",\n        \"label\": \"Gestor\",\n        \"permissions\": [\n          \"email-manager.mailbox.manage\",\n          \"email-manager.campaign.manage\",\n          \"email-manager.blocklist.write\"\n        ]\n      }\n    ]\n  }\n}\n```\n\nO Auth continuará como autoridade central. Ele lerá os catálogos dos pacotes ativos, validará IDs e permissões, e permitirá que um administrador atribua ao usuário ou grupo interno uma função declarada, por exemplo `email-manager:operador`.\n\nA autorização continuará seguindo esta ordem:\n\n```text\nadmin global\n  → permissão negada explicitamente\n  → concessão direta\n  → grupo livre existente\n  → grupo declarado por pacote\n  → negar por padrão\n```\n\nA implementação será incremental:\n\n- Preservar `PermissionGroup`, `PermissionMembership`, `PermissionGrant`, auditoria e todas as rotas existentes.\n- Adicionar uma referência opcional de grupo declarado ao grupo atual, sem converter nem remover grupos livres.\n- Expor no Auth o catálogo disponível e uma rota para criar ou vincular grupos a uma definição do pacote.\n- Resolver permissões declaradas dinamicamente, sem duplicar grants no banco.\n- Começar com `email-manager` como primeiro pacote declarativo, aproveitando as permissões já protegidas nele.\n- Manter `admin` com acesso global e `deny` explícito acima de qualquer concessão.\n- Se um pacote ou definição deixar de existir, o grupo continuará auditável, mas não concederá permissões derivadas até a definição voltar.\n\nCompatibilidade confirmada na leitura:\n\n- O Auth já possui grupos, m",
+  "completedAt": "2026-09-06T13:20:13.046Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "db4e0a7d-4365-4571-a7c4-7657ab9d574f",
+  "taskId": "db4e0a7d-4365-4571-a7c4-7657ab9d574f",
+  "sessionId": "orbit-kurasj27f15h",
+  "message": "Ótimo, confere a campanha configurada, vê se amanhã já vai começar runfar? Se eu executar agora ele sai mandando ou vai respeitar o horário marcado útil? E também, em paralelo queria ver o Flow que responde sobre a campanha.\n\nMe dá uma resumo sobre, se falta algo, ou se já está fechado.\nQueria explorar também algumas coisas no Bot como o fato de não mandar as imagens do imóvel (ele repassou) como no caso do número que eu estava testando, o 22, você pode interagir com ele a vontade para testar coisas, inclusive, o número 11 do responsável que não temos acesso mesmo, embora por hora ele saiba que as mensagens que chegam são de teste, então não há preocupação.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T02:14:51.507Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T02:08:12.969Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T02:14:51.544Z",
+  "result": "A campanha está configurada para iniciar a raspagem às 07:00 de amanhã, domingo. Ela não enviará WhatsApps no domingo: a janela aceita somente segunda a sexta, das 09:00 às 19:30. Assim, o primeiro envio possível será segunda-feira, às 09:00.\n\n“Rodar agora” inicia a raspagem e a fila, mas respeita janela, cota e intervalo. Não dispara mensagem fora do horário útil.\n\nTambém restaurei a configuração ampliada que não estava persistida:\n\n- São Bernardo do Campo, SP; empresas ativas; telefone e CNAE secundário.\n- Sem natureza jurídica.\n- CNAEs: 6821801, 6821802, 6822600, 6810202 e 4110700.\n- Automática, progressiva, pela instância `gb1`.\n- Cadência: 10/dia por 3 dias, 20/dia por 3, 40/dia por 10, 50/dia por 50 e 100 no último dia.\n- Mensagem com intervalo de 10 a 20 minutos.\n\nOs três últimos testes manuais ainda usavam a versão 14 e terminaram vazios, sem destinatários e sem qualquer envio. A `gb1` está aberta.\n\nSobre o Flow: ele está ativo, recebe toda mensagem de entrada da `gb1`, espera 60 segundos para agrupar mensagens, consulta catálogo/memória e responde. Se faltar informação, consulta o número do responsável. Há um limite de 20 respostas automáticas por conversa.\n\nO problema das fotos foi confirmado: no teste do número 22, o Flow tinha a ferramenta de fotos disponível, mas o modelo alegou incorretamente que ela não existia e abriu uma consulta ao responsável. Não houve falha de mídia: o catálogo tem 4 fotos do apartamento e 1 da casa, e validei localmente que o envio prepara as imagens corretamente. Reforcei o binding da ferramenta de fotos no Flow para torná-la obrigatória quando o imóvel estiver identificado.\n\nValidações concluídas: 12 testes da Prospecção diária e 12 testes do mecanismo de agentes/Flow aprovados; JSON do Flow válido. Não consegui disparar uma nova mensagem real de teste nesta sessão porque a ponte de ações externas do WhatsApp não foi disponibilizada aqui. O ponto pendente é validar no número 22, em produção, que o próximo pedido explícito de ",
+  "completedAt": "2026-09-28T02:14:51.543Z"
+}

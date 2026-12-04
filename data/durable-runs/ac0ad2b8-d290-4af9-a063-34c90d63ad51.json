@@ -1,0 +1,25 @@
+{
+  "id": "ac0ad2b8-d290-4af9-a063-34c90d63ad51",
+  "taskId": "ac0ad2b8-d290-4af9-a063-34c90d63ad51",
+  "sessionId": "orbit-v5emzmsocuxj",
+  "message": "O aplicativo flutter deve agora mitigar completamente a tela inicial atual, de forma temporária, pontue.\n\nA gente vai oferecer diretamente suporte apenas a local, então, o usuário vai baixar e já vai baixar direto a última versão OTA e um modelo local definido e ele deve abrir direto no Launcher.\n\nNo Launcher, ele ter um modal similar ao de baixar APK aparece, perguntando se ele deseja experimentar como lançador padrão e redireciona para lá.\n\nA partir daí, o chat, nesse modelo também deve ser limitado para abrir direto o local sem opção de escolha, também nesse modelo, o runtime precisa estar sempre rodando, ao clicar nele e ele estiver caído ou desligado, deve ser reiniciado, o objetivo é criar um supervisor confiável e deixar ele rodando 100% do tempo usando a notificação ativa que usamos para garantir, e se for Launcher, acho que nem precisa dela né?\n\nVamos criar um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T05:36:46.015Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T05:34:35.007Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T05:36:46.030Z",
+  "result": "## Plano proposto: modo Local + Launcher\n\nNão alterei arquivos. A base existe no app Flutter legado: ela já baixa manifesto/runtime, instala GGUF, inicia o runtime local e tem serviço em primeiro plano. A tela atual é um painel técnico com catálogo, teste, remoção e pausa de modelos.\n\n1. Substituir temporariamente a tela inicial\n\n   - Remover da jornada comum: catálogo, seleção, teste, remoção e botão de pausar runtime.\n   - Ao abrir: verificar a versão OTA do runtime e o único modelo definido.\n   - Se faltar algo, mostrar somente progresso, espaço necessário, download e erro recuperável.\n   - Ao concluir a verificação, abrir diretamente o Launcher.\n   - Manter uma tela técnica de diagnóstico acessível apenas por gesto/ação interna, sem expor escolhas de modelo ao usuário.\n\n2. Fixar a distribuição local\n\n   - O manifesto OTA passa a declarar uma única versão compatível de runtime e um único artefato de modelo.\n   - Validar versão, tamanho e checksum antes de ativar.\n   - Instalar em diretório temporário e promover atomicamente somente após a validação.\n   - Conservar a versão anterior como rollback se o boot ou health-check falhar.\n   - O chat só recebe o identificador local fixado, nunca uma lista de providers ou modelos.\n\n3. Criar o Launcher Android\n\n   - Declarar a `MainActivity` como candidata a `HOME`, além de `LAUNCHER`.\n   - Após o primeiro boot bem-sucedido, exibir um modal próprio: “Quer experimentar o ThinkIac como lançador padrão?”\n   - Ao aceitar, abrir a solicitação nativa do Android para o papel de Launcher. O usuário confirma no sistema, não no app.\n   - Ao recusar, seguir normalmente e oferecer novamente em Configurações, sem insistência.\n   - Detectar se o papel foi concedido e adaptar o texto do Launcher.\n\n   O Android exige que o app declare `MAIN`, `DEFAULT` e `HOME` para se qualificar como aplicativo Home padrão. [Documentação Android](https://developer.android.com/reference/androidx/core/role/RoleManagerCompat)\n\n4. Tornar o chat exclusivamente ",
+  "completedAt": "2026-10-08T05:36:46.030Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bc304e26-1cd7-453c-83ea-dee827b54907",
+  "taskId": "bc304e26-1cd7-453c-83ea-dee827b54907",
+  "sessionId": "orbit-gk42xwh5zts6",
+  "message": "?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4cd9aa7b-5fbf-4441-953f-3bd40eb70d8b",
+  "bootId": "1f717134-b6fa-4404-8f2b-21812d18645b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-13T06:28:56.564Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-13T06:27:38.517Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-13T06:28:56.591Z",
+  "result": "Sim. **Profile Owner** é a alternativa suportada para um aparelho pessoal já configurado: ele cria um *perfil de trabalho* isolado, sem precisar remover a conta Google pessoal nem resetar o dispositivo. O app Flutter/DPC vira administrador apenas desse perfil.\n\nEle permite, no perfil de trabalho:\n\n- Instalar e configurar apps via Managed Google Play.\n- Aplicar políticas de senha e bloqueio do perfil.\n- Bloquear câmera, capturas, compartilhamento/cópias entre perfis e fontes desconhecidas no perfil.\n- Usar VPN sempre ativa para tráfego de trabalho.\n- Suspender/remover apps corporativos e apagar somente os dados corporativos.\n- Separar contatos, arquivos e notificações de trabalho.\n\nOs limites importantes:\n\n- Não controla os apps, dados ou conta Google do perfil pessoal.\n- Não pode resetar, bloquear ou gerir integralmente o aparelho.\n- Não tem controles de Device Owner como FRP corporativo, relatórios remotos de bugs/processos e várias restrições globais.\n- Não consegue observar notificações dos apps do perfil de trabalho por meio de `NotificationListenerService`; o sistema ignora esse serviço dentro do work profile.\n- O usuário pode remover o perfil de trabalho, salvo cenários corporativos específicos de provisionamento e gestão.\n- Alguns fabricantes restringem ou alteram o provisionamento, então é necessário testar no dispositivo-alvo.\n\nEntão, para o caso de “ADB conectado e preservar autenticação Google”, Profile Owner é o caminho legítimo: cria-se o perfil corporativo, instala-se o DPC nele e a conta pessoal continua intacta. Não transforma o aparelho em totalmente gerenciado. [Guia de work profiles](https://developer.android.com/work/guide) e [matriz oficial de recursos](https://developer.android.com/work/dpc/device-management.html).",
+  "completedAt": "2026-10-13T06:28:56.591Z"
+}

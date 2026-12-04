@@ -1,0 +1,25 @@
+{
+  "id": "8ff145e9-fcd9-48b4-ada3-c7dff27ba39f",
+  "taskId": "8ff145e9-fcd9-48b4-ada3-c7dff27ba39f",
+  "sessionId": "tg-6376439193-1794624900173",
+  "message": "Gostaria de ajustar o WhatsApp, não consigo apagar devidamente alguns instâncias já conectadas.\n\nPreciso revisar e criar testes para garantir desconectar e apagar em todos conectores.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0e8d150-bdc0-49d0-bb98-124020b4c0f2",
+  "bootId": "f8b74486-8b9a-43f4-8725-dc8564d46271",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T03:02:25.210Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T02:56:26.637Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T03:02:25.219Z",
+  "result": "Ajustei o ciclo de desconexão e exclusão das instâncias.\n\n- WhatsMeow agora invalida a sessão no WhatsApp e remove banco SQLite, WAL e SHM; o Manager também limpa histórico, mídias e registro local. [rotas](packages/whatsapp-manager/routes/instances.js:161)\n- Evolution agora desconecta automaticamente antes de apagar. [rota](packages/whatsapp-manager/routes/evolution.js:93)\n- O painel exibe erros de desconexão/exclusão em vez de deixá-los sem tratamento. [painel](packages/whatsapp-manager/views/components/InstancePanel.svelte:60)\n- Adicionei testes para operações remotas de WhatsMeow e Evolution. [WhatsMeow](packages/whatsapp-manager/test/whatsmeow-api.test.js:85) e [Evolution](packages/whatsapp-manager/test/evolution-api.test.js:23)\n\nValidação aprovada: 20 testes direcionados e `go test ./...` do serviço WhatsMeow.\n\nLimitação: a suíte completa falha no ambiente atual ao importar Baileys, pois a capacidade externa `db` do Lógos não está disponível. Não reiniciei o Runtime.",
+  "completedAt": "2026-11-14T03:02:25.219Z"
+}

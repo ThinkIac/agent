@@ -1,0 +1,25 @@
+{
+  "id": "fb8c1c63-25e3-4593-bf57-48942785fe26",
+  "taskId": "fb8c1c63-25e3-4593-bf57-48942785fe26",
+  "sessionId": "rwh2cn0z5quv",
+  "message": "Quando eu tento duas sessões ao mesmo tempo, não vai, em especial usando o Codex como provider, há algum bug?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c98f1e09-a46a-4d34-9f38-f498415ca05c",
+  "bootId": "e2531f55-2b8b-4a2e-8ba1-7ad896c00847",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T22:55:20.483Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T22:53:04.179Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T22:55:20.533Z",
+  "result": "Sim, encontrei uma causa provável: o Agent limita cada **slot de provider a uma execução simultânea por padrão**. O pool Codex configurado não define outro limite. Se as duas sessões usarem o mesmo slot, a segunda fica esperando a primeira liberar o recurso. Isso está em [llm_keys.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/llm_keys.js:371).\n\nO bloqueio específico de sessões CLI é separado por ID de sessão, portanto duas sessões distintas não deveriam disputar esse bloqueio. Ainda não reproduzi o caso no Runtime, então não posso afirmar que o limite seja a única causa nem que a segunda sessão esteja apenas aguardando. Não fiz alterações.\n\nDurante a inspeção, uma saída da ferramenta exibiu acidentalmente credenciais presentes em um arquivo de configuração. Recomendo revogar e substituir as credenciais da Maritaca expostas nessa saída.\n\nQuando você tenta a segunda sessão, ela fica aguardando, apresenta alguma mensagem de erro ou interrompe a primeira?",
+  "completedAt": "2026-11-30T22:55:20.532Z"
+}

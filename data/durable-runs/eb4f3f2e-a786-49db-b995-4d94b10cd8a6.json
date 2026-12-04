@@ -1,0 +1,25 @@
+{
+  "id": "eb4f3f2e-a786-49db-b995-4d94b10cd8a6",
+  "taskId": "eb4f3f2e-a786-49db-b995-4d94b10cd8a6",
+  "sessionId": "orbit-ouxgv63e4gnb",
+  "message": "Será que faz sentido cada register tool pode declarar algumas frases ou algo assim para usarmos semanticamente?\n\nOu seja, ele pode descrever umas frases que viram embedidngs e são usadas para quando usuário pedir algo naquela linha\n\nComo um protocolo para pacotes, um modo logos ou uma extensão do register de Tools? Hoje a gente tem embedidngs local?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:53:12.024Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:51:47.360Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:53:12.040Z",
+  "result": "Sim, faz bastante sentido. Hoje o principal pré-ranking de tools ainda é lexical: compara palavras do pedido com nome e descrição da ferramenta. Isso falha quando o usuário usa vocabulário diferente.\n\nEu colocaria isso como extensão do `@register_tool` no Lógos, porque a semântica deve viajar junto com o pacote e aparecer no manifesto.\n\n```js\n/**\n * @register_tool createTask\n * @description Cria uma tarefa em um quadro.\n * @capability tasks.create\n * @example Crie uma tarefa para revisar o aplicativo\n * @example Coloque isso na minha lista de afazeres\n * @example Preciso acompanhar esta pendência\n * @example Adicione um cartão no quadro do projeto\n */\nexport async function createTask(args) {\n  // ...\n}\n```\n\nMinha recomendação é separar:\n\n- `@description`: explica ao LLM como a tool funciona.\n- `@capability`: associa a uma garantia estrutural, como `tasks.create`.\n- `@example`: declara frases representativas para recuperação semântica.\n- `@reach`: continua controlando `auto`, `always` ou `manual`.\n- Permissões e governança continuam fora da decisão semântica.\n\nO fluxo ficaria:\n\n```text\nPedido\n  ↓\nTools permitidas pelo contexto\n  ↓\nCapacidades determinísticas requeridas\n  ↓\nBusca semântica nos @example\n  ↓\nTop K candidatas\n  ↓\nLaya/Jev reclassifica e ordena\n  ↓\nConjunto aditivo enviado ao ReAct\n```\n\nPontos importantes:\n\n1. Lógos não deve gerar embeddings\n\nO Lógos deve apenas extrair e publicar os metadados no catálogo:\n\n```json\n{\n  \"name\": \"createTask\",\n  \"description\": \"Cria uma tarefa em um quadro.\",\n  \"capabilities\": [\"tasks.create\"],\n  \"examples\": [\n    \"Crie uma tarefa para revisar o aplicativo\",\n    \"Coloque isso na minha lista de afazeres\"\n  ]\n}\n```\n\nO pacote `classification` deve gerar, armazenar e consultar os vetores. Assim o protocolo não fica dependente de Ollama, OpenAI ou de um modelo específico.\n\n2. Indexação deve acontecer por catálogo\n\nUma entrada indexada poderia combinar:\n\n```text\npackage + tool + description + capability + examples + parâmetros\n```",
+  "completedAt": "2026-10-09T17:53:12.040Z"
+}

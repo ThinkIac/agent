@@ -1,0 +1,24 @@
+{
+  "id": "04632ea0-f890-4e61-9f4b-83899a54f7a4",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "Sim",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d19d8634-66c7-4adf-8556-906b0f6a7649",
+  "bootId": "efbd3724-fa1f-4217-9a7f-c99e0a70482d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T00:46:40.860Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T00:38:18.550Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T00:46:41.313Z",
+  "recoveredAt": "2026-09-07T00:42:52.621Z",
+  "result": "Corrigi o fluxo do widget para não ficar preso no X:\n\n- Um novo `R` reinicia o erro imediatamente.\n- Erros também voltam sozinhos ao microfone após 3 segundos.\n- Callbacks atrasados de gravação, agente ou TTS são ignorados, evitando que um turno antigo sobrescreva o estado atual.\n- Áudio agendado é cancelado ao ocorrer erro.\n- O formato do `MediaRecorder` agora tem fallback compatível.\n\nValidação local: 9 testes do `voice-turn` e SSR completo do Desktop passaram.\n\nNão consegui medir Whisper, agente e TTS reais porque as rotas exigem a sessão web autenticada. A validação SSR que antes bloqueava o candidato agora passa, mas a ativação pelo Runtime ainda precisa ocorrer. Teste segurando `R`, falando “oi”, e soltando.",
+  "completedAt": "2026-09-07T00:46:41.313Z"
+}

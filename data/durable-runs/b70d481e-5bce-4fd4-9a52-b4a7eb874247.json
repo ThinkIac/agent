@@ -1,0 +1,25 @@
+{
+  "id": "b70d481e-5bce-4fd4-9a52-b4a7eb874247",
+  "taskId": "b70d481e-5bce-4fd4-9a52-b4a7eb874247",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Como funciona? De um resumo técnico.\nO Readme foi atualizado?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-26T00:13:58.669Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-26T00:12:53.654Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-26T00:13:58.691Z",
+  "result": "**Sim, o README foi atualizado no PR #56**, confirmado no commit `88efeb2a`. Também há documentação detalhada em `docs/profiles.md`.\n\nO funcionamento técnico é:\n\n1. **A base contém Lógos e o inicializador.**\n2. `npm start` seleciona o perfil `default`.\n3. O perfil declara módulos e aplicações como dependências Git:\n\n```json\n{\n  \"dependencies\": {\n    \"@thinkiac/module-hooks\": \"ThinkIac/hooks#main\",\n    \"terminal\": \"ThinkIac/terminal#1.0.0\"\n  }\n}\n```\n\n4. O lockfile fixa os commits. O instalador baixa as fontes, conecta dependências locais, executa npm e builds em uma nova **geração de código**.\n5. Após instalação bem-sucedida, seleciona essa geração e inicia o Supervisor/runtime. Nas próximas inicializações, reutiliza a instalação.\n\n**Atualizações são explícitas:**\n\n```sh\nnpm run profile:install  # instala sem iniciar\nnpm run profile:update  # atualiza referências e lock\nnpm start               # instala se necessário e inicia\n```\n\nDados persistentes ficam separados em `.thinkiac/<perfil>/state`. Falhas de download ou build preservam a geração anterior. Falhas no boot não fazem rollback automático dos dados.\n\nO README documenta comandos, referências Git, requisitos e persistência. `docs/profiles.md` detalha o fluxo, autenticação e recuperação.\n\n**Validado anteriormente:** 13 testes, build, boot mínimo e instalação real do perfil padrão. Boot completo e CI remota ainda não foram validados.",
+  "completedAt": "2026-11-26T00:13:58.691Z"
+}

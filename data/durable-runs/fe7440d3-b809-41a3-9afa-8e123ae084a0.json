@@ -1,0 +1,25 @@
+{
+  "id": "fe7440d3-b809-41a3-9afa-8e123ae084a0",
+  "taskId": "fe7440d3-b809-41a3-9afa-8e123ae084a0",
+  "sessionId": "orbit-jd0a20eobqyt",
+  "message": "Busque a api e crie o plano completo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T21:05:36.326Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T21:02:07.027Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T21:05:36.341Z",
+  "result": "Pesquisei e criei o plano completo em [tiktok-dragon-live.md](/root/code/ThinkIac/apps/thinkiac/docs/blueprints/tiktok-dragon-live.md).\n\nConclusão: não há API pública oficial do TikTok para eventos LIVE em tempo real, placar PK, convites ou aceites automáticos. A emissão sem OBS é viável via RTMP, com URL e chave obtidas manualmente na conta elegível. Integrações LIVE oficiais também exigem revisão, sem garantia de aprovação. [TikTok Developer Guidelines](https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines)\n\nO plano prevê:\n\n- jogo vertical 100% Dragão, renderizado e enviado por RTMP;\n- likes em lote como lanças, entrada como guerreiro, comandos de classe e gifts finalizados;\n- cura do Dragão pelo delta positivo dos pontos inimigos, com teto de HP;\n- modo manual seguro para placar PK, caso o conector não exponha esse dado;\n- adaptador isolado para conector de terceiros, com simulação local e reconexão;\n- motor determinístico, SQLite, ranking, preview, FFmpeg supervisionado e painel Svelte;\n- quatro fases: descoberta, núcleo local, emissão RTMP, eventos e homologação;\n- critérios de teste, segurança de segredos e mitigação de duplicidade/falhas.\n\nValidei o documento com `git diff --check`; ele não altera nenhum pacote existente.",
+  "completedAt": "2026-10-15T21:05:36.341Z"
+}

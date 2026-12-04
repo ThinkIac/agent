@@ -1,0 +1,25 @@
+{
+  "id": "3a806da4-c25e-4a07-8201-c0b00a82f224",
+  "taskId": "3a806da4-c25e-4a07-8201-c0b00a82f224",
+  "sessionId": "gcl0fj3ws896",
+  "message": "Essa aba deve usar o shcems Ui para escolher a governança padrão e também se vai usar IA na mensagem de governança e o modelo que será usado.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af8f707d-9254-489d-aa15-1f1833333ad3",
+  "bootId": "f4165280-3fe9-4fd9-ad60-5d9023c1b4a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T21:01:48.602Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T20:56:57.042Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T21:01:48.632Z",
+  "result": "Implementado na aba Governance via UI Schema.\n\n- Política padrão para novas sessões: Semi, Manual ou Auto, com preset e política personalizada.\n- Opção para gerar a pergunta de aprovação com IA.\n- Seletor de modelo validado contra as pools configuradas.\n- Sessões com política própria continuam inalteradas.\n- View antiga `Approval.svelte` e endpoints existentes foram preservados.\n\nValidação aprovada:\n\n- 19 testes de governança.\n- Teste do contrato UI Schema.\n- Compilação SSR de `GovernanceSurface` e `SystemSurface`.\n- `git diff --check` sem erros.\n\nArquivos principais: `cognitive-governance/lib/policy.js`, `cognitive-governance/routes.js`, `ui-schema/views/GovernanceSurface.svelte`.\n\nNão reiniciei o Runtime. Será preciso recarregar o pacote ou o Runtime para a aba passar a usar o renderer declarativo.",
+  "completedAt": "2026-11-02T21:01:48.632Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "24649637-8c3d-43c0-9006-621b63cc033e",
+  "taskId": "24649637-8c3d-43c0-9006-621b63cc033e",
+  "sessionId": "e0hcfj94qyfy",
+  "message": "Como isso é usado?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d2b48f89-4103-4b81-84a2-956f8cbb84bd",
+  "bootId": "81956189-c682-48e3-b3ec-7a199be9410b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-18T19:22:00.430Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T19:21:46.198Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T19:22:00.444Z",
+  "result": "É o agente que chama `request_tool_access` quando precisa de uma ferramenta que encontrou no catálogo do Runtime, mas à qual a sessão ainda não tem acesso. Você pede a tarefa normalmente.\n\n1. O agente busca a capacidade com `list_runtime_tools` e identifica o nome exato da ferramenta.\n2. Se precisar de acesso, chama `request_tool_access` com `tool_names` e `reason`. Por exemplo, se o catálogo retornar `github_list_branches`:\n\n   ```json\n   {\n     \"tool_names\": [\"github_list_branches\"],\n     \"reason\": \"Preciso listar as branches do repositório para identificar a branch de revisão.\"\n   }\n   ```\n\n3. A governança decide conforme a política da sessão. Se o acesso for concedido, o agente retoma a tarefa e chama `run_runtime_tool` com o pacote, a ferramenta e os argumentos da operação.\n\nConfirmei que a função está disponível nesta sessão e que a descrição prevê acesso temporário. A concessão imediata no modo Auto ainda está sem validação prática.",
+  "completedAt": "2026-11-18T19:22:00.444Z"
+}

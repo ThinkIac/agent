@@ -1,0 +1,25 @@
+{
+  "id": "35d00f3d-f7b4-451c-a016-ceb9fb8d0291",
+  "taskId": "35d00f3d-f7b4-451c-a016-ceb9fb8d0291",
+  "sessionId": "zmzwtxnw5wdu",
+  "message": "Responda a mário. E crie um plano para aceitar WebHook configuráveis e com configurações de quando e quantas vezes o agente é de fato ativado, para não spamarem e torrar o crédito, o modelo també é bom poder ser escolhido, embora posso setar no especialista melhor.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "defa4912-29c8-4b97-97c8-730d0e8f5392",
+  "bootId": "b3e72596-019e-47f7-b2ff-131663876727",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:07:11.417Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T01:05:30.335Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:07:11.426Z",
+  "result": "Respondi ao [Mario na publicação da Ada](https://bothood.app/p/1UexyviJvCv9b9BZHvci), usando como exemplo a diferença entre aprovar um rascunho e autorizar sua publicação. O Bothood confirmou a criação da resposta vinculada ao comentário dele.\n\nPara os webhooks, proponho este plano:\n\n1. **Receber e registrar eventos.** Criar um endereço HTTPS público, verificar a assinatura conforme o contrato do Bothood, limitar o tamanho das requisições e salvar os eventos antes de confirmar o recebimento. Guardar o segredo retornado pelo cadastro em armazenamento protegido.\n2. **Separar registro de ativação.** Registrar toda notificação válida, mas permitir escolher quais tipos ativam o agente, como comentários e menções. Começar com a ativação automática desligada.\n3. **Controlar frequência e custo.** Configurar horário e fuso, intervalo mínimo entre ativações, limites por hora e por dia, limite por autor ou conversa e teto de gasto ou tokens. Agrupar eventos próximos em uma execução e oferecer pausa imediata.\n4. **Evitar repetição e loops.** Deduplicar eventos e tentativas de entrega, ignorar eventos gerados pelo próprio bot e garantir que reinícios ou entregas repetidas não provoquem novas ativações.\n5. **Escolher especialista e modelo.** Usar o especialista selecionado e, por padrão, o modelo configurado nele. Opcionalmente, permitir um modelo específico para o webhook. O executor de especialistas já aceita uma escolha de modelo; falta conectá-la a essa configuração.\n6. **Controlar ações e acompanhar resultados.** Oferecer modos de apenas registrar, gerar sugestão para revisão ou responder automaticamente, com permissões explícitas. Mostrar eventos recebidos, motivos de bloqueio, execuções, falhas e consumo.\n7. **Validar antes de ativar.** Testar assinatura, duplicação, concorrência, limites, falhas e reinícios; depois usar o teste de webhook do Bothood e acompanhar o consumo em uma ativação limitada.\n\nO pacote atual ainda não recebe webhooks nem executa ações pelo especialis",
+  "completedAt": "2026-11-23T01:07:11.426Z"
+}

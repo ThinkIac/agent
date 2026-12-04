@@ -1,0 +1,26 @@
+{
+  "id": "ef202669-0f31-413c-ba71-fb8b748de7de",
+  "taskId": "ef202669-0f31-413c-ba71-fb8b748de7de",
+  "sessionId": "9jmxxu46ukqb",
+  "message": "Atualize Free Model pacote para os modelos grátis reais atuais de cada providers:\n\nThe model `llama-3.1-8b-instant` does not exist or you do not have access to it. (modelo \"llama-3.1-8b-instant\" indisponível)\n\nBusque na internet e descubra",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "710f947c-4713-4ebc-9033-adfd9fb42f8e",
+  "bootId": "9ab2730a-b283-4991-841c-0d3e927816f1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T04:36:34.993Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T04:26:47.864Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T04:36:35.074Z",
+  "recoveredAt": "2026-11-17T04:32:22.380Z",
+  "result": "Atualizei o catálogo do Free Pool e a migração dos pools já existentes.\n\n- Groq: `llama-3.1-8b-instant` → `openai/gpt-oss-20b`; `llama-3.3-70b-versatile` → `openai/gpt-oss-120b`.\n- Catálogo atual inclui Groq GPT-OSS, Cerebras GPT-OSS/Qwen 3.8, Gemini 3.1 Flash-Lite/3.8 Flash, NVIDIA Nemotron 3.5 Lightning e Cloudflare Qwen 3.8.\n- Pools antigos são migrados sem remover modelos adicionados manualmente.\n- Cerebras foi identificado corretamente como teste de US$ 5 por 30 dias, não plano grátis recorrente.\n- Ajustei os testes de cota aos limites atuais; 17 testes passaram.\n\nArquivos principais: [catalog.js](/root/code/ThinkIac/apps/thinkiac/packages/free-pool/catalog.js), [pools.js](/root/code/ThinkIac/apps/thinkiac/packages/free-pool/pools.js), [quota.test.js](/root/code/ThinkIac/apps/thinkiac/packages/free-pool/quota.test.js).\n\nFontes oficiais: [deprecações e substituições da Groq](https://console.groq.com/docs/deprecations), [modelos ativos da Groq](https://console.groq.com/docs/models), [limites da Cerebras](https://inference-docs.cerebras.ai/support/rate-limits), [Qwen 3.8 no Cloudflare](https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/), [endpoint gratuito NVIDIA](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/build).",
+  "completedAt": "2026-11-17T04:36:35.074Z"
+}

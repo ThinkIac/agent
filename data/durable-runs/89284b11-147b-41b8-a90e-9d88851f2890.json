@@ -1,0 +1,24 @@
+{
+  "id": "89284b11-147b-41b8-a90e-9d88851f2890",
+  "taskId": "89284b11-147b-41b8-a90e-9d88851f2890",
+  "sessionId": "orbit-9wt29ocn9pc8",
+  "message": "Gostaria de um board realmente autônomo mas que Cris apenas branchs",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1e250597-657c-4297-b15c-ea8fcff83f09",
+  "bootId": "f9e42b0f-84f9-41e6-abf6-4fd4a1138691",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T03:23:00.210Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T03:21:44.492Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T03:23:00.526Z",
+  "result": "Entendi: o Board deve operar sozinho, e Cris será apenas o operador de branches. Ele não planeja, implementa, testa, revisa nem escolhe tarefas.\n\n## Board autônomo\n\n```text\nEntrada\n  → Planejamento\n  → Branch pronta\n  → Implementação\n  → Testes\n  → Code Review\n  → Correções\n  → Concluído\n```\n\nColunas auxiliares:\n\n- `Bloqueado`\n- `Falha de infraestrutura`\n- `Aguardando dependência`\n\nAo mover manualmente um card para `Entrada`, o Flow assume todo o ciclo. Ao chegar em `Concluído`, um agente procura automaticamente a próxima tarefa nos outros Boards e cria ou move o próximo card para `Entrada`.\n\n## Papel de Cris\n\nCris teria uma única responsabilidade:\n\n```text\nensureBranch(taskId, repository, branchName)\n```\n\nPermissões:\n\n- criar branch determinística;\n- verificar se a branch já existe;\n- trocar o contexto da branch;\n- informar commit e status da branch.\n\nSem permissões para:\n\n- alterar código;\n- executar implementação;\n- aprovar review;\n- mover cards;\n- escolher tarefas;\n- fazer merge, salvo se essa for uma decisão explícita posterior.\n\nA branch poderia seguir este padrão:\n\n```text\nautomation/task-<taskId>\n```\n\nRetries reutilizam a mesma branch. Nunca devem criar outra branch.\n\n## Especialistas\n\nEu usaria especialistas separados:\n\n| Etapa | Especialista |\n|---|---|\n| Planejamento | `planner` |\n| Escolha da próxima tarefa | `task-picker` |\n| Implementação | `implementer` |\n| Testes | `tester` |\n| Revisão | `reviewer` |\n| Recuperação de falhas | `recovery-agent` |\n\nO `task-picker` deve preferir regras determinísticas, usando modelo apenas para desempatar prioridade, dependências e similaridade.\n\nO `reviewer` deve ser independente do `implementer`. Se reprovar, adiciona comentário estruturado e move o card para `Correções`. Depois de três ciclos, vai para `Bloqueado`.\n\n## Modelos recomendados no ambiente atual\n\n- `planner`: `deepseek-v4-pro` ou `gpt-5.6-sol`\n- `implementer`: `gpt-5.6-sol`, via `codex-engineer`\n- `tester`: `deepseek-v4-flash`\n- `reviewer`: `gpt-5.6-sol` o",
+  "completedAt": "2026-09-23T03:23:00.526Z"
+}

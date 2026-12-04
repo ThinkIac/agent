@@ -1,0 +1,24 @@
+{
+  "id": "4aecec24-300b-45d8-b4ae-c6faee65524e",
+  "taskId": "4aecec24-300b-45d8-b4ae-c6faee65524e",
+  "sessionId": "orbit-beky706i13cd",
+  "message": "Impelmente esses ajustes",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "afc46352-1259-4489-bdd8-39e9f694ce1b",
+  "bootId": "48bedeae-1304-44cc-8ef4-959b00edfd99",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T23:38:39.307Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T23:22:06.192Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T23:38:39.352Z",
+  "result": "Implementei e gerei a OTA corretiva `0.1.34`, sem gerar APK.\n\n- OTA: [thinkiac-local-0.1.34.zip](/root/code/ThinkIac/apps/thinkiac/public/android/thinkiac/runtime/thinkiac-local-0.1.34.zip)\n- Manifesto: [manifest.json](/root/code/ThinkIac/apps/thinkiac/public/android/thinkiac/runtime/manifest.json)\n- SHA-256: `15939e0298203a476a9541fe3efe857b492fe12f84400f486739621a23973c0e`\n- Tamanho: `99.005.599` bytes\n\nCorreções:\n\n- Incluída `/thinkiac-provider/status`, exigida pelo diagnóstico Flutter.\n- O runtime local não tenta mais provisionar provider cloud no boot.\n- Provider local é aceito como configurado mesmo sem modelo baixado; o app informa que é preciso baixar um modelo para conversar offline.\n- Smoke exige o endpoint de status, catálogo local e contrato de conversa.\n- Ajustada a sonda nativa da porta `5040` para evitar falso `port_release_timeout` por socket em `TIME_WAIT`.\n\nValidação aprovada:\n\n- 12 testes do `thinkiac-provider`.\n- 21 testes Flutter de runtime, recuperação e porta.\n- Gateway local.\n- Smoke do runtime antes da compactação e do ZIP extraído antes da promoção.\n- Manifesto, tamanho e SHA-256 conferidos.\n\nA melhoria da porta nativa está no código, mas só chega ao aparelho quando houver um próximo APK. A correção do provider já chega via OTA `0.1.34`.",
+  "completedAt": "2026-09-26T23:38:39.352Z"
+}

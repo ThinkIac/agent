@@ -1,0 +1,23 @@
+{
+  "id": "6a43a62e-6f11-4737-b8e5-85680eecc3b9",
+  "sessionId": "orbit-kn9j1h1kiy7u",
+  "message": "Devemos abolir o fixar Widget por canvas, vai ter só para UI sobreção ou Workspace.\n\nO botão direito não deve funcionar fora do edit ui.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T20:24:48.163Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T20:24:15.604Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T20:24:49.267Z",
+  "result": "Entendi a mudança assim:\n\n- Widgets deixam de existir no canvas. Os destinos permitidos passam a ser apenas `UI: Workspace` e `UI: Sobreposição`.\n- O menu de botão direito só abre durante `Editar UI`; fora desse modo, não deve fazer nada.\n- Widgets antigos salvos no canvas continuam carregando para não perder dados, mas não poderão mais ser criados nem movidos de volta para lá.\n\nHoje, o Desktop ainda permite criar widgets flutuantes no canvas pelo menu contextual e trocar uma instância para “No Canvas”. Também mantém widgets legados `fixed`.\n\nBlueprint proposto:\n\n1. Remover “No Canvas” das opções de superfície e tornar `workspace` o destino padrão de novas inserções.\n2. Impedir que o menu contextual abra fora de `Editar UI`, inclusive no fundo do canvas.\n3. Preservar widgets existentes no canvas como compatibilidade de leitura, sem apagar ou migrar automaticamente.\n4. Cobrir com testes: menu bloqueado fora de edição, ausência do destino canvas e widgets legados ainda renderizados.\n\nConfirma esse plano para eu implementar?",
+  "completedAt": "2026-09-04T20:24:49.267Z"
+}

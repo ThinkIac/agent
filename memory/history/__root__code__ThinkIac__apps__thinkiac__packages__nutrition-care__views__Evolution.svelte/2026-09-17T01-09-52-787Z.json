@@ -1,0 +1,9 @@
+{
+  "id": "2026-09-17T01-09-52-787Z",
+  "filePath": "/root/code/ThinkIac/apps/thinkiac/packages/nutrition-care/views/Evolution.svelte",
+  "timestamp": "2026-09-17T01:09:52.787Z",
+  "session_id": "orbit-ftpkfjwx66ig",
+  "tool_call": "patch_file",
+  "reason": "patch_file",
+  "content": "<script>\n export let records=[];let indicator='weight';\n $: assessments=records.filter(r=>r.kind==='assessment').sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt));\n $: points=assessments.map(r=>({date:r.occurredAt,...r.data.measurements.find(m=>m.kind===indicator)})).filter(p=>p.value!==undefined);\n $: min=Math.min(...points.map(p=>p.value)),max=Math.max(...points.map(p=>p.value));\n $: path=points.map((p,i)=>`${i?'L':'M'} ${20+i*560/Math.max(1,points.length-1)} ${150-(p.value-min)*120/Math.max(1,max-min)}`).join(' ');\n</script>\n<section class=\"card\"><h3>Evolução e comparação</h3><label>Indicador<select bind:value={indicator}><option value=\"weight\">Peso</option><option value=\"waist\">Cintura</option><option value=\"hip\">Quadril</option><option value=\"fat\">Gordura corporal</option></select></label>{#if points.length}<svg viewBox=\"0 0 600 180\" role=\"img\" aria-label=\"Evolução do indicador. Valores disponíveis na tabela abaixo.\"><path d={path} fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg><table><thead><tr><th>Data</th><th>Medida</th><th>Variação</th></tr></thead><tbody>{#each points as p,i}<tr><td>{new Date(p.date).toLocaleDateString('pt-BR')}</td><td>{p.value} {p.unit}</td><td>{i?(p.value-points[i-1].value).toFixed(2):'Inicial'}</td></tr>{/each}</tbody></table>{:else}<p>Nenhuma medida registrada para este indicador.</p>{/if}</section>\n"
+}

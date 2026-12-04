@@ -1,0 +1,24 @@
+{
+  "id": "47a081a9-0dad-436a-b426-cab1fbb6acdb",
+  "taskId": "47a081a9-0dad-436a-b426-cab1fbb6acdb",
+  "sessionId": "orbit-qacx3caw56xi",
+  "message": "Temos login via Instagram?\nprecismaos:\n\nEstá peedndo:\n\nConfigure o login da empresa no Instagram\nPara configurar o login da empresa, forneça um URL de redirecionamento. Essa é a localização aonde os usuários serão redirecionados depois de concluir o flow de login.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee3eef22-bdac-431f-a04b-a270d0bda375",
+  "bootId": "08faa26c-c873-4ef8-a0ed-9d157e265592",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T23:50:07.502Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T23:49:41.293Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T23:50:12.205Z",
+  "result": "Ainda não temos o fluxo de Login OAuth do Instagram dentro do ThinkIac. O pacote usa o token gerado pela Meta e recebe eventos pelo webhook.\n\nPor isso, no campo “URL de redirecionamento” da Meta, não use:\n\n`/instagram-suite/webhook`\n\nEsse endereço é somente para Webhooks e Verify Token.\n\nPara concluir agora, você pode usar o fluxo de Login do Instagram na própria Meta para gerar o Access Token e então cadastrar no Instagram Suíte: tipo de login `Instagram Login`, ID profissional, Access Token, App Secret e Verify Token.\n\nSe você quiser que o ThinkIac faça o login completo, com botão “Conectar Instagram”, retorno OAuth e armazenamento seguro do token, preciso implementar uma rota própria de callback, por exemplo:\n\n`https://SEU-DOMINIO/instagram-suite/oauth/callback`\n\nAí esse será o endereço a cadastrar na Meta.",
+  "completedAt": "2026-09-10T23:50:12.205Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "e2808212-e424-4af1-b826-7b3c289f24b2",
+  "taskId": "e2808212-e424-4af1-b826-7b3c289f24b2",
+  "sessionId": "orbit-9pqu24rofylb",
+  "message": "Apps/flutter pode ter um suporte para substituir a câmera? A frontal ou a traseira, a exemplo do Urna Livre, a ideia era transmitir a view dela por exemplo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c503f02-f703-4e63-baa2-393456b86a0c",
+  "bootId": "a8c9e66e-fc5a-4b6f-b8b7-2fb8c6cf9934",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T19:32:13.701Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T19:31:13.759Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T19:32:13.718Z",
+  "result": "Sim. O Flutter pode virar a fonte de câmera da Arena, com seleção entre frontal e traseira, prévia e transmissão ao vivo.\n\nO app já declara permissão de câmera no Android e iOS, mas hoje ela é usada apenas para anexar foto no chat, não para vídeo contínuo nem RTMP. [AndroidManifest.xml](/root/code/ThinkIac/apps/mobile/android/app/src/main/AndroidManifest.xml:32) e [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:3913).\n\nPara o estilo Urna Live, eu faria assim:\n\n```text\nCâmera frontal/traseira do celular\n        ↓\nFlutter: preview + botão trocar câmera + moldura do confronto\n        ↓\nServidor de transmissão\n        ↓\nOBS ou TikTok via RTMP\n        ↓\nOverlay Arena: escudos, placar, votos, pênaltis e eventos\n```\n\nO suporte incluiria:\n\n- Botão para alternar frontal/traseira durante a live.\n- Prévia com o placar e os escudos sobrepostos à imagem.\n- Escolha da qualidade, orientação vertical e microfone.\n- Modo “câmera do narrador”, “câmera da torcida” ou “câmera do estádio”.\n- Envio da câmera para o OBS, que mistura o vídeo com a Arena de Torcidas.\n- Alternativamente, transmissão direta por RTMP, caso a conta TikTok tenha stream key liberada.\n\nO caminho mais seguro para a primeira versão é Flutter enviar câmera para o servidor e o OBS ser o emissor final. Assim conseguimos combinar a câmera, animações, som autorizado e a tela da partida sem depender de o app TikTok aceitar uma câmera virtual.\n\nImportante: o app não consegue substituir a câmera interna do TikTok como se fosse um driver de câmera. Ele transmite sua própria imagem para uma origem RTMP/WebRTC, e o TikTok recebe a transmissão final pelo caminho autorizado.",
+  "completedAt": "2026-10-17T19:32:13.718Z"
+}

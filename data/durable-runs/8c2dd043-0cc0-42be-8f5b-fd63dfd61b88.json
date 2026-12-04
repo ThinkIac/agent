@@ -1,0 +1,25 @@
+{
+  "id": "8c2dd043-0cc0-42be-8f5b-fd63dfd61b88",
+  "taskId": "8c2dd043-0cc0-42be-8f5b-fd63dfd61b88",
+  "sessionId": "orbit-36ohcwc6hj6e",
+  "message": "Falo de outros, além desses, algo em mente? Procure na internet Benchmark e pessoas falando sobre rodar modelos em celulares modernos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T06:03:53.309Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T06:02:07.792Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T06:03:53.335Z",
+  "result": "Sim. Além de LFM e Qwen, eu colocaria três candidatos no radar:\n\n| Modelo | Onde cabe | Por que vale testar |\n|---|---:|---|\n| **SmolLM3 3B Q4_K_M** | 8 GB | Melhor próximo modelo textual. Tem português nativo, modo rápido ou reasoning, licença Apache 2.0 e bom resultado para 3B. |\n| **Gemma 3n E2B** | 4 a 8 GB | Modelo realmente pensado para celular, com texto, imagem e áudio. Melhor se o Runtime passar a suportar LiteRT. |\n| **SmolVLM2 256M** | 4 GB | Não é substituto de chat: é uma opção leve para OCR, imagem e vídeo offline. |\n\nMinha aposta principal para incluir no catálogo é **SmolLM3 3B Q4_K_M**.\n\nEle pesa cerca de 1,8 GB em Q4 e suporta português. Em benchmark comunitário no Pixel 6 Pro, fez 8,3 tokens/s com pico de 3,9 GB de RAM, então é opção realista para celulares com 8 GB, mas eu não anunciaria para 4 GB. O próprio Hugging Face o posiciona acima de Llama 3.2 3B e Qwen 2.5 3B, competitivo com vários modelos de 4B. [SmolLM3](https://huggingface.co/blog/smollm3) e [benchmark Android](https://fluentai.readheights.ai/benchmarks/leaderboard).\n\nPara 4 GB, eu testaria **Gemma 3n E2B**, porém como experimento de runtime, não só como mais um GGUF. A arquitetura foi feita para carregar efetivamente cerca de 1,91B parâmetros usando cache e descarte seletivo, e habilita multimodalidade conforme a capacidade do aparelho. Em aparelhos modernos, há medições de 1,0 a 2,9 GB de pico, dependendo do SoC e backend. [Visão oficial do Gemma 3n](https://ai.google.dev/gemma/docs/gemma-3n) e [medições em aparelhos reais](https://fluentai.readheights.ai/benchmarks/leaderboard).\n\nO ponto importante da pesquisa: o backend muda mais a experiência que pequenas diferenças entre modelos. Gemma 3n em LiteRT não é diretamente comparável a GGUF/llama.cpp. Há também relatos de que Snapdragon 8 Elite vai muito melhor que 8 Gen 3 para Gemma 3n em GGUF. [Discussão técnica do llama.cpp](https://github.com/ggml-org/llama.cpp/discussions/14356).\n\nTambém encontrei evidência prática para não promo",
+  "completedAt": "2026-10-08T06:03:53.335Z"
+}

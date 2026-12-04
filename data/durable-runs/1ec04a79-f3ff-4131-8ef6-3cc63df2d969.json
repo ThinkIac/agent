@@ -1,0 +1,24 @@
+{
+  "id": "1ec04a79-f3ff-4131-8ef6-3cc63df2d969",
+  "taskId": "1ec04a79-f3ff-4131-8ef6-3cc63df2d969",
+  "sessionId": "orbit-d4jl7qg8mrjj",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T18:31:04.567Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T18:28:57.451Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T18:31:04.594Z",
+  "result": "Você tinha razão: a rota não estava chegando no artefato `0.1.27`. O ZIP publicado não continha `packages/agent/edge-contracts.js`, então o runtime iniciava a Shell, mas respondia 404 em `/agent/chat/send`.\n\nNão é uma rota servida pelo Flutter. O Flutter apenas chama `127.0.0.1:5040`; quem registra a rota é o runtime Node/Lógos da Agent.\n\nA versão correta já está publicada como OTA `0.1.29`:\n\n[Atualizar Runtime local 0.1.29](https://thinkiac.cloud/android/thinkiac/runtime/thinkiac-local-0.1.29.zip)\n\nValidei o artefato publicado:\n\n- Manifesto público aponta para `0.1.29`.\n- ZIP contém `packages/agent/edge-contracts.js`.\n- Smoke test do ZIP atual aprovou o POST `/agent/chat/send` com HTTP 400 esperado para mensagem vazia, provando que a rota está registrada.\n- SHA-256: `74d7dd552c62afdde36d462f9215ed7910fdfa54fe739a956ecdc6aac9985685`\n\nNo app, use **Atualizar ou reparar Runtime local** para trocar a instalação anterior pela `0.1.29`. Não precisa de APK novo para essa correção.",
+  "completedAt": "2026-09-23T18:31:04.594Z"
+}

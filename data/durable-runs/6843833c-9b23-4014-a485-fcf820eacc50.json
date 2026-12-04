@@ -1,0 +1,25 @@
+{
+  "id": "6843833c-9b23-4014-a485-fcf820eacc50",
+  "taskId": "6843833c-9b23-4014-a485-fcf820eacc50",
+  "sessionId": "v4a0o3r3ramn",
+  "message": "Osh, mas PCM é o único formato aceito por certos modelos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-10T16:10:36.850Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-10T16:08:30.795Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-10T16:10:36.864Z",
+  "result": "Você tem razão. Corrigi para suportar os dois formatos:\n\n- PCM voltou às opções.\n- A requisição ao modelo permanece `response_format: \"pcm\"`.\n- A resposta PCM é encapsulada em WAV antes de chegar ao navegador, permitindo reprodução normal.\n- MP3 continua disponível para modelos que o exigem.\n\nA OpenRouter documenta PCM como 16-bit little-endian, normalmente 24 kHz mono, com taxa/canais opcionais no `Content-Type`; o código usa esses dados quando fornecidos. [Documentação OpenRouter](https://openrouter.ai/blog/tutorials/text-to-speech/)\n\nValidação: 11 testes aprovados.\n\nArquivos alterados: [tts.js](/root/code/ThinkIac/apps/thinkiac/packages/openrouter-tts/tts.js), [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/openrouter-tts/views/Index.svelte).",
+  "completedAt": "2026-11-10T16:10:36.864Z"
+}

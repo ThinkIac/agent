@@ -1,0 +1,24 @@
+{
+  "id": "dfbc9abd-1474-46b6-87cc-17c547c44417",
+  "taskId": "dfbc9abd-1474-46b6-87cc-17c547c44417",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "Flutter Nativo TTS que tem em apps/mobile mas não é nada natural, tem chance de melhorar?\n\nRodar um Pocket TTS bare? Kokoroto ou outro?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:37:09.076Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:35:50.152Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:37:10.147Z",
+  "result": "Sim. Hoje o app usa `flutter_tts`, mas apenas define `pt-BR` e velocidade `0.48`. Ele não procura nem seleciona a melhor voz instalada. Por isso, a qualidade depende totalmente do mecanismo padrão do aparelho: [assistant_voice.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/assistant_voice.dart:16) e [native_speaker_bridge.dart](/root/code/ThinkIac/apps/mobile/lib/bridge/native_speaker_bridge.dart:12).\n\nMinha recomendação seria:\n\n1. Melhorar imediatamente o TTS nativo\n\n- Enumerar `getVoices()`.\n- Priorizar `pt-BR`, maior qualidade e voz neural.\n- Permitir escolher e testar a voz nas configurações.\n- Ajustar velocidade para algo próximo de `0.85` a `1.0`. O `0.48` atual provavelmente acentua a sensação robótica.\n- Manter uma opção offline. O Android permite distinguir vozes locais das que exigem internet. [Android TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech.Engine)\n\nIsso é pequeno e pode produzir uma melhoria considerável em aparelhos com Speech Services by Google atualizado, mas continuará variando por aparelho.\n\n2. Para uma voz realmente própria, usar Pocket TTS embarcado\n\nPocket TTS agora é a opção que eu escolheria para o ThinkIac Mobile:\n\n- Modelo de 100 milhões de parâmetros.\n- Português oficialmente suportado.\n- Voz portuguesa `rafael`.\n- Clonagem de voz.\n- Streaming e aproximadamente 200 ms até o primeiro fragmento nas medições de desktop do projeto.\n- Modelo português de 6 camadas e variante de 24 camadas com mais qualidade. [Pocket TTS oficial](https://github.com/kyutai-labs/pocket-tts/blob/main/README.md)\n\nEu não colocaria Python dentro do APK. Faria um módulo Android nativo:\n\n```text\nFlutter\n  -> MethodChannel\n  -> Kotlin TtsEngine\n  -> Pocket TTS ONNX / LiteRT\n  -> PCM streaming\n  -> AudioTrack\n```\n\nO modelo seria baixado na primeira ativação, não incluído no APK. O app já distribui somente `arm64-v8a`, o que simplifica bastante essa integração: [build.gradle.kts](/root/code/ThinkIac/apps/mobile/android/app/b",
+  "completedAt": "2026-09-21T04:37:10.147Z"
+}

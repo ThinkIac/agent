@@ -1,0 +1,24 @@
+{
+  "id": "bb4e506b-033b-4ffb-91a0-e7cb12a9cb72",
+  "taskId": "bb4e506b-033b-4ffb-91a0-e7cb12a9cb72",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Eu não posso ter sip self hsoting?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T18:28:49.342Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T18:28:03.367Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T18:28:50.592Z",
+  "result": "Sim. Você pode auto-hospedar a central SIP, por exemplo com Asterisk ou FreeSWITCH, no seu servidor ThinkIac ou em uma VPS.\n\n```text\nNúmero público/DID de uma operadora SIP\n→ seu Asterisk auto-hospedado\n→ regras, gravação, transferência e histórico no ThinkIac\n→ OpenAI GPT Live atende a chamada via SIP\n```\n\nO que fica sob seu controle:\n\n- Roteamento e regras de atendimento.\n- Especialistas e contexto da IA.\n- Ramais SIP, transferências, horários e bloqueios.\n- Registros, observabilidade e integração com o Runtime.\n- Opção de desviar para seu celular ou outro ramal.\n\nO que não dá para auto-hospedar sozinho é a conexão com a rede telefônica pública e o número brasileiro. Para alguém de fora ligar, ainda precisa de uma operadora/trunk SIP que entregue um DID e cobre número e minutos. Você não precisa usar um PBX hospedado dela.\n\nA conexão com o GPT Live é compatível com essa arquitetura: a documentação oficial permite aceitar uma chamada SIP e criar a sessão Live que cuidará da conversa, com o codec negociado pela própria mídia SIP. [OpenAI Docs: aceitar chamada SIP no Live](https://developers.openai.com/api/reference/cli/resources/live/subresources/sessions/methods/accept)\n\nMinha recomendação é: Asterisk auto-hospedado como camada telefônica, um DID/trunk brasileiro barato como porta de entrada, e o ThinkIac como controlador que entrega a chamada ao GPT Live. Isso evita dependência de um “call center de IA” fechado, mantendo apenas a operadora inevitável.",
+  "completedAt": "2026-09-15T18:28:50.592Z"
+}

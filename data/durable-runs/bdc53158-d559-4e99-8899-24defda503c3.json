@@ -1,0 +1,25 @@
+{
+  "id": "bdc53158-d559-4e99-8899-24defda503c3",
+  "taskId": "bdc53158-d559-4e99-8899-24defda503c3",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Como funciona esse roteador?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "79eeb918-afb2-4d66-87b0-124a7b26661f",
+  "bootId": "562b475f-d4f7-44e4-9128-56d744bc2e7f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:34:47.143Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:25:47.413Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:34:47.163Z",
+  "recoveredAt": "2026-09-26T04:33:30.882Z",
+  "result": "O roteador é o que fica por trás do único modelo público, `orbit`.\n\nQuando você envia uma mensagem para `orbit`, ele não é um modelo fixo. Ele faz isto:\n\n1. Valida sua chave e verifica se há crédito.\n2. Lê o pedido: texto, imagem, ferramentas, resposta estruturada etc.\n3. Procura os providers HTTP habilitados na configuração do ThinkIac.\n4. Exclui o próprio provider ThinkIac da busca, para não chamar a si mesmo em loop.\n5. Descarta opções incompatíveis. Exemplo: se você enviou uma imagem, só aceita modelos declarados com visão; se enviou tools, exige suporte a tools.\n6. Pontua os modelos elegíveis por:\n   - qualidade baseada nas evidências configuradas: 60%\n   - custo: 20%\n   - latência registrada: 20%\n7. Escolhe o melhor, fixa aquele provider e modelo para a chamada e devolve a resposta como se tivesse vindo de `orbit`.\n8. Desconta o uso do saldo da sua chave.\n\nFluxo:\n\n```text\nCliente com chave tiac.*\n        ↓\n     modelo orbit\n        ↓\n  valida chave + saldo\n        ↓\nfiltra providers HTTP compatíveis\n        ↓\n escolhe o melhor modelo disponível\n        ↓\n chama o provider selecionado\n        ↓\n responde ao cliente como “orbit”\n```\n\nImportante: hoje ele não usa modelos locais/CLI para pedidos externos, somente pools HTTP configurados. E “saúde” não é uma medição ativa contínua: falhas de chamada podem tirar uma chave/slot da rotação, mas a escolha inicial se baseia principalmente nas capacidades, evidências, custo e latência cadastrados.",
+  "completedAt": "2026-09-26T04:34:47.163Z"
+}

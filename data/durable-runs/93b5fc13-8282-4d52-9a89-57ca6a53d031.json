@@ -1,0 +1,24 @@
+{
+  "id": "93b5fc13-8282-4d52-9a89-57ca6a53d031",
+  "taskId": "93b5fc13-8282-4d52-9a89-57ca6a53d031",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "Então, será essa gambiarra de notificação persistente (que na verdade deve ser do Runtime pra sempre, baixou abriu ele mantém, se possível em acesso configurar até pra abrir no boot e aí a opção também de falar, que integra semânticamente uma ativação baseada nessa notificado para ouvir de baixo consumo e assimilar ao 5 treinos da palavra de ativação",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T06:39:42.174Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T06:38:14.836Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T06:39:43.984Z",
+  "result": "Sim, esse é o desenho viável, com uma separação importante:\n\n- A notificação persistente mantém o Runtime ativo.\n- Em Access, o usuário escolhe se o Runtime inicia após ligar o aparelho.\n- Outra opção, separada, ativa “Ouvir palavra de ativação”.\n- Quando ativada, a notificação informa claramente que o microfone está em uso.\n- Ao reconhecer “Aurora”, o app abre a experiência de voz e começa a escutar o pedido.\n- A detecção deve ser local e leve. Nada de enviar áudio contínuo ao Runtime ou à nuvem.\n- Durante respostas faladas, o detector pausa para não acordar com a própria voz.\n\nO código atual já tem o foreground service e a notificação persistente, inclusive com `autoRunOnBoot`. Porém, o Runtime local nativo ainda não tem inicialização real no boot, e as cinco amostras atuais armazenam somente transcrições e contagem. Elas não treinam nem personalizam um detector.\n\nPara fazer corretamente, será necessário:\n\n1. Gravar localmente as cinco pronúncias.\n2. Extrair características acústicas delas.\n3. Usá-las para calibrar limiar, pronúncia e perfil do usuário.\n4. Manter um detector pequeno em execução.\n5. Iniciar a Aurora somente após a palavra ser confirmada.\n6. Descartar o áudio continuamente quando não houver ativação.\n\nEu evitaria chamar isso de “semântico”. O componente correto é detecção acústica personalizada da palavra de ativação. A interpretação semântica começa somente depois que a Aurora acorda.\n\nTambém há uma limitação do Android: versões recentes restringem iniciar um serviço de microfone diretamente no boot. O Runtime pode iniciar no boot, mas a escuta poderá exigir que o usuário desbloqueie ou abra o app uma vez após reiniciar, dependendo do aparelho. Isso precisa aparecer honestamente em Access.",
+  "completedAt": "2026-09-21T06:39:43.984Z"
+}

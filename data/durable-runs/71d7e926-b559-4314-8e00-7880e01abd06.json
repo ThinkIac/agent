@@ -1,0 +1,24 @@
+{
+  "id": "71d7e926-b559-4314-8e00-7880e01abd06",
+  "taskId": "71d7e926-b559-4314-8e00-7880e01abd06",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Como o roteador funciona?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T13:27:44.562Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T13:26:43.504Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T13:27:44.579Z",
+  "result": "Na prática, o roteador recebe uma chamada para `orbit` e escolhe um modelo HTTP configurado no servidor.\n\n```text\nPedido para orbit\n→ valida chave e saldo\n→ identifica requisitos do pedido\n→ elimina modelos incompatíveis\n→ pontua os restantes\n→ chama o vencedor\n→ devolve resposta como orbit\n→ desconta créditos\n```\n\nEle identifica automaticamente:\n\n- imagem enviada → exige visão;\n- tools/funções → exige suporte a tools;\n- `response_format` → exige saída estruturada;\n- limites de contexto e saída, quando informados.\n\nSó concorrem pools HTTP habilitados, autenticados e disponíveis. O próprio provider `thinkiac` é excluído para evitar um loop em que `orbit` chamaria `orbit`.\n\nEntre os elegíveis, a pontuação é:\n\n- qualidade: 60%, baseada nas evidências cadastradas;\n- custo: 20%, usando `costScore` cadastrado;\n- latência: 20%, usando `latencyMs` cadastrado.\n\nSe empatar, vence o identificador em ordem alfabética, então a escolha é previsível.\n\nUm detalhe importante: ele não “entende” que uma pergunta é difícil e escolhe um modelo melhor por conteúdo. Hoje decide por capacidades técnicas e pelos metadados configurados. E “saúde” não é uma sondagem contínua: o estado de disponibilidade precisa estar registrado na configuração.",
+  "completedAt": "2026-09-26T13:27:44.579Z"
+}

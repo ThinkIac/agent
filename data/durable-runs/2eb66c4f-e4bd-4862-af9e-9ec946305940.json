@@ -1,0 +1,24 @@
+{
+  "id": "2eb66c4f-e4bd-4862-af9e-9ec946305940",
+  "taskId": "2eb66c4f-e4bd-4862-af9e-9ec946305940",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Me dá etapas de testar tipo qa",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T00:11:21.024Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T00:10:45.813Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T00:11:28.782Z",
+  "result": "Roteiro QA recomendado, nesta ordem:\n\n1. Instalação\n\n- Baixe o [APK do ThinkIac](https://thinkiac.cloud/android/thinkiac/thinkiac.apk).\n- Confirme a instalação de fonte externa.\n- Abra o aplicativo e conceda microfone e notificações.\n- Resultado esperado: app abre sem fechar ou travar.\n\n2. Runtime local obrigatório\n\n- Inicie o Runtime local pelo app.\n- Aguarde a confirmação de disponibilidade.\n- Resultado esperado: a interface do ThinkIac fica acessível.\n- Pare o Runtime.\n- Resultado esperado: Aurora, modo Assistente e Launcher deixam de funcionar.\n- Inicie novamente.\n- Resultado esperado: as capacidades voltam após nova verificação.\n\n3. Chat nativo\n\n- Abra a Aurora pelo botão flutuante.\n- Digite: `Responda apenas: conexão funcionando`.\n- Resultado esperado: resposta aparece progressivamente, sem esperar o texto inteiro.\n- Envie outra mensagem logo depois.\n- Resultado esperado: não mistura respostas nem duplica mensagens.\n\n4. Voz\n\n- Toque no microfone e diga: `Que horas são?`\n- Resultado esperado: transcrição parcial aparece enquanto você fala.\n- Pare de falar.\n- Resultado esperado: texto final é enviado automaticamente.\n- A resposta deve surgir em streaming e ser falada pelo Android.\n\n5. Interrupção\n\n- Faça uma pergunta que gere resposta longa.\n- Enquanto a Aurora estiver falando, toque no microfone e diga outra coisa.\n- Resultado esperado: o áudio anterior para imediatamente, a geração anterior é cancelada e começa um novo turno.\n- Repita usando o botão `Interromper`.\n\n6. Falhas de voz\n\n- Negue a permissão do microfone nas configurações do Android.\n- Tente falar.\n- Resultado esperado: erro claro, sem travamento.\n- Reative a permissão e teste novamente.\n- Teste também sem internet, pois o STT do aparelho pode depender da nuvem.\n- Resultado esperado: o app informa a falha; o Runtime não deve trocar silenciosamente para uma Aurora remota.\n\n7. Assistente padrão\n\n- Com o Runtime ativo, vá às configurações de aplicativos padrão do Android.\n- Procure `Assistente digital`",
+  "completedAt": "2026-09-19T00:11:28.782Z"
+}

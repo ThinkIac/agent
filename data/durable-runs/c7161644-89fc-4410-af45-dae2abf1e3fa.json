@@ -1,0 +1,24 @@
+{
+  "id": "c7161644-89fc-4410-af45-dae2abf1e3fa",
+  "taskId": "c7161644-89fc-4410-af45-dae2abf1e3fa",
+  "sessionId": "orbit-wtkc5b10kotv",
+  "message": "Feito?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cd121a92-95d8-402a-ab57-11e215a48c5d",
+  "bootId": "304e77e8-d8c0-4d97-b46b-c978122a8e1f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T00:22:32.828Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T00:19:00.055Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T00:22:32.839Z",
+  "result": "Sim, ajustes implementados localmente.\n\n- Tokens Hermes agora são separados por host, evitando conflito entre Local e Cloud.\n- Cada modo conecta ao Hermes correspondente.\n- Troca de modo força reconexão do serviço.\n- Novo pareamento substitui imediatamente conexões com token antigo.\n- Uma autenticação recusada não apaga mais credenciais recém-gravadas.\n- O card só desaparece quando permissão, serviço Android e Hermes estão ativos.\n- Ntfy permanece como fallback.\n\nValidação:\n\n- 8 testes Flutter aprovados.\n- 27 testes Hermes/notificações aprovados.\n- `flutter analyze`: nenhum problema.\n- `git diff --check`: aprovado.\n\nAs mudanças estão locais em [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:232), [logos_link.dart](/root/code/ThinkIac/apps/mobile/lib/logos_link.dart:20) e [NotifyOptIn.svelte](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/components/NotifyOptIn.svelte:15).\n\nAinda falta gerar e instalar um novo APK para validação real no aparelho; não havia Android disponível via ADB nesta sessão.",
+  "completedAt": "2026-09-29T00:22:32.839Z"
+}

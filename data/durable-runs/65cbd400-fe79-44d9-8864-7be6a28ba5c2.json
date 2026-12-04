@@ -1,0 +1,25 @@
+{
+  "id": "65cbd400-fe79-44d9-8864-7be6a28ba5c2",
+  "taskId": "65cbd400-fe79-44d9-8864-7be6a28ba5c2",
+  "sessionId": "b5665ajqlumx",
+  "message": "Revise o GitHub e veja qual o problema dele que parou de funcionar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "bdf335dc-b488-4b92-87d1-0edc8db48c6e",
+  "bootId": "72a7bede-4957-4cd4-a136-f6cc7cc6d9b4",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T01:15:33.922Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T01:14:42.189Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T01:15:33.967Z",
+  "result": "O conector GitHub do ThinkIac está sem um token disponível. Reproduzi o erro ao listar repositórios e branches. O código interrompe as duas operações antes de chamar a API do GitHub, e o runtime apresenta a falha como HTTP 500. Para restabelecer essas operações e abrir PRs, configure o token em **Settings → GitHub** na instância em uso.\n\nEncontrei uma segunda falha ao listar as branches do clone gerenciado `ThinkIac`. O conector retornou `spawn /usr/bin/git ENOENT`, embora o mesmo executável tenha rodado no workspace. O diretório de trabalho do clone pode estar ausente. Ainda falta confirmar isso no ambiente do conector.\n\nNenhum PR foi publicado. A origem da perda do token ainda está por confirmar.",
+  "completedAt": "2026-12-01T01:15:33.967Z"
+}

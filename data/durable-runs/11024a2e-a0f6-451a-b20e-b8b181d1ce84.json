@@ -1,0 +1,25 @@
+{
+  "id": "11024a2e-a0f6-451a-b20e-b8b181d1ce84",
+  "taskId": "11024a2e-a0f6-451a-b20e-b8b181d1ce84",
+  "sessionId": "orbit-i4gau16rqnot",
+  "message": "API tempo real para lances de futebol? qual lib tem gratis, api sem key pra futebol brasileiro?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "a74e4b1e-477b-4307-8384-b75dd60f6606",
+  "bootId": "ca53dfde-1ea7-442b-add5-0d6b9512e91f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T21:14:04.516Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T21:13:12.924Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T21:14:04.542Z",
+  "result": "Sim. Mas há uma diferença importante:\n\n- **Sem chave e em tempo real:** existem endpoints públicos, porém geralmente não oficiais e instáveis.\n- **Grátis e confiável:** normalmente exige cadastro e uma chave gratuita.\n\nMinha recomendação:\n\n| Opção | Chave | Brasil | Tempo real | Observação |\n|---|---:|---:|---:|---|\n| **API-Football** | Sim | Sim | Sim | Melhor opção prática. Plano grátis com 100 requisições/dia e 10/min. |\n| **football-data.org** | Sim | Série A | Não totalmente | Gratuito, mas o plano livre informa placares atrasados. |\n| **MatchGrind** | Não | Série A e Copa do Brasil | Sim, segundo o serviço | API pública, mas eu usaria apenas em protótipo até validar estabilidade. |\n| **ESPN endpoint público** | Não | Cobertura variável | Sim | Não é API oficial documentada e pode mudar sem aviso. |\n| **SofaScore interno** | Não | Ampla | Sim | Não recomendo: endpoint não oficial, sem contrato de uso para integração e sujeito a bloqueios. |\n\nPara um projeto real, eu escolheria **API-Football**. O plano gratuito inclui livescore, eventos e escalações, mas 100 chamadas diárias não sustentam polling a cada 30 segundos durante vários jogos. O ideal é criar um backend que consulte a API, use cache e distribua o resultado para os clientes. [Planos da API-Football](https://www.api-football.com/pricing)\n\nExemplo de consulta:\n\n```http\nGET https://v3.football.api-sports.io/fixtures?live=all\nx-apisports-key: SUA_CHAVE\n```\n\nPara testar sem chave, você pode experimentar:\n\n```http\nGET https://api.matchgrind.space/\n```\n\nO próprio serviço declara cobertura de Brasileirão Série A e Copa do Brasil, com endpoints públicos sem autenticação. [MatchGrind](https://api.matchgrind.space/)\n\nSe for Flutter, use `dio` ou `http`. Se for Node.js, `axios` ou `fetch`. A biblioteca só faz a requisição; o dado e a cobertura vêm da API.\n\nResumo: **API-Football para produção; MatchGrind ou ESPN apenas para protótipo sem chave**.",
+  "completedAt": "2026-10-25T21:14:04.542Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "86809c9d-46e8-4329-98b6-b8904909925c",
+  "taskId": "86809c9d-46e8-4329-98b6-b8904909925c",
+  "sessionId": "yxdh33vopvfe",
+  "message": "Crie um mvp do igflare, crie o pacote com mesmo nome e implemente, a ideia é liberar também em Settings > Integrações para logar e dar ao agente as tools para postar reels, posts, responder mensagem e etc",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "19631b56-188c-40a0-843c-90fb85f56f83",
+  "bootId": "53872226-5433-47ad-bfe3-2778b9601e34",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-17T00:18:09.509Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-17T00:14:11.446Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-17T00:18:09.596Z",
+  "result": "MVP do `igflare` criado em [packages/igflare](/root/code/ThinkIac/apps/thinkiac/packages/igflare).\n\nIncluído:\n\n- Integração automática em Settings > Integrations.\n- Login/logout e status de sessão.\n- Tools:\n  - `igflare_create_post`\n  - `igflare_create_reel`\n  - `igflare_reply_message`\n  - `igflare_status`\n- Rotas HTTP para login, posts, reels e mensagens.\n- Sessão local sem armazenar senha.\n- Cliente isolado do `instagram-suite`.\n- Testes unitários.\n\nValidação:\n\n- Testes do pacote: 2/2 passando.\n- Manifesto detectado como `keys:igflare`.\n- Tools descobertas pelo Runtime.\n- Rotas registradas em `/igflare/*`.\n\nLimitação atual: é necessário configurar `IGFLARE_BASE_URL` apontando para um servidor compatível com os endpoints privados. O contrato exato da API privada do Instagram não foi presumido nem validado contra uma instância real.",
+  "completedAt": "2026-11-17T00:18:09.596Z"
+}

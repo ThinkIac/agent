@@ -1,0 +1,23 @@
+{
+  "id": "6918e5da-d1dc-4581-87f5-4d9ae9b30da9",
+  "sessionId": "orbit-2848ykte4ns7",
+  "message": "O app de whatsapp via meta api não parece funcionar, troquei mensagens e não aparece no chat a que mandei do celular nem do celular a que mandei no chat.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b3b9646b-1ca9-44a3-b0d6-3d0db79393ac",
+  "bootId": "060a2b34-27da-434c-b1b3-8aead79f6768",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T18:51:07.688Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T18:48:52.191Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T18:51:08.891Z",
+  "result": "Achei duas falhas reais no fluxo:\n\n1. O runtime descarta `rawBody` antes de entregar o webhook ao pacote. A assinatura HMAC da Meta é calculada sobre os bytes originais, então o webhook é rejeitado e mensagens/status não entram no chat.\n\n2. No boot, a instância Meta é tratada como Baileys e fica em `connecting`. Isso bloqueia próximos envios, que exigem instância `open`.\n\nEvidência: sua mensagem de saída foi aceita pela Meta, mas não há webhook autenticado registrado, e a instância `imobigs` está `connecting`.\n\nA correção mínima é encaminhar `rawBody` no runtime, ignorar instâncias `meta_cloud` na reconexão Baileys e adicionar testes de regressão. Posso aplicar esse plano?",
+  "completedAt": "2026-09-04T18:51:08.891Z"
+}

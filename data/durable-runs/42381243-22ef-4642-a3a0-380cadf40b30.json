@@ -1,0 +1,25 @@
+{
+  "id": "42381243-22ef-4642-a3a0-380cadf40b30",
+  "taskId": "42381243-22ef-4642-a3a0-380cadf40b30",
+  "sessionId": "y9tmxecf23pf",
+  "message": "Então, resolva o problema porquê as rotas de openai parecem não ter subido, ele não usou também em lógos o router com as tags certos de LogosType, em settings aparece Not found tmabém.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "abe6143d-15df-4fbb-950b-6c07b3c32b48",
+  "bootId": "92435037-c336-448d-a48d-ab9d4c3bc31a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:16:32.623Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T18:10:02.019Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:16:44.680Z",
+  "result": "O novo `openai` ainda não está disponível no Runtime ativo. O perfil carrega o `openai-bridge` e não inclui `openai`, `openai-vault` nem `models`. Além disso, o compilador em produção rejeita as declarações `provider` e `provider-adapter` do pacote. Isso explica o `Not found` nas rotas novas do Settings.\n\nValidei **25 rotas e 17 testes** num Runtime isolado com suporte a Models. As abas **OpenAI API** e **Codex CLI** responderam HTTP 200 ao abrir e ao salvar a configuração. [Teste de integração](/root/code/ThinkIac/apps/thinkiac/packages/openai/test/provider.test.type)\n\nA troca para `@register router` falhou na publicação porque o Runtime testado não reconhece `router` como tipo de recurso. Mantive `@register_router` nos arquivos `.type`, que é a forma aceita pelo módulo HTTP atual.\n\nPara eliminar o 404 na instância ativa, ainda falta publicar uma geração com o compilador compatível e os três pacotes. O `openai-bridge` continua ativo.",
+  "completedAt": "2026-12-01T18:16:44.680Z"
+}

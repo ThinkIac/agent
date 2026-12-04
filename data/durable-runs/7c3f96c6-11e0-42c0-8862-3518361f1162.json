@@ -1,0 +1,23 @@
+{
+  "id": "7c3f96c6-11e0-42c0-8862-3518361f1162",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "Se a gente fosse rodar tanto TTS quanto STT em um Readme Poco x6 5G?\nSeria mais rápido? E o agente em si seria um endpoint",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T03:49:38.204Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T03:49:06.084Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T03:49:38.603Z",
+  "result": "Sim, provavelmente seria mais rápido que o servidor atual de 2 vCPUs, principalmente para STT. O POCO X6 5G tem Snapdragon 7s Gen 2, oito núcleos, 8 ou 12 GB de RAM e processo de 4 nm. [Especificações oficiais](https://www.mi.com/br/product/poco-x6/specs/)\n\nEstimativa realista para uma frase de 5 segundos, com os modelos já carregados:\n\n| Etapa | Tempo provável |\n|---|---:|\n| STT local, Whisper.cpp tiny/base quantizado | 0,8 a 3 s |\n| Aurora como endpoint remoto | 1 a 5 s |\n| Pocket TTS começar a reproduzir | 1,5 a 4 s |\n| Total após você parar de falar | 3,5 a 12 s |\n\nA maior variável será a resposta da Aurora pela rede. O celular fica responsável pelo áudio, e o agente vira um endpoint: recebe o texto transcrito, pensa, devolve texto, e o POCO sintetiza e toca a resposta localmente.\n\nFluxo ideal:\n\n```text\nMicrofone → Whisper.cpp local → Aurora por HTTPS/WebSocket\n                                      ↓\nAlto-falante ← Pocket TTS local ← texto da resposta\n```\n\nO `whisper.cpp` já possui suporte Android, então ele é o STT local mais viável nesse aparelho. [Projeto whisper.cpp](https://github.com/ggml-org/whisper.cpp)\n\nA ressalva é o Pocket TTS: ele pode rodar no Termux, mas PyTorch no Android e calor sustentado são os pontos frágeis. Para conversa curta e alternada, tende a funcionar bem. Para uso contínuo por muitos minutos, o aparelho pode reduzir clock e a voz começar a perder ritmo. Eu manteria STT e TTS serializados, nunca ambos inferindo ao mesmo tempo.\n\nA arquitetura faz sentido: o POCO vira o “corpo de voz” local e a Aurora continua sendo o cérebro acessível por endpoint.",
+  "completedAt": "2026-09-06T03:49:38.603Z"
+}

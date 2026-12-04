@@ -1,0 +1,25 @@
+{
+  "id": "9e63af65-4d1d-4b9c-bfec-282f51c49083",
+  "taskId": "9e63af65-4d1d-4b9c-bfec-282f51c49083",
+  "sessionId": "89neh3bsfukd",
+  "message": "Crie um pacote novo que é extensão de whatsmeow e whatsapp manager\n\nEle deve ser um conector, ao abrir tem uma tela para conectar via código, o usuário digital o nome completo e o telefone, meows envia um código para conectar no celular, o usuário confirma e a instância dele fica disponível.\n\nTambém queria ativar sincronização de dados antigos antes da conexão.\n\nO nome da instância fica automaticamente como o nome da pessoa formatado e sem duplicar, se o usuário não se conectar num período de 5 minutos a instância criada para ele é apagada, crie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T17:07:02.048Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T17:05:41.442Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T17:07:02.074Z",
+  "result": "Plano para criar o pacote `whatsapp-connector` como extensão de `whatsapp-whatsmeow` e `whatsapp-manager`.\n\nPonto técnico importante: a sincronização de histórico não pode ocorrer antes do vínculo do celular. O conector deve registrar os manipuladores de sincronização antes de iniciar a conexão, mas o WhatsApp só envia os dados após o pareamento ser confirmado. O whatsmeow emite eventos de histórico e de conclusão da sincronização para esse fluxo. [Eventos de histórico](https://github.com/tulir/whatsmeow/blob/main/types/events/events.go), [implementação de download](https://github.com/tulir/whatsmeow/blob/main/message.go)\n\n1. Estrutura do pacote\n\n- Criar o pacote `whatsapp-connector`.\n- Reutilizar a criação, persistência, remoção e consulta de instâncias do `whatsapp-manager`.\n- Reutilizar o cliente e o armazenamento de sessão do `whatsapp-whatsmeow`.\n- Expor uma tela própria “Conectar WhatsApp”.\n\n2. Tela de conexão\n\nCampos:\n\n- Nome completo, obrigatório.\n- Telefone, obrigatório, validado e normalizado para E.164.\n- Opção “Sincronizar dados históricos após conectar”, ativada por padrão.\n\nApós envio:\n\n- Criar uma instância provisória com estado `pending_pairing`.\n- Mostrar o código de pareamento gerado pelo whatsmeow e instruções para digitá-lo no WhatsApp do celular em Dispositivos conectados.\n- Exibir contagem regressiva de 5 minutos e ações de cancelar ou gerar novo código, quando permitido.\n- Atualizar a tela em tempo real com os estados `aguardando código`, `conectando`, `sincronizando`, `pronta` e `falhou`.\n\n3. Nome único da instância\n\nRegra proposta:\n\n- Nome de exibição: nome completo normalizado, por exemplo, `Ana Maria da Silva`.\n- Identificador técnico: `ana-maria-da-silva`.\n- Remover acentos, espaços duplicados e caracteres inválidos.\n- Para colisões, acrescentar sufixo sequencial: `ana-maria-da-silva-2`, `ana-maria-da-silva-3`.\n- Para o mesmo telefone já pendente, reaproveitar a instância provisória existente, em vez de criar outra.\n\n4. Fluxo de pareament",
+  "completedAt": "2026-11-09T17:07:02.074Z"
+}

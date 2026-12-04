@@ -1,0 +1,24 @@
+{
+  "id": "582a882b-8d7d-42bb-ae00-c088510471b5",
+  "taskId": "582a882b-8d7d-42bb-ae00-c088510471b5",
+  "sessionId": "orbit-2408qyjsw7yt",
+  "message": "O UI ainda quebra, tenho problemas com [views] \"Widget\" not found or not public in package \"usage\" quase todos, o Boostrap ativa as dep?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6c906723-77f5-4d45-a8ad-2cfaa4967aa1",
+  "bootId": "1c048308-2b4f-4103-b8aa-4f63ba1bc5dc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T00:24:04.270Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T00:03:49.823Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T00:24:08.625Z",
+  "result": "Corrigido e publicado.\n\n[Baixar ThinkIac Edge 0.1.28-38](https://thinkiac.cloud/thinkiac-edge.apk?release=0.1.28-38)\n\nCausa: o bootstrap ativa os pacotes e suas dependências declaradas, mas não torna `views/*.svelte` públicas. A WebView estava sem identidade local, então `usage/Widget` e outras views protegidas retornavam 404.\n\nAjustes:\n\n- Identidade administrativa local restrita a `127.0.0.1`\n- Views internas agora abrem pelo menu\n- `aura-system/audio` e `settings`, incompatíveis com Android, removidos do bundle\n- Smoke test agora verifica `usage`, `tasks` e `pkgmgr`\n\nValidação:\n\n- 46 testes Node aprovados\n- 17 testes Flutter aprovados\n- Shell, 3 views internas e WebSocket aprovados\n- APK: 28.389.132 bytes\n- SHA-256: `1d10310c4cefecf3f2431a516723c0c69a4f3d8c910a211bf96dbbbe92cb1903`\n- Download público conferido com o mesmo hash\n\nAinda falta validar visualmente em aparelho físico.",
+  "completedAt": "2026-09-15T00:24:08.625Z"
+}

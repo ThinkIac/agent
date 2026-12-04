@@ -1,0 +1,25 @@
+{
+  "id": "2a8a4b0e-2681-4f86-991c-5128542cd8c6",
+  "taskId": "2a8a4b0e-2681-4f86-991c-5128542cd8c6",
+  "sessionId": "orbit-m6t3tlgnisez",
+  "message": "Veja o novo modelo Lumi lançada no Brasil, o que tem de diferente? Da pra gente baixar ele e disponibilizar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T04:45:50.052Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T04:44:56.852Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T04:45:50.068Z",
+  "result": "O CEIA Lumi-4B é um modelo brasileiro da UFG, focado em português e contexto nacional. Tem 4 bilhões de parâmetros, 262 mil tokens de contexto e foi treinado com mais de 100 bilhões de tokens em português. No comparativo publicado pelo próprio projeto, ficou em 2º entre 9 modelos pequenos avaliados em português. [Ficha oficial do modelo](https://huggingface.co/ceia-br/lumi-4b)\n\nO diferencial é ser uma opção local, pequena e voltada ao pt-BR, boa candidata para texto, resumo, atendimento e análise documental. Não parece adequada, por enquanto, como modelo principal de programação ou agente complexo.\n\nDá para baixar e hospedar tecnicamente, mas eu não o disponibilizaria ainda por dois bloqueios concretos:\n\n- A licença não foi publicada. O repositório oficial confirma essa ausência, então não há base jurídica clara para redistribuir no ThinkIac.\n- O peso BF16 tem 7,95 GB e este servidor tem só 7,3 GB livres. Não cabe com segurança, e ainda não existe GGUF oficial para nosso runtime local.\n\nTambém é um lançamento muito recente, em formato BF16 e com `custom_code`; exigiria conversão e validação antes de entrar no catálogo.\n\nMinha recomendação: aguardar a licença oficial para publicar. Quando ela sair, provisionamos espaço adicional, baixamos para avaliação interna, convertemos para GGUF e testamos português, tools, RAM e velocidade antes de liberá-lo.",
+  "completedAt": "2026-11-01T04:45:50.068Z"
+}

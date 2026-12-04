@@ -1,0 +1,23 @@
+{
+  "id": "8a21fb70-6c7e-4089-ab0b-661825e97988",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "A configuração de uso deve ser do whatsapp, mas o agente em si talvez faça sentido expandir specialist para isso, ou não?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T21:33:33.388Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T21:33:21.440Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T21:33:34.272Z",
+  "result": "Faz sentido expandir `specialists`, mas como catálogo e configuração da persona, não como motor operacional do WhatsApp.\n\nA separação que recomendo é:\n\n- `specialists`: define o agente “Desta Casa”: prompt, modelo, ferramentas permitidas, identidade e configurações reutilizáveis.\n- `desta-casa`: mantém catálogo, regras de negócio, visitas e contexto imobiliário.\n- `whatsapp-manager`: decide onde o agente pode operar, quais instâncias/conversas o utilizam, e aplica a regra Meta de 24 horas antes de responder.\n\nAssim, o WhatsApp teria uma configuração como “agente vinculado: Desta Casa”, mas continuaria dono do opt-in, da ativação por conversa, do envio automático e da janela de mensagens. O mesmo especialista também poderia ser usado futuramente no chat do Desta Casa, site ou outro canal, sem duplicar prompt e comportamento.\n\nEu evitaria fazer o `specialists` controlar diretamente webhooks, conversas ou regras da Meta. Isso misturaria persona com canal e tornaria a regra de 24h menos segura.\n\nA decisão que falta é: a vinculação do especialista deve ser configurada por instância de WhatsApp ou individualmente por conversa? Minha recomendação é por instância, com ativação/desativação por conversa como exceção.",
+  "completedAt": "2026-09-04T21:33:34.272Z"
+}

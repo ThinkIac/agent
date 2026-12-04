@@ -1,0 +1,26 @@
+{
+  "id": "653233c8-2723-4095-8b97-58b3a2cebcbd",
+  "taskId": "653233c8-2723-4095-8b97-58b3a2cebcbd",
+  "sessionId": "orbit-v5emzmsocuxj",
+  "message": "Vamos de Instruct LFM básico e também vamos evoluir essa parte para ter como selecionar o modelo, hoje baixa, mas não tem como selecionar.\n\nMaos a obra, não gere um APK por agora",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dd61dbc2-5e85-4103-a179-a9cfa972d4a6",
+  "bootId": "93d46aa3-8636-4f3e-b9dd-3a2f1f4d4fc2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T05:53:03.508Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T05:40:38.749Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T05:53:03.522Z",
+  "recoveredAt": "2026-10-08T05:43:10.287Z",
+  "result": "Implementado, sem gerar APK.\n\n- Inicialização consulta a OTA atual, baixa e valida quando houver versão nova, instala o LFM 2.5 1.2B Instruct padrão e abre o Launcher.\n- O fluxo da Shell foi fixado em local, sem reabrir a variante cloud.\n- A seleção de modelos locais permanece em Acesso > Modelos; o chat usa o modelo GGUF ativo.\n- Launcher e chat agora recuperam o Runtime se ele estiver desligado antes de prosseguir.\n- Mantida a notificação do serviço foreground para o Runtime.\n\nPrincipais ajustes: [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart), [edge_service.dart](/root/code/ThinkIac/apps/mobile/lib/edge_service.dart), [turn_transport.dart](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_transport.dart).\n\nValidação aprovada:\n\n- `flutter analyze`\n- 22 testes Flutter\n- 2 testes Node do catálogo de modelos\n\nNão validei em aparelho Android nesta sessão e não produzi APK.",
+  "completedAt": "2026-10-08T05:53:03.522Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c4a58a26-6264-4579-b58d-3025a133f7f4",
+  "taskId": "c4a58a26-6264-4579-b58d-3025a133f7f4",
+  "sessionId": "orbit-s1hrpx548l1r",
+  "message": "Agora gostaria de rever Aurora e ver se na versão apps/mobile ele está funcional, as rotas e tudo mais, o usuário ao instalar já ganha uma key e já pode sair usando sem configurar? O endpoint está funcional?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T14:32:35.634Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T14:31:13.271Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T14:32:37.960Z",
+  "result": "Não. A Aurora está presente no Runtime local, mas a instalação atual não sai pronta para uso.\n\nDiagnóstico:\n\n- O ZIP público `0.1.17` contém a Aurora e suas rotas, incluindo `/aurora/chat/stream`.\n- A configuração entregue possui `llm.pools: []`.\n- O pacote `thinkiac-provider`, responsável por criar e registrar a chave automaticamente, não está no preset do mobile nem no ZIP público.\n- Portanto, uma instalação limpa não recebe a credencial `tiac.device...` e não consegue chamar uma LLM sem configuração adicional.\n\nO gateway central está acessível:\n\n- `/billing/devices/register` respondeu `400` para uma credencial ausente, confirmando que a rota está publicada e validando entradas.\n- `/billing/v1/models` respondeu `401` sem token.\n- `/billing/wallet/by-proxy-token` respondeu `401` sem token.\n\nIsso comprova que as rotas existem, mas não comprova uma geração completa por IA. Não criei uma credencial real nem consumi saldo durante a auditoria.\n\nO código do provisionamento já existe e está coerente:\n\n- cria uma credencial exclusiva por instalação;\n- registra o dispositivo;\n- concede US$ 5 uma única vez;\n- instala automaticamente o pool `thinkiac-default`;\n- preserva a identidade entre atualizações.\n\nForam aprovados 19 testes de provider, credencial, crédito e bundle Edge.\n\nConclusão: a infraestrutura está implementada, mas faltou incluir `thinkiac-provider` no `EDGE_CORE_PACKAGES`. Hoje, o usuário instala o APK, abre a Aurora, mas não ganha a key automaticamente e não pode começar a usar sem configurar um provider. Não alterei código nesta revisão.",
+  "completedAt": "2026-09-20T14:32:37.960Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "23e616ce-6dff-4d95-8da3-bb5d5aeab706",
+  "taskId": "23e616ce-6dff-4d95-8da3-bb5d5aeab706",
+  "sessionId": "iearya2mbxm9",
+  "message": "Shell estoura nosso localStorage, vamos revisar onde usamos e como resolver de forma útil",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T22:44:42.770Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T22:41:41.776Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T22:44:42.783Z",
+  "result": "Não consegui inspecionar o repositório neste ambiente: não há acesso ao terminal ou leitura de arquivos disponível nesta sessão. Então não vou inventar onde o `localStorage` é usado.\n\nA correção útil tende a seguir este padrão:\n\n- `localStorage` apenas para preferências pequenas e versionadas.\n- Nunca persistir histórico de shell, logs, output de comandos ou buffers de terminal nele.\n- Histórico operacional em IndexedDB, com limite por quantidade e por bytes, expiração e limpeza periódica.\n- Capturar `QuotaExceededError` e degradar sem quebrar a shell.\n- Fazer migração/limpeza única das chaves antigas que já possam estar saturando o storage.\n\nQuando o acesso ao código estiver disponível, eu reviso todos os usos, classifico cada chave por tamanho e retenção, e implemento a migração com testes.",
+  "completedAt": "2026-11-08T22:44:42.783Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "c1ded61d-fce1-474d-98d4-be19a9fb491e",
+  "taskId": "c1ded61d-fce1-474d-98d4-be19a9fb491e",
+  "sessionId": "orbit-syhh2dassxom",
+  "message": "Quero planejar a criação de Menu de Contexto para dois casos Um para quando selecionar textos numa Input, gostaria de abrir a opção de \"Re-write with AI\", ao selecionar abre um sutil caixa de texto onde o usuário dá a instrução de como deve ser a nova versão, ao gerar deve salvar a versão antiga no Clip e mudar no Input a nova para a reescrita A ideia seria ele apagar tudo e usar o stream para ir escrevendo a nova versão --- O outro envolve seleção fora de Input, como uma página ou uma resposta onde pode \"Ask to IA\" e ele cópia isso direto no Shell do Runtime local formatado tipo: \"Texto selected\" .. // Start here tô typing Ou seja, coloca entre aspas e dá uma linha de distância e já abre o teclado, o cara só termina. Essas coisas são possíveis? Alguma sugestão de melhoria?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T17:40:39.989Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T17:38:50.543Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T17:40:40.005Z",
+  "result": "Sim, os dois fluxos são possíveis. Há uma base útil já pronta: o Desktop já consegue abrir/focar o Shell e lhe entregar conteúdo. Hoje esse caminho envia a mensagem; a evolução correta é transformá-lo em um handoff de rascunho, sem envio automático.\n\n## Proposta de experiência\n\n### 1. Texto selecionado em campo editável\n\nAo selecionar texto em `input`, `textarea` ou `contenteditable`, aparece uma pequena barra contextual:\n\n`Rewrite with AI`\n\nAo tocar:\n\n1. Abre um popover discreto junto à seleção, com instrução curta: “Mais direto”, “Corrigir português”, “Tom mais profissional” etc.\n2. Captura um snapshot: texto original, intervalo selecionado e versão atual do campo.\n3. Salva o original no clipboard, apenas após ação explícita do usuário.\n4. Inicia a geração.\n5. Substitui somente o intervalo selecionado por um estado de geração e escreve os tokens no próprio campo conforme chegam.\n6. Oferece `Stop`, `Undo` e `Keep`.\n\nMinha recomendação é substituir apenas a seleção, não apagar o campo inteiro. Para reescrever tudo, pode haver uma segunda ação explícita: `Rewrite entire field`. Isso evita destruir contexto ao selecionar uma frase por acidente.\n\n### 2. Texto selecionado fora de campos\n\nAo selecionar texto em uma resposta, página ou card do Runtime, aparece:\n\n`Ask AI`\n\nEla abre ou foca o Shell, cria um rascunho e posiciona o cursor no fim:\n\n```text\n\"Texto selecionado\"\n\n.. // Start here\n```\n\nO teclado abre porque o composer recebe foco, mas nada é enviado até a pessoa terminar e apertar enviar.\n\n## Limites técnicos importantes\n\n- Não é possível inserir itens no menu nativo do navegador de forma confiável. A solução deve ser um menu flutuante próprio após a seleção, incluindo suporte a mouse, toque e teclado.\n- Seleção dentro de `iframe` não chega ao documento pai. Cada view/pacote precisa instalar o pequeno listener de seleção e emitir um evento seguro para o host.\n- O Runtime já tem o handoff Desktop → Shell em [`shell-handoff.js`](/root/code/ThinkIac/apps/thinkiac/pac",
+  "completedAt": "2026-10-15T17:40:40.005Z"
+}

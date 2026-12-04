@@ -1,0 +1,25 @@
+{
+  "id": "0814b5f1-9df5-42df-bcc8-c8e4fb9592c1",
+  "taskId": "0814b5f1-9df5-42df-bcc8-c8e4fb9592c1",
+  "sessionId": "q4ky3sfdi80z",
+  "message": "Como funciona ativação de Settings?\nMe explique cada opção.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cda09bc-dd52-425f-bae2-1bc70da59d54",
+  "bootId": "a7fde17b-a64e-4d27-b5e0-b318330bcaeb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T20:44:22.592Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T20:42:36.041Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T20:44:22.621Z",
+  "result": "A seção “Ativação” configura quando o agente pode usar especialistas auxiliares.\n\n| Opção | Como funciona |\n|---|---|\n| **Prompt** | É o modo padrão. O agente sugere ou pede confirmação antes de acionar um especialista. Bom para manter controle manual. |\n| **On-demand** | O especialista só é usado quando você pedir explicitamente. Útil quando quer evitar qualquer consulta automática. |\n| **Shadow** | O sistema avalia silenciosamente se um especialista seria útil, sem delegar a tarefa de fato. Serve para observar ou validar a seleção antes de automatizar. |\n| **Automatic** | O sistema decide e aciona especialistas elegíveis quando entender que eles ajudam na solicitação. É o modo mais automático. |\n\nAlém do modo, há mais duas escolhas:\n\n- **Modelo de decisão**: escolhe o modelo que avalia se cada especialista é pertinente. Estão disponíveis `Decider V1.3 (free)` e `Decider Flash V1.3 (free)`. O Flash tende a priorizar rapidez; o V1.3 tende a ser a escolha padrão.\n- **Perfis de consulta**: define quais especialistas podem participar da decisão. Você pode selecionar até 16 perfis válidos. Hoje, por exemplo, há perfis para inspeção de arquivos e verificação de destino/branch no GitHub.\n\nO decisor só seleciona especialistas cuja descrição realmente combine com o pedido e usa um limiar alto de relevância (0,8); no máximo dois são selecionados por solicitação. Se não houver chave OpenRouter habilitada ou a decisão falhar, nenhum especialista é acionado automaticamente.",
+  "completedAt": "2026-11-30T20:44:22.621Z"
+}

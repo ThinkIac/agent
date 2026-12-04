@@ -1,0 +1,25 @@
+{
+  "id": "217ccc5f-e6c6-406a-acb9-1cd921afc9c8",
+  "taskId": "217ccc5f-e6c6-406a-acb9-1cd921afc9c8",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "Agora, precisamos de um novo Ota, né? Não gere ainda.\n\nMas quero implementar um suporte de governança onde é emitido uma notificação no Android para o usuário Confirm ou Cancel direto nele, ou ainda, clicar e abrir para decidir baseado na governança de Runtime.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T19:36:59.098Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T19:34:50.837Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T19:36:59.115Z",
+  "result": "Implementado o suporte de governança por notificação Android.\n\nFluxo final:\n\n- Governança pendente emite notificação via Hermes.\n- Botões `Confirm` e `Cancel` resolvem diretamente pela notificação.\n- Tocar no corpo abre a sessão correta no Runtime para analisar o card completo.\n- `Confirm` retoma automaticamente a execução interrompida.\n- `Cancel` nega a ação sem retomar o agente.\n- Aprovações são vinculadas à ação original, de uso único e protegidas contra respostas repetidas.\n- Notificações antigas são descartadas após 15 minutos.\n- Respostas alheias à governança são ignoradas.\n\nArquivos principais:\n\n- [service.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-engine/modules/governance/service.js)\n- [hooks.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-engine/modules/governance/hooks.js)\n- [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart)\n- [logos_link.dart](/root/code/ThinkIac/apps/mobile/lib/logos_link.dart)\n- [service.test.js](/root/code/ThinkIac/apps/thinkiac/packages/cognitive-governance/test/service.test.js)\n\nValidação:\n\n- 44 testes de governança aprovados.\n- 9 testes do Hermes Android aprovados.\n- `flutter analyze` sem problemas.\n- `git diff --check` aprovado.\n\nSobre a distribuição: será necessário um novo APK, pois tanto o controle GeckoView anterior quanto as ações da notificação alteram código Android/Flutter embarcado. OTA pode atualizar a parte do Runtime, mas sozinho não instala a interface nativa dos botões.\n\nNão gerei OTA, APK, não reiniciei o Runtime e não instalei nada no aparelho.",
+  "completedAt": "2026-10-21T19:36:59.115Z"
+}

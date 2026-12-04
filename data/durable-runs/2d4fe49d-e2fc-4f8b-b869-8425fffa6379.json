@@ -1,0 +1,25 @@
+{
+  "id": "2d4fe49d-e2fc-4f8b-b869-8425fffa6379",
+  "taskId": "2d4fe49d-e2fc-4f8b-b869-8425fffa6379",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Comparação aguardando 2026\nA consulta ainda não foi carregada.\n2022: ausente · 2026: ausente\n\nAs eleicoes ja foram feitas, normal demorar? primeiro turno pelo menos.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:38:33.263Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:36:29.597Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:38:33.286Z",
+  "result": "Sim. A totalização costuma sair na noite da eleição, mas o ZIP nacional por seção usado neste painel pode demorar mais para ser publicado e consolidado.\n\nNo momento, o catálogo oficial `resultados-2026` ainda retorna 404, então não existe arquivo compatível para importar sem inventar dados. O portal de resultados do TSE já lista eleições de 2026, mas isso não equivale à publicação do censo nacional por seção. [Portal de resultados do TSE](https://resultados.tse.jus.br/oficial/app/index.html) · [Dados Abertos do TSE](https://dadosabertos.tse.jus.br/api/3/action/package_show?id=resultados-2026)\n\nCorrigi também o defeito que fazia 2022 aparecer como ausente após o Runtime iniciar em outro diretório. A base local passa a ter caminho fixo da aplicação. Validação real agora retorna:\n\n- 2022: pronto\n- 2026: ausente\n- 1º turno de 2022: 3.529.844 seções e 118.229.719 votos válidos\n- 9 testes aprovados\n\nReinicie o Runtime uma vez para ele carregar essa correção. Depois, a comparação deve indicar `2022: censo local pronto · 2026: ausente`, em vez de marcar os dois como ausentes.",
+  "completedAt": "2026-10-05T21:38:33.286Z"
+}

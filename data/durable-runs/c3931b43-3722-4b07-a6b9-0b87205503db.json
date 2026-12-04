@@ -1,0 +1,25 @@
+{
+  "id": "c3931b43-3722-4b07-a6b9-0b87205503db",
+  "taskId": "c3931b43-3722-4b07-a6b9-0b87205503db",
+  "sessionId": "vdt9472sxwio",
+  "message": "https://github.com/ThinkIac/ThinkIac/issues/42\n\nMapeie todo assunto inclusive o ThinkIac/LogosType e escolhe um Issue para abrir um PR resolvendo, mostra a ordem.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-26T02:43:29.360Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-26T02:37:06.190Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-26T02:43:29.373Z",
+  "result": "Abri o PR [#57](https://github.com/ThinkIac/ThinkIac/pull/57) para resolver o recorte central da [issue #42](https://github.com/ThinkIac/ThinkIac/issues/42): Lógos agora carrega `.coffee`, `.coffe` e `.think` pelo compilador LogosType, inclusive com dependências relativas. A branch publicada é `feat/issue-42-coffeescript-sources`.\n\nValidação aprovada:\n\n- build do Lógos;\n- teste novo de extensões CoffeeScript/ThinkScript;\n- 8 testes do LogosType.\n\nO arquivo completo de testes do Lógos tem 4 falhas já existentes por módulos externos ausentes no clone (`annotations`, `stabilizer`, `isolated-runtime`).\n\nMapa e ordem recomendada:\n\n1. #42: suporte de fontes CoffeeScript/ThinkScript. PR #57.\n2. LogosType #3: contrato versionado entre compilador e host para `$`.\n3. ThinkIac #48: identidade e resolução canônica de recursos.\n4. LogosType #4: catálogo tipado e dependências entre pacotes.\n5. LogosType #6: matriz e resolução estática de schemas `.schema`, `.scriba` e `.prisma`.\n6. ThinkIac #51: acesso `User[ID]`, tenant e autorização.\n7. ThinkIac #49: separar chamada com retorno, notificação e transformação.\n8. LogosType #5: inferir e validar parâmetros de chamadas e hooks.\n9. ThinkIac #50: pontos de extensão, fases e permissões próprias.\n10. ThinkIac #52: unificar política `$` e governança de entrega.\n11. ThinkIac #53: vincular aprovações à integridade do código executado.\n12. ThinkIac #54: preservar origem e cadeia de delegação.\n13. ThinkIac #55: isolamento efetivo de pacotes não confiáveis.\n\nO LogosType é o fork de CoffeeScript 2 que fornece a camada declarativa, mas ainda não deve importar ou inicializar Lógos/Scriba por conta própria. A discussão [LogosType #2](https://github.com/ThinkIac/LogosType/discussions/2) é a origem dos desdobramentos #3–#6 e #48–#55.",
+  "completedAt": "2026-11-26T02:43:29.373Z"
+}

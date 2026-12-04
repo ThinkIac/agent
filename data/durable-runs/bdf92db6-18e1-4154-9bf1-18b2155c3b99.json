@@ -1,0 +1,25 @@
+{
+  "id": "bdf92db6-18e1-4154-9bf1-18b2155c3b99",
+  "taskId": "bdf92db6-18e1-4154-9bf1-18b2155c3b99",
+  "sessionId": "orbit-wa7gm1h0fo9f",
+  "message": "Crie um pacote bridge movido a evento que deve ser usado pelos demais pacotes quando necessário com https://www.npmjs.com/package/tiktok-live-api-sdk a ideia é criar um pacote de camada para integar com Arena de Torcidas e outros",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "95514478-9ef0-49a4-948d-7f84fbe1e28d",
+  "bootId": "64826d37-fb96-40cd-9730-b8a98414e0d1",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T05:11:01.592Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T05:06:20.841Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T05:11:01.651Z",
+  "result": "Criei a bridge movida a eventos em [tiktok-live-bridge](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-live-bridge).\n\nEla:\n\n- Usa `tiktok-live-api-sdk@0.7.0` para descobrir a sala via EulerStream.\n- Normaliza e publica `tiktok-live:event` e eventos por tipo, como `tiktok-live:gift`.\n- Protege a API key: ela fica apenas em memória e não aparece em status/eventos.\n- Deduplica eventos por ID.\n- Expõe rotas de configuração, início, parada, status e ingestão.\n- Documenta o contrato para outros pacotes em [README.md](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-live-bridge/README.md).\n\nA [Arena de Torcidas](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-football-live/hooks/tiktok-live.js) agora consome `comment`, `like` e `gift` por hook, sem depender do SDK ou de credenciais.\n\nValidação local aprovada:\n\n- Bridge: 2 testes\n- Arena: 5 testes, incluindo SSR\n- Sintaxe e empacotamento verificados\n\nLimitação confirmada: o SDK da EulerStream resolve a sala/webcast, mas não traz um decodificador de mensagens protobuf. A bridge recebe eventos já decodificados pelo endpoint `event`, mantendo esse relay isolado e permitindo evoluí-lo sem mudar os consumidores. Não publiquei nem reiniciei o Runtime.",
+  "completedAt": "2026-10-21T05:11:01.651Z"
+}

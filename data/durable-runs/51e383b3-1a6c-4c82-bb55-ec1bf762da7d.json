@@ -1,0 +1,25 @@
+{
+  "id": "51e383b3-1a6c-4c82-bb55-ec1bf762da7d",
+  "taskId": "51e383b3-1a6c-4c82-bb55-ec1bf762da7d",
+  "sessionId": "orbit-3kuqavnp6qlp",
+  "message": "agent-runtime o que esse pacote faz e onde eh usado, pdoeria ser desativado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4f7949aa-6286-423d-b3bb-f7338fcd6fbb",
+  "bootId": "5050b54f-b0f1-4724-81cb-751bd77d2841",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T02:16:28.244Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T02:14:34.303Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T02:16:28.286Z",
+  "result": "Sim, mas há duas coisas diferentes chamadas de `agent-runtime`.\n\n## O que o pacote faz\n\n`packages/agent-runtime` atualmente é uma fachada de compatibilidade. O código principal foi movido para:\n\n- [agent/runtime/index.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/runtime/index.js)\n- [agent/runtime/lib/runtime.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/runtime/lib/runtime.js)\n- [agent/runtime/lib/executor.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/runtime/lib/executor.js)\n\nA fachada apenas reexporta o runtime canônico e o protocolo de perfis:\n\n[packages/agent-runtime/index.js](/root/code/ThinkIac/apps/thinkiac/packages/agent-runtime/index.js:1)\n\nEla fornece:\n\n- registro e seleção de agentes;\n- adapters de comunicação;\n- execução ReAct com tools;\n- validação de JSON Schema;\n- normalização de eventos;\n- catálogo de perfis de agentes.\n\n## Onde é usado\n\nO runtime canônico é usado diretamente pelo Shell:\n\n[packages/shell/views/agents/runtime.js](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/agents/runtime.js:4)\n\nE pelo host do pacote `agent`:\n\n[packages/agent/host/logos/index.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/host/logos/index.js:5)\n\nJá o pacote `agent-runtime` antigo ainda é usado diretamente em dois lugares:\n\n| Local | Uso |\n|---|---|\n| `flows` | Lista e consulta perfis de agentes |\n| `specialists` | Registra o provedor de perfis de especialistas |\n\nReferências:\n\n- [flows/index.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/index.js:494)\n- [specialists/index.js](/root/code/ThinkIac/apps/thinkiac/packages/specialists/index.js:20)\n\n## Pode ser desativado?\n\nMinha conclusão:\n\n- `packages/agent-runtime`: pode ser removido, mas não imediatamente.\n- `packages/agent/runtime`: não deve ser desativado, pois é usado pelo Shell e pelo Agent.\n- `packages/agent-runtime-host-logos`: parece legado e já possui equivalente em `packages/agent/host/logos`.\n\nPara remover `agent-runtime` com segurança, primeiro seria necessário move",
+  "completedAt": "2026-10-23T02:16:28.286Z"
+}

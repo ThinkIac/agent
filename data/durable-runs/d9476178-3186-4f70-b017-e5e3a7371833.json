@@ -1,0 +1,25 @@
+{
+  "id": "d9476178-3186-4f70-b017-e5e3a7371833",
+  "taskId": "d9476178-3186-4f70-b017-e5e3a7371833",
+  "sessionId": "o56p11au39xs",
+  "message": "Campanhas de Inbox está quebrado, não consigo retomar e nem apagar um que esteja indo para recomeçar ou pausar e recomeçar",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-20T20:18:19.767Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-20T20:14:27.838Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-20T20:18:19.777Z",
+  "result": "Corrigi o fluxo de Campanhas do Inbox no código local. Ao pausar, a campanha interrompe os próximos disparos e registra o resultado de qualquer envio em trânsito. Ao retomar, segue com os destinatários pendentes e as falhas reprocessáveis. Também é possível excluir uma campanha em andamento após confirmação ou pausá-la e abrir o formulário de uma nova.\n\nOs 36 testes direcionados passaram, incluindo retomada sem duplicar envios e exclusão durante um envio simulado. A renderização da tela também passou. Na suíte ampliada, dois testes ficaram bloqueados pela ausência do Vitest e pela resolução do pacote Logos.\n\nA correção ainda não foi aplicada ao Runtime ativo.",
+  "completedAt": "2026-11-20T20:18:19.777Z"
+}

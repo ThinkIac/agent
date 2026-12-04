@@ -1,0 +1,24 @@
+{
+  "id": "74599cdf-6505-40d8-b2d5-176a5198ce01",
+  "taskId": "74599cdf-6505-40d8-b2d5-176a5198ce01",
+  "sessionId": "orbit-b6w2yl8mg7j5",
+  "message": "Logos precisa migrar gradativamente afim de ser apenas um lançador agnóstico, toda Feature deve virar um Módulo externo, como HTTPS e websocket, me manda uma mapa geral e sugestões de etapas para migrar os módulos e ir removendo do core de Lógos",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T06:13:20.892Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T06:12:23.842Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T06:13:20.913Z",
+  "result": "O caminho está claro: Lógos deve deixar de ser um runtime e virar um bootstrap mínimo. Hoje isso ainda não aconteceu: [`src/index.ts`](/root/code/ThinkIac/packages/logos/src/index.ts) cria Express/HTTP, instala módulos embutidos, sobe WebSocket, isolados e stabilizer. A arquitetura-alvo já está bem descrita em [`agnostic-launcher.md`](/root/code/ThinkIac/packages/logos/docs/agnostic-launcher.md), mas ainda é uma migração pendente.\n\nMapa alvo:\n\n```text\nlogos  ← lançador agnóstico, sem capacidades de produto\n  └─ host configurado pelo workspace\n       ├─ foundation: container, lifecycle, events, contracts, registry\n       ├─ discovery / config / observability / authority\n       ├─ http\n       ├─ websocket\n       ├─ tools / commands / hooks / mcp\n       ├─ views\n       ├─ database / storage / vault / credentials\n       ├─ process bridge / isolated runner\n       └─ stabilizer e supervisor\n            └─ packages normais da aplicação\n```\n\nO núcleo final de `logos` deve fazer somente:\n\n1. Localizar o workspace.\n2. Ler um manifesto de boot.\n3. Resolver um host declarado.\n4. Criar contexto mínimo: workspace, argumentos, configuração bruta, logger e `AbortSignal`.\n5. Chamar `host.launch(context)` e propagar encerramento/erro.\n\nExemplo de contrato de boot:\n\n```json\n{\n  \"logos\": {\n    \"host\": \"@thinkiac/logos-host\",\n    \"export\": \"launch\"\n  }\n}\n```\n\nNão deve existir fallback para módulos internos, nem uma lista como a atual `builtinModules()`.\n\nSugestão de migração incremental:\n\n| Etapa | Entrega | O que ainda permanece em Lógos |\n|---|---|---|\n| 0. Congelar comportamento | Testes de caracterização do boot atual e inventário de imports | Tudo |\n| 1. Host explícito | Manifesto + resolvedor seguro de host + fixture de host vazio | Compatibilidade temporária |\n| 2. Host compatível | `@thinkiac/logos-host-compat` reproduz exatamente o boot atual | Implementações internas temporariamente |\n| 3. Fundação externa | Extrair contracts, container, effects, lifecycle, events e registry |",
+  "completedAt": "2026-09-23T06:13:20.913Z"
+}

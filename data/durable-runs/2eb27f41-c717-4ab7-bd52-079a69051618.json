@@ -1,0 +1,23 @@
+{
+  "id": "2eb27f41-c717-4ab7-bd52-079a69051618",
+  "sessionId": "orbit-xv5dwlcd83yj",
+  "message": "RuView",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "a901bf9a-9e6e-42f3-a4a1-784f6e3a1ceb",
+  "bootId": "1c27402a-db5b-4f45-9394-0cc39c83f3f9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T06:17:44.283Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T06:16:54.742Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T06:17:50.775Z",
+  "result": "Com um Android comum, não de forma equivalente ao RuView.\n\nO RuView usa Channel State Information (CSI), um dado físico detalhado do sinal Wi‑Fi. Apps Android normalmente só acessam intensidade do sinal, redes e alguns metadados, não o CSI bruto necessário para “enxergar” movimento, presença ou montar um mapa RF útil.\n\nPara fazer algo parecido, o caminho prático é:\n\n- 2 ou mais ESP32-S3/C6 com firmware CSI e um roteador\n- Um computador ou Raspberry Pi como coletor/processador\n- Calibração do ambiente\n\nO próprio RuView declara que recursos avançados exigem ESP32-S3 ou NIC de pesquisa; um único sensor tem resolução espacial limitada. A estimativa de pose ainda é experimental e fraca, então não trate as demonstrações como algo confiável para identificar pessoas ou reconstruir corpos. [Repositório do RuView](https://github.com/ruvnet/RuView)\n\nNo Android, dá para criar um scanner de Wi‑Fi e mapear RSSI por cômodo, útil para presença grosseira ou localização aproximada após calibração, mas não para o “ver através da parede” do projeto.",
+  "completedAt": "2026-09-02T06:17:50.775Z"
+}

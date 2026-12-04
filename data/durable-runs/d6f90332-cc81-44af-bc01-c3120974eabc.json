@@ -1,0 +1,25 @@
+{
+  "id": "d6f90332-cc81-44af-bc01-c3120974eabc",
+  "taskId": "d6f90332-cc81-44af-bc01-c3120974eabc",
+  "sessionId": "6598q6kzj3iv",
+  "message": "Explore o erro spawn /bin/bash ENOENT que aparece frequentemente",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2045d659-fe25-4d50-8e91-4cbc8a6a8c82",
+  "bootId": "b2c5ea3c-a431-4169-b3a5-c93b2885763b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T14:57:38.858Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T14:55:01.599Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T14:57:38.911Z",
+  "result": "A causa não é uma ausência fixa do Bash.\n\n- Há 30 ocorrências reais registradas entre 28/11 e 01/12, em várias sessões.\n- Hoje `/bin/bash` está executável e resolve para `/usr/bin/bash`.\n- O Runtime, MCP e executor compartilham o mesmo namespace de montagem e enxergam o mesmo binário.\n- O serviço está saudável agora: 11 GB livres, inodes normais, `NRestarts=0`.\n\nA implementação executa literalmente:\n\n```js\nspawn('/bin/bash', ['-c', command], ...)\n```\n\nem `packages/agent/llm/cancellable_shell.js`. Porém, o `run_shell` atual captura esse erro e deveria devolvê-lo como JSON. Os registros antigos aparecem como `ERROR: spawn /bin/bash ENOENT` bruto, o que sugere falha antes do handler terminar, possivelmente durante recarga/troca de processo do Runtime.\n\nHá um indício operacional relevante: numa sessão afetada, a raiz estava em 100%, com só 107 MB livres. Isso pode desestabilizar instalação, geração e reinício do Runtime, mas não prova diretamente a ausência de `/bin/bash`.\n\nRecomendação: adicionar diagnóstico estruturado no erro de spawn, com `code`, `syscall`, `path`, `cwd`, disponibilidade de `/bin/bash` e ID do processo/geração; e criar um teste que simule `ENOENT`. Evitaria implementar fallback para `/usr/bin/bash`, pois ambos apontam para o mesmo executável e esconderia a falha real.\n\nTentei registrar o checkpoint da investigação, mas o Bag retornou conflito de revisão (`revision: 50`), sem alteração de arquivos.",
+  "completedAt": "2026-12-01T14:57:38.911Z"
+}

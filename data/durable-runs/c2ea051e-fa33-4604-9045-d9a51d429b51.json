@@ -1,0 +1,24 @@
+{
+  "id": "c2ea051e-fa33-4604-9045-d9a51d429b51",
+  "taskId": "c2ea051e-fa33-4604-9045-d9a51d429b51",
+  "sessionId": "orbit-p4o0l6qghe8z",
+  "message": "Crie um plano de implementação",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T00:11:13.493Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T00:09:31.715Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T00:11:16.850Z",
+  "result": "# Plano de implementação: GC central do Lógos\n\nObjetivo: impedir que `.logos` esgote o disco sem remover estado necessário para recuperação, bancos ou processos ativos.\n\n## Evidências levantadas\n\n- O Supervisor grava estado, owners e logs em `.logos/supervisor`.\n- A função `atomic()` pode deixar o `.tmp` para trás se escrita, rename ou fsync falharem: [common.cjs](/root/code/ThinkIac/packages/modules/supervisor/common.cjs:7).\n- Os logs do Supervisor já possuem rotação de três arquivos de até aproximadamente 1 MiB por serviço: [index.cjs](/root/code/ThinkIac/packages/modules/supervisor/index.cjs:41).\n- O Stabilizer mantém estado crítico em `shadow.git`, `checkpoints.json`, `snapshots` e `db-snapshots`: [checkpoint.ts](/root/code/ThinkIac/packages/logos/src/stabilizer/checkpoint.ts:21).\n- Snapshots por cópia e snapshots de banco retêm cinco versões por pacote, mas sem orçamento global.\n- O pacote `clear` só limpa caches externos explicitamente permitidos e não deve assumir a semântica de `.logos`: [cleaner.js](/root/code/ThinkIac/apps/thinkiac/packages/clear/lib/cleaner.js:7).\n- Após o reset, o `.logos` observado está praticamente vazio. Portanto, o crescimento histórico não pode ser reproduzido agora; o plano precisa incluir telemetria para descobrir os maiores produtores reais.\n\n## Arquitetura proposta\n\nCriar um módulo `gc` no próprio `packages/logos`, dividido em quatro partes:\n\n```text\nprodutores → políticas declaradas → inventário seguro → planejador → executor\n                                      ↓                ↓\n                                  métricas         relatório/auditoria\n```\n\nCada produtor declara o que possui. Tudo que não tiver política conhecida é protegido por padrão.\n\n### Modelo de política\n\n```ts\ninterface LogosGcPolicy {\n  id: string;\n  root: string;\n  classification: 'disposable' | 'rebuildable' | 'recoverable' | 'protected';\n  maxAgeMs?: number;\n  maxBytes?: number;\n  keepLatest?: number;\n  active?(entry): boolean;\n  collect?(entry): Prom",
+  "completedAt": "2026-09-19T00:11:16.850Z"
+}

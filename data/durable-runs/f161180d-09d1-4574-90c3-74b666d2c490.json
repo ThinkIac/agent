@@ -1,0 +1,25 @@
+{
+  "id": "f161180d-09d1-4574-90c3-74b666d2c490",
+  "taskId": "f161180d-09d1-4574-90c3-74b666d2c490",
+  "sessionId": "vkvhuud6n280",
+  "message": "O que tem nos perfis do terminal que dá pra apagar sem perder a autenticação?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3c9102db-6fc8-4881-afa8-a7d76ecb7f19",
+  "bootId": "78776bc8-7d7b-4b37-86f6-25f0b4a90d56",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T19:38:35.543Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T19:38:22.327Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T19:38:35.551Z",
+  "result": "Pode apagar com segurança, sem perder login/autenticação:\n\n- `*/.npm` — cache de pacotes do npm. Cerca de 6 GB.\n- `*/.cache` — caches gerais de ferramentas. Cerca de 2,6 GB.\n\nNão apagar:\n\n- `*/.codex` — pode conter sessão/configuração do Codex.\n- `*/.config` e `*/.local` — podem guardar credenciais e configurações.\n- `*/.gnupg` — chaves GPG.\n- `*/.docker` — credenciais/configuração do Docker.\n- `*/.ssh`, se existir — chaves de acesso.\n- `uploads`, projetos e diretórios de código.\n\nA limpeza de `.npm` e `.cache` libera aproximadamente 8,6 GB; as ferramentas apenas recriam esses caches quando precisarem.",
+  "completedAt": "2026-11-29T19:38:35.551Z"
+}

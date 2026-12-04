@@ -1,0 +1,25 @@
+{
+  "id": "994ec874-eb72-4d13-a4c1-8181e7a7e3a1",
+  "taskId": "994ec874-eb72-4d13-a4c1-8181e7a7e3a1",
+  "sessionId": "orbit-syhh2dassxom",
+  "message": "Isso deve ser no apps/mobile sem focar em Desktop",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T18:16:38.760Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T18:15:31.182Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T18:16:38.774Z",
+  "result": "Sim. O plano deve ficar integralmente em `apps/mobile`, usando a WebView e os campos Flutter do próprio aplicativo.\n\nO app já tem ponte WebView ↔ Flutter e streaming local em `/agent/chat/stream`, então os dois fluxos são viáveis sem Desktop.\n\n1. Reescrever seleção em campo editável\n\n- Em campos Flutter: adicionar `Rewrite with AI` ao `contextMenuBuilder` de `TextField`/`EditableText`.\n- Em campos dentro da WebView: a Shell/view renderiza um popover próprio após a seleção. O menu nativo do Android WebView não é extensível de forma confiável.\n- Ao escolher a ação, abre uma caixa curta com instrução e presets: “Mais claro”, “Mais curto”, “Profissional”.\n- Antes de iniciar, guarda um snapshot local com texto completo, intervalo selecionado e seleção; copia o trecho original para o clipboard.\n- Remove somente o trecho selecionado e preenche a substituição conforme chegam os tokens do stream.\n- `Cancelar` interrompe o stream e restaura o snapshot. `Desfazer` funciona mesmo que o clipboard tenha sido alterado depois.\n\n2. Perguntar sobre texto selecionado fora de campo\n\n- Em páginas e respostas exibidas na WebView do Runtime, o popover mostra `Ask AI`.\n- A ação abre ou foca o composer da Shell e preenche, sem enviar:\n\n```text\n\"Texto selecionado\"\n\n.. // Start here\n```\n\n- O cursor fica no final e o teclado abre. O usuário complementa e envia quando quiser.\n- Vale incluir metadado de origem internamente, por exemplo “resposta do Runtime”, sem misturá-lo ao texto que será enviado.\n\nLimite importante: isso cobre seleção dentro do ThinkIac Mobile, incluindo a Shell na WebView. Selecionar texto em outros apps Android exigiria um serviço de Acessibilidade, permissões sensíveis e uma UX própria. Eu não colocaria isso na primeira versão.\n\nSugestões para a primeira entrega:\n\n- Limite de tamanho de seleção e bloqueio explícito para senha e dados sensíveis.\n- Geração substitui apenas a seleção por padrão; “reescrever todo o campo” fica como ação separada.\n- Indicador de geração no trec",
+  "completedAt": "2026-10-15T18:16:38.774Z"
+}

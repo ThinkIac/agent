@@ -1,0 +1,25 @@
+{
+  "id": "005ee4e5-fd36-47b4-bd62-a04a6ce17f63",
+  "taskId": "005ee4e5-fd36-47b4-bd62-a04a6ce17f63",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "Como funciona agora para os pacotes declararem o exemplo? Isso está documentado para o Engineer e em outras partes relevantes?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T21:20:23.870Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T21:18:46.911Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T21:20:23.892Z",
+  "result": "Hoje, o contrato previsto é declarar no `package.json` do pacote:\n\n```json\n{\n  \"classification\": {\n    \"examples\": [\n      {\n        \"id\": \"current-time\",\n        \"utterances\": [\n          \"que horas são\",\n          \"me diga a hora agora\"\n        ],\n        \"target\": {\n          \"type\": \"tool\",\n          \"value\": \"clockNow\"\n        },\n        \"threshold\": 0.72\n      }\n    ]\n  }\n}\n```\n\nO roteador:\n\n- descobre os `package.json` dentro de `packages/`;\n- cria embeddings locais determinísticos;\n- compara a solicitação com cada `utterance`;\n- seleciona o exemplo com maior similaridade que alcance seu `threshold`;\n- retorna `package`, `id`, `target` e `score`.\n\nOs alvos aceitos são:\n\n- `response`: resposta determinística;\n- `model`: perfil de modelo local;\n- `runtime`: encaminhamento ao Agent Runtime;\n- `tool`: sugestão de ferramenta, sem executá-la nem ampliar autoridade.\n\nPorém, a auditoria encontrou lacunas importantes:\n\n1. Está documentado somente no [PROTOCOL.md](/root/code/ThinkIac/apps/thinkiac/packages/classification/PROTOCOL.md).\n2. Não está documentado no Engineer nem listado no índice de capacidades dele.\n3. Nenhum pacote atualmente declara `classification.examples`. O exemplo existe apenas na documentação e no teste.\n4. O hook `classification:route` está registrável pelo scanner do Lógos, mas não encontrei consumidor real publicando esse evento no fluxo mobile/Runtime.\n5. Portanto, o protocolo e o classificador existem e os 4 testes passam, mas o roteamento ainda não está integrado de ponta a ponta.\n6. A documentação diz “embeddings”, mas a implementação atual é feature hashing lexical de palavras e n-grams, não MiniLM/ONNX semântico.\n\nResultado honesto: **não, ainda não está documentado nas partes relevantes e ainda não pode ser considerado funcional para os pacotes em produção**. É necessário documentar no Engineer, adicionar validação/exemplo canônico de pacote e conectar `classification:route` ao orquestrador que escolhe resposta, modelo, Runtime ou tool.",
+  "completedAt": "2026-10-12T21:20:23.892Z"
+}

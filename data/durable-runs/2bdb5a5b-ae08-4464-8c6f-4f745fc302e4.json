@@ -1,0 +1,25 @@
+{
+  "id": "2bdb5a5b-ae08-4464-8c6f-4f745fc302e4",
+  "taskId": "2bdb5a5b-ae08-4464-8c6f-4f745fc302e4",
+  "sessionId": "3md0mt1wzir8",
+  "message": "Em WhatsApp Campanhas:\n\n```\n// Path: /root/code/ThinkIac/apps/thinkiac/uploads/9f9bea71-ad22-4010-9cd1-c9c6fcab7d5a.unkwn\nO preview está quebrado tentei: {#if legalNature === \"213-5 - Empresário (Individual)\"} Olá {{ companyName.trim().replace(/^\\d[\\d./-]*\\s+/, \"\").split(/\\s+/)[0].charAt(0).toUpperCase() + companyName.trim().replace(/^\\d[\\d./-]*\\s+/, \"\").split(/\\s+/)[0].slice(1).toLowerCase() }}! {:else if tradeName} Olá, falo com {{ tradeName }}? {:else} Olá, falo com {{ companyName }}? {/if} Sou o João Sant'Ana, também de Araruama. Quando alguém pergunta ao ChatGPT onde encontrar {{ profession }} em Araruama, será que encontra o seu negócio? Ajudamos negócios locais a melhorar sua presença digital e ficar mais fáceis de encontrar, por menos de R$ 12,99 por mês. {#if ((phone || cnpj) + \"\").trim().slice(-1) % 2 === 0} Posso te explicar a ideia por aqui? {:else} Quer que eu te mande os preços e as condições? {/if} --- Poderia ir passando os contatos pra ver preview de \"todos\" e também não libera o botão pra iniciar, parece não reconhecer os numeros em companies do .csv mais recente.\n```\n",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ada3ac7b-91c9-4874-8587-a3a2b437bb3a",
+  "bootId": "ec56a5c1-51c8-45b8-a4c3-1907d55144e5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-18T15:37:11.864Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T15:28:03.390Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T15:37:11.872Z",
+  "result": "Corrigi o WhatsApp Campanhas.\n\n- O template agora aceita `.replace()` com regex, então sua mensagem com condicionais funciona.\n- O CSV agora respeita campos entre aspas com vírgulas, que deslocavam a coluna `phone`.\n- Telefones em cabeçalhos como `phone`, `telefone`, `Telefone principal` e listas separadas por `/` são reconhecidos.\n- A prévia tem botões Anterior/Próximo para navegar por todos os contatos.\n\nValidação feita com `companies-rj-2026-11-15T00-46-02.csv`: 228 linhas, 213 telefones válidos e zero erros ao renderizar seu template. Também adicionei testes automatizados para CSV, telefones e template.\n\nArquivos principais: [template.js](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/core/template.js), [recipient.js](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/core/recipient.js), [Index.svelte](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-campaign/views/Index.svelte).\n\nObservação: o arquivo `.unkwn` informado contém o texto do seu relato, não uma planilha.",
+  "completedAt": "2026-11-18T15:37:11.872Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "faf1c315-d570-400a-ab7e-1e8c2971abb1",
+  "taskId": "faf1c315-d570-400a-ab7e-1e8c2971abb1",
+  "sessionId": "orbit-vf3wemqitmm6",
+  "message": "Agora está enviando, o único ajuste é que ele tem que inserir como mensagem no WhatsApp Manager também, ele não marca o histórico",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea070111-2456-493c-95b1-7fcc1373b5ff",
+  "bootId": "8dc21885-22c7-465a-93b8-7788a9dbff0e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T16:58:27.350Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T16:55:56.153Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T16:58:27.368Z",
+  "result": "Ajuste implementado no `whatsapp-manager`.\n\nAgora, cada envio da prospecção:\n\n- Cria ou reutiliza a conversa do contato.\n- Registra a mensagem enviada no histórico.\n- Atualiza a prévia e a data da conversa.\n- Evita mensagens duplicadas usando o ID do provedor.\n- Não reenvia ao contato caso apenas a gravação do histórico falhe.\n\nValidação:\n\n- 19 testes direcionados passaram.\n- 12 testes da prospecção diária passaram.\n- A suíte geral mantém somente a falha antiga das bridges opcionais ausentes.\n\nReinicie somente o pacote `whatsapp-manager` para aplicar. Os envios novos aparecerão no histórico; os anteriores não serão retroativamente inseridos.",
+  "completedAt": "2026-09-28T16:58:27.368Z"
+}

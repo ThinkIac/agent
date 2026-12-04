@@ -1,0 +1,25 @@
+{
+  "id": "76909163-bb9f-47d1-9966-6cf21a0d0d7c",
+  "taskId": "76909163-bb9f-47d1-9966-6cf21a0d0d7c",
+  "sessionId": "46htu4eb90z5",
+  "message": "Por quê isso não é aproveitado? Quase não as vejos sendo usado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "98784515-4aff-438d-a1df-1f0646d26efe",
+  "bootId": "41e38267-3b5c-4c65-857e-49ce8ccde9ef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T17:48:07.668Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T17:47:13.199Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T17:48:07.679Z",
+  "result": "Porque ela só ajuda quando há várias chamadas independentes. Na prática, muitas tarefas têm dependência entre passos: buscar algo, interpretar o resultado e só então executar a próxima ação.\n\nAlém disso, o agente normalmente já pode disparar tools independentes em paralelo no próprio runtime, sem precisar empacotá-las num `run_parallel`. Essa tool vira mais útil quando se quer controlar esse paralelismo explicitamente dentro de uma única execução.\n\nOutros motivos comuns:\n\n- Nem todo pacote ou sessão expõe essa tool ao agente.\n- Erros parciais e limites de concorrência ficam mais difíceis de tratar.\n- Uma chamada agrupada pode piorar rastreabilidade e auditoria.\n- O ganho é pequeno para operações rápidas ou quando só existe uma ação necessária.\n\nEu usaria quando houver, por exemplo, várias consultas independentes a arquivos, APIs ou status de serviços. Para fluxos sequenciais, ela não traz benefício.",
+  "completedAt": "2026-11-15T17:48:07.679Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "19f52c0e-404c-4070-8066-f45ee2f8384d",
+  "taskId": "19f52c0e-404c-4070-8066-f45ee2f8384d",
+  "sessionId": "orbit-8w5y6il0vsrf",
+  "message": "Consegue validar na documentação se é isso mesmo?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:27:20.762Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:26:32.646Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:27:21.406Z",
+  "result": "A documentação corrige parte da conclusão anterior:\n\n- O PekPik documenta `tools` e `tool_choice` no endpoint OpenAI-compatible. Diz que o suporte é preservado quando o modelo upstream suporta tools. Portanto, não é correto afirmar que nenhum modelo gratuito do PekPik tem tools. [Chat completions](https://aiapiv2.pekpik.com/docs/api/chat/)\n- Ela também lista `gemini-2.5-flash` entre os modelos rápidos disponíveis, mas não declara quais modelos entram no crédito gratuito de uma chave específica. A fonte correta é `GET /v1/models` autenticado pela própria chave. [Models](https://aiapiv2.pekpik.com/docs/models/)\n- O próprio PekPik recomenda testar tool calling e JSON modelo a modelo e afirma não garantir confiabilidade para agentes. Logo, um teste falho com Gemini não prova que ele não suporta tools, apenas que aquela rota, chave ou execução não passou. [Uso para agentes](https://aiapiv2.pekpik.com/use-cases/llm-api-for-agents)\n\nHá também uma inconsistência relevante na documentação: uma página diz que chaves compartilhadas não são mais publicadas e recomenda uma chave pessoal com crédito diário; outra ainda descreve chaves públicas temporárias. Para a Aurora, a posição segura é não depender do feed público automático como credencial estável. [Autenticação](https://aiapiv2.pekpik.com/docs/authentication/) e [Uso e acesso](https://aiapiv2.pekpik.com/docs/platform/billing/)\n\nNa implementação local, `gemini-2.5-flash` está marcado como `tools.supported: false` em [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json:216). Isso é conservador, mas não é uma conclusão da documentação. O caminho correto seria validar, com uma chave própria, o ciclo completo: chamada forçada de função, retorno `tool_calls`, envio do resultado da ferramenta e resposta final. Até esse teste passar repetidamente, ele não deve entrar como provider confiável do Shell.",
+  "completedAt": "2026-09-22T23:27:21.406Z"
+}

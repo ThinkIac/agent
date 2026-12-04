@@ -1,0 +1,23 @@
+{
+  "id": "ed3700f8-6460-454b-b12e-353ff9cbbe23",
+  "sessionId": "orbit-fhv5h02mvsib",
+  "message": "Não é melhor começar pensar em \"sem iframe\"?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T06:11:56.727Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T06:11:24.163Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T06:11:57.907Z",
+  "result": "Sim. Para o builder, começar sem iframe é melhor.\n\nO canvas pode renderizar componentes Svelte diretamente na própria view e adicionar uma camada de edição por cima:\n\n```text\nArquivo .svelte\n  → renderização normal no canvas\n  → seleção de elemento\n  → overlay com bordas e ações\n  → inspector altera código/CSS\n  → preview atualiza\n```\n\nIsso deixa drag, seleção, responsividade, atalhos, undo/redo e comunicação entre canvas, árvore e inspector muito mais rápidos e simples.\n\nO iframe só volta a fazer sentido quando precisarmos executar código Svelte arbitrário criado por usuário ou IA, pois aí há risco de o código interferir no próprio builder. Para componentes conhecidos do projeto, renderização direta é o caminho certo.\n\n```StructuredInput\n{\n  \"pergunta\": \"Confirma que o builder deve renderizar componentes Svelte conhecidos diretamente, sem iframe, e usar iframe apenas futuramente para código não confiável?\",\n  \"opcoes\": [\n    {\n      \"id\": \"confirmar\",\n      \"descricao\": \"Canvas direto como arquitetura principal.\"\n    },\n    {\n      \"id\": \"somente-direto\",\n      \"descricao\": \"Nunca usar iframe, inclusive para código externo.\"\n    },\n    {\n      \"id\": \"explorar\",\n      \"descricao\": \"Desenhar primeiro as alternativas técnicas e limites de cada uma.\"\n    }\n  ]\n}\n```",
+  "completedAt": "2026-09-03T06:11:57.907Z"
+}

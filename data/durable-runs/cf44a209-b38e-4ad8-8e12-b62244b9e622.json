@@ -1,0 +1,25 @@
+{
+  "id": "cf44a209-b38e-4ad8-8e12-b62244b9e622",
+  "taskId": "cf44a209-b38e-4ad8-8e12-b62244b9e622",
+  "sessionId": "14hlng8g59kc",
+  "message": "Como funciona o Agent MD de GitHub?\nPensei em ele identificar repositórios .git, quando ver um e poder administrar via Tools eles",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T23:35:55.376Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T23:35:08.859Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T23:35:55.389Z",
+  "result": "`AGENTS.md` é um arquivo de instruções em Markdown para agentes de IA. Ele explica como atuar no repositório: arquitetura, comandos de teste, convenções, limites de segurança e fluxo de PR. Não é um agente executável nem concede permissões por si só.\n\nO comportamento comum é:\n\n1. O agente entra em um diretório de trabalho.\n2. Descobre um repositório Git pelo `.git` e procura instruções aplicáveis.\n3. Carrega o `AGENTS.md` mais próximo do arquivo ou diretório em que está trabalhando. Instruções mais locais têm prioridade.\n4. Usa as ferramentas que já foram concedidas pelo ambiente para ler, editar, testar, criar branch, commit e abrir PR.\n\nO GitHub Copilot reconhece `AGENTS.md`, `CLAUDE.md` e `GEMINI.md`; também há `.github/copilot-instructions.md` para regras globais e `.github/instructions/*.instructions.md` para regras por caminho. [Documentação GitHub](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)\n\nA sua ideia faz sentido, com uma separação importante:\n\n```text\nEncontrar .git        → identifica o contexto do repositório\nAGENTS.md             → define regras de trabalho naquele contexto\nTools de Git/GitHub    → executam operações autorizadas\nPolítica de segurança  → decide o que pode ocorrer sem confirmação\n```\n\nEu recomendaria este contrato:\n\n- Ao encontrar `.git`, informar qual repositório foi detectado e ler o `AGENTS.md`.\n- Permitir sem nova confirmação: `status`, `diff`, `log`, listar branches, rodar testes e ler arquivos.\n- Exigir confirmação explícita: `commit`, `push`, criação de PR, alteração de remoto.\n- Bloquear por padrão: `reset --hard`, force-push, apagar branch, reescrever histórico.\n- Usar tools próprias de GitHub para clone, push e PR, evitando depender de tokens expostos no shell.\n\nExemplo de `AGENTS.md`:\n\n```md\n# Repositório\n\n- Use ES Modules.\n- Antes de editar, rode `git status` e leia o código afetado.\n- Rode `npm test` e `npm run lint` antes de propor publicação.\n- Nunca faça force-push, reset destrut",
+  "completedAt": "2026-11-13T23:35:55.389Z"
+}

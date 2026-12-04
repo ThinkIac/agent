@@ -1,0 +1,24 @@
+{
+  "id": "0a2abf36-16f4-46c8-92c7-9e8dc847733c",
+  "taskId": "0a2abf36-16f4-46c8-92c7-9e8dc847733c",
+  "sessionId": "orbit-3mam2ixgwash",
+  "message": "Implemente o pacote \"android-shell\"",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T15:00:42.966Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T14:57:24.796Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T15:00:45.143Z",
+  "result": "Implementei o pacote `android-shell`.\n\nPrincipais entregas:\n\n- backend Android com contrato de PTY;\n- prefixo privado e perfis isolados;\n- proteção contra traversal, symlinks e acesso entre owners;\n- carregamento opcional do addon N-API;\n- operações `start`, `write`, `resize`, `kill` e `detachOwner`;\n- rota e tool de capabilities;\n- inclusão no bundle mobile como `android-limited`;\n- falha explícita `NATIVE_PTY_UNAVAILABLE` quando o binário arm64 não está presente.\n\nValidação:\n\n- 19 testes aprovados;\n- `git diff --check` aprovado;\n- rota real validada;\n- nenhum Runtime foi reiniciado ou publicado.\n\nO pacote está em [android-shell](/root/code/ThinkIac/apps/thinkiac/packages/android-shell/package.json). A camada JavaScript está pronta, mas o PTY ainda não está operacional no aparelho: falta compilar, empacotar e validar o addon N-API arm64 em APK release. Até isso acontecer, o pacote informa honestamente `pty: false`, sem simular terminal interativo com pipes.",
+  "completedAt": "2026-09-19T15:00:45.143Z"
+}

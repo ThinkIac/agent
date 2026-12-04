@@ -1,0 +1,25 @@
+{
+  "id": "32b7425e-199c-4c08-b3fe-39f59d2edffb",
+  "taskId": "32b7425e-199c-4c08-b3fe-39f59d2edffb",
+  "sessionId": "orbit-9pqu24rofylb",
+  "message": "Não tem umas coisas tipo LSPatch e Vcam: https://github.com/Yaahua/vcam?utm_source=chatgpt.com",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c503f02-f703-4e63-baa2-393456b86a0c",
+  "bootId": "a8c9e66e-fc5a-4b6f-b8b7-2fb8c6cf9934",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T19:49:47.036Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T19:49:00.985Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T19:49:47.050Z",
+  "result": "Sim, existe esse caminho. O VCAM é um módulo Xposed compatível com LSPatch que intercepta a API de câmera dentro do app-alvo e troca a imagem por vídeo, foto ou stream. Pelo LSPatch, isso pode funcionar sem root. [VCAM](https://github.com/Yaahua/vcam)\n\nMas há pontos importantes:\n\n- Não substitui a câmera do Android de verdade. Ele altera uma cópia modificada do APK escolhido, como o TikTok.\n- O TikTok pode detectar a assinatura alterada, bloquear login, câmera ou a conta.\n- Atualizações do TikTok exigem repetir o patch.\n- O VCAM é voltado a arquivo de vídeo ou stream RTSP/RTMP/HLS. Para mostrar uma cena viva criada pelo nosso Flutter, precisaríamos produzir e disponibilizar essa cena como stream, não apenas como preview local.\n- Isso também pode violar regras do TikTok, especialmente se a imagem simulada não deixar claro que é conteúdo pré-gravado ou composto.\n\nEntão: minha resposta anterior foi rígida demais. Sem root, LSPatch + VCAM é tecnicamente uma possibilidade, mas é frágil, insegura e não é uma integração oficial.\n\nEu não vou orientar a modificar ou injetar o TikTok. Posso, porém, construir no nosso app a cena vertical de câmera ao vivo, com moldura Urna Live, placar e efeitos, pronta para uma fonte RTMP ou gravação. Isso deixa a parte visual completa e independente de um APK alterado.",
+  "completedAt": "2026-10-17T19:49:47.050Z"
+}

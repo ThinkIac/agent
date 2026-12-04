@@ -1,0 +1,25 @@
+{
+  "id": "48e3208f-f09d-4e03-a001-09e012eaeffd",
+  "taskId": "48e3208f-f09d-4e03-a001-09e012eaeffd",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Podemos fazer o modelo local nessa etapa apenas gerar a fala mesmo? Sem que ele precisa chamar uma Tool, porquê aí eu degrado a informação talvez, como isso tá feito hoje? Maior problema que as vezes ele mesmo pode responder uma pergunta genérica e etc e não precisar do Runtime, como você vê isso?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T04:46:18.169Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T04:44:56.692Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T04:46:18.192Z",
+  "result": "Sim. E, na prática, o modelo local já não chama tools nesse fluxo.\n\nHoje funciona assim:\n\n- Perguntas na whitelist, como “oi”, “que horas são?” e “quem é você?”, são respondidas pelo MiniCPM localmente.\n- Qualquer coisa fora dessa lista, inclusive “o que é chuva?”, gera uma frase local como “Vou verificar isso” e então envia a pergunta original, sem alteração, para o Runtime.\n- O Runtime usa tools e produz a resposta final, que é falada. O MiniCPM não reescreve essa resposta, então não degrada a informação.\n- Há uma função de teste de tool calling no arquivo do modelo, mas ela é validação de catálogo, não participa da conversa por voz.\n\nO ponto fraco é que a regra atual é restritiva demais: quase toda pergunta genérica vai ao Runtime.\n\nEu adotaria este paradigma:\n\n1. O modelo local nunca chama tools.\n2. Ele pode responder diretamente perguntas genéricas, estáveis e sem necessidade de contexto externo, por exemplo “o que é fotossíntese?”, “como funciona uma senha?”.\n3. A decisão de ir ao Runtime deve ser determinística, não delegada ao MiniCPM: ações, dados do aparelho, pesquisa, informação atual, criação/edição e pedidos ambíguos vão ao Runtime.\n4. Para o Runtime, a fala inicial pode ser um template instantâneo, como “Vou verificar isso”, em vez de esperar o MiniCPM gerar essa frase. Isso reduz a sensação de lentidão.\n5. A resposta final do Runtime é reproduzida literalmente por TTS. O modelo local não deve resumir nem parafraseá-la.\n\nAssim, o modelo local vira realmente uma camada de conversa e fala, não um agente com ferramentas. O Runtime continua sendo a fonte confiável quando há trabalho, contexto ou informação atual.",
+  "completedAt": "2026-10-11T04:46:18.192Z"
+}

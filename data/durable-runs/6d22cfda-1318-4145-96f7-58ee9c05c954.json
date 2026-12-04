@@ -1,0 +1,25 @@
+{
+  "id": "6d22cfda-1318-4145-96f7-58ee9c05c954",
+  "taskId": "6d22cfda-1318-4145-96f7-58ee9c05c954",
+  "sessionId": "m1yq8qb4varq",
+  "message": "Nada de estranho, quero que me ensine o protocolo completo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47798adc-574c-4335-af9f-37beb7b6b9dd",
+  "bootId": "bf03cc16-a5ae-4069-824b-946d2717cdf8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T04:39:44.089Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T04:39:31.509Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T04:39:44.112Z",
+  "result": "Essas tags funcionam como uma **marcação declarativa** emitida no fluxo da resposta em texto para que a camada de interface (front-end / harness) reconheça o bloco e renderize um componente visual ou interativo, em vez de depender de HTML bruto ou scripts soltos.\n\n### 1. Papéis e tipos de tag\n* **Ação de continuidade (`<FollowUp .../>`):** Aparece ao final da resposta para sugerir o próximo passo. Costuma receber atributos de texto simples, como `label` (o rótulo exibido ao usuário) e `query` (a pergunta ou instrução enviada se o usuário aceitar a sugestão).\n* **Agrupamento de opções / componentes estruturados:** Quando há mais de um caminho ou um bloco estruturado, a marcação organiza os itens de forma declarativa para o parser montar os elementos na tela.\n* **Elementos visuais ou widgets:** Em vez de escrever `<script>` ou `<div>` complexos direto no corpo do texto, a interface interpreta tags específicas e injeta o componente correspondente no layout.\n\n### 2. Regras de sintaxe e segurança do parser\nComo o parser lê a resposta em fluxo (streaming), pequenos desvios de sintaxe podem quebrar a renderização ou vazar texto bruto:\n* **Início de linha:** Tags estruturadas costumam exigir que a abertura fique no início da linha, sem ficar aninhadas dentro de listas, citações ou células de tabela.\n* **Atributos limpos:** Valores de atributos devem ser strings simples entre aspas, evitando quebras de linha, objetos JSON complexos soltos dentro do atributo ou caracteres como `>` e aspas sem escape que fechem a tag antes da hora.\n* **Conteúdo complexo:** Quando há dados estruturados maiores (como JSON), o padrão seguro é isolá-los em blocos delimitados (como cercas de código ` ``` `) em vez de jogar direto dentro de atributos de tag.\n* **Texto fora de tags:** Símbolos como `<` soltos no texto comum podem confundir um parser baseado em tags, por isso escrever comparações por extenso (\"menor que\", \"maior que\") costuma ser mais seguro.\n\n### 3. Regras de fluxo e quando emitir\n* ",
+  "completedAt": "2026-11-21T04:39:44.112Z"
+}

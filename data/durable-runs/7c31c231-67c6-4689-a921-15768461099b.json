@@ -1,0 +1,23 @@
+{
+  "id": "7c31c231-67c6-4689-a921-15768461099b",
+  "sessionId": "orbit-xd9lq4jrwv9t",
+  "message": "Devemos o Fix das janelas em modo work de desktop quanto o botão direito.\n\nNo modo edit UI deve remover também o +, o botão direito deve sempre funcionar lá dentro como funciona no canvas.\n\nVai ser a area central, precisa só incluir o MiniMapa como Adicionar > Widget UI ou algo assim.\nNuma dessa que vai ter como abrir um app também como elemento de UI nas mesmas regras das atuais.\n\nObservação: Hoje ao ativar modo canvas o widget simplesmente some.\ne ao alterar o modo de fixação de qualuer um n da pra salvar de cara, tem que mover um pouco antes.\n\nCrie um bluesprint completo.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b716686b-62d4-478f-8acc-a929f8d446bc",
+  "bootId": "dc92b1c8-c45a-4607-9b29-0b9e0d566d97",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T08:12:12.643Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T08:10:33.017Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T08:12:13.844Z",
+  "result": "## Blueprint: Work Desktop, UI e menu de contexto\n\nLi os contratos de views e integrações, além da implementação atual de `WorkCanvas`, `DesktopUiEditor`, `DesktopUiItem`, `work-widgets` e testes associados.\n\n```mermaid\nflowchart LR\n  RC[Botão direito na área central] --> ADD[Adicionar]\n  ADD --> WUI[Widget UI]\n  WUI --> MINI[Minimapa]\n  WUI --> WIDGET[Widget de catálogo]\n  ADD --> APP[App como elemento UI]\n\n  WIDGET --> UI[DesktopUiItem]\n  APP --> UI\n  MINI --> UI\n\n  UI --> CANVAS[Canvas]\n  UI --> WORKSPACE[UI do Workspace]\n  UI --> OVERLAY[Sobreposição]\n```\n\n### Comportamento atual a preservar\n\n- No Work Canvas, botão direito abre `Adicionar`, usando as coordenadas do clique para inserir itens no mundo.\n- Widgets em Canvas são instâncias flutuantes no workspace atual.\n- Widgets na UI usam `DesktopUiItem`, com mover, resize, guias de alinhamento central e persistência visual em `desktop-ui`.\n- Janelas fixadas em Workspace ou Sobreposição também usam `DesktopUiItem`.\n- Uma janela fixada sai do Dock; ao desafixar, retorna.\n- Canvas, UI do Workspace e Sobreposição permanecem as três superfícies disponíveis.\n- Minimapa já é um item de UI móvel e sua visibilidade é persistida.\n- Cancelar “Editar UI” restaura o layout visual e os widgets que existiam ao abrir a edição.\n\n### Problemas identificados\n\n1. O botão direito do Canvas só abre se o alvo for exatamente `stage` ou `workspaceSceneContent`. No modo “Editar UI”, a camada visual e os itens de UI podem impedir esse caminho.\n2. O editor captura `contextmenu` globalmente, mas não garante que o clique seja encaminhado como menu contextual da área central do Work Canvas.\n3. O `+` do editor abre o catálogo flutuante, contrariando a decisão de usar o botão direito como entrada única.\n4. Trocar a superfície de widget ou janela não marca necessariamente `desktopUiDirty`; por isso “Salvar” só aparece após mover algo.\n5. `setWorkWidgetSurface()` apenas troca `mode`. Quando volta para Canvas, preserva coordenadas de tela usadas pe",
+  "completedAt": "2026-09-04T08:12:13.844Z"
+}

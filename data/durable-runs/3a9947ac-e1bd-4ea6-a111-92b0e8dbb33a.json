@@ -1,0 +1,25 @@
+{
+  "id": "3a9947ac-e1bd-4ea6-a111-92b0e8dbb33a",
+  "taskId": "3a9947ac-e1bd-4ea6-a111-92b0e8dbb33a",
+  "sessionId": "91edfvcfh4gl",
+  "message": "yt-dlp: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add --js-runtimes RUNTIME[:PATH] to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See https://github.com/yt-dlp/yt-dlp/wiki/EJS for details on installing one WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "50a78514-a441-4190-a672-8351f6ffa6c0",
+  "bootId": "7773bbb6-c0ce-4afe-9e5e-fecc03048555",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T02:34:55.049Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T02:33:43.457Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T02:34:55.071Z",
+  "result": "Corrigi o aviso do `yt-dlp` no SupoClip.\n\nO pipeline agora passa explicitamente o Node disponível (`/usr/bin/node`) como runtime JavaScript do `yt-dlp`. Isso habilita a extração moderna do YouTube e evita a perda de formatos causada pela ausência de runtime JS configurado.\n\nAlterado: [index.js](/root/code/ThinkIac/apps/thinkiac/packages/supoclip/index.js)\n\nValidação concluída:\n\n- Sintaxe do pacote aprovada.\n- Os 3 testes do SupoClip passaram.\n- `yt-dlp --js-runtimes node:/usr/bin/node` foi aceito pela versão instalada (`2026.08.19`).\n\nO aviso “No title found… falling back…” não costuma interromper o job: indica que o `yt-dlp` usou o título da página como fallback. Se o job ainda falhar, envie o restante do erro exibido após esse aviso.",
+  "completedAt": "2026-11-15T02:34:55.071Z"
+}

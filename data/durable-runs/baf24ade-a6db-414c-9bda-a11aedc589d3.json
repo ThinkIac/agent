@@ -1,0 +1,25 @@
+{
+  "id": "baf24ade-a6db-414c-9bda-a11aedc589d3",
+  "taskId": "baf24ade-a6db-414c-9bda-a11aedc589d3",
+  "sessionId": "orbit-qh322vsyg5hq",
+  "message": "Estude  https://github.com/jegly/OfflineLLM e vê sem algo reaproveitado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T18:14:04.618Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T18:11:40.613Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T18:14:04.702Z",
+  "result": "Sim. Há bastante coisa reaproveitável, principalmente para evoluir o motor local Android que já existe no ThinkIac.\n\n| Parte do OfflineLLM | Reaproveitamento recomendado |\n|---|---|\n| JNI com `llama.cpp` e GGUF | Alto. Substitui o wrapper local ainda básico, com geração, cancelamento, descarte seguro do modelo e leitura de metadados GGUF. |\n| Backend CPU otimizado por SoC + Vulkan | Alto. Vale trazer como módulo nativo, com fallback automático para CPU. |\n| Importação de GGUF | Médio. A validação de arquivo, registro de modelo e leitura de contexto/template são úteis. |\n| Chat template nativo do modelo | Alto. Evita prompts montados de forma incompatível entre Qwen, Gemma, Llama etc. |\n| KV cache incremental | Alto. Reaproveitar o conceito para não reprocessar toda a conversa a cada mensagem. |\n| Controles de inferência | Alto. Temperatura, Top-P, Top-K, Min-P, repetição, threads, mmap, mlock e contexto. |\n| Diagnóstico de backend | Alto. Mostra GPU, variante CPU e flags ativas, excelente para suporte. |\n| UI Compose, Room e navegação | Baixo. O ThinkIac usa Flutter e Runtime próprio, então não compensa importar a interface inteira. |\n| Banco de conversas local | Baixo. Duplicaria a persistência e o modelo de sessões do ThinkIac. |\n| Segurança biométrica e configurações cifradas | Médio. Útil se o Edge virar um aplicativo independente, mas não é prioridade para o Runtime conectado. |\n\nO ThinkIac já tem três bases importantes:\n\n- Adaptador local de Ollama, com descoberta de capacidades, streaming e fallback de tools em [ollama.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/llm/providers/ollama.js).\n- Avaliador seguro de GGUF, que valida cabeçalho e estima RAM em [gguf-benchmark](/root/code/ThinkIac/apps/thinkiac/packages/gguf-benchmark/README.md).\n- Um protótipo Android legado em [thinkiac-edge-llm](/root/code/ThinkIac/apps/thinkiac/.legacy-disabled-packages/flutter-studio/projects/thinkiac-edge-llm), mas o JNI atual recria o contexto a cada resposta, só usa am",
+  "completedAt": "2026-10-18T18:14:04.702Z"
+}

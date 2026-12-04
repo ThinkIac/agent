@@ -1,0 +1,25 @@
+{
+  "id": "adb958bd-a796-4b79-97ae-c85aa8d6b49d",
+  "taskId": "adb958bd-a796-4b79-97ae-c85aa8d6b49d",
+  "sessionId": "ezwt1tye02ai",
+  "message": "Hm, não é isso, queria uma forma de tipar mas nesse caso, imagine o @register router, ele precisa de @method, ou o @register tool que precisa de @params, a ideia era tipar tipo JSDOC, me ajuda com uma ideia",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T02:55:25.168Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T02:54:58.066Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T02:55:25.177Z",
+  "result": "Entendi: você quer **tipar a própria declaração do recurso**, incluindo quais tags são obrigatórias, seus formatos e valores permitidos. Por exemplo, o provedor de `router` define que toda rota precisa de `@method` e `@path`.\n\nMinha proposta é usar **um contrato de metadados inspirado em JSDoc**, declarado pelo provedor. A sintaxe abaixo é uma proposta.\n\nO provedor de rotas define as tags aceitas:\n\n```coffee\n###\n@register module router\n@tag {(\"GET\"|\"POST\"|\"PUT\"|\"PATCH\"|\"DELETE\")} method\n@tag {string} path\n@tag {boolean} [public=false]\n###\nrouter = (recurso) ->\n  # Recebe metadados já validados.\n  { method, path, public: publico } = recurso.metadata\n\n  # Registra recurso.handler no servidor.\n```\n\n`@tag` descreve uma tag que os consumidores podem usar:\n\n- `method` e `path` são obrigatórios.\n- `[public=false]` é opcional, com valor padrão.\n- O tipo entre `{}` determina a validação.\n\nUm consumidor escreve normalmente:\n\n```coffee\n###\n@register router listarClientes\n@method GET\n@path /clientes\n@public true\n@returns {Cliente[]}\n###\nlistarClientes = ->\n  [\n    { id: 1, nome: 'Ana' }\n  ]\n```\n\nSe faltar `@method`, o diagnóstico poderia ser:\n\n```text\nlistarClientes: tag obrigatória @method ausente.\nContrato definido pelo provedor router.\n```\n\nSe usar `@method BUSCAR`:\n\n```text\nlistarClientes: @method recebeu \"BUSCAR\".\nEsperado: GET | POST | PUT | PATCH | DELETE.\n```\n\nPara ferramentas, precisamos também conseguir descrever tags com **estrutura**, como `@params {tipo} nome descrição`:\n\n```coffee\n###\n@register type tool\n@tag {ParamDeclaration[]} params\n@tag {TypeExpression} returns\n###\ntool = (recurso) ->\n  # Gera o schema da ferramenta a partir dos parâmetros.\n```\n\nNesse desenho, `ParamDeclaration` representa a estrutura JSDoc: tipo, nome, opcionalidade e descrição. O consumidor poderia declarar:\n\n```coffee\n###\n@register tool buscarClientes\n@params {string} cidade Cidade onde pesquisar.\n@params {number} [limite=20] Quantidade máxima.\n@returns {Cliente[]}\n###\nbuscarClientes = (ci",
+  "completedAt": "2026-11-25T02:55:25.177Z"
+}

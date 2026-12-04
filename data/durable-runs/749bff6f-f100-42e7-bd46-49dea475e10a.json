@@ -1,0 +1,24 @@
+{
+  "id": "749bff6f-f100-42e7-bd46-49dea475e10a",
+  "taskId": "749bff6f-f100-42e7-bd46-49dea475e10a",
+  "sessionId": "orbit-kurasj27f15h",
+  "message": "Prospecção diária sempre mostra Empty para a raspagem, tem algo errado, achei que fosse o fato de ser São Bernardo do Campo e ele brigar o ~, mas tentei sem cidade e ainda não deu certo.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T01:29:20.731Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T01:25:49.051Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T01:29:20.748Z",
+  "result": "Corrigi o fluxo da Prospecção diária.\n\nA causa confirmada: “Rodar agora” ignorava mudanças ainda não salvas na tela. Nos quatro últimos jobs, o scraper ainda recebeu `São Bernardo do Campo`, mesmo após a tentativa sem cidade.\n\nAgora, ao clicar em “Rodar agora”, o app salva o formulário atual e só então inicia a raspagem.\n\nTambém confirmei que acentos já são normalizados no envio ao scraper. E validei com 17 testes aprovados.\n\nAtenção: o filtro continua bem restrito: CNAE `6821801`, natureza `2135` e apenas a mesma data de abertura nos últimos 10 anos. Mesmo sem cidade, pode haver dias realmente vazios.",
+  "completedAt": "2026-09-28T01:29:20.748Z"
+}

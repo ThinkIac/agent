@@ -1,0 +1,23 @@
+{
+  "id": "da7b59ed-7a8d-422b-8055-baee3d9be70b",
+  "sessionId": "orbit-tc3z5evr5qec",
+  "message": "AÇÃO BLOQUEADA: a tool mutável exige sessionId rastreável.\n\nAconteceu isso ao tentar falar com o agente de Desta Casa no chat do View",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "3a138282-21a8-4329-93ac-b1dd0ffc551e",
+  "bootId": "da6ae67b-83ed-4527-b8c3-d4d102bfa5bf",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T03:01:57.479Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T03:01:13.336Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T03:01:58.517Z",
+  "result": "A causa é confirmada: o chat público do Desta Casa chama o especialista sem `sessionId`. Como ele recebe a tool mutável `destaCasaSolicitarVisita`, a governança bloqueia toda a execução antes do agente responder.\n\nNão é seguro resolver criando um ID aleatório no backend, pois isso burlaria a rastreabilidade exigida.\n\nVocê quer que eu implemente uma sessão rastreável por visitante no chat público, persistida em cookie, para permitir conversa e solicitações de visita com governança?",
+  "completedAt": "2026-09-06T03:01:58.517Z"
+}

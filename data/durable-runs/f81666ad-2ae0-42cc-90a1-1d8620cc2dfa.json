@@ -1,0 +1,25 @@
+{
+  "id": "f81666ad-2ae0-42cc-90a1-1d8620cc2dfa",
+  "taskId": "f81666ad-2ae0-42cc-90a1-1d8620cc2dfa",
+  "sessionId": "dwpg89jwasyy",
+  "message": "Crie um artigo para Dev To em inglês sobre essas decisões de forma técnica, no final você faz um Jabá do repo do ThinkIac",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cfa6922-41a6-4a81-a045-4fdde006c5d5",
+  "bootId": "2f5119c4-bc46-44bd-9e28-eaafe36bae04",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T22:55:01.575Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T22:54:18.161Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T22:55:01.589Z",
+  "result": "# Three Ways to Run AI Specialists Without Repeating the Same Discovery Work\n\n*DEV tags: `ai`, `agents`, `architecture`, `devtools`*\n\nAsk an agent to publish a local directory to GitHub and watch how much work happens before it can touch GitHub. It has to resolve the path, find the repository root, identify which files belong in the publication, and figure out the destination. In a ReAct loop, each observation becomes input to the next model call. As the conversation grows and earlier observations lose prominence, the agent can end up checking facts it already discovered.\n\nAt ThinkIac, we wanted to keep the flexibility of that loop while giving specialists a way to do their own scoped work and pass the results forward. That led to three execution modes built around one question: **who decides when a specialist runs, and what does the main agent receive before it starts?**\n\n## 1. In prompt mode, the main agent does the work\n\nThe existing behavior is still the default. ThinkIac appends the instructions of the specialist pinned to the session to the main agent’s prompt. The main agent interprets those instructions, calls tools, and carries the task through its own loop.\n\nThis is a good fit when the specialist mostly contributes conventions or domain guidance. A GitHub profile can tell the agent how to prepare a branch or verify a destination without creating another model call just to interpret those instructions.\n\nThe cost appears when guidance turns into investigation. The main agent still has to decide which queries to run, interpret the results, and keep the relevant facts in context across subsequent steps. The prompt appendix tells it how to inspect a repository. The inspection still happens inside the main loop.\n\n## 2. In on-demand mode, the main agent delegates specific questions\n\nThe Runtime classifies which eligible specialists are relevant to the request. The main agent starts without specialist prompt appendices or precomputed evidence. During execution, it",
+  "completedAt": "2026-11-29T22:55:01.589Z"
+}

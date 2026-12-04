@@ -1,0 +1,25 @@
+{
+  "id": "e21d4865-f570-4803-9865-e1b901d36ecb",
+  "taskId": "e21d4865-f570-4803-9865-e1b901d36ecb",
+  "sessionId": "orbit-r775h9phf48x",
+  "message": "Implemente essa conexão, o Android Device não precisa de conexão manual, apenas via adb, ele será oferecido direto no Android e deve reconhecer a conexão no Access direto dentro o pacote logos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T14:33:52.017Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T14:31:32.611Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T14:33:52.034Z",
+  "result": "Implementado localmente.\n\n- O `android-device` agora descobre automaticamente aparelhos Android online no Access/Hermes.\n- O aparelho recebe ID estável derivado do `appId` e vira o padrão enquanto estiver conectado.\n- Tools e receitas existentes usam Hermes para ADB: status, UI tree, abrir app, toque, swipe, teclado, texto, bateria, pacotes e afins.\n- Não há cadastro manual de IP, porta ou token ADB no Runtime.\n- Dispositivos SSH legados continuam compatíveis.\n- Captura de tela foi incluída na allowlist Cloud.\n\nPrincipais arquivos: [cloud-devices.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/cloud-devices.js), [bridge.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/bridge.js), [device-context.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/device-context.js).\n\nValidação aprovada:\n\n- `android-device`: 31 testes\n- `hermes`: 40 testes\n- Teste novo confirma descoberta pelo Access, execução de `foreground` e `status` pelo socket autenticado, sem SSH.\n\nLimite: o aparelho só é oferecido enquanto o Hermes estiver online. Se a ponte ADB local estiver inativa, o status informa isso sem fingir que o controle está disponível. A captura Cloud requer a versão mobile com esta alteração compilada. Não reiniciei nem publiquei o Runtime.",
+  "completedAt": "2026-10-18T14:33:52.034Z"
+}

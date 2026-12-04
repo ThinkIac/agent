@@ -1,0 +1,25 @@
+{
+  "id": "8c8ec140-7fac-4da7-b248-f330607c16c0",
+  "taskId": "8c8ec140-7fac-4da7-b248-f330607c16c0",
+  "sessionId": "orbit-wjcqeyad4ugx",
+  "message": "Quero pensar em como resolver esse unique",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T05:38:53.258Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T05:37:48.298Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T05:38:53.284Z",
+  "result": "O caminho certo é fazer `@unique` virar uma garantia nativa do SQLite, não reforçar os `findOne()` existentes. Eles continuam úteis para mensagens amigáveis, mas falham sob concorrência.\n\nHoje o Scriba só transforma `@id` em `UNIQUE`; o parser até preserva os atributos, mas `Scriba.js` não cria índices para `@unique`. Por isso qualquer inserção paralela pode duplicar `email`, `username`, `googleSub`, `tokenId` etc.\n\nEu faria assim:\n\n1. Interpretar `@unique` e `@@unique([...])` no parser.\n\n2. Criar índices SQLite reais na carga do schema, por exemplo:\n\n```sql\nCREATE UNIQUE INDEX IF NOT EXISTS \"uq_User_email_active\"\nON \"User\" (\"email\")\nWHERE \"deletedAt\" IS NULL;\n```\n\nO filtro é importante: o Auth já assume que contas soft-deletadas deixam de reservar e-mail, username e Google `sub`.\n\n3. Usar unicidade composta onde necessário:\n\n```prisma\nmodel Membership {\n  organizationId String\n  userId         String\n\n  @@unique([organizationId, userId])\n}\n```\n\nIsso resolve também os casos atuais que hoje tentam usar `@@unique` mas o Scriba ignora.\n\n4. Criar uma migração de pré-validação, separada do startup.  \nAntes de criar um índice, ela deve listar duplicatas ativas, por exemplo `User.email`, e exigir uma decisão: mesclar, renomear, desativar ou apagar uma das contas. Criar o índice automaticamente e falhar na inicialização seria perigoso.\n\n5. Normalizar antes de gravar e indexar a forma normalizada.  \nPara Auth, `email` e `username` devem ser normalizados para lowercase e trim antes do insert/update. Eu prefiro uma coluna canônica, como `emailNormalized`, em vez de depender de `COLLATE NOCASE` do SQLite, que tem limitações com Unicode.\n\n6. Converter `SQLITE_CONSTRAINT_UNIQUE` em conflito de domínio.  \nCadastro concorrente deve responder `409 E-mail já cadastrado`, não `500`. A checagem prévia permanece apenas como melhoria de UX.\n\n7. Proteger updates também.  \nA constraint cobre insert e update. Isso é especialmente relevante para vincular Google: duas requisições não podem re",
+  "completedAt": "2026-11-01T05:38:53.284Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bfffc9d6-7a14-470a-a67a-0be4eb6f6a4f",
+  "taskId": "bfffc9d6-7a14-470a-a67a-0be4eb6f6a4f",
+  "sessionId": "orbit-c0jicor8ip79",
+  "message": "Desejo construir a integração para novas contas de usuários registradas subirem um container próprio seguro e isolado com gVisor ou similar.\n\nTemos pacotes anteriores como cloud que tentaram implementar isso com uma infra entre várias vps, também tem os pacotes de topografia, vps e outros.\n\nRevise todos eles e crie um plano mais simplificado, antes a ideia era várias VPS, agora vamos usar esse mesmo servidor padrão para os novos usuários sem tantos mecanismos.\n\nA versão anterior não era estável as novas atualizações, então é importante ser fácil de publicar uma nova versão como em apps/mobile com OTA.\n\nNão precisamos do mecanismo de estoque como antes, mas podemos considerar um aquecimento para que não seja tão demorado a criação dos containers.\n\nCada usuário deve manter seu subdomínio como integrado na versão anterior, cujo é redirecionado ao logar no principal, os containers devem ser estritos em relação aos planos atuais.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "066c0189-f193-4e8f-b8a8-bc8a34561b7f",
+  "bootId": "cd79b392-f4e0-4b24-920f-c9e4278a23ea",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T22:47:15.680Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T22:43:33.834Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T22:47:15.692Z",
+  "result": "Criei o plano revisado em [single-host-tenant-containers.md](/root/code/ThinkIac/apps/thinkiac/docs/blueprints/single-host-tenant-containers.md).\n\nDireção principal:\n\n- Um único `Tenant Controller`, sem seleção de VPS ou topologia distribuída.\n- Docker com `runsc` obrigatório, sem fallback silencioso para `runc`.\n- Manutenção dos hooks atuais consumidos pelo `auth`.\n- Plano aplicado antes da criação, eliminando a recriação `free → basic/pro`.\n- Subdomínio `<username>.<domínio>` e redirecionamento SSO preservados.\n- Atualização estilo OTA:\n  - imagem-base imutável por digest;\n  - pacotes atualizados transacionalmente pelo `pkgmgr`;\n  - canário, healthcheck, promoção gradual e rollback.\n- Sem estoque de containers inicialmente. Pré-pull, cache e tenant sintético aquecem o caminho.\n- Pool pequeno só será considerado se a latência p95 justificar.\n- Redes e volumes exclusivos, root filesystem read-only, usuário não-root, `cap-drop=ALL`, limites de CPU, memória, swap, PIDs e logs.\n\nConstatações verificadas neste servidor:\n\n- Docker disponível.\n- `runsc` instalado e registrado.\n- cgroup v2 ativo.\n- AppArmor e seccomp disponíveis.\n- Nginx Proxy Manager e Portainer ativos.\n- O filesystem raiz é ext4, mas quota de disco não está comprovada. Isso ficou como gate obrigatório antes de aceitar tenants não confiáveis.\n\nTambém identifiquei que `cloud`, `vps`, `topology`, `billing`, `docker-registry`, `custom-domains` e `tenant-systemd` estão preservados como pacotes desativados. O plano reaproveita os contratos úteis de `cloud`, sem reativar a complexidade multi-VPS.\n\nNenhuma infraestrutura ou Runtime foi alterado. A única mudança foi o documento de 386 linhas.",
+  "completedAt": "2026-09-29T22:47:15.692Z"
+}

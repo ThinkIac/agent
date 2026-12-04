@@ -1,0 +1,24 @@
+{
+  "id": "156219f3-a805-414e-adb6-2fca605080e8",
+  "taskId": "156219f3-a805-414e-adb6-2fca605080e8",
+  "sessionId": "orbit-ntrtvx02h943",
+  "message": "Agora a campanha de Whatsmeow aparece: O contato \"575\" não possui um número de WhatsApp válido com DDI.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6b515551-7d0b-4c9c-ad04-4fb7af947f9a",
+  "bootId": "9e628ecc-ef77-453b-93dc-c2384ad14de9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:39:25.251Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:36:15.986Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:39:26.286Z",
+  "result": "Corrigi o fluxo de campanha.\n\nAgora você escolhe qual coluna do CSV contém o telefone. Assim, se `575` for um ID interno, ele não será usado como número.\n\nTambém:\n\n- Aceita cabeçalhos como `TELEFONE`, `Phone` e `Celular`.\n- Aceita CSV separado por `;`, além de vírgula e tabulação.\n- Valida tudo antes de criar a campanha, sem deixar rascunhos parciais.\n- Mostra a linha inválida caso ainda exista telefone sem DDI.\n\nO número precisa estar completo, por exemplo `5511999999999`.\n\nValidação: 90 testes do `whatsapp-manager` aprovados e diff sem erros. Reabra a tela de campanha e envie o CSV novamente, selecionando a coluna correta de telefone.",
+  "completedAt": "2026-09-12T01:39:26.286Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "0ba2b05c-e7e8-410c-805d-2c02cbe4ae44",
+  "taskId": "0ba2b05c-e7e8-410c-805d-2c02cbe4ae44",
+  "sessionId": "orbit-ycxss5hv3aya",
+  "message": "Faz sentido portar para Logos servir WebSssembly de forma poliglota assim?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "6c906723-77f5-4d45-a8ad-2cfaa4967aa1",
+  "bootId": "1c048308-2b4f-4103-b8aa-4f63ba1bc5dc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-14T22:57:03.741Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-14T22:56:10.666Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-14T22:57:05.206Z",
+  "result": "Sim, faz sentido, mas como adaptação arquitetural, não como port direto do AtomicKit.\n\nO Logos já tem boa parte da fundação:\n\n- Módulos poliglotas por processo.\n- Comunicação estruturada por NDJSON.\n- Eventos como contrato comum.\n- Timeout, reinício e descarte pelo `EffectScope`.\n- Autoridade declarada por pacote.\n\nA evolução natural seria um pacote `wasm-runtime` que oferecesse dois modos distintos:\n\n1. `execute`: executa componentes WASM no servidor.\n2. `serve`: publica o `.wasm` para execução no navegador.\n\nEu usaria um manifesto semelhante a:\n\n```json\n{\n  \"runtime\": {\n    \"role\": \"module\",\n    \"runtime\": \"wasm\",\n    \"main\": \"dist/image-tools.wasm\",\n    \"interface\": \"wit/image-tools.wit\",\n    \"capabilities\": {\n      \"filesystem\": [],\n      \"network\": []\n    }\n  }\n}\n```\n\nO contrato deveria usar WIT e o WebAssembly Component Model, em vez de depender exclusivamente de JSON por `stdin/stdout`. WIT descreve interfaces tipadas e permite que componentes produzidos por linguagens diferentes sejam ligados pelo host. [Documentação do WIT](https://component-model.bytecodealliance.org/design/wit.html)\n\nArquitetura recomendada:\n\n```text\nRust, Go, C, AssemblyScript\n          ↓ build\n WASM Component + WIT\n          ↓\n   wasm-runtime package\n          ↓\neventos · tools · HTTP · navegador\n```\n\nPontos importantes:\n\n- Rust seria o melhor primeiro alvo.\n- Go funcionaria inicialmente via TinyGo, com limitações.\n- Python dentro de WASM costuma carregar um runtime grande e não entrega o mesmo benefício.\n- Compilação e instalação de dependências devem ocorrer no build, não automaticamente durante uma chamada.\n- Artefatos servidos ao navegador devem ter hash, cache imutável e `Content-Type: application/wasm`.\n- Execução server-side deve ter limites de memória, tempo e capacidades explícitas.\n- Eu não usaria `node:wasi` como fronteira de segurança para código não confiável. A própria documentação do Node informa que ele não fornece sandbox seguro completo. [Node.js WASI](https://nodejs.o",
+  "completedAt": "2026-09-14T22:57:05.206Z"
+}

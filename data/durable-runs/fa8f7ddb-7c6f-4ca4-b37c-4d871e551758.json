@@ -1,0 +1,23 @@
+{
+  "id": "fa8f7ddb-7c6f-4ca4-b37c-4d871e551758",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Perfeitos, vamos trabalhar nisso.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T20:26:19.623Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T20:23:24.835Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T20:26:19.951Z",
+  "result": "## Blueprint: evolução do `runtime.stability`\n\nO contrato já existe, mas hoje valida apenas mudanças durante staging. Ele não acompanha continuamente a saúde do pacote após a ativação.\n\n### Estado atual confirmado\n\n- `runtime.stability.routes` executa smoke tests antes do hot swap.\n- `runtime.stability.tools` confirma que tools declaradas carregam.\n- `timeout` limita cada validação.\n- `maxRetries` controla tentativas de uma alteração antes do rollback.\n- O boot inicial marca pacotes como `active` sem executar essas verificações.\n- O crash guard protege o workspace contra falhas globais de boot.\n- `runtime_status` expõe somente o ciclo de vida.\n- Apenas `flows`, `cnpj-scraper`, `learn` e `upgrade` declaram estabilidade atualmente.\n- O Process Manager consome diretamente o estado `active`, portanto essa semântica precisa ser preservada.\n\n### 1. Preservar o contrato de staging\n\nOs campos existentes continuarão com exatamente o significado atual:\n\n```json\n{\n  \"runtime\": {\n    \"stability\": {\n      \"tools\": \"all\",\n      \"routes\": [\"health\"],\n      \"timeout\": 10000,\n      \"maxRetries\": 3\n    }\n  }\n}\n```\n\nNenhum pacote sem a nova configuração será monitorado. O comportamento atual continuará sendo o padrão.\n\n### 2. Adicionar supervisão operacional opt-in\n\nO contrato será estendido, sem substituir os campos atuais:\n\n```json\n{\n  \"runtime\": {\n    \"stability\": {\n      \"tools\": \"all\",\n      \"routes\": [\"health\"],\n      \"timeout\": 10000,\n      \"maxRetries\": 3,\n      \"monitor\": {\n        \"route\": \"health\",\n        \"interval\": 30000,\n        \"timeout\": 3000,\n        \"initialDelay\": 10000,\n        \"failureThreshold\": 3,\n        \"successThreshold\": 2,\n        \"recovery\": \"report\",\n        \"maxRecoveries\": 2,\n        \"recoveryWindow\": 300000,\n        \"cooldown\": 60000\n      }\n    }\n  }\n}\n```\n\nPolíticas de recuperação:\n\n- `report`: registra a falha e mantém o pacote servido.\n- `reload`: executa staging novamente sobre a versão atual.\n- `stop`: retira o pacote do ar após exceder o limite",
+  "completedAt": "2026-09-05T20:26:19.951Z"
+}

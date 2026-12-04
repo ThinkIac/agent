@@ -1,0 +1,24 @@
+{
+  "id": "44378735-d1e1-45f3-ba7e-909a37db421e",
+  "taskId": "44378735-d1e1-45f3-ba7e-909a37db421e",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Não foi possível abrir o modo local ainda, e ele reduziu quase na metade inclusive o .apk",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T02:35:27.354Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T02:20:29.071Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T02:35:29.258Z",
+  "result": "Corrigi e gerei uma nova versão.\n\n[Baixar ThinkIac 1.0.15](https://thinkiac.cloud/android/thinkiac/thinkiac-1.0.15-19.apk)\n\nCorreções:\n\n- Runtime `0.1.13` força a substituição do bundle quebrado.\n- Manifesto agora ignora cache antigo.\n- `retry-turn.js` confirmado dentro do Runtime.\n- Botão ThinkIac Cloud permanece disponível.\n- APK contém `libnode`, `libesbuild` e o executor nativo.\n\nValidação:\n\n- Smoke completo: HTTP, Shell, três views e WebSocket aprovados.\n- `flutter analyze`: aprovado.\n- 24 testes: aprovados.\n- APK público: HTTP 200 e hash conferido.\n- APK: 30.703.966 bytes.\n- Runtime baixado posteriormente: 92.313.057 bytes.\n- SHA-256 do APK: `cf0a0d3dafd7ad07757dbc45fefbf937abd234cc4faa2855daa4cb7bed63f7a0`\n\nO APK ficou menor porque esta versão contém somente ARM64 e está otimizada como release. O `libnode` de 49,5 MB continua dentro dele, comprimido. O Runtime de 92 MB continua sendo baixado separadamente.\n\nPode instalar por cima da anterior e tocar em **Iniciar ThinkIac local**. O teste no aparelho físico ainda depende da sua instalação.",
+  "completedAt": "2026-09-19T02:35:29.258Z"
+}

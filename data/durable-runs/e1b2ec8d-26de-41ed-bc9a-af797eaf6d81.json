@@ -1,0 +1,24 @@
+{
+  "id": "e1b2ec8d-26de-41ed-bc9a-af797eaf6d81",
+  "taskId": "e1b2ec8d-26de-41ed-bc9a-af797eaf6d81",
+  "sessionId": "orbit-s1hrpx548l1r",
+  "message": "Isso mesmo na versão local?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T14:24:31.292Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T14:23:40.168Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T14:24:35.915Z",
+  "result": "Sim, isso vale para a versão local, mas com uma correção importante: ao atualizar o APK, os dados do aplicativo não são apagados.\n\nO Runtime local mantém no armazenamento privado do app:\n\n- banco de usuários e sessões;\n- cookie `sessionId` da WebView;\n- validade padrão da sessão de 24 horas.\n\nPor isso ele pode entrar diretamente sem pedir senha. Instalar um APK novo com `adb install -r` ou atualizar normalmente preserva tudo isso.\n\nEm uma instalação realmente limpa, após “Limpar armazenamento” ou desinstalar e reinstalar, uma rota protegida deve apresentar o login. O boot cria a conta administrativa padrão, mas não encontrei criação automática de sessão no código. Portanto, se continuar entrando direto depois de apagar completamente os dados, aí existe um desvio de autenticação que precisa ser corrigido.\n\nTambém há uma diferença importante: essa sessão local pertence ao Runtime em `127.0.0.1:5040`. Ela não autentica automaticamente o usuário no Cloud.",
+  "completedAt": "2026-09-19T14:24:35.915Z"
+}

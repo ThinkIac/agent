@@ -1,0 +1,25 @@
+{
+  "id": "a5795106-ad86-4757-81d3-4164ec26fcb9",
+  "taskId": "a5795106-ad86-4757-81d3-4164ec26fcb9",
+  "sessionId": "e6hh3dx9kyo5",
+  "message": "Procure no Github se já coisas parecidas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cbb33db0-3c08-42ea-8787-512e759aae1b",
+  "bootId": "b14eb216-c6a5-48ab-b116-c740e2c8db0b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T00:26:23.747Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T00:25:29.497Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T00:26:23.778Z",
+  "result": "Encontrei sim, e há dois projetos especialmente próximos do que você descreveu:\n\n1. [VNVE](https://github.com/vnve/vnve) é o mais alinhado: editor de “visual novel” com IA, cenas de diálogo, execução no browser, PixiJS e WebCodecs. Ele já trata vídeo como saída, mas a base de cenas pode virar um player interativo normal. Licença MIT.\n\n2. [Fablekin](https://github.com/marcelogmca/Fablekin) é quase a visão de produto: agentes de IA planejam a cena, escolhem assets e a renderização acontece em PixiJS como visual novel em tempo real. Vale estudar principalmente a separação entre narrativa, direção de cena e renderer.\n\nOutros que valem aproveitar em partes:\n\n| Projeto | Aproveitar para |\n|---|---|\n| [Cutaway](https://github.com/S07K/cutaway) | Arquitetura: documento JSON, preview e export usando a mesma cena resolvida; PixiJS, timeline, WebCodecs e persistência local. MIT. |\n| [SpriteForge](https://github.com/Wilson-Cheng/SpriteForge) | Editor browser de personagens 2D articulados, ossos, keyframes, IK, JSON e preview. Bom se rigs próprios forem importantes. MIT, ainda inicial. |\n| [Motion Studio](https://github.com/taka-pro/motion-studio) | Referência muito simples para personagem por camadas PNG, expressões, piscar, balanço e cenário, com configuração em JSON. MIT. |\n| [OpenFMV](https://github.com/Comedian1926/OpenFMV) | Ideias para cenas com hotspots, escolhas, variáveis, ramificações e mapa visual do roteiro. É desktop/local-first, então eu não o adotaria como base web. |\n| [lipsync-engine](https://github.com/Amoner/lipsync-engine) | Lip-sync em streaming no browser, independente do renderer. Pode conectar visemas a sprites ou Rive. MIT. |\n\nMinha conclusão: **não começaria por uma lib isolada**. O melhor atalho é usar o modelo do VNVE e a arquitetura do Cutaway:\n\n```text\nIA → Scene JSON validado → player PixiJS no navegador\n                           ├─ diálogo, escolhas e eventos\n                           ├─ personagens por camadas ou Rive\n                         ",
+  "completedAt": "2026-11-02T00:26:23.778Z"
+}

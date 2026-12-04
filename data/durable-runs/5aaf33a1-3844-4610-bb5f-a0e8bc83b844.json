@@ -1,0 +1,25 @@
+{
+  "id": "5aaf33a1-3844-4610-bb5f-a0e8bc83b844",
+  "taskId": "5aaf33a1-3844-4610-bb5f-a0e8bc83b844",
+  "sessionId": "e8gunfdc4fzf",
+  "message": "Tentei Spamhous No malicious detections for 168.231.92.69, o do Google é qual mesmo? E, dominio: Domain created\n18/06/2026\nExpiration date\n18/06/2027\nRegistrar\nHOSTINGER operations, UAB\nReputation score\n-2.3\nhuman\n0\nidentity\n0\ninfra\n-2.25\nmalware\n0\nsmtp\n0",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "42a17d4d-dfa0-49f2-850b-00d3ca05afcb",
+  "bootId": "41b4de49-04e8-40a8-a8d5-f9d491d4189b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T00:29:02.495Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T00:28:31.433Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T00:29:02.556Z",
+  "result": "O equivalente do Google é o **Google Postmaster Tools**: <https://postmaster.google.com/>.\n\nCadastre e verifique `thinkiac.cloud` nele. Ele mostra, para envios destinados a contas Gmail:\n\n- taxa de mensagens marcadas como spam;\n- autenticação SPF/DKIM;\n- erros de entrega;\n- reputação do domínio e do IP, quando houver volume suficiente.\n\nNão existe uma “consulta pública de blacklist do Google” nem um formulário de remoção equivalente ao Spamhaus. Se o Gmail classificar os envios como Spam, é o Postmaster que mostra os sinais acionáveis. O Google recomenda manter spam reportado abaixo de **0,10%** e nunca chegar a **0,30%**. [Diretrizes do Gmail](https://support.google.com/mail/answer/81126)\n\nSobre os dados que você trouxe:\n\n- O domínio foi criado em **18/06/2026**, portanto ainda é muito novo. Isso pesa bastante: não há histórico de envio legítimo, engajamento ou reputação consolidada.\n- O score `-2.3`, concentrado em `infra -2.25`, indica avaliação fraca de infraestrutura por essa ferramenta externa, mas não é evidência de malware nem de listagem SMTP, pois ambos aparecem em `0`.\n- O retorno limpo do Spamhaus é positivo, mas só significa que aquele IP não está listado lá. Gmail e Microsoft aplicam reputação própria, baseada em volume, reclamações, destinatários inválidos, consistência e histórico.\n\nO cenário mais provável é: domínio/IP novos + histórico recente de campanhas com endereços inválidos + reputação ainda inexistente ou ruim nos grandes provedores.\n\nPróximas ações:\n\n1. Configurar e verificar `thinkiac.cloud` no Postmaster Tools usando o domínio de DKIM/SPF.\n2. Enviar poucos e-mails inicialmente, apenas a contatos que solicitaram ou esperam o envio.\n3. Remover imediatamente endereços que retornem falha e não reenviar para eles.\n4. Garantir, nos cabeçalhos recebidos, `spf=pass`, `dkim=pass` e `dmarc=pass`.\n5. Para campanhas, incluir descadastro claro e o cabeçalho `List-Unsubscribe`.\n6. Não tentar “aquecer” com listas compradas ou e-mails artificiais: isso p",
+  "completedAt": "2026-11-23T00:29:02.556Z"
+}

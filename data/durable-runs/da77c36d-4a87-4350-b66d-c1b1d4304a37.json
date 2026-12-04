@@ -1,0 +1,24 @@
+{
+  "id": "da77c36d-4a87-4350-b66d-c1b1d4304a37",
+  "taskId": "da77c36d-4a87-4350-b66d-c1b1d4304a37",
+  "sessionId": "orbit-30e0s82h3xo0",
+  "message": "Bacana, sobre o Fluxo de Desta casa do Gb1, instrua ele sempre a consultar os imóveis, ou melhor, na verdade pensei de ele usar Tools para incluir no Prompt adicionalmente, como uma nova saída para nós, faz sentido?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T22:41:03.788Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T22:37:35.823Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T22:41:03.805Z",
+  "result": "Faz sentido, e implementei dessa forma.\n\nNo Flow `WhatsApp gb1: atendimento Desta Casa`:\n\n- Uma Tool consulta até 10 imóveis publicados antes de cada execução do Agent.\n- O resultado entra no novo campo `Contexto adicional` do nó Agent.\n- O catálogo é identificado como dado, não como instrução, reduzindo risco de prompt injection.\n- O Agent mantém as Tools de detalhamento e solicitação de visita.\n- A busca básica não depende mais da decisão do modelo.\n- Corrigi o parâmetro da visita de `startsAt` para `dateTime`.\n\nTambém disponibilizei `Contexto adicional` para qualquer nó Agent do Flow, aceitando referências como:\n\n```text\n{{nodes.consultar_imoveis.result}}\n```\n\nValidação:\n\n- 18 testes do motor e dos nós aprovados.\n- 9 testes de renderização SSR aprovados.\n- JSON do Flow válido, com 12 nós e 11 conexões.\n- Nenhuma mensagem real foi enviada.\n- Alteração local, ainda sem reinício do Runtime.\n\nArquivos principais: [workflows.json](/root/code/ThinkIac/apps/thinkiac/packages/flows/data/workflows.json), [graph-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/flows/lib/graph-engine.js) e [Editor.svelte](/root/code/ThinkIac/apps/thinkiac/packages/flows/views/Editor.svelte).",
+  "completedAt": "2026-09-24T22:41:03.805Z"
+}

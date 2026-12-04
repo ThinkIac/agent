@@ -1,0 +1,24 @@
+{
+  "id": "c4d79325-28a4-4c79-8e3f-f929783f40d0",
+  "taskId": "c4d79325-28a4-4c79-8e3f-f929783f40d0",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "A rota de Aurora ainda consta Not Found e o Wake UP não funciona fora do app",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T17:52:00.406Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T17:35:23.646Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T17:52:02.496Z",
+  "result": "Corrigi e publiquei o APK:\n\n[Baixar ThinkIac 1.0.31](https://thinkiac.cloud/android/thinkiac/thinkiac.apk)\n\nAjustes:\n\n- Wake Up pode abrir a sobreposição mesmo enquanto o Runtime inicia.\n- Overlay usa a entrada estável do Shell, evitando `Not Found`.\n- Corrigido o ciclo de reconhecimento que reiniciava antes do intervalo de proteção.\n- Nova validação impede publicar Runtime sem testar `/view/aurora/Home`.\n\nValidação:\n\n- HTTP 200 confirmado.\n- 46 testes Flutter aprovados.\n- `flutter analyze` sem erros.\n- 18 testes do bundle aprovados.\n- APK release: 80,9 MB.\n\nO Runtime `0.1.25` não foi publicado porque o teste real da assistente recebeu HTTP 502 do gateway. O Runtime anterior foi preservado. Não havia aparelho ADB conectado para validar o Wake Up fora do app em hardware real.",
+  "completedAt": "2026-09-21T17:52:02.496Z"
+}

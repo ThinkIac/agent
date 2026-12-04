@@ -1,0 +1,23 @@
+{
+  "id": "030c2183-5a61-4788-9727-6cefe94375bf",
+  "sessionId": "orbit-95r9s6kdj8s1",
+  "message": "Faz um teste completo? eu to digitando R e alo ai solto, fica no X eterno, está demorando um um \"Oi tudo bem\"?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "379c2272-8ab7-4a5d-9b0b-093c72527ea5",
+  "bootId": "c3cb8bb1-9adc-43b9-b6a0-492b3888c8f5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-07T00:37:58.261Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-07T00:37:06.902Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-07T00:37:58.920Z",
+  "result": "Encontrei a causa do X permanente: o erro não é limpo após falhar, então o botão segue mostrando X mesmo quando retorna a pronto.\n\nOs 7 testes atuais passam, mas eles não exercitam microfone, Whisper, agente e TTS de verdade.\n\nPlano para o teste completo e correção:\n\n- Corrigir o reset do erro e garantir retorno automático ao microfone após uma falha.\n- Proteger o fluxo do `R`, inclusive se a tecla for solta durante a autorização do microfone.\n- Adicionar testes para falha de transcrição, falha de TTS e recuperação visual.\n- Medir cada etapa em execução real: gravação, transcrição, resposta do agente e início do áudio.\n- Manter áudio em streaming. A fala só começa depois de Whisper e do agente, mas não deve haver espera artificial adicional.\n\nCompatibilidade: toque no mobile, pressionar e soltar no desktop e o widget compacto continuam iguais.\n\nConfirmo e aplico?",
+  "completedAt": "2026-09-07T00:37:58.920Z"
+}

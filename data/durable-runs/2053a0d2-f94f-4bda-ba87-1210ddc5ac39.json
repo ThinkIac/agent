@@ -1,0 +1,25 @@
+{
+  "id": "2053a0d2-f94f-4bda-ba87-1210ddc5ac39",
+  "taskId": "2053a0d2-f94f-4bda-ba87-1210ddc5ac39",
+  "sessionId": "orbit-8gfd37w0ju94",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e6de8d21-a415-4ddd-a935-5a36ff3dbfa1",
+  "bootId": "199e1f61-b53a-4b9d-8993-b16ddbbf11ad",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T19:12:18.456Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T19:10:35.973Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T19:12:18.539Z",
+  "result": "Encontrei e corrigi o ajuste.\n\nAlterações:\n\n- Comentários agora preservam `msgId` e `userId` do payload real.\n- Identidade do usuário usa fallback para campos no nível superior.\n- Presentes reconhecem:\n  - `giftName`\n  - `giftId`\n  - `diamondCount`\n  - `repeatCount`\n  - `repeatEnd`\n- `repeatEnd: 0` não é contado como presente finalizado.\n- Adicionei testes reais de comentário e presente em [normalize.test.js](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-live-bridge/test/normalize.test.js).\n\nValidação:\n\n- Bridge: 11/11 testes aprovados.\n- Urna: 28/28 testes aprovados.\n\nO formato confirmado é o documentado pelo `tiktok-live-connector`: presentes em sequência só devem ser processados quando `repeatEnd` indicar o encerramento. [Documentação do conector](https://www.npmjs.com/package/tiktok-live-connector)\n\nAinda não consegui testar contra a LIVE real porque o workspace está inconsistente: o `package.json` declara `tiktok-live-connector`, mas o `package-lock.json` aponta para outro SDK e o módulo não está instalado. Além disso, `npm test` é bloqueado pela existência duplicada de `tiktok-live-bridge` e `tiktok-live-bridge-lock-P2yfBg`.",
+  "completedAt": "2026-10-25T19:12:18.539Z"
+}

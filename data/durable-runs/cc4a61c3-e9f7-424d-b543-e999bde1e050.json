@@ -1,0 +1,24 @@
+{
+  "id": "cc4a61c3-e9f7-424d-b543-e999bde1e050",
+  "taskId": "cc4a61c3-e9f7-424d-b543-e999bde1e050",
+  "sessionId": "orbit-3xe9t93uusq4",
+  "message": "E se a gente invés de gravar, apenas deixar ele digitar uma palavra de ativação seria menos difícil? Ou vale a pena já estudar as amostras?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T05:14:37.286Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T05:13:54.654Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T05:14:39.067Z",
+  "result": "Digitar a palavra simplifica muito o cadastro, mas não elimina o problema acústico. O detector precisa saber como aquela palavra soa, incluindo sotaque, ritmo e ambiente. Gerar essa referência com TTS, inclusive Supertonic, funciona para um protótipo, mas tende a reconhecer pior a voz real do usuário.\n\nEu faria um modelo híbrido:\n\n1. O usuário digita a palavra de ativação.\n2. O sistema gera pronúncias iniciais e verifica se a palavra é adequada.\n3. A função já pode ser testada com sensibilidade conservadora.\n4. Opcionalmente, o usuário grava 3 a 5 amostras para melhorar o perfil.\n5. Novas amostras podem ser solicitadas apenas quando houver falhas.\n\nPara a primeira versão, eu evitaria treinamento individual. Usaria um detector pré-treinado com comparação fonética e embedding de áudio. As amostras reais serviriam para calibrar o limiar, não para treinar um modelo do zero.\n\nTambém vale impor algumas regras à palavra:\n\n- Preferir 3 a 5 sílabas.\n- Evitar palavras muito comuns em conversas.\n- Evitar sons curtos como “Oi” ou “Ia”.\n- Testar palavras foneticamente parecidas como exemplos negativos.\n- Mostrar uma estimativa de facilidade e risco de falso disparo.\n\nMinha recomendação concreta: lançar o cadastro digitado como fluxo principal e oferecer “melhorar reconhecimento com 5 gravações”. Assim a feature não depende da coleta, mas já nasce preparada para estudarmos amostras reais, que serão muito mais úteis do que multiplicar vozes sintéticas.",
+  "completedAt": "2026-09-21T05:14:39.067Z"
+}

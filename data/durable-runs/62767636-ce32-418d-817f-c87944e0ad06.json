@@ -1,0 +1,24 @@
+{
+  "id": "62767636-ce32-418d-817f-c87944e0ad06",
+  "taskId": "62767636-ce32-418d-817f-c87944e0ad06",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "A rota de Aurora ainda parece quebrada, e ele não ouve fora, eu falo fora, só abre o modal ao reabrir o app, tinha que sobrepor\n\nE toda vez que eu aperto home no Launcher definido, ele faz o loading, era pra tentar deixar o local sempre ligado e em cache",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T16:52:06.414Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T16:46:02.801Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T16:52:07.913Z",
+  "result": "Corrigi os três pontos no código:\n\n- Wake Up agora abre a Aurora como sobreposição imediatamente, quando a permissão de sobreposição está ativa.\n- Ser o Launcher padrão não desativa mais o overlay.\n- Pressionar Home reutiliza a WebView local já carregada, sem recriar a rota nem mostrar loading novamente.\n- Se houver um modal aberto, Home volta à instância local mantida em cache.\n\nValidação:\n\n- `flutter analyze`: sem erros.\n- 46 testes aprovados.\n- APK debug compilado: [app-debug.apk](/root/code/ThinkIac/apps/mobile/build/app/outputs/flutter-apk/app-debug.apk)\n- Tamanho: 138 MB.\n\nAinda falta testar o comportamento real do overlay em um aparelho Android. Esta correção está local e ainda não foi publicada no link público.",
+  "completedAt": "2026-09-21T16:52:07.913Z"
+}

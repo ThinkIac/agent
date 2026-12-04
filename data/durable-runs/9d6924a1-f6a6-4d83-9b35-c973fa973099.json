@@ -1,0 +1,25 @@
+{
+  "id": "9d6924a1-f6a6-4d83-9b35-c973fa973099",
+  "taskId": "9d6924a1-f6a6-4d83-9b35-c973fa973099",
+  "sessionId": "scszhk5grb42",
+  "message": "Busque projetos de ChatGPT web2api e implemente as técnicas usadas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T01:20:44.677Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T01:20:21.428Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T01:20:44.687Z",
+  "result": "Projetos de **ChatGPT Web2API** (como `ChatGPT-Web2API` e proxies web compatíveis com OpenAI) costumam combinar algumas técnicas principais para lidar com autenticação web e bloqueios HTTP 403/Cloudflare em `chatgpt.com`:\n\n### Técnicas usadas em projetos Web2API\n\n1. **Sessão de navegador real e compartilhamento de cookies**\n   * Em vez de `fetch` puro de servidor com `User-Agent` sintético, projetos como `ChatGPT-Web2API` abrem ou reutilizam uma instância de navegador (Chrome/Playwright/Puppeteer) para autenticar na sessão web e manter cookies ativos (`__Secure-next-auth.session-token` / `cf_clearance`) no mesmo contexto.\n2. **Alinhamento de fingerprint TLS (JA3/HTTP2) e headers**\n   * Proteções de borda como Cloudflare frequentemente bloqueiam clientes HTTP com assinatura TLS de bibliotecas não-navegador (ex.: `rustls` padrão ou `fetch` simples em ambiente de datacenter/servidor). Projetos usam browsers reais ou clientes HTTP com fingerprint TLS compatível e headers consistentes (`Origin`, `Referer`, `Accept`, `User-Agent`).\n3. **Isolamento de contexto e falha explícita / fallback**\n   * Quando ocorre `403` (desafio JS/WAF) ou expiração de sessão, implementações maduras evitam loops cegos de retry, registram o `CF-Ray` / status e fazem fallback automático para provedores oficiais (`api.openai.com` via chave de API) ou pools alternativos configurados (`openrouter`, `ollama`, etc.).\n4. **Camada compatível com OpenAI (`/v1/chat/completions`)**\n   * Traduzem payloads OpenAI (`messages`, `model`, `stream`) para o formato interno da interface web e normalizam respostas/SSE de volta para o contrato padrão.\n\n---\n\n### Exemplo de implementação (estratégia híbrida com sessão de navegador + fallback)\n\nAbaixo está um exemplo em Node.js que encapsula uma sessão via Playwright (quando disponível) com detecção de `403`/desafio e fallback para um endpoint/provider alternativo:\n\n```javascript\nexport class Web2APIClient {\n  constructor({ browserPage, fallbackFn, maxRetries = 1 }) {\n ",
+  "completedAt": "2026-11-21T01:20:44.687Z"
+}

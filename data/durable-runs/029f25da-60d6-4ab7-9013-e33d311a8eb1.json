@@ -1,0 +1,25 @@
+{
+  "id": "029f25da-60d6-4ab7-9013-e33d311a8eb1",
+  "taskId": "029f25da-60d6-4ab7-9013-e33d311a8eb1",
+  "sessionId": "7sk9zz6tmdlv",
+  "message": "Quano está sem shape, ele deveria ficar sem borda também.\nColoco em Corpo Inteiro ele volta para busto.\n\nO preview deve ser identico ao view fora de config.\nA imagem está numa div no preview e fora fica difrente.\n\nSem shpae a largura maxima não deveria ser 60%, e sim 100%, o mesmo para a altura.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "5a9fb41d-252d-4436-af1a-6022b4a30479",
+  "bootId": "319c938c-af69-4a8e-9926-839d175cffdd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T02:44:16.331Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T02:42:58.917Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T02:44:16.344Z",
+  "result": "Revisei e corrigi o Live Studio Jornal.\n\n- Sem shape: sem borda, raio ou sombra, com largura e altura permitidas até 100%.\n- Retângulo e círculo permanecem limitados a 60%.\n- Corpo inteiro agora troca apenas a câmera do Actor, sem recarregar o modelo ou voltar para busto.\n- Prévia e programa usam a mesma moldura com `<img>`, `object-fit: contain`, bordas e sombra.\n- A ordem das camadas foi igualada: Actor, texto e área inferior seguem a mesma composição no editor e ao vivo.\n\nValidação: `npm test` aprovado, 10 testes passando, incluindo o novo caso de Actor sem shape em 100%.",
+  "completedAt": "2026-11-02T02:44:16.344Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "a8fb44cb-d440-4e41-b372-795c4a0317be",
+  "taskId": "a8fb44cb-d440-4e41-b372-795c4a0317be",
+  "sessionId": "orbit-s7rykm032i0a",
+  "message": "Quero descobrir como funciona na prática",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "e801b228-b7d4-4b15-9f4a-f0eb1a909f84",
+  "bootId": "0d77e061-6951-4c86-b3d8-002e11843585",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-26T04:58:51.308Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-26T04:55:51.728Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-26T04:58:51.317Z",
+  "result": "Na prática, você usa como se o ThinkIac fosse um único modelo.\n\n1. Abra **ThinkIac Provider** e crie uma chave.\n2. Adicione crédito à chave.\n3. Em qualquer app compatível com OpenAI, coloque:\n\n```text\nAPI key: tiac.sua_chave\nBase URL: https://thinkiac.cloud/thinkiac-provider/v1\nModelo: orbit\n```\n\n4. Envie uma mensagem normal, por exemplo: “Resuma este texto”.\n\nO cliente só conhece `orbit`. Quando recebe a mensagem, o ThinkIac:\n\n```text\nsua mensagem\n→ valida a chave tiac.* e o crédito\n→ entende o que a chamada precisa\n→ escolhe um modelo compatível configurado no servidor\n→ recebe a resposta desse modelo\n→ devolve a resposta para você como orbit\n→ desconta o uso do saldo\n```\n\nExemplo em JavaScript:\n\n```js\nconst response = await client.chat.completions.create({\n  model: 'orbit',\n  messages: [{ role: 'user', content: 'Explique fotossíntese em uma frase.' }]\n});\n```\n\nVocê não escolhe GPT, Claude, DeepSeek etc. Você sempre usa `orbit`; a escolha fica por conta do roteador.\n\nE dentro do próprio ThinkIac é ainda mais simples: ao colar uma chave `tiac.*` em **Providers → Load key**, ele preenche automaticamente URL, provider e modelo `orbit`. Não há configuração manual.",
+  "completedAt": "2026-09-26T04:58:51.317Z"
+}

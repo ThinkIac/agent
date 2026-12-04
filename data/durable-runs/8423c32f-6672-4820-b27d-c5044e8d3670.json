@@ -1,0 +1,25 @@
+{
+  "id": "8423c32f-6672-4820-b27d-c5044e8d3670",
+  "taskId": "8423c32f-6672-4820-b27d-c5044e8d3670",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Crie um plano para resolver essa task então?\nIsso pode ser um pacote separado? \n\nQue a cada X quantidade de mensagem ao ativado, faz o sabe de informações relevantes e depois retorna para ele os mais relevantes com suporte para consultar depois.\n\nUm agent-evidenica (em inglês) que faz esse papel de a cada X ver o que é relevante guardar na tarefa, guarda em \"gavetas\" e insere no próximos loopings os mais relevantes dinamicamente + breve informações tipo \"Protocolo de Creative Canvas\" que foi salvo ele consegue ler de novo caso não tenha sido classificado no Looping atual.\n\nO importante é ele não salva qualquer porcaria, mas salvar coisas relevantes de forma bruta mesmo já pode ser um bom começo \n\nComo a saída de uma tool que consultava o protocolo, ela pode ser mantida, da próxima vez ele não precisa encontrar onde vai ler sobre isso.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T00:00:12.212Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T23:59:48.570Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T00:00:12.234Z",
+  "result": "Sim. Eu criaria o pacote **`agent-evidence`** para guardar evidências de uma tarefa e devolver ao Agent as que ajudam na próxima decisão. O Agent fornece os eventos do turno e consome as evidências. O pacote cuida da seleção, das gavetas, da busca e da validade dos registros.\n\nUsaria **X mensagens do usuário** como intervalo configurável para revisar o que vale guardar. A recuperação acontece em outro ritmo: antes da próxima chamada ao modelo, o pacote pode sugerir evidências com base no pedido e nos resultados recentes. Assim, uma saída útil pode ficar disponível no mesmo turno, inclusive se o Agent fizer várias chamadas de ferramenta antes de responder.\n\n## Plano para a task\n\n1. **Capturar candidatos quando a ferramenta responde.** Uma saída bem-sucedida pode ficar disponível temporariamente na tarefa assim que chega. A cada X mensagens do usuário, com a função ativada, o pacote revisa os candidatos em lote e promove os que têm valor de reuso. No MVP, priorizaria contratos, protocolos, catálogos e resultados que custaram uma descoberta. Erros transitórios, confirmações genéricas e duplicatas ficam fora da seleção.\n\n2. **Guardar a saída original em gavetas da tarefa.** Cada registro teria título curto, descrição de uma linha, origem, data, escopo e critérios de validade. A descrição serve para localizar o conteúdo. Ao abrir a gaveta, o Agent recebe o retorno original da ferramenta. Para começar, usaria gavetas simples, como **Contratos e protocolos**, **Catálogos** e **Estado da tarefa**. A gravação respeita o escopo e as permissões da fonte, com exclusão de credenciais e saídas vedadas ao armazenamento.\n\n3. **Oferecer dois caminhos de recuperação.** Antes de cada chamada ao modelo, `agent-evidence` seleciona um conjunto pequeno de registros relevantes para o contexto atual. Além disso, o Agent recebe um índice breve com entradas como **“Protocolo de Creative Canvas · contrato de criação e edição”**. Se o conteúdo completo ficar fora da seleção automática, o Agent ",
+  "completedAt": "2026-11-30T00:00:12.234Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cc87d8de-efec-4de0-92ef-2e71336d3099",
+  "taskId": "cc87d8de-efec-4de0-92ef-2e71336d3099",
+  "sessionId": "orbit-rbi7nhw3lkgc",
+  "message": "Porquê o pacote de ThinkIac Providers dentro do OTA deu erro de request e não apareceu como providers para o usuário que baixou? Preciso revisar a atualização ota do aplicativo para garantir um pacote mínimo funcional, com um providers patrão auto configurado fornecendo nossa pool com créditos conforme hoje Ele deve baixar e já poder perguntar sem configurar nada",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T16:53:33.484Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T16:39:27.922Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T16:53:33.523Z",
+  "result": "Corrigido localmente para o próximo OTA.\n\nCausas encontradas:\n\n- O pacote `providers` não estava no manifesto do OTA, então não aparecia para quem baixava.\n- O bootstrap estava inscrito no evento `boot`, que o Runtime não emite. Logo o Orbit nunca era provisionado.\n- O Orbit só era gravado após o request remoto. Uma falha temporária deixava o app somente com o provider local sem modelo.\n\nAlterações:\n\n- Incluído `providers` no pacote mínimo OTA, com menu e smoke da view.\n- Bootstrap movido para `runtime:packages_wired`, evento realmente emitido.\n- O pool padrão `ThinkIac Orbit` é gravado antes do request de registro.\n- Primeiro provisionamento é aguardado antes da Shell; falhas temporárias recebem até 4 novas tentativas automáticas.\n- Chave segue exclusiva do dispositivo e fora do ZIP. O provider local continua preservado.\n\nValidação:\n\n- 31 testes aprovados.\n- Bundle reconstruído.\n- Smoke completo aprovado, incluindo a view `Providers`.\n- Confirmei no bundle iniciado: `orbitDefault: true`, instalação registrada e provider local preservado.\n\nNão publiquei um novo ZIP OTA nem alterei o manifesto público.",
+  "completedAt": "2026-10-06T16:53:33.523Z"
+}

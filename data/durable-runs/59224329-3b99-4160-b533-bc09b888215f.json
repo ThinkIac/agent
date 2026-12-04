@@ -1,0 +1,26 @@
+{
+  "id": "59224329-3b99-4160-b533-bc09b888215f",
+  "taskId": "59224329-3b99-4160-b533-bc09b888215f",
+  "sessionId": "orbit-1p9dli4r3dtp",
+  "message": "Em apps/mobile não consigo testar a opção de Laya nos modelos, gostaria de pensar se há possibilidade de modelos menores, ou ainda, de ajustar esse pra ver o Benchmark real\n\nTambém queria pensar já em modelos de embedidngs locais",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6c16832e-4787-40b2-b730-e65e8ba22793",
+  "bootId": "d4a782e3-4242-4d40-8558-0055223f8102",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-08T20:54:19.194Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-08T20:41:00.402Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-08T20:54:19.204Z",
+  "recoveredAt": "2026-10-08T20:47:46.515Z",
+  "result": "O Laya agora pode ser testado no app: o botão “Testar” executa três decisões reais no ONNX local e mostra:\n\n- primeira resposta, incluindo carregamento\n- média aquecida, que representa o roteamento normal\n\nA ponte Flutter para Android e o runner ONNX foram adicionados. O bundle ONNX de arquivo único é aceito. Validação concluída: 22 testes passaram, análise Flutter sem erros e `LayaOnnx` compilou para debug e release.\n\nO principal achado é que Laya não é leve: ONNX de 1,29 GB + tokenizer de 34 MB. Vale mantê-lo como decisor especializado, opcional, e não como padrão de aparelhos modestos.\n\nOpções já disponíveis para conversa local:\n\n| Modelo | Download |\n|---|---:|\n| LFM 2.5 350M | 229 MB |\n| Qwen 2.5 0.5B | 398 MB |\n| Qwen 3 0.6B | 484 MB |\n| LFM 2.5 1.2B | 731 MB |\n\nPara embeddings locais, minha recomendação é começar por `intfloat/multilingual-e5-small`: suporta 94 idiomas, gera vetores de 384 dimensões e tem export ONNX, adequado a busca semântica em português. Precisaremos acrescentar `purpose: embedding`, o executor ONNX de pooling e normalização, e um índice local persistente. [Modelo e documentação](https://huggingface.co/intfloat/multilingual-e5-small)\n\nA única validação pendente é rodar “Testar” em um aparelho Android para capturar os tempos reais desse hardware.",
+  "completedAt": "2026-10-08T20:54:19.204Z"
+}

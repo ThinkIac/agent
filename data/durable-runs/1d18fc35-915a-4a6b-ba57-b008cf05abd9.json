@@ -1,0 +1,25 @@
+{
+  "id": "1d18fc35-915a-4a6b-ba57-b008cf05abd9",
+  "taskId": "1d18fc35-915a-4a6b-ba57-b008cf05abd9",
+  "sessionId": "dlm7wtrhf0fq",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "20fb07ca-f95d-479c-a3a5-6b8bb425424f",
+  "bootId": "9a0ebd1b-c30b-461a-997b-0cdd0fe7addc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-20T02:03:49.841Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-20T02:02:48.228Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-20T02:03:49.877Z",
+  "result": "**O ReAct reenvia o prompt de sistema, o histórico selecionado e os schemas das ferramentas a cada iteração.** O ThinkIac já reaproveita a base do prompt de sistema dentro do turno, mas esse reaproveitamento local economiza montagem. Para reduzir custo ou latência no provedor, é preciso reduzir a entrada ou conseguir reutilização de prefixo no próprio provedor. [Loop ReAct](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1934)\n\nNo checkout `17d34f3a`, encontrei dois mecanismos que já dão uma base para isso. O `ContextCompiler` prioriza, deduplica e limita os fragmentos do sistema. O loop aplica uma compactação separada ao histórico, conforme a configuração da bag, e atualiza a bag operacional antes de cada chamada. O orçamento do compilador cobre os fragmentos de sistema. Histórico, schemas e avisos acrescentados no loop ficam fora desse mesmo orçamento. [Montagem do sistema](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1043) · [Compactação do histórico](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/bag_context.js:52)\n\n### Ordem de implementação\n\n| Prioridade | Mudança | Ganho esperado |\n|---|---|---|\n| 1 | Cruzar `agent:input:segments` com `agent:token:usage` por execução, iteração e tentativa. Registrar tamanhos por segmento, provedor e modelo efetivos, tokens de cache quando informados, latência e custo quando disponível. | Descobrir se o gasto vem de schemas, histórico de ferramentas ou sistema. Comparar custo **por tarefa concluída**, incluindo retries e fallback. |\n| 2 | Separar um prefixo estável de identidade, regras e protocolos. Colocar bag, avisos e estado mutável depois desse prefixo, onde o formato do provedor permitir. Manter a ordem dos schemas determinística enquanto a seleção permanecer igual. | Aumentar a chance de cache no provedor e reduzir custo ou latência nas rotas que comprovarem esse suporte. O volume enviado pode continuar igual. |\n| 3 | Aplicar um orçamento à entrada completa e aproveitar o arquivam",
+  "completedAt": "2026-11-20T02:03:49.877Z"
+}

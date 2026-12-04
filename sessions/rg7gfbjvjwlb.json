@@ -1,0 +1,198 @@
+{
+  "id": "rg7gfbjvjwlb",
+  "messages": [
+    {
+      "role": "user",
+      "content": "O ThinkIac Provider como está feito?\nTem como eu controlar os modelos que ele oferece e tal?\n\nOu tenho que instalar outro pacote uqe faltou?",
+      "metadata": {
+        "timestamp": "2026-11-30T23:32:37.274Z",
+        "timezone": "America/Sao_Paulo",
+        "receivedAt": "2026-11-30T23:32:35.348Z"
+      },
+      "createdAt": "2026-11-30T23:32:35.348Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-168d83d3-93e1-4c75-ba81-22b18a59aab9",
+          "type": "function",
+          "function": {
+            "name": "bag_retrieve_evidence",
+            "arguments": "{\"query\":\"ThinkIac Provider modelos\",\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:37.384Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-168d83d3-93e1-4c75-ba81-22b18a59aab9",
+      "content": "{\n  \"status\": \"ready\",\n  \"revision\": 1,\n  \"coverage\": \"complete\",\n  \"items\": [\n    {\n      \"revision\": 1,\n      \"type\": \"request\",\n      \"payload\": {\n        \"message\": \"O ThinkIac Provider como está feito?\\nTem como eu controlar os modelos que ele oferece e tal?\\n\\nOu tenho que instalar outro pacote uqe faltou?\",\n        \"coverage\": \"complete\"\n      },\n      \"at\": 1796081555473\n    }\n  ],\n  \"state\": {\n    \"objective\": {\n      \"message\": \"O ThinkIac Provider como está feito?\\nTem como eu controlar os modelos que ele oferece e tal?\\n\\nOu tenho que instalar outro pacote uqe faltou?\",\n      \"coverage\": \"complete\"\n    },\n    \"request\": {\n      \"message\": \"O ThinkIac Provider como está feito?\\nTem como eu controlar os modelos que ele oferece e tal?\\n\\nOu tenho que instalar outro pacote uqe faltou?\",\n      \"coverage\": \"complete\"\n    },\n    \"pending\": {}\n  }\n}",
+      "createdAt": "2026-11-30T23:34:37.457Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-e9aa2e34-ca4a-49b1-8593-295acc2caea6",
+          "type": "function",
+          "function": {
+            "name": "list_runtime_tools",
+            "arguments": "{\"package\":\"engineer\",\"query\":\"run_shell\",\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:37.550Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-e9aa2e34-ca4a-49b1-8593-295acc2caea6",
+      "content": "{\n  \"success\": true,\n  \"query\": \"run_shell\",\n  \"package\": \"engineer\",\n  \"tools\": [\n    {\n      \"package\": \"engineer\",\n      \"name\": \"run_shell\",\n      \"description\": \"Executa comando bash no workspace (shell = bash). Comandos\",\n      \"reach\": \"auto\"\n    }\n  ],\n  \"total\": 1,\n  \"returned\": 1,\n  \"truncated\": false,\n  \"cache_valid\": false\n}",
+      "bagEvidence": {
+        "revision": 4,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:37.680Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-f2d9fc1f-3d13-4374-a68c-4ac47f113a8c",
+          "type": "function",
+          "function": {
+            "name": "run_runtime_tool",
+            "arguments": "{\"package\":\"engineer\",\"tool\":\"run_shell\",\"args\":{\"command\":\"rg --files packages/thinkiac-provider packages/providers | head -100\",\"cwd\":\"/root/code/ThinkIac/apps/thinkiac\",\"sessionId\":\"rg7gfbjvjwlb\"},\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:39.907Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-f2d9fc1f-3d13-4374-a68c-4ac47f113a8c",
+      "content": "{\n  \"success\": true,\n  \"package\": \"engineer\",\n  \"tool\": \"run_shell\",\n  \"output\": {\n    \"success\": true,\n    \"command\": \"rg --files packages/thinkiac-provider packages/providers | head -100\",\n    \"stdout\": \"packages/providers/test/providers.test.js\\npackages/providers/package.json\\npackages/providers/providers.js\\npackages/providers/index.js\\npackages/thinkiac-provider/installation.js\\npackages/thinkiac-provider/decisions.js\\npackages/thinkiac-provider/local-status.js\\npackages/thinkiac-provider/gateway.js\\npackages/thinkiac-provider/test/openai.test.js\\npackages/thinkiac-provider/provision.js\\npackages/thinkiac-provider/views/Index.svelte\\npackages/thinkiac-provider/views/Index.public.svelte\\npackages/thinkiac-provider/schema.prisma\\npackages/thinkiac-provider/client.js\\npackages/thinkiac-provider/openai.js\\npackages/thinkiac-provider/package.json\\npackages/thinkiac-provider/index.js\",\n    \"stderr\": null,\n    \"status\": \"passed\",\n    \"exitCode\": 0,\n    \"durationMs\": 80,\n    \"timedOut\": false,\n    \"truncated\": false\n  },\n  \"outcome\": {\n    \"ok\": true,\n    \"value\": \"[Circular]\",\n    \"error\": null,\n    \"changedState\": null,\n    \"operationId\": null,\n    \"metrics\": {}\n  }\n}",
+      "bagEvidence": {
+        "revision": 7,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:40.172Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-7837037f-5b47-4bdd-a45e-0ec52312ef66",
+          "type": "function",
+          "function": {
+            "name": "run_runtime_tool",
+            "arguments": "{\"package\":\"engineer\",\"tool\":\"run_shell\",\"args\":{\"command\":\"rg -n -i 'model|install|provider|catalog' packages/thinkiac-provider/{index.js,client.js,gateway.js,provision.js,installation.js,openai.js,package.json,views/Index.svelte} packages/providers/{providers.js,index.js}\",\"cwd\":\"/root/code/ThinkIac/apps/thinkiac\",\"max_output_chars\":30000,\"sessionId\":\"rg7gfbjvjwlb\"},\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:43.444Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-7837037f-5b47-4bdd-a45e-0ec52312ef66",
+      "content": "{\n  \"success\": true,\n  \"package\": \"engineer\",\n  \"tool\": \"run_shell\",\n  \"output\": {\n    \"success\": true,\n    \"command\": \"rg -n -i 'model|install|provider|catalog' packages/thinkiac-provider/{index.js,client.js,gateway.js,provision.js,installation.js,openai.js,package.json,views/Index.svelte} packages/providers/{providers.js,index.js}\",\n    \"stdout\": \"packages/thinkiac-provider/client.js:3:export const DEFAULT_PROVIDER_URL = 'https://thinkiac.cloud/thinkiac-provider';\\npackages/thinkiac-provider/client.js:5:export function createInstallationKey(randomBytes = crypto.randomBytes) {\\npackages/thinkiac-provider/client.js:11:export function isProviderKey(value) {\\npackages/thinkiac-provider/client.js:15:export function normalizeProviderUrl(value) {\\npackages/thinkiac-provider/client.js:16:  const url = new URL(String(value || DEFAULT_PROVIDER_URL));\\npackages/thinkiac-provider/client.js:18:    throw new Error('The ThinkIac Provider must use HTTPS.');\\npackages/thinkiac-provider/client.js:23:export async function registerInstallation({ providerUrl, token, fetchImpl = fetch }) {\\npackages/thinkiac-provider/client.js:24:  if (!isProviderKey(token)) throw new Error('The installation key has an unsupported format.');\\npackages/thinkiac-provider/client.js:25:  const response = await fetchImpl(`${normalizeProviderUrl(providerUrl)}/installations/register`, {\\npackages/thinkiac-provider/client.js:31:  if (!response.ok) throw new Error(data.error || `Provider returned HTTP ${response.status}.`);\\npackages/thinkiac-provider/provision.js:3:import { createInstallationKey, isProviderKey } from './client.js';\\npackages/thinkiac-provider/provision.js:16:export function ensureInstallationState(path, randomBytes) {\\npackages/thinkiac-provider/provision.js:18:  if (current?.token && isProviderKey(current.token)) return { state: current, migrated: false };\\npackages/thinkiac-provider/provision.js:19:  const created = { ...createInstallationKey(randomBytes), createdAt: new Date().toISOString(), registeredAt: null };\\npackages/thinkiac-provider/provision.js:24:export function installOrbitPool(path, token, baseUrl) {\\npackages/thinkiac-provider/provision.js:28:  const managed = config.llm.pools.filter(pool => pool?.id === 'thinkiac-default' || (pool?.provider === 'thinkiac' && pool?.managed === true));\\npackages/thinkiac-provider/provision.js:33:    provider: 'thinkiac',\\npackages/thinkiac-provider/provision.js:34:    model: 'orbit',\\npackages/thinkiac-provider/provision.js:35:    models: [{\\npackages/thinkiac-provider/provision.js:48:    _comment: 'Automatically provisioned by thinkiac-provider.',\\npackages/thinkiac-provider/openai.js:3:export function modelList(models = [], created = 0) {\\npackages/thinkiac-provider/openai.js:4:  return { object: 'list', data: models.filter(model => model.enabled !== false).map((model) => ({ id: model.id, object: 'model', created, owned_by: 'thinkiac' })) };\\npackages/thinkiac-provider/openai.js:7:export function validateChatBody(body = {}, publicModel = null) {\\npackages/thinkiac-provider/openai.js:8:  if (!publicModel || publicModel.id !== body.model || publicModel.enabled === false) throw Object.assign(new Error('Unknown model.'), { status: 404 });\\npackages/thinkiac-provider/openai.js:18:export function llmPayload(body, credentialId, publicModel) {\\npackages/thinkiac-provider/openai.js:19:  const { maxTokens } = validateChatBody(body, publicModel);\\npackages/thinkiac-provider/openai.js:29:    model: null,\\npackages/thinkiac-provider/openai.js:30:    gatewayRoutes: publicModel.routes.filter(route => route.enabled !== false),\\npackages/thinkiac-provider/openai.js:32:    sessionId: `provider:${credentialId}:${crypto.randomUUID()}`,\\npackages/thinkiac-provider/openai.js:46:export function asCompletion(result, model) {\\npackages/thinkiac-provider/openai.js:55:    id: `chatcmpl-${crypto.randomUUID()}`, object: 'chat.completion', created: Math.floor(Date.now() / 1000), model,\\npackages/thinkiac-provider/openai.js:76:  const base = { id: completion.id, object: 'chat.completion.chunk', created: completion.created, model: completion.model };\\npackages/thinkiac-provider/views/Index.svelte:13:  let gateway = { models: [], pools: [] };\\npackages/thinkiac-provider/views/Index.svelte:16:  let editingModel = null;\\npackages/thinkiac-provider/views/Index.svelte:22:  baseURL: 'https://thinkiac.cloud/thinkiac-provider/v1'\\npackages/thinkiac-provider/views/Index.svelte:26:  model: 'orbit',\\npackages/thinkiac-provider/views/Index.svelte:37:      const response = await fetch('/thinkiac-provider/account');\\npackages/thinkiac-provider/views/Index.svelte:40:      if (!response.ok || data.status >= 400) throw new Error(data.error || 'Could not load your provider account.');\\npackages/thinkiac-provider/views/Index.svelte:47:    const response = await fetch(`/thinkiac-provider/gateway${path}`, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });\\npackages/thinkiac-provider/views/Index.svelte:53:  function editGatewayModel(model = null) { editingModel = model ? structuredClone(model) : { id: '', name: '', description: '', enabled: true, routes: [] }; editingModel.originalId = model?.id || null; }\\npackages/thinkiac-provider/views/Index.svelte:54:  function addGatewayRoute() { const pool = gateway.pools.find(item => item.provider !== 'thinkiac'); editingModel.routes = [...editingModel.routes, { poolId: pool?.id || '', modelId: pool?.models?.[0] || '', enabled: true, priority: 0 }]; }\\npackages/thinkiac-provider/views/Index.svelte:55:  function routePoolChanged(route) { const pool = gateway.pools.find(item => item.id === route.poolId); route.modelId = pool?.models?.[0] || ''; }\\npackages/thinkiac-provider/views/Index.svelte:56:  async function saveGatewayModel() { gatewayError = ''; try { const { originalId, ...body } = editingModel; await gatewayRequest(originalId ? 'PUT' : 'POST', originalId ? `/models/${encodeURIComponent(originalId)}` : '/models', body); editingModel = null; await loadGateway(); } catch (cause) { gatewayError = cause.message; } }\\npackages/thinkiac-provider/views/Index.svelte:57:  async function removeGatewayModel(model) { if (!confirm(`Remove public model ${model.id}?`)) return; try { await gatewayRequest('DELETE', `/models/${encodeURIComponent(model.id)}`); await loadGateway(); } catch (cause) { gatewayError = cause.message; } }\\npackages/thinkiac-provider/views/Index.svelte:62:      const response = await fetch('/thinkiac-provider/keys', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: keyName }) });\\npackages/thinkiac-provider/views/Index.svelte:72:    const response = await fetch('/thinkiac-provider/keys/revoke', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });\\npackages/thinkiac-provider/views/Index.svelte:86:      const response = await fetch('/thinkiac-provider/topup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountBRLCents: cents }) });\\npackages/thinkiac-provider/views/Index.svelte:101:<svelte:head><title>ThinkIac Provider</title><meta name=\\\"description\\\" content=\\\"One API key for OpenAI-compatible access to ThinkIac models.\\\" /></svelte:head>\\npackages/thinkiac-provider/views/Index.svelte:107:      <p class=\\\"eyebrow\\\">ThinkIac Provider</p>\\npackages/thinkiac-provider/views/Index.svelte:108:      <h1>One key.<br />The right model.</h1>\\npackages/thinkiac-provider/views/Index.svelte:110:      <div class=\\\"endpoint\\\"><span>Base URL</span><code>{account?.baseUrl || 'https://thinkiac.cloud/thinkiac-provider/v1'}</code><button on:click={() => copy(account?.baseUrl || 'https://thinkiac.cloud/thinkiac-provider/v1')} aria-label=\\\"Copy base URL\\\">{copied ? 'Copied' : 'Copy'}</button></div>\\npackages/thinkiac-provider/views/Index.svelte:114:    {#if loading}<div class=\\\"loading\\\">Loading provider account…</div>\\npackages/thinkiac-provider/views/Index.svelte:116:      <section class=\\\"signin\\\"><h2>Create your provider account</h2><p>Sign in to generate API keys and manage credit. The API documentation remains public.</p><a class=\\\"primary\\\" href=\\\"/view/auth/Login?next=/view/thinkiac-provider/Index\\\">Sign in or create account</a></section>\\npackages/thinkiac-provider/views/Index.svelte:118:      <section class=\\\"dashboard\\\" aria-label=\\\"Provider account\\\">\\npackages/thinkiac-provider/views/Index.svelte:124:        {#if account.canManageGateway}<article class=\\\"gateway\\\"><div class=\\\"section-head\\\"><div><span class=\\\"number\\\">02</span><h2>Gateway models</h2></div><button class=\\\"primary\\\" on:click={() => editGatewayModel()}>New public model</button></div><p class=\\\"muted\\\">Expose stable API model IDs backed by models already configured in Providers.</p>\\npackages/thinkiac-provider/views/Index.svelte:126:          {#if gatewayLoading}<p class=\\\"empty\\\">Loading gateway…</p>{:else}<div class=\\\"gateway-list\\\">{#each gateway.models as model}<div class=\\\"gateway-row\\\"><div><strong>{model.name}</strong><code>{model.id}</code><small>{model.routes.filter(route => route.enabled).length} active routes · {model.enabled ? 'published' : 'disabled'}</small></div><button on:click={() => editGatewayModel(model)}>Edit</button><button class=\\\"danger\\\" on:click={() => removeGatewayModel(model)}>Remove</button></div>{/each}</div>{/if}\\npackages/thinkiac-provider/views/Index.svelte:127:          {#if editingModel}<div class=\\\"gateway-editor\\\"><div class=\\\"fields\\\"><label>Public model ID<input bind:value={editingModel.id} placeholder=\\\"code\\\" /></label><label>Display name<input bind:value={editingModel.name} placeholder=\\\"Code\\\" /></label><label class=\\\"wide\\\">Description<input bind:value={editingModel.description} /></label><label class=\\\"check\\\"><input type=\\\"checkbox\\\" bind:checked={editingModel.enabled} /> Published</label></div><div class=\\\"section-head\\\"><h3>Routes</h3><button on:click={addGatewayRoute}>Add route</button></div>{#each editingModel.routes as route, index}<div class=\\\"route-editor\\\"><select bind:value={route.poolId} on:change={() => routePoolChanged(route)}><option value=\\\"\\\" disabled>Provider pool</option>{#each gateway.pools.filter(pool => pool.provider !== 'thinkiac') as pool}<option value={pool.id}>{pool.name}{pool.enabled ? '' : ' (disabled)'}</option>{/each}</select><select bind:value={route.modelId}><option value=\\\"\\\" disabled>Model</option>{#each gateway.pools.find(pool => pool.id === route.poolId)?.models || [] as modelId}<option value={modelId}>{modelId}</option>{/each}</select><input type=\\\"number\\\" min=\\\"-1000\\\" max=\\\"1000\\\" bind:value={route.priority} aria-label=\\\"Priority\\\" /><label class=\\\"check\\\"><input type=\\\"checkbox\\\" bind:checked={route.enabled} /> Active</label><button class=\\\"danger\\\" on:click={() => editingModel.routes = editingModel.routes.filter((_, i) => i !== index)}>Remove</button>{#if gateway.pools.find(pool => pool.id === route.poolId)?.cli}<small class=\\\"warning\\\">CLI route grants API requests access to its local harness.</small>{/if}</div>{/each}<div class=\\\"editor-actions\\\"><button on:click={() => editingModel = null}>Cancel</button><button class=\\\"primary\\\" on:click={saveGatewayModel}>Save model</button></div></div>{/if}\\npackages/thinkiac-provider/views/Index.svelte:134:        <article class=\\\"routes\\\"><h3>Endpoints</h3><div><code>GET</code><span>/models</span></div><div><code>POST</code><span>/chat/completions</span></div><div><code>GET</code><span>/decision-models</span></div><div><code>POST</code><span>/decisions</span></div><div><code>POST</code><span>/systemone</span></div><h3>Model routes</h3><div><code>CHAT</code><span>orbit</span></div><div><code>DECIDE</code><span>laya · qwen3guard · kev · winnow</span></div><p>Orbit selects a generative model. Decision endpoints return typed probabilities through Ollaya and keep their protocol separate from chat.</p></article></div>\\npackages/providers/index.js:5:import { PRESETS, configureOrbitGateway, isProtected, poolRef, publicPool, reconcileProviderKey, servesOrbit, toPool } from './providers.js'\\npackages/providers/index.js:31:// this package remains the sole authority for the provider configuration.\\npackages/providers/index.js:34:  kind: 'providers-catalog',\\npackages/providers/index.js:36:  title: 'Providers',\\npackages/providers/index.js:37:  description: 'Manage connections, credentials and model catalogs used by the Agent.',\\npackages/providers/index.js:39:    provider: { fields: [\\npackages/providers/index.js:40:      { name: 'name', component: 'input' }, { name: 'provider', component: 'input' },\\npackages/providers/index.js:44:      { name: 'model', component: 'input' }, { name: 'retryJson', component: 'textarea' },\\npackages/providers/index.js:45:      { name: 'slotsJson', component: 'textarea' }, { name: 'modelsJson', component: 'textarea' },\\npackages/providers/index.js:49:    'providers.create': { intent: 'write' }, 'providers.update': { intent: 'write' },\\npackages/providers/index.js:50:    'providers.import-key': { intent: 'write' }, 'providers.toggle': { intent: 'write' },\\npackages/providers/index.js:51:    'providers.reactivate-slot': { intent: 'write' }, 'providers.update-gateway': { intent: 'write' },\\npackages/providers/index.js:52:    'providers.remove': { intent: 'destructive' },\\npackages/providers/index.js:57:  const result = listProviders(req)\\npackages/providers/index.js:58:  if (result.status >= 400) throw new Error(result.data?.error || 'Could not load providers.')\\npackages/providers/index.js:63:  if (result?.status >= 400) return { status: result.status, mensagem: result.data?.error || 'Provider action failed.' }\\npackages/providers/index.js:70:  requirePermission(req, 'providers.catalog.read')\\npackages/providers/index.js:79:  if (action === 'providers.create') return actionResult(createProvider({ ...req, body: values }), 'Provider created.', req)\\npackages/providers/index.js:80:  if (action === 'providers.import-key') return actionResult(importProviderKey({ ...req, body: { key: values.key } }), 'Provider key loaded.', req)\\npackages/providers/index.js:81:  if (action === 'providers.update-gateway') return actionResult(updateOrbitGateway({ ...req, body: { providers: values.providers } }), 'Orbit gateway updated.', req)\\npackages/providers/index.js:82:  if (action === 'providers.update') return actionResult(updateProvider({ ...req, params: { ...req.params, id: values.id }, body: values.provider }), 'Provider updated.', req)\\npackages/providers/index.js:83:  if (action === 'providers.toggle') return actionResult(toggleProvider({ ...req, params: { ...req.params, id: values.id }, body: { enabled: values.enabled } }), 'Provider availability updated.', req)\\npackages/providers/index.js:84:  if (action === 'providers.reactivate-slot') return actionResult(reactivateSlot({ ...req, params: { ...req.params, id: values.id }, body: { pool: values.pool } }), 'Credential slot reactivated.', req)\\npackages/providers/index.js:85:  if (action === 'providers.remove') return actionResult(removeProvider({ ...req, params: { ...req.params, id: values.id } }), 'Provider removed.', req)\\npackages/providers/index.js:89:export function listProviders(req) {\\npackages/providers/index.js:93:   * @description Lists all providers without exposing API keys.\\npackages/providers/index.js:95:  requirePermission(req, 'providers.catalog.read')\\npackages/providers/index.js:107:   * @description Selects provider pools that may serve Orbit and their routing priority. Body: { providers: [{ id, enabled, priority }] }.\\npackages/providers/index.js:109:  requirePermission(req, 'providers.catalog.write')\\npackages/providers/index.js:112:    configureOrbitGateway(config.llm.pools, req?.body?.providers)\\npackages/providers/index.js:118:export function createProvider(req) {\\npackages/providers/index.js:122:   * @description Creates a provider from a preset or OpenAI-compatible API. Body: { preset, name, provider, base_url, api_key, model, models, description, enabled, weight }.\\npackages/providers/index.js:124:  requirePermission(req, 'providers.catalog.write')\\npackages/providers/index.js:128:    if (findPool(config, pool.id)) return { status: 409, data: { error: 'A provider with this ID already exists.' } }\\npackages/providers/index.js:135:export function importProviderKey(req) {\\npackages/providers/index.js:139:   * @description Identifies and configures a managed provider using only its API key. Body: { key }.\\npackages/providers/index.js:141:  requirePermission(req, 'providers.catalog.write')\\npackages/providers/index.js:144:    const { pool, created } = reconcileProviderKey(config.llm.pools, req?.body?.key)\\npackages/providers/index.js:150:export function updateProvider(req) {\\npackages/providers/index.js:154:   * @description Updates a provider's title, description, endpoint, key, catalog, purpose and weight.\\npackages/providers/index.js:156:  requirePermission(req, 'providers.catalog.write')\\npackages/providers/index.js:161:    if (!current) return { status: 404, data: { error: 'Provider not found.' } }\\npackages/providers/index.js:170:export function toggleProvider(req) {\\npackages/providers/index.js:174:   * @description Enables or disables a provider, including the managed ThinkIac provider.\\npackages/providers/index.js:176:  requirePermission(req, 'providers.catalog.write')\\npackages/providers/index.js:180:    if (!pool) return { status: 404, data: { error: 'Provider not found.' } }\\npackages/providers/index.js:188:export function removeProvider(req) {\\npackages/providers/index.js:192:   * @description Removes an unmanaged provider. The default ThinkIac provider can only be disabled.\\npackages/providers/index.js:194:  requirePermission(req, 'providers.catalog.manage')\\npackages/providers/index.js:198:    if (index < 0) return { status: 404, data: { error: 'Provider not found.' } }\\npackages/providers/index.js:199:    if (isProtected(config.llm.pools[index])) return { status: 403, data: { error: 'The default ThinkIac provider cannot be removed; it can only be disabled.' } }\\npackages/providers/index.js:210:   * @description Clears failures and invalidation for one provider slot.\\npackages/providers/index.js:212:  requirePermission(req, 'providers.catalog.write')\\npackages/thinkiac-provider/installation.js:3:export async function registerInstallationCredential({ auth, provider, token, creditMicros = 0 }) {\\npackages/thinkiac-provider/installation.js:5:  if (!parsed) return { status: 400, error: 'Invalid installation key.' };\\npackages/thinkiac-provider/installation.js:7:  if (credential && !verifyProxyToken(token, credential)) return { status: 409, error: 'Installation key ID is already registered.' };\\npackages/thinkiac-provider/installation.js:12:  const userId = credential?.userId || `installation:${parsed.tokenId}`;\\npackages/thinkiac-provider/installation.js:17:  let wallet = provider.providerWallet.findOne({ userId });\\npackages/thinkiac-provider/installation.js:18:  if (!wallet) wallet = await provider.providerWallet.push({ userId, balanceMicros: creditMicros, spentMicros: 0 });\\npackages/thinkiac-provider/package.json:2:  \\\"name\\\": \\\"thinkiac-provider\\\",\\npackages/thinkiac-provider/package.json:5:  \\\"description\\\": \\\"Public OpenAI-compatible ThinkIac model provider\\\",\\npackages/thinkiac-provider/package.json:7:    \\\"name\\\": \\\"ThinkIac Provider\\\",\\npackages/thinkiac-provider/package.json:10:      \\\"id\\\": \\\"thinkiac-provider\\\",\\npackages/thinkiac-provider/package.json:11:      \\\"label\\\": \\\"ThinkIac Provider\\\",\\npackages/providers/providers.js:2:  thinkiac: { label: 'ThinkIac', provider: 'thinkiac', base_url: 'https://thinkiac.cloud/thinkiac-provider/v1', model: 'orbit' },\\npackages/providers/providers.js:3:  openrouter: { label: 'OpenRouter', provider: 'openrouter', base_url: 'https://openrouter.ai/api/v1', model: 'openrouter/auto' },\\npackages/providers/providers.js:4:  openai: { label: 'OpenAI', provider: 'openai', base_url: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },\\npackages/providers/providers.js:5:  'antigravity-openai': { label: 'Antigravity (OpenAI API)', provider: 'openai', base_url: 'http://127.0.0.1:8082/v1', model: 'gemini-4-carbon-medium', models: [\\npackages/providers/providers.js:10:  'gemini-web2api': { label: 'Gemini Web (anônimo)', provider: 'gemini-web2api', base_url: 'http://127.0.0.1:8081/v1', model: 'gemini-3.6-flash', models: [\\npackages/providers/providers.js:18:  compatible: { label: 'OpenAI-compatible API', provider: 'openai', base_url: '', model: '' },\\npackages/providers/providers.js:23:export function providerForKey(value) {\\npackages/providers/providers.js:25:  if (!THINKIAC_KEY.test(key)) throw new Error('This key cannot be identified automatically. Use the full provider editor.')\\npackages/providers/providers.js:29:    // lets loading a new key repair an existing installation instead of\\npackages/providers/providers.js:33:    description: 'Managed ThinkIac provider, configured from its API key.',\\npackages/providers/providers.js:34:    provider: 'thinkiac',\\npackages/providers/providers.js:37:    model: 'orbit',\\npackages/providers/providers.js:38:    models: [{\\npackages/providers/providers.js:49:export function reconcileProviderKey(pools, value) {\\npackages/providers/providers.js:50:  const inferred = providerForKey(value)\\npackages/providers/providers.js:51:  const managed = pools.filter(pool => poolIsManaged(pool) || (pool?.id === 'default' && pool?.provider === 'thinkiac'))\\npackages/providers/providers.js:59:  // /billing/v1 and model `auto`. Preserve the record for compatibility, but\\npackages/providers/providers.js:60:  // make it inert and remove the obsolete public model from its catalog.\\npackages/providers/providers.js:64:    legacy.provider = 'thinkiac'\\npackages/providers/providers.js:66:    legacy.model = 'orbit'\\npackages/providers/providers.js:67:    legacy.models = inferred.models\\npackages/providers/providers.js:83:  return pool?.managed === true && pool?.provider === 'thinkiac'\\npackages/providers/providers.js:93:  return pool?.id || `name:${String(pool?.name || pool?.provider || '')}`\\npackages/providers/providers.js:97:  const models = Array.isArray(pool?.models) ? pool.models : []\\npackages/providers/providers.js:112:        model: typeof entry === 'object' ? entry.model ?? null : null,\\npackages/providers/providers.js:116:    models: models.map((model) => typeof model === 'string' ? { id: model } : model),\\npackages/providers/providers.js:122:  if (!pool || pool.provider === 'thinkiac') return false\\npackages/providers/providers.js:123:  if (String(pool.provider || '').endsWith('-cli')) return pool.remote_api === true\\npackages/providers/providers.js:128:  if (!Array.isArray(entries)) throw new Error('providers must be an array.')\\npackages/providers/providers.js:129:  const requested = new Map(entries.map(entry => [cleanText(entry?.id, 'Provider ID', { required: true }), entry]))\\npackages/providers/providers.js:131:    if (!pools.some(pool => poolRef(pool) === id)) throw new Error(`Provider not found: ${id}.`)\\npackages/providers/providers.js:136:    if (pool.provider === 'thinkiac' && entry.enabled === true) throw new Error('The ThinkIac provider cannot serve Orbit recursively.')\\npackages/providers/providers.js:145:  const base = String(value || 'provider').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'provider'\\npackages/providers/providers.js:152:export function toModel(input) {\\npackages/providers/providers.js:153:  // Preserve provider/model-specific metadata that this generic editor does not\\npackages/providers/providers.js:158:  const id = cleanText(input?.id, 'Model ID', { required: true })\\npackages/providers/providers.js:159:  const name = cleanText(input?.name, 'Model title')\\npackages/providers/providers.js:204:      ...(cleanText(slot.model, 'Slot model') ? { model: cleanText(slot.model, 'Slot model') } : {}),\\npackages/providers/provi\n\n[tool result truncated] original_chars=41076 kept_chars=24000",
+      "bagEvidence": {
+        "revision": 10,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:43.629Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-f4438487-2c63-42df-9222-5035202d9af6",
+          "type": "function",
+          "function": {
+            "name": "list_runtime_tools",
+            "arguments": "{\"package\":\"thinkiac-provider\",\"query\":\"gateway\",\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:47.270Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-f4438487-2c63-42df-9222-5035202d9af6",
+      "content": "{\n  \"success\": true,\n  \"query\": \"gateway\",\n  \"package\": \"thinkiac-provider\",\n  \"tools\": [],\n  \"total\": 0,\n  \"returned\": 0,\n  \"truncated\": false,\n  \"cache_valid\": false\n}",
+      "bagEvidence": {
+        "revision": 13,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:47.394Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-427af58d-b7de-4a3a-b8a7-5ef3726e87b4",
+          "type": "function",
+          "function": {
+            "name": "list_runtime_tools",
+            "arguments": "{\"package\":\"providers\",\"query\":\"list providers\",\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:47.468Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-427af58d-b7de-4a3a-b8a7-5ef3726e87b4",
+      "content": "{\n  \"success\": true,\n  \"query\": \"list providers\",\n  \"package\": \"providers\",\n  \"tools\": [],\n  \"total\": 0,\n  \"returned\": 0,\n  \"truncated\": false,\n  \"cache_valid\": false\n}",
+      "bagEvidence": {
+        "revision": 16,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:47.591Z"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "mcp-23af04cc-85d3-43b3-9d10-fe6309fc1c01",
+          "type": "function",
+          "function": {
+            "name": "run_runtime_tool",
+            "arguments": "{\"package\":\"engineer\",\"tool\":\"run_shell\",\"args\":{\"command\":\"cat packages/thinkiac-provider/package.json\",\"cwd\":\"/root/code/ThinkIac/apps/thinkiac\",\"sessionId\":\"rg7gfbjvjwlb\"},\"sessionId\":\"rg7gfbjvjwlb\"}"
+          }
+        }
+      ],
+      "createdAt": "2026-11-30T23:34:47.657Z"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mcp-23af04cc-85d3-43b3-9d10-fe6309fc1c01",
+      "content": "{\n  \"success\": true,\n  \"package\": \"engineer\",\n  \"tool\": \"run_shell\",\n  \"output\": {\n    \"success\": true,\n    \"command\": \"cat packages/thinkiac-provider/package.json\",\n    \"stdout\": \"{\\n  \\\"name\\\": \\\"thinkiac-provider\\\",\\n  \\\"version\\\": \\\"1.0.1\\\",\\n  \\\"type\\\": \\\"module\\\",\\n  \\\"description\\\": \\\"Public OpenAI-compatible ThinkIac model provider\\\",\\n  \\\"manifest\\\": {\\n    \\\"name\\\": \\\"ThinkIac Provider\\\",\\n    \\\"color\\\": \\\"bg-neutral-800\\\",\\n    \\\"menu\\\": {\\n      \\\"id\\\": \\\"thinkiac-provider\\\",\\n      \\\"label\\\": \\\"ThinkIac Provider\\\",\\n      \\\"target\\\": \\\"left\\\",\\n      \\\"view\\\": \\\"Index\\\",\\n      \\\"order\\\": 95,\\n      \\\"hidden\\\": false\\n    }\\n  },\\n  \\\"scripts\\\": { \\\"test\\\": \\\"node --test test/*.test.js\\\" }\\n}\",\n    \"stderr\": null,\n    \"status\": \"passed\",\n    \"exitCode\": 0,\n    \"durationMs\": 54,\n    \"timedOut\": false,\n    \"truncated\": false\n  },\n  \"outcome\": {\n    \"ok\": true,\n    \"value\": \"[Circular]\",\n    \"error\": null,\n    \"changedState\": null,\n    \"operationId\": null,\n    \"metrics\": {}\n  }\n}",
+      "bagEvidence": {
+        "revision": 19,
+        "taskId": "a393b1f9-50cb-4aaa-a064-32f1dbd50290"
+      },
+      "createdAt": "2026-11-30T23:34:47.851Z"
+    },
+    {
+      "content": "Sim, dá para controlar os modelos oferecidos. Pelo código disponível, o **ThinkIac Provider funciona como um gateway compatível com a API da OpenAI**: ele publica IDs de modelos e encaminha as chamadas para modelos configurados em outros provedores.\n\nO controle é feito em dois lugares:\n\n1. Em **Providers**, você configura as conexões e os modelos disponíveis em cada provedor.\n2. Em **ThinkIac Provider → Gateway models**, uma conta administradora pode criar ou editar um ID público, escolher suas rotas para os modelos configurados, ajustar prioridades e ativar ou desativar tanto as rotas quanto a publicação do modelo.\n\nO `orbit` é o modelo público padrão criado pelo gateway. Ele pode reunir várias rotas e selecionar um modelo disponível. O código também impede que o ThinkIac Provider encaminhe uma chamada para ele mesmo. A lista da API `/v1/models` retorna os modelos públicos habilitados. Veja [gateway.js](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/gateway.js) e [a interface do Provider](/root/code/ThinkIac/apps/thinkiac/packages/thinkiac-provider/views/Index.svelte:124).\n\n**Não encontrei indicação de que falte outro pacote para esse gerenciamento**: os pacotes `thinkiac-provider` e `providers` estão presentes no workspace. Você precisa, porém, ter provedores e modelos configurados para criar rotas úteis; o gateway não instala nem hospeda esses modelos por si só.\n\nA inspeção confirma o que está implementado no código local, mas não confirmei quais modelos estão configurados ou se essa versão está ativa no seu Runtime. A descoberta de ferramentas do Runtime para consultar o gateway não retornou resultados. Se a seção **Gateway models** não aparecer, confira primeiro se você está conectado como administrador.",
+      "model": "gpt-6.1-terra",
+      "provider": "codex-cli",
+      "role": "assistant",
+      "createdAt": "2026-11-30T23:34:56.811Z"
+    }
+  ],
+  "summary": null,
+  "created_at": "2026-11-30T23:31:40.311Z",
+  "title": "Configuração de modelos do Provider",
+  "title_message_count": 16,
+  "title_generated_at": "2026-11-30T23:35:57.201Z"
+}

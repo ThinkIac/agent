@@ -1,0 +1,24 @@
+{
+  "id": "dc1b0506-894d-48bb-a84a-50cbf368501f",
+  "taskId": "dc1b0506-894d-48bb-a84a-50cbf368501f",
+  "sessionId": "orbit-eva6fqhaue7e",
+  "message": "Conexão em tempo real demorou demais. e eu continuo teleportando e sumindo kkk]",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "9097ebd2-cfa6-462d-9b78-ff952fe10e93",
+  "bootId": "feb1098c-e1d0-4ebe-a71f-edb45abf14a0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-10T20:04:16.732Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-10T19:59:42.439Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-10T20:04:18.398Z",
+  "result": "Corrigi os três problemas localmente:\n\n- Confirmações atrasadas não reaplicam posições antigas.\n- Se o WebSocket travar, o movimento muda automaticamente para HTTP.\n- A fila de movimento é drenada imediatamente após cada confirmação.\n- Reconexões rápidas não suspendem nem fazem o avatar desaparecer.\n- O aviso “Conexão em tempo real demorou demais” não interrompe mais o controle.\n\nValidação: 39 testes focados passaram, incluindo timeout, reconexão, avatar, movimento, deltas e latências de 50 a 400 ms. A suíte ampla mantém a falha preexistente de munição, sem relação com esta correção.\n\nA correção ainda está local. É necessário limpar o cache e reiniciar o Runtime para ativá-la.",
+  "completedAt": "2026-09-10T20:04:18.398Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "6d5ae9a6-261c-4116-b156-d409c4110d14",
+  "taskId": "6d5ae9a6-261c-4116-b156-d409c4110d14",
+  "sessionId": "orbit-d4jl7qg8mrjj",
+  "message": "A versão ainda tem problemas ao subir local, com:\nBad state: SocketException: Status nativo: failed — bind failed: EADDRINUSE (Address already in use) A atualização foi revertida automaticamente para a versão anterior.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T15:50:47.412Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T15:42:12.277Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T15:50:47.419Z",
+  "result": "Corrigi a condição de corrida da porta 5040 e publiquei novo APK.\n\nA mudança agora confirma um `bind` real antes de iniciar o runtime novo, em vez de apenas tentar conectar. Isso evita o falso “porta livre” que causava `EADDRINUSE` e rollback.\n\n[Baixar ThinkIac 1.0.32+37](https://thinkiac.cloud/android/thinkiac/thinkiac.apk)\n\nLink versionado: [thinkiac-1.0.32-37.apk](https://thinkiac.cloud/android/thinkiac/thinkiac-1.0.32-37.apk)\n\nValidação: 12 testes de recuperação e runtime local aprovados, análise Flutter sem problemas e APK ZIP íntegro.\n\nSHA-256: `44ac053a315aadf8e5d3e90255049643fd1fb0c456a94aabb2685ed831e12369`",
+  "completedAt": "2026-09-23T15:50:47.419Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "759fdd81-3645-4f54-9934-e3a1295a96f5",
+  "taskId": "759fdd81-3645-4f54-9934-e3a1295a96f5",
+  "sessionId": "orbit-qxpce9z1xm41",
+  "message": "Faz sentido ter um provider de https://github.com/xtekky/gpt4free?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f3b3146-4a65-4f81-a0ef-494d1cf6a208",
+  "bootId": "b41268f9-ea5c-46c2-addb-51f85d11cd5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T04:41:26.493Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T04:41:02.690Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T04:41:29.742Z",
+  "result": "Faz sentido como provider experimental, mas não como base confiável da Aurora.\n\nO gpt4free agrega vários provedores e expõe API compatível com OpenAI, então a integração seria simples: um pool `g4f-local` apontando para o serviço local, com prioridade baixa e healthcheck curto. Ele pode ser útil para testes, tarefas descartáveis e fallback quando não houver crédito.\n\nMas há riscos relevantes:\n\n- Respostas e modelos podem oscilar ou parar sem aviso.\n- Alguns adaptadores dependem de automação de navegador, cookies ou login, o que é frágil e amplia a superfície de segurança.\n- Não é adequado para sessões com dados sensíveis, ações via tools ou automações importantes.\n- A licença é GPL-3.0, então devemos avaliar compatibilidade antes de embutir código dele no Runtime. Rodá-lo como serviço separado reduz o acoplamento, mas não elimina a avaliação jurídica.\n\nMinha recomendação: criar um provider opcional e desabilitado por padrão, isolado em Docker e acessível apenas por `localhost`. Permitir somente modelos/provedores explicitamente aprovados, sem cookies, sem login automatizado e sem tool calling. Assim ele vira uma fonte oportunista, não uma dependência do ThinkIac.\n\nO projeto confirma suporte a API OpenAI-compatible, Docker e adaptadores de múltiplos provedores. [Repositório oficial do gpt4free](https://github.com/xtekky/gpt4free)",
+  "completedAt": "2026-09-11T04:41:29.742Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "7ad6aca8-6b32-443a-bcbb-a1eae9044d8c",
+  "sessionId": "orbit-uvblm2l5g7xx",
+  "message": "O chat lá não tá funfando, Aurora tá com memory/session.js e memory.js? e tal?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1c5deaa4-aab9-427a-b38e-94f3bfe9aec0",
+  "bootId": "62bc0796-3168-45a3-bb71-9326afeb27bb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T04:32:34.590Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T04:30:43.588Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T04:32:38.149Z",
+  "result": "Os módulos estão corretos no Imobigs:\n\n- `aurora/memory/session.js` existe\n- `aurora/memory/history.js` existe\n- `memory.js` não é usado pela arquitetura atual\n\nEncontrei a causa do chat: o único provider habilitado é o `codex-cli`, mas o executável `codex` não existe dentro do container. Assim, o Aurora não consegue chamar modelo algum.\n\nPosso corrigir habilitando o pool OpenRouter já configurado, desabilitando o provider quebrado, reiniciando o tenant e testando uma mensagem real no chat. Confirma?",
+  "completedAt": "2026-09-02T04:32:38.149Z"
+}

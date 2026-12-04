@@ -1,0 +1,25 @@
+{
+  "id": "1aec50e7-70e6-4bd1-aec7-96a2a1a92359",
+  "taskId": "1aec50e7-70e6-4bd1-aec7-96a2a1a92359",
+  "sessionId": "19uu4cluc7uq",
+  "message": "Crie um plano para ajustar local e mandar um pr para o reposito certo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9b784a59-f346-48f3-afef-c368b84dd9d2",
+  "bootId": "feba447b-519a-4c13-a72f-a948bf2bdac2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-27T22:40:30.859Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-27T22:39:45.203Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-27T22:40:30.868Z",
+  "result": "## Plano para Maltese - Settings\n\n1. **Confirmar o destino do PR.** O remoto local aponta para `ThinkIac/ThinkIac`, e o GitHub confirmou que a branch `main` existe. A referência local dessa branch está desatualizada e, na versão disponível localmente, os arquivos do Maltese não aparecem. O primeiro passo é inspecionar a `main` atual em um clone gerenciado pelo pacote GitHub e confirmar que ela contém a integração. Se o código estiver em outro repositório ou branch, identificar a origem antes de preparar o PR. Trabalhar em uma branch isolada, pois o checkout atual tem muitas alterações pendentes.\n2. **Corrigir Settings → Sessions → Maltese.** Reproduzir a falha de ativação e revisar a ligação entre `MalteseSurface.svelte` e as ações declaradas em `packages/maltese/index.js`. Hoje, o formulário de padrões reaproveita a declaração de `maltese.save-session`, enquanto o backend também espera `maltese.save-defaults`. Corrigir o contrato do formulário, ajustar o layout para desktop e mobile e expor os dois níveis aceitos pelo backend, anonimização e pseudonimização.\n3. **Dar controle a cada sessão na InputBar do Shell.** Usar o mesmo protocolo de formulário do UI-Schema e o ID da sessão ativa. A regra proposta é usar o padrão global em sessões novas e existentes sem configuração própria. Uma sessão com escolha explícita preserva seu estado, inclusive quando estiver desativada.\n4. **Validar no Runtime local.** Ativar e desativar o padrão global, trocar o nível e recarregar a página para conferir a persistência. Abrir duas sessões, mudar uma pela InputBar e confirmar que a outra continua com o estado esperado. Conferir o layout nos dois tamanhos de tela e rodar os testes existentes dos componentes afetados.\n5. **Publicar e abrir o PR.** Revisar o diff, publicar apenas os arquivos da tarefa com `github_push`, confirmar a branch remota e abrir o PR com `github_create_pull_request` contra a base confirmada. Incluir o ID da tarefa, capturas do layout e os resultados da validação",
+  "completedAt": "2026-11-27T22:40:30.868Z"
+}

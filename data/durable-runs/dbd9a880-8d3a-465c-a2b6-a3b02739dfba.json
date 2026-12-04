@@ -1,0 +1,25 @@
+{
+  "id": "dbd9a880-8d3a-465c-a2b6-a3b02739dfba",
+  "taskId": "dbd9a880-8d3a-465c-a2b6-a3b02739dfba",
+  "sessionId": "e6hh3dx9kyo5",
+  "message": "Tentamos fazer Stick Stage mas não fluiu, ficou ultra complesso e ele demora muito para renderizar, embora seja bem completo a lib em si.\n\nMe dê outras libs interessantes para isso, vale lembrar que o mp4 não é o objetivo final se der pra renderizar tudo via navegador normal e mp4 apenas se necessário.\n\nCustomização (principalmente por IA) de cenas, coisas e etc deve ser crucial.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cbb33db0-3c08-42ea-8787-512e759aae1b",
+  "bootId": "b14eb216-c6a5-48ab-b116-c740e2c8db0b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T00:24:25.239Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T00:23:24.844Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T00:24:25.271Z",
+  "result": "Eu trocaria Stick Stage por uma solução focada em runtime web, não em render de vídeo.\n\nMinha recomendação principal: **PixiJS + GSAP + um formato próprio de cenas em JSON**.\n\n- **PixiJS** renderiza 2D no navegador com WebGL, com bom desempenho e interatividade. Serve para canvas, personagens, objetos, partículas, câmera e eventos. [Documentação](https://pixijs.download/dev/docs/rendering.html)\n- **GSAP** orquestra linhas do tempo, transições, entradas, ações e sincronização de cenas. [Documentação](https://gsap.com/docs/v3/GSAP/Timeline/)\n- A IA trabalha sobre um JSON validado, em vez de gerar código de animação livre. Exemplo: personagens, assets, posições, falas, expressões, ações e duração. Isso torna edição, preview, undo, persistência e renderização muito mais previsíveis.\n- MP4 vira exportação opcional, capturando o canvas ou reproduzindo a timeline em render dedicado.\n\nAlternativas relevantes:\n\n| Opção | Melhor para | IA e customização | Ponto de atenção |\n|---|---|---|---|\n| **PixiJS + GSAP** | Produto próprio de cenas 2D, personagens, efeitos e editor | Excelente, pois vocês definem o schema JSON | Vocês constroem editor e sistema de rigs |\n| **Rive** | Personagens e interfaces 2D interativas, leves e muito polidas | Boa para controlar inputs, estados e variantes | O formato `.riv` e a autoria ficam mais presos ao ecossistema Rive |\n| **Spine + PixiJS** | Personagens 2D articulados, com animações reutilizáveis | Boa para IA escolher skins, animações e parâmetros | Requer o editor Spine e licença; menos adequado para montar cenários livres |\n| **Theatre.js + PixiJS ou Three.js** | Timeline visual profissional para cenas existentes | Boa para IA alterar propriedades conhecidas | É orquestrador, não renderer nem sistema de personagens |\n| **Motion Canvas** | Animações explicativas e motion graphics programáticos | Excelente para IA editar TypeScript estruturado | Continua mais próximo de produção de vídeo que de uma experiência interativa |\n| **Rive** | Compo",
+  "completedAt": "2026-11-02T00:24:25.271Z"
+}

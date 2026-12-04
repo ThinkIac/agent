@@ -1,0 +1,25 @@
+{
+  "id": "6316a068-8243-49af-9af0-55040031bb6c",
+  "taskId": "6316a068-8243-49af-9af0-55040031bb6c",
+  "sessionId": "orbit-wet279va1zzw",
+  "message": "Hoje sinto muito delay para resposta e não parece nada fluido, por isso sugeri isso, acho que preciso de um modelo de voz que eu consiga deliberadamente ouvir o steam da resposta e ir falando em sequência sem precisar de gambiarra",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T20:24:16.690Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T20:22:25.907Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T20:24:16.707Z",
+  "result": "Sim. O que você busca é um modelo de conversa voz-a-voz em tempo real, não outro TTS local.\n\nHoje o app ainda depende de: fala → transcrição → Runtime gerar texto → esperar uma frase completa → sintetizar e tocar. Embora exista fila de frases, ela só começa quando chega texto suficiente, e o Runtime pode entregar tudo apenas no `done`. Isso explica a sensação de atraso. [Fluxo atual](/root/code/ThinkIac/apps/mobile/lib/assistant/assistant_voice.dart:164) e [controle do stream](/root/code/ThinkIac/apps/mobile/lib/assistant/turn_controller.dart:90).\n\nA arquitetura certa seria:\n\n`microfone Android ↔ WebRTC ↔ modelo realtime ↔ áudio já reproduzindo`\n\nEla permite o modelo começar a falar enquanto formula o restante, detectar que você voltou a falar e interromper a própria resposta. Sem gerar WAVs, segmentar frases ou manter uma fila de TTS no app.\n\nEu usaria um serviço Realtime remoto com WebRTC para isso. A documentação oficial recomenda WebRTC para apps mobile e entrega o áudio do modelo diretamente como faixa de mídia, com suporte a interrupção e conversa full-duplex. [OpenAI Realtime via WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc) e [conversas em tempo real](https://developers.openai.com/api/docs/guides/realtime-conversations).\n\nO PersonaPlex poderia cumprir esse papel, mas exigiria nossa própria infraestrutura pesada de GPU e ainda traz risco de qualidade em português. Não resolve melhor o problema de produto do que um Realtime já operado.\n\nMinha recomendação é trocar o modo de conversa por voz para Realtime/WebRTC e manter o Supertonic apenas como fallback offline. O Runtime atual continuaria responsável por ferramentas e ações, mas o áudio deixaria de esperar a resposta textual completa.",
+  "completedAt": "2026-10-12T20:24:16.707Z"
+}

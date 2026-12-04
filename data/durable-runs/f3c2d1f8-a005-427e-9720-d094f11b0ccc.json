@@ -1,0 +1,23 @@
+{
+  "id": "f3c2d1f8-a005-427e-9720-d094f11b0ccc",
+  "sessionId": "orbit-hx6etr817bqj",
+  "message": "O que temos sobre \"Mapa de Calor\"?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T20:59:38.469Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T20:58:22.019Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T20:59:38.800Z",
+  "result": "Temos um MVP funcional no pacote `ui-analytics`, com coleta global já gerando dados.\n\nEle registra por pacote e view:\n\n- Aberturas, tempo ativo e cliques.\n- Heatmap por coordenadas percentuais da viewport.\n- Filtros de período, pacote e tela no painel Analytics.\n- Dados agregados no tenant, sem texto digitado, DOM, URLs, seletores ou identificador persistente.\n\nA privacidade já exclui inputs, áreas editáveis, terminal/xterm, regiões sensíveis e elementos com `data-analytics-ignore`.\n\nHá dados coletados hoje: 92 buckets agregados e 2.894 células de heatmap. Exemplos: Shell, WhatsApp Manager, Terminal, File Manage, Codex e Main Site.\n\nO coletor é injetado globalmente pelo bootstrap do runtime em [index.js](/root/code/ThinkIac/apps/thinkiac/index.js:5), e o painel está em [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/ui-analytics/views/Home.svelte:24). Os 3 testes atuais passam.\n\nPonto importante: o pacote e a alteração de bootstrap ainda estão sem commit no Git.",
+  "completedAt": "2026-09-05T20:59:38.800Z"
+}

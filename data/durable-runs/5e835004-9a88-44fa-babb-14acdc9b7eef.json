@@ -1,0 +1,24 @@
+{
+  "id": "5e835004-9a88-44fa-babb-14acdc9b7eef",
+  "taskId": "5e835004-9a88-44fa-babb-14acdc9b7eef",
+  "sessionId": "orbit-cmldi0dw89sk",
+  "message": "Perfeito, implemente os ajustes nos pacotes e depois crie o pacote que faz essa oquestrao pre ordenada, a campanha deve considerar receber ou uma, ou várias caixas de WhatsApp Manager ou Inbox.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cc104576-8333-40c3-839a-679473a5fae4",
+  "bootId": "18abef1f-9987-45e7-970a-46370937e4fb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T23:01:41.435Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T22:52:23.400Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T23:01:41.444Z",
+  "result": "Implementação concluída localmente.\n\nPrincipais entregas:\n\n- `cnpj-scraper` agora aceita `targetDates`, mantendo compatibilidade com `dateStart/dateEnd`.\n- Filtros locais liberados para natureza jurídica, UF e cidade.\n- Eventos emitidos:\n  - `cnpj-scraper:completed`\n  - `cnpj-scraper:failed`\n  - `cnpj-scraper:cancelled`\n- Eventos incluem correlação por `jobId`, `runId` e `presetId`, sem expor caminho absoluto do CSV.\n- Novo pacote [daily-prospecting](/root/code/ThinkIac/apps/thinkiac/packages/daily-prospecting/package.json) com:\n  - execução diária às 07:00;\n  - fuso configurável;\n  - snapshot imutável do pré-set;\n  - prevenção de execução duplicada;\n  - histórico das últimas 200 execuções;\n  - execução manual;\n  - suporte a várias caixas do WhatsApp Manager e Inbox;\n  - campanhas Meta separadas por instância;\n  - caixas QR agrupadas;\n  - múltiplas caixas Inbox organizadas como lanes;\n  - modo rascunho ou lançamento automático com autorização persistente.\n- Nova interface em [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/daily-prospecting/views/Home.svelte).\n- Eventos do scraper adicionados ao catálogo do Flows.\n\nProteções preservadas:\n\n- Inbox exige `{{unsubscribe}}`, URL pública HTTPS e consentimento auditável ou exceção explicitamente confirmada.\n- Meta exige template aprovado e configuração das variáveis.\n- CSV vazio, cancelamento, falha ou ausência de contatos válidos não lança campanha.\n- Alterações no pré-set só afetam a próxima execução.\n\nValidação:\n\n- 5 testes do novo pacote aprovados.\n- 3 testes de datas-alvo do scraper aprovados.\n- 24 testes relacionados às campanhas WhatsApp e Inbox aprovados.\n- View Svelte compilada.\n- Módulo principal carregado corretamente.\n- `git diff --check` aprovado.\n\nNenhuma campanha real foi lançada, pois o pré-set ainda precisa ser preenchido com filtros, mensagem e caixas de saída. Também não reiniciei nem publiquei o Runtime. Preservei as demais alterações já existentes no workspace.",
+  "completedAt": "2026-09-24T23:01:41.444Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "f2bd201a-67f4-4a6b-9017-22ff247dbeb2",
+  "taskId": "f2bd201a-67f4-4a6b-9017-22ff247dbeb2",
+  "sessionId": "orbit-cfv8cfzgtt54",
+  "message": "Confere mais, em relação a edge e pro, em Edge primeiro, a versão apps/mobile já tem todas features? Ele era um poc para migrar para o local original.\n\nSe sim, planeja em apagar esse cara sem danificar os outros",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T00:18:20.092Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T00:15:35.812Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:18:20.812Z",
+  "result": "Não é seguro apagar Edge e Pro agora como um bloco.\n\nPara o Edge, sim: o `apps/mobile` é o sucessor funcional e tem o Runtime Local, Cloud, recuperação/rollback, ponte Android via ADB, terminal limitado, voz, assistente nativo e mais recursos que o POC. Os 49 testes Flutter do mobile passaram.\n\nPara o Pro, ainda não há equivalência completa. O runtime dele inclui `agenda`, `calculator`, `desktop`, `desktop-control`, `image-to-pdf`, `media-library`, `openrouter` e `sheet-editor`, que não estão no bundle local atual. Ele também usa Shizuku, enquanto o mobile adotou ADB local, uma substituição arquitetural intencional, mas não idêntica.\n\nO Edge ainda não pode ser removido diretamente porque o mobile importa o empacotador dele em [release-local-runtime.mjs](/root/code/ThinkIac/apps/mobile/scripts/release-local-runtime.mjs:15), e o Flutter Studio ainda o registra como projeto.\n\nPlano seguro para remover somente o Edge:\n\n1. Mover o `runtime-template` e os scripts de geração do Edge para `apps/mobile`, tornando o mobile a fonte canônica.\n2. Atualizar o script de release do mobile, README e blueprints para não referenciar `prototypes/thinkiac_edge`.\n3. Remover o projeto Edge do registro do Flutter Studio.\n4. Gerar um runtime Local pelo novo caminho, validar smoke test e rodar os testes do mobile.\n5. Preservar `public/edge` temporariamente para APKs Edge antigos ainda instalados. Ele contém o manifesto e releases OTA legadas.\n6. Só então apagar `apps/thinkiac/prototypes/thinkiac_edge`.\n\nHá um ponto importante de espaço: o Edge ocupa 5,6 GB, mas é ignorado pelo Git, portanto apagá-lo depois da migração não terá recuperação via Git. Além disso, encontrei arquivos residuais em `public/edge/runtime` e um APK antigo em `prototypes/public/android/thinkiac-edge`; não toquei neles.",
+  "completedAt": "2026-09-23T00:18:20.812Z"
+}

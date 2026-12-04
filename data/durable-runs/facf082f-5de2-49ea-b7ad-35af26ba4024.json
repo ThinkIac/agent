@@ -1,0 +1,25 @@
+{
+  "id": "facf082f-5de2-49ea-b7ad-35af26ba4024",
+  "taskId": "facf082f-5de2-49ea-b7ad-35af26ba4024",
+  "sessionId": "orbit-n6uvkist810x",
+  "message": "Explore tudo precisamos atualizar a imagem com base na mais nova",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T23:20:49.183Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T23:16:07.144Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T23:20:49.200Z",
+  "result": "A imagem mais nova já está publicada e configurada no Cloud:\n\n- Tag: `2026.10.03-essential`\n- Digest ativo: `sha256:fdf3dfe3357ddc3ba8713d722d355c168c3c2c3e1c3bcf068b892d94e14b9743`\n- Configuração efetiva: `packages/cloud/.env`\n- Ela usa Node 22.23.3 e inclui Agent, Shell, Hermes e `pkgmgr` 1.1.3.\n\nO problema não é falta de publicação nem a referência do Cloud. A imagem nova tem falhas que impedem uma promoção segura:\n\n- `file-manage` requer `tar`, ausente na imagem.\n- `specialists` requer `inflect`, ausente.\n- `thinkiac-provider` importa `packages/auth/proxy_credentials.js`, mas o arquivo não é copiado.\n- O scanner do Lógos falha ao carregar módulos ESM do Agent concorrentemente.\n- Módulos de sistema da Shell tentam carregar dependências que não pertencem ao tenant.\n\nHá tenants antigos em `sha256:f6fc…` e um tenant recente já iniciado com `sha256:fdf3…`. Portanto, os antigos podem ser contas existentes ou estoque criado antes da troca. O pool deveria descartar estoque incompatível durante a reposição, mas não é seguro forçar isso enquanto a imagem atual estiver incompleta.\n\nValidação aprovada: 12 testes do contrato da imagem e 52 testes de Cloud/pool/release.\n\nPróximo passo recomendado: corrigir o Dockerfile e as dependências da imagem, gerar uma release nova, testar o boot real do tenant, publicar por uma tag nova e então promover o novo digest, drenando apenas o pool livre antigo.",
+  "completedAt": "2026-10-05T23:20:49.200Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a5c87d61-0cbc-407e-9e66-f6f298e08727",
+  "taskId": "a5c87d61-0cbc-407e-9e66-f6f298e08727",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Agora preciso de uma revisão no Terminal no aplicativo, o Bridge parece não funciona, o Ota atual ou algo, eu queria rodar no memso nível de terminal onde o próprio Runtime está rodando",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T03:28:07.213Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T03:21:47.675Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T03:28:07.231Z",
+  "result": "Revisei e corrigi o Terminal Android para operar no mesmo ambiente do Runtime local.\n\nPrincipais ajustes:\n\n- Terminal usa PTY nativo, sem depender da Bridge ADB.\n- Shell inicia no diretório da versão OTA ativa do Runtime.\n- `$HOME` continua isolado por perfil, preservando credenciais e histórico.\n- O addon nativo não sobrescreve mais `$HOME` com o diretório de trabalho.\n- O smoke test agora rejeita releases com `pty: false`.\n\nArquivos centrais:\n\n- [runtime.js](/root/code/ThinkIac/apps/thinkiac/packages/android-shell/lib/runtime.js:11)\n- [prefix.js](/root/code/ThinkIac/apps/thinkiac/packages/android-shell/lib/prefix.js:50)\n- [android-pty.cpp](/root/code/ThinkIac/apps/mobile/android/app/src/main/cpp/android-pty.cpp:148)\n- [validate_runtime_smoke.mjs](/root/code/ThinkIac/apps/mobile/scripts/local-runtime/validate_runtime_smoke.mjs:108)\n\nValidação:\n\n- 10 testes de backend aprovados.\n- 8 testes do Terminal/Svelte aprovados.\n- APK debug compilado com sucesso.\n- APK contém `libandroid-pty.so`, `libnode.so` e `libedge_node.so`.\n- Addon exporta corretamente `napi_register_module_v1`.\n- APK gerado em [app-debug.apk](/root/code/ThinkIac/apps/mobile/build/app/outputs/apk/debug/app-debug.apk).\n\nLimitações: nenhum aparelho apareceu em `adb devices`, então ainda não validei uma sessão PTY real no Android. Também não gerei nem publiquei um OTA; a correção está local no código e no APK debug.",
+  "completedAt": "2026-10-11T03:28:07.231Z"
+}

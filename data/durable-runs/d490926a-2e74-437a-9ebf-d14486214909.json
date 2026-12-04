@@ -1,0 +1,25 @@
+{
+  "id": "d490926a-2e74-437a-9ebf-d14486214909",
+  "taskId": "d490926a-2e74-437a-9ebf-d14486214909",
+  "sessionId": "btp8ef8gprlt",
+  "message": "Como é esse protocolos do Creative e o que dá pra fazer, mostra um exemplo \n\n\nE como expandir?\n\nComo é esse protocolos do Creative e o que dá pra fazer, mostra um exemplo \n\n\nE como expandir?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T21:05:02.744Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T21:04:35.509Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T21:05:02.850Z",
+  "result": "O `thinkiac.creative-spec` é um JSON para descrever artes e vídeos por camadas: tamanho, duração, fundo, textos, formas, ícones, imagens, mídia e animações.\n\nExemplo simples de vídeo vertical:\n\n```json\n{\n  \"protocol\": \"thinkiac.creative-spec\",\n  \"version\": \"2.0\",\n  \"document\": {\n    \"name\": \"Lançamento\",\n    \"width\": 1080,\n    \"height\": 1920,\n    \"duration\": 8,\n    \"fps\": 30\n  },\n  \"canvas\": {\n    \"background\": {\n      \"type\": \"gradient\",\n      \"color\": \"#111827\",\n      \"color2\": \"#7C3AED\",\n      \"angle\": 135\n    }\n  },\n  \"layers\": [\n    {\n      \"id\": \"titulo\",\n      \"type\": \"text\",\n      \"value\": \"Crie com\\nmais clareza\",\n      \"x\": 0.5,\n      \"y\": 0.3,\n      \"textAlign\": \"center\",\n      \"fontSize\": 96,\n      \"weight\": 700,\n      \"color\": \"#FFFFFF\",\n      \"animation\": {\n        \"enter\": \"slide-up\",\n        \"enterDuration\": 0.45\n      }\n    },\n    {\n      \"id\": \"icone\",\n      \"type\": \"iconify\",\n      \"icon\": \"lucide:sparkles\",\n      \"x\": 0.5,\n      \"y\": 0.62,\n      \"scale\": 0.15,\n      \"color\": \"#FFFFFF\"\n    }\n  ]\n}\n```\n\nO que ele permite:\n\n- Artes estáticas, posts, thumbnails, capas e ícones.\n- Vídeos, com duração, FPS e animações.\n- Camadas `text`, `shape`, `iconify`, `image`, `video` e `audio`.\n- Fundos sólidos, gradientes e transparência.\n- Keyframes para posição, escala, rotação e opacidade.\n- Entrada e saída de elementos.\n- Sincronização temporal de áudio e vídeo.\n\nAs coordenadas são relativas: `x: 0.5, y: 0.5` representa o centro da tela. A ordem das camadas define qual fica na frente.\n\nPara expandir, há três caminhos:\n\n1. Dados próprios sem alterar o Canvas, via extensões:\n\n```json\n{\n  \"metadata\": {\n    \"extensions\": {\n      \"minhaEmpresa\": {\n        \"campaignId\": \"campanha-2026\",\n        \"approvalStatus\": \"draft\"\n      }\n    }\n  }\n}\n```\n\n2. Propriedade nova em uma camada existente, como `shadow` em texto. Isso requer suporte no validador, preview, renderização SVG/MP4 e testes.\n\n3. Tipo de camada novo, como `chart`, `subtitle` ou `particle`. Também exige va",
+  "completedAt": "2026-11-09T21:05:02.847Z"
+}

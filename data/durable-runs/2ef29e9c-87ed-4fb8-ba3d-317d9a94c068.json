@@ -1,0 +1,25 @@
+{
+  "id": "2ef29e9c-87ed-4fb8-ba3d-317d9a94c068",
+  "taskId": "2ef29e9c-87ed-4fb8-ba3d-317d9a94c068",
+  "sessionId": "orbit-hfn896jbzac1",
+  "message": "Parece ter um bug no WidgetMenu, porque eu vejo um monte em si que nao deveria ser, ou todos esses tao declarados? a maioria abre a pagina inicial do pacote",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4f7949aa-6286-423d-b3bb-f7338fcd6fbb",
+  "bootId": "5050b54f-b0f1-4724-81cb-751bd77d2841",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-23T02:15:10.290Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-23T02:12:53.853Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-23T02:15:10.335Z",
+  "result": "Sim, é um bug de classificação no `WidgetMenu`.\n\nO que confirmei:\n\n- 27 pacotes declaram `manifest.menu`.\n- O Desktop transforma automaticamente todos eles em “Widget de Menu”.\n- 22 usam `Index`, `Home` ou a view padrão. Por isso abrem a página inicial do pacote.\n- 3 menus marcados como `hidden: true` também aparecem indevidamente.\n- Nenhum desses 27 declarou explicitamente `menu.workCanvas`.\n\nOu seja, eles foram declarados para o menu lateral da Aurora, não necessariamente como widgets do Desktop. O erro está em [apps.js](/root/code/ThinkIac/apps/thinkiac/packages/desktop/views/lib/apps.js:133), onde todo `manifest.menu` é adaptado para o canvas.\n\nA correção adequada é exigir ativação explícita, como `menu.workCanvas`, e respeitar `menu.hidden`. Não alterei o código ainda, pois o pedido foi de diagnóstico.",
+  "completedAt": "2026-10-23T02:15:10.335Z"
+}

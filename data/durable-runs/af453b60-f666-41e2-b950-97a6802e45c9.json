@@ -1,0 +1,26 @@
+{
+  "id": "af453b60-f666-41e2-b950-97a6802e45c9",
+  "taskId": "af453b60-f666-41e2-b950-97a6802e45c9",
+  "sessionId": "orbit-imhwu8ecrt8w",
+  "message": ".",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4b9db8ed-de8b-4279-823b-7f4930c50ff4",
+  "bootId": "5eb8d157-9b6e-4a6f-86b2-14b218953b36",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T05:03:11.521Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T05:00:23.523Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T05:03:11.589Z",
+  "recoveredAt": "2026-10-25T05:02:20.935Z",
+  "result": "A ideia é forte porque transforma a live em uma “instância jogável”: o vídeo é comum, mas a experiência é personalizada por espectador.\n\nO diferencial técnico seria uma API de cenas:\n\n- o criador transmite vídeo;\n- a cena declara elementos interativos, posições, regras e público-alvo;\n- cada cliente renderiza seu overlay individual;\n- o servidor valida todas as ações e atualiza o estado coletivo ou privado.\n\nExemplo de evento:\n\n```json\n{\n  \"type\": \"tap_zone\",\n  \"zone\": { \"x\": 0.72, \"y\": 0.38, \"width\": 0.12, \"height\": 0.16 },\n  \"audience\": \"random_20_percent\",\n  \"reward\": { \"points\": 10 },\n  \"durationMs\": 2500\n}\n```\n\nEu começaria com interações que tolerem latência: toque em zonas, votação, escolhas, coleta, digitação e desafios assíncronos curtos. “Correr” ou reflexo preciso só faz sentido depois, com WebRTC e sincronização de relógio.\n\nA proposta poderia ser posicionada como: “um feed vertical de lives em que cada espectador joga uma versão diferente da mesma transmissão.”\n\nO próximo passo mais útil seria desenhar o MVP em telas e definir as entidades da API: `live`, `scene`, `overlay`, `action`, `player_state`, `shared_state` e `reward`.",
+  "completedAt": "2026-10-25T05:03:11.589Z"
+}

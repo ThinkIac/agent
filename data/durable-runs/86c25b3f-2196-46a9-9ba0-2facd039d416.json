@@ -1,0 +1,25 @@
+{
+  "id": "86c25b3f-2196-46a9-9ba0-2facd039d416",
+  "taskId": "86c25b3f-2196-46a9-9ba0-2facd039d416",
+  "sessionId": "q4ky3sfdi80z",
+  "message": "Agora olhe para o front-end do Shell, hoje ele não parece deixar clara como está funcionando, ele segue a ideia anterior e pad~rao de fazer appéndice de prompts dos especialistas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cda09bc-dd52-425f-bae2-1bc70da59d54",
+  "bootId": "a7fde17b-a64e-4d27-b5e0-b318330bcaeb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T21:10:28.587Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T21:09:06.965Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T21:10:28.627Z",
+  "result": "Você está certo: a UI do Shell precisa abandonar a metáfora de “anexar prompt de especialista”.\n\nO modelo atual é outro:\n\n```text\npedido → perfis elegíveis → decisor → ação conforme o modo de ativação\n```\n\nA interface deveria deixar explícito:\n\n- Quais perfis estão habilitados para a consulta.\n- Se algum perfil foi escolhido, e por quê.\n- Qual modo está ativo:\n  - **Prompt:** agente pede confirmação antes de consultar.\n  - **On-demand:** só consulta quando você solicitar.\n  - **Shadow:** avalia em silêncio, sem executar a consulta.\n  - **Automatic:** consulta automaticamente quando houver relevância.\n- O resultado da consulta como uma etapa separada, não como texto “colado” ao prompt principal.\n\nA sugestão visual é exibir um bloco compacto por interação, por exemplo: “Especialistas · Automático · 1 perfil selecionado”, expansível para mostrar decisão, perfil usado e resultado. Em `Shadow`, mostrar somente telemetria/diagnóstico, deixando claro que nada foi delegado.\n\nNão alterei arquivos porque o executor local está indisponível neste momento: toda tentativa de leitura falha em `spawn /bin/bash ENOENT`, e não há snapshot da tela conectado para inspeção visual. Assim, não seria seguro afirmar quais trechos do `packages/shell` precisam mudar ou aplicar um patch às cegas.",
+  "completedAt": "2026-11-30T21:10:28.627Z"
+}

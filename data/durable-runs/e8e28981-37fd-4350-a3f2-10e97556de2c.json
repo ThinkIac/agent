@@ -1,0 +1,25 @@
+{
+  "id": "e8e28981-37fd-4350-a3f2-10e97556de2c",
+  "taskId": "e8e28981-37fd-4350-a3f2-10e97556de2c",
+  "sessionId": "rygueah3c1n2",
+  "message": "Como os pacotes Embedidngs e OCR funcionam? Faz sentido eles passarem a ser Default do ThinkIac?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "7d087133-93a8-4b93-90a1-88b4b8db1e48",
+  "bootId": "f8204041-fea4-4097-b3fa-056f73949b46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T05:18:32.459Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T05:16:09.409Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T05:18:32.787Z",
+  "result": "Sim, mas com pesos diferentes.\n\n| Pacote | Como funciona | Virar Default? |\n|---|---|---|\n| Embeddings | Índice semântico compartilhado. Separa dados por coleção, quebra textos em trechos, evita reindexação por hash e busca combinando similaridade vetorial com termos exatos. Sem provider vetorial, degrada para busca textual. | Sim, como infraestrutura interna padrão. |\n| OCR | Extrai texto de arquivos locais: OCR em imagens e PDFs escaneados, texto nativo em PDFs digitais e conversão de Office; também lê texto, HTML e EPUB. | Sim, instalado e disponível por padrão; não como ação automática. |\n\nNo estado atual, o Embeddings já está efetivamente em uso: há 5 coleções, 4.058 documentos e 4.825 chunks indexados, incluindo tarefas e busca global. Os vetores têm 1.536 dimensões, o que confirma que o provider está operacional. O pacote `tasks` o consome pelo barramento de eventos de forma opcional e segura: se ele falhar, as tarefas continuam funcionando.\n\nO OCR é uma ferramenta local e protegida: aceita somente arquivos dentro do workspace, limita arquivos a 50 MB, prioriza texto nativo de PDF e só usa OCR pesado quando necessário. Para PDFs escaneados, processa em lotes de 10 páginas e aceita até 2.000 páginas. Neste ambiente, Tesseract, Poppler e LibreOffice estão disponíveis, então o pacote está pronto para todos os formatos anunciados.\n\nMinha recomendação:\n\n- Embeddings: tornar Default no boot do Runtime, mas manter o uso sob demanda pelos consumidores. Não deve indexar tudo automaticamente, pois isso aumenta armazenamento, custo e risco de indexar conteúdo sensível sem intenção explícita.\n- OCR: tornar Default como capacidade instalada e descoberta pelo agente, porém nunca executar OCR automaticamente em upload, abertura de arquivo ou conversa. Deve ser acionado quando alguém pede leitura, busca ou análise de documento.\n- Ambos: não precisam virar widget, tela ou tool sempre exposta ao usuário. São melhores como serviços-base silenciosos, chamados pelos pacotes que r",
+  "completedAt": "2026-11-14T05:18:32.787Z"
+}

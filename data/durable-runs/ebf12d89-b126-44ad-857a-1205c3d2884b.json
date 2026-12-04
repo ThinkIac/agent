@@ -1,0 +1,25 @@
+{
+  "id": "ebf12d89-b126-44ad-857a-1205c3d2884b",
+  "taskId": "ebf12d89-b126-44ad-857a-1205c3d2884b",
+  "sessionId": "orbit-gjwortbbea0g",
+  "message": "liste o que eh recuperavel",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T21:01:49.290Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T21:00:17.098Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T21:01:49.323Z",
+  "result": "Recuperáveis sem perda de código ou produto:\n\n- `apps/mobile/build` — 5,0 GB. Artefatos Flutter/Gradle; são recriados no próximo build.\n- `/root/.gradle/caches` — 7,3 GB. Cache de dependências; é baixado e reconstruído quando necessário.\n\nRecuperáveis parcialmente:\n\n- `apps/mobile/.dart_tool` — 117 MB. Pode ser recriado por `flutter pub get`, mas não vale limpar agora pelo ganho pequeno.\n\nNão considero recuperáveis localmente:\n\n- APKs históricos públicos — 4,1 GB. São versões já geradas. Podem ser removidas se decidirmos manter somente a versão pública atual, mas não serão reproduzidas de forma idêntica sem o código e ambiente daquela versão.\n- Artefatos do pacote desativado — 87 MB. Também são APKs antigos; só recuperáveis se houver backup externo.\n- `thinkiac.aab` — 40 MB. Artefato de distribuição, melhor preservar.\n\nO disco tem agora 5,5 GB livres. A limpeza segura de `build` + cache Gradle liberaria cerca de **12,3 GB**, deixando espaço suficiente para o novo build.",
+  "completedAt": "2026-10-06T21:01:49.323Z"
+}

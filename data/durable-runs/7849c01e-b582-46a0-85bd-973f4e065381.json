@@ -1,0 +1,25 @@
+{
+  "id": "7849c01e-b582-46a0-85bd-973f4e065381",
+  "taskId": "7849c01e-b582-46a0-85bd-973f4e065381",
+  "sessionId": "btp8ef8gprlt",
+  "message": "existe um vídeo chamado estúdio de vídeo e existe o cliente vi Canvas eu gostaria de entender qual é a diferença dos protocolos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T20:56:24.361Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T20:55:27.750Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T20:56:24.379Z",
+  "result": "São camadas diferentes, e elas se conectam:\n\n| Componente | “Protocolo” | Para que serve |\n|---|---|---|\n| Motor de Protocolos de Vídeo | protocolo editorial de produção | Define objetivo, público, etapas, regras, componentes reutilizáveis e critérios de revisão |\n| Estúdio de Vídeo | plano de produção | Transforma briefing e protocolos em história, cenas, prévias e fluxo de aprovação/renderização |\n| Creative Canvas | `thinkiac.creative-spec` | Descreve tecnicamente o vídeo ou arte: dimensões, duração, FPS, camadas, mídia, animações e keyframes |\n\nEm termos simples:\n\n- O protocolo do Estúdio responde: “qual história produzir, em qual ordem e sob quais regras?”\n- O protocolo do Canvas responde: “como desenhar e animar cada elemento na tela?”\n\nO Estúdio não renderiza por conta própria com um formato visual diferente. Ele prepara o `productionPlan`, cria o storyboard e a animação, e envia essa composição ao Creative Canvas. O Canvas então renderiza localmente como SVG + FFmpeg em MP4.\n\nO fluxo atual é:\n\n```text\nProtocolo editorial opcional\n        ↓\nEstúdio de Vídeo: briefing → cenas → aprovação\n        ↓\nCreativeSpec: camadas, tempo e animação\n        ↓\nRenderização SVG + FFmpeg → MP4\n```\n\nDetalhe relevante: no Canvas, o contrato público é `thinkiac.creative-spec` versão 1.0 ou 2.0. Ele também aceita o legado `thinkiac.icon-spec` e o migra automaticamente. Já o protocolo editorial do motor de vídeo é um objeto de produção com estágios como Gancho, Desenvolvimento, Demonstração e Fechamento.",
+  "completedAt": "2026-11-09T20:56:24.379Z"
+}

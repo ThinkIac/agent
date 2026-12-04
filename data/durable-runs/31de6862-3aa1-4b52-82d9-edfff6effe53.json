@@ -1,0 +1,28 @@
+{
+  "id": "31de6862-3aa1-4b52-82d9-edfff6effe53",
+  "taskId": "31de6862-3aa1-4b52-82d9-edfff6effe53",
+  "sessionId": "orbit-qedwsn9nhxz0",
+  "message": "Como testar?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "edad07a5-e8af-4bc0-8f47-cbc32be7c964",
+  "bootId": "92b2afa0-3775-46f1-8af5-8f2b575b6799",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T00:02:55.376Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-20T23:57:47.559Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T00:02:55.460Z",
+  "recoveredAt": "2026-10-21T00:00:42.864Z",
+  "error": "This operation was aborted",
+  "failedAt": "2026-10-21T00:01:27.118Z",
+  "result": "No Android:\n\n1. Rode o app no dispositivo/emulador.\n\n2. Abra as configurações do Launcher.\n\n3. Em “Destino do botão Home”, escolha `Navegador · GeckoView`.\n\n4. Toque no botão Home. O navegador deve abrir com a barra de endereço.\n\n5. Digite uma busca ou URL, por exemplo `https://example.com`, e confirme.\n\n6. Teste voltar, avançar e recarregar. Feche e abra o app novamente para confirmar que a preferência do Home foi mantida.\n\n7. Para links externos, abra um link `https` dentro do app: ele deve ir para o GeckoView. Esquemas como `mailto:` ou `intent:` devem continuar bloqueados.\n\nPelo terminal, os testes direcionados são:\n\n```bash\ncd apps/mobile\nflutter test test/gecko_browser_test.dart test/home_navigation_test.dart test/link_test.dart\nflutter analyze lib/gecko_browser.dart lib/launcher_preferences.dart lib/main.dart\n```\n\nObservação: o APK completo ainda pode falhar por uma dependência preexistente do `flutter_webrtc`, não pela integração do GeckoView.",
+  "completedAt": "2026-10-21T00:02:55.460Z"
+}

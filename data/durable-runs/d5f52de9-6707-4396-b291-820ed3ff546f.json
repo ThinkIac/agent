@@ -1,0 +1,25 @@
+{
+  "id": "d5f52de9-6707-4396-b291-820ed3ff546f",
+  "taskId": "d5f52de9-6707-4396-b291-820ed3ff546f",
+  "sessionId": "orbit-rbi7nhw3lkgc",
+  "message": "Ainda deu erro no Ota, talvez teria que reiniciar o runtime?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T20:12:27.880Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T20:06:13.475Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T20:12:27.901Z",
+  "result": "Não. A atualização OTA já pausa e reinicia o Runtime automaticamente antes de abrir a Shell. Reiniciar manualmente o app não é necessário para aplicar a versão.\n\nValidei agora o fluxo público completo:\n\n- Registro de instalação: `200`, chave criada com `5.000.000` micros.\n- Lista de modelos: `200`, com `orbit`.\n- Pergunta real ao Orbit: `200`, resposta `OK`.\n\nO 502 anterior foi uma falha transitória do upstream ou de uma instância anterior ainda em execução, não falta de reinício no instalador.\n\nHá um detalhe a corrigir depois: o gateway atual só tem `Pekpik/deepseek-chat`; o fallback anunciado antes não está configurado, e o OpenRouter está sem créditos. Mas o Orbit está respondendo agora.\n\nNo celular, toque em **Atualizar ou reparar Runtime local**, aguarde concluir, abra uma conversa nova e envie uma pergunta simples.",
+  "completedAt": "2026-10-06T20:12:27.901Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ab8d4d0a-7d09-446f-8a35-3748f24db250",
+  "taskId": "ab8d4d0a-7d09-446f-8a35-3748f24db250",
+  "sessionId": "orbit-9lk0g1hoyezj",
+  "message": "!",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48a7e77d-4991-491d-95c0-4ac8725e8a24",
+  "bootId": "16bafa5a-d069-4c80-bd64-e9bd8651cf5d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T15:03:02.342Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T15:00:06.303Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T15:03:02.388Z",
+  "result": "Sim. O Redirect atual já possui uma `Home.svelte`, mas ela é carregada como app isolado pelo Shell. O plano é criar uma superfície nativa de “views declarativas”, para que pacotes entreguem JSON e o Shell monte a UI no padrão do sistema, sem iframe.\n\n1. Criar o pacote base `ui-schema`\n\n- Contrato JSON versionado.\n- Validação Zod no servidor e no cliente.\n- Catálogo fechado de componentes: `Page`, `Section`, `Card`, `Tabs`, `Form`, `Input`, `Select`, `Textarea`, `Button`, `List`, `Table`, `Notice`, `Confirm`.\n- Sem HTML, JavaScript, imports ou handlers arbitrários no JSON.\n\n2. Criar o renderer Svelte no Shell\n\n- Um registry fixa `tipo JSON → componente Svelte` compilado no bundle.\n- Um `SchemaRenderer.svelte` recebe a definição, estado e ações permitidas.\n- O renderer aplica tokens, espaçamento, acessibilidade, tema e responsividade do Shell automaticamente.\n\n3. Definir eventos e ações seguras\n\nCada controle emite somente uma ação declarada:\n\n```json\n{\n  \"type\": \"Button\",\n  \"props\": { \"label\": \"Salvar\" },\n  \"event\": {\n    \"name\": \"redirect.saveHomepage\",\n    \"payload\": { \"fromForm\": \"homepage\" }\n  }\n}\n```\n\nO Shell envia valores estruturados ao endpoint do pacote. O pacote mantém a autoridade: valida dados, permissões e executa a ação. A resposta devolve estado atualizado ou uma nova definição de view.\n\n4. Criar o protocolo para packages\n\nCada pacote poderá declarar algo como:\n\n```js\nexport const systemSurface = {\n  id: 'redirect',\n  getView: () => redirectView(),\n  actions: {\n    'redirect.saveHomepage': saveHomepage,\n    'redirect.createGroup': createGroup\n  }\n};\n```\n\nO JSON descreve a tela. O backend do pacote continua sendo dono das regras, banco e rotas.\n\n5. Adaptar o Shell para renderização nativa\n\n- O catálogo de apps passa a reconhecer `systemSurface`.\n- Para uma surface compatível, o Shell usa `SchemaRenderer`, não iframe.\n- Views tradicionais continuam funcionando em iframe: migração gradual e sem quebrar pacotes existentes.\n- O mesmo mecanismo pode renderiz",
+  "completedAt": "2026-11-01T15:03:02.388Z"
+}

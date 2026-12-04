@@ -1,0 +1,24 @@
+{
+  "id": "26ea572b-8445-4348-8c30-d50ac913b360",
+  "taskId": "26ea572b-8445-4348-8c30-d50ac913b360",
+  "sessionId": "orbit-cdvdgysa1rfe",
+  "message": "A filtragem do radar de licitações, é feita por item, valores e me explique a regra especifica para identificar os valores dos itens",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T13:28:20.373Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T13:27:29.435Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T13:28:20.393Z",
+  "result": "A filtragem do radar é feita em duas camadas:\n\n1. **Filtro do edital**\n   - O termo pesquisado é comparado ao campo `objetoCompra` da licitação.\n   - Também são considerados UF, modalidade e data da disputa.\n   - Os termos são separados por vírgula, ponto e vírgula ou quebra de linha.\n   - Basta um termo coincidir: a regra é **OU**, não exige que todos coincidam.\n\n2. **Filtro dos itens**\n   - O sistema consulta os itens publicados no PNCP.\n   - Para cada item, compara:\n     - descrição do item com os termos pesquisados;\n     - valor do item com `valorMinimoItem`.\n   - A licitação entra no resultado se existir pelo menos um item que satisfaça as duas condições.\n\nA regra específica do valor é:\n\n```js\nitem.valor >= filtros.valorMinimoItem\n```\n\nO valor do item é obtido nesta ordem:\n\n```js\nrow.valorTotal || row.valorUnitarioEstimado || 0\n```\n\nOu seja:\n\n- primeiro usa `valorTotal`;\n- se não existir, usa `valorUnitarioEstimado`;\n- se nenhum existir, considera `0`.\n\nO sistema compara o valor diretamente em reais. Não há divisão por 100. Por exemplo, para filtrar itens de pelo menos R$ 2.000, informe:\n\n```json\n{\n  \"valorMinimoItem\": 2000\n}\n```\n\nO valor exibido como referência da licitação é o maior valor entre os itens compatíveis. Portanto, ele não representa necessariamente o valor total do edital.\n\nExemplo:\n\n- Item “Camisa social”: R$ 2.200\n- Item “Tecido”: R$ 250\n- Filtro: termo `camisa`, valor mínimo `R$ 2.000`\n\nResultado: a licitação é aceita, e o valor de referência será R$ 2.200.\n\nSe os itens não puderem ser consultados, o sistema usa `valorTotalEstimado` do edital como fallback para o filtro de valor. Essa regra está implementada em [`core.js`]( /root/code/ThinkIac/apps/thinkiac/packages/licitacoes/lib/core.js:203 ).\n\nA suíte atual confirma essa regra: os 6 testes do pacote passaram, incluindo o teste que diferencia o valor do item do valor total do edital.",
+  "completedAt": "2026-09-28T13:28:20.393Z"
+}

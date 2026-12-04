@@ -1,0 +1,24 @@
+{
+  "id": "a83dc0ae-a7d4-4cd5-86c7-399d38f11b48",
+  "taskId": "a83dc0ae-a7d4-4cd5-86c7-399d38f11b48",
+  "sessionId": "orbit-wbs51dtuf3cy",
+  "message": "A notificação em apps/flutter e encima do ainputBar depois de aceita nunca refletem a resposta finald o agente numa conversa por exemplo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T18:54:51.683Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T18:51:45.624Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T18:54:51.699Z",
+  "result": "Corrigido o caminho que bloqueava a atualização final.\n\n- O Hermes foi reativado em `packages/hermes`: ele consome `device:notify` e entrega ao Flutter.\n- O hook final do Agent foi exposto pelo índice principal, garantindo o disparo após a aprovação concluir.\n- A imagem mínima agora inclui Hermes.\n- A notificação usa `chat:<sessionId>` como chave estável, então a resposta final substitui a notificação anterior da mesma conversa.\n\nValidação aprovada:\n\n- 35 testes do Hermes\n- 2 testes de notificação do Agent\n- 7 testes do contrato da imagem\n- 7 testes Flutter do link Hermes\n\nSerá necessário publicar ou reiniciar o Runtime para o pacote reativado entrar no processo em execução.",
+  "completedAt": "2026-09-23T18:54:51.699Z"
+}

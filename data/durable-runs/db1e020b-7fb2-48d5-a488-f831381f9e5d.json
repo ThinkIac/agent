@@ -1,0 +1,23 @@
+{
+  "id": "db1e020b-7fb2-48d5-a488-f831381f9e5d",
+  "sessionId": "orbit-85u6kvz6hcak",
+  "message": "Precisamos de um plano para garantrir que lógos nunca caia.\nPor exemplo, hoje svelte as vezes compila errado em prod e quebra.\n\nEm thinkiac, precisamos que ele nunca quebre o fluxo e a view do agente, pra que qualquer fato pelomenos shell funcione",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T07:36:33.704Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T07:35:11.086Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T07:36:34.803Z",
+  "result": "O Lógos já evita parte do problema: mudanças de pacote passam por staging e rollback, e views Svelte têm cache da última compilação saudável. Mas ainda há lacunas: o healthcheck do container é um arquivo estático, o boot pode falhar como processo inteiro, e a Shell ainda depende do mesmo runtime e da compilação Svelte.\n\nO plano deve criar uma arquitetura de sobrevivência, não apenas “tentar compilar melhor”.\n\n```mermaid\nflowchart TB\n  U[Usuário] --> P[Proxy / supervisor]\n  P --> R[Runtime Lógos principal]\n  R --> A[Agente e APIs]\n  R --> V[Views Svelte]\n  R --> T[Terminal PTY]\n\n  V -. falha de compilação .-> LG[Última view saudável]\n  R -. queda ou boot inválido .-> S[Supervisor reinicia]\n  R -. indisponível .-> E[Emergency Shell estática]\n  E --> T2[Gateway mínimo de terminal]\n```\n\nPlano final proposto:\n\n1. Tornar a versão saudável imutável e recuperável.\n\n   Toda versão liberada deve ser uma imagem ou bundle identificado por digest, com manifesto de pacotes e hashes. Nunca editar código diretamente no runtime de produção. Antes de promover, compilar SSR e browser de todas as views, executar testes, validar rotas essenciais e abrir uma instância canário. Falhou em qualquer ponto, a versão nem é elegível para produção.\n\n2. Fortalecer o compilador de views.\n\n   O engine já preserva o último bundle em alguns caminhos. Vamos transformar isso em contrato obrigatório:\n\n   - toda alteração Svelte é compilada e renderizada em isolamento antes de HMR;\n   - erro mantém o bundle anterior, inclusive após restart;\n   - o cache saudável fica persistido por release, não apenas como arquivo temporário;\n   - cada view crítica terá smoke test SSR com seus imports reais;\n   - uma tela quebrada retorna uma página de recuperação, nunca uma exceção crua ou tela em branco.\n\n3. Separar o plano crítico do plano de interface.\n\n   Aurora, Shell, Terminal e o gateway WebSocket serão declarados críticos. Uma falha em app opcional, widget ou view não pode parar esses serviços. O Process Manager",
+  "completedAt": "2026-09-05T07:36:34.803Z"
+}

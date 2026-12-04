@@ -1,0 +1,25 @@
+{
+  "id": "94f29a54-46f0-4622-bc00-f3a6bbe639da",
+  "taskId": "94f29a54-46f0-4622-bc00-f3a6bbe639da",
+  "sessionId": "rj60cs7je6yx",
+  "message": "Ollama deve ter a interface refatorada, deve ser baseado em Codex por exemplo (openai-bridge).\n\nTambém não consigo usar os modelos LLM no Shell do Agent, não sei se falta suporte a tool.\n\nO pacote desse ser simples e eficaz, ao salvar adiciona o provider, ele deve listar os modelos disponível no Ollama para baixar e caso não reconheça o Ollama deve ter como um botão de baixar e instalar.\n\nTambém é bom ter o progresso dos downloads.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T19:10:15.182Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T19:02:24.378Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T19:10:15.191Z",
+  "result": "Implementei a evolução do pacote `ollama`.\n\n- Nova interface com instalação guiada quando o daemon não é encontrado.\n- Salvar endpoint ativa e adiciona o provider à Agent.\n- Modelos recomendados para baixar, além do campo livre.\n- Download em segundo plano com progresso real do NDJSON do Ollama.\n- Endpoint de consulta de job para acompanhar instalação/download.\n- A tela agora explica o suporte a ferramentas: nativo quando disponível, com compatibilidade textual para modelos sem function calling.\n\nO Shell já tinha suporte no adaptador: 25 testes do provider Ollama passaram, incluindo tools nativas e fallback. Também passaram os testes do pacote Ollama, do seletor de modelos e a compilação SSR da view.\n\nArquivos principais: `packages/ollama/index.js`, `manager.js`, `views/Index.svelte`, `views/lib/api.js` e `test/manager.test.js`.\n\nLimitação: a instalação guiada executa o instalador oficial apenas em Linux/macOS; em Windows ela informa o link oficial. Não limpei cache nem reiniciei o Runtime, então a disponibilidade imediata da nova view depende do hot reload atual.",
+  "completedAt": "2026-11-13T19:10:15.191Z"
+}

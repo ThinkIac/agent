@@ -1,0 +1,24 @@
+{
+  "id": "27b39656-011f-4925-8aec-99df24d0c1e2",
+  "taskId": "27b39656-011f-4925-8aec-99df24d0c1e2",
+  "sessionId": "orbit-tbi98r2681ab",
+  "message": "Como funciona o Radar de licitações? Resuma o algoritimo do funcionamento, o algoritimo de busca de itens e separação de editais.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-28T13:06:04.807Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-28T13:05:33.122Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-28T13:06:04.834Z",
+  "result": "O Radar reúne licitações do **PNCP** e do **Compras.gov.br**, aplica filtros e devolve as oportunidades mais relevantes.\n\nFluxo principal:\n\n1. Normaliza filtros:\n   - termos de uma lista controlada, como uniforme, EPI, informática e alimentos;\n   - UFs;\n   - prazo de disputa entre 1 e 180 dias;\n   - valor mínimo por item;\n   - fontes e modalidades.\n\n2. Consulta cada fonte por UF, em até 5 páginas de 10 registros. As consultas públicas atuais são restritas à modalidade de código 6.\n\n3. Mantém editais que tenham ID e data de disputa válidos, estejam dentro da janela de prazo, UF, modalidade e, se escolhido, tenham termo compatível no objeto geral.\n\n4. Deduplica por ID do PNCP, preferencialmente `numeroControlePNCP`. Sem ele, usa `CNPJ/ano/sequencial`.\n\n5. Considera no máximo 40 candidatos, busca os itens de cada edital no PNCP, filtra, ordena pelo maior valor relevante e retorna no máximo 15 resultados.\n\nBusca de itens:\n\n- O objeto do edital serve como filtro inicial.\n- Para cada candidato, o Radar consulta os itens no PNCP.\n- Um item é compatível quando sua descrição contém algum termo selecionado e seu valor atende ao mínimo.\n- O valor mínimo é analisado por item, não pelo valor total do edital.\n- O valor exibido é o maior entre os itens compatíveis.\n- Se a consulta de itens falhar, o Radar usa o valor estimado total do edital como fallback. Isso preserva resultados, mas torna o filtro de valor menos preciso.\n\nSeparação de editais e alertas:\n\n- A deduplicação evita que o mesmo edital vindo das duas fontes apareça duas vezes na mesma busca.\n- Cada alerta salvo possui uma lista própria de IDs já entregues, limitada aos últimos 500.\n- Na execução diária, o sistema devolve somente os editais ainda não vistos naquele alerta e os marca como entregues.\n- Assim, um edital pode ser enviado em alertas diferentes se atender aos filtros de ambos, mas não se repete no mesmo alerta.",
+  "completedAt": "2026-09-28T13:06:04.834Z"
+}

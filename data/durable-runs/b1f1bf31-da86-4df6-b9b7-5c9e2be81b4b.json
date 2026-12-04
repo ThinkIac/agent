@@ -1,0 +1,25 @@
+{
+  "id": "b1f1bf31-da86-4df6-b9b7-5c9e2be81b4b",
+  "taskId": "b1f1bf31-da86-4df6-b9b7-5c9e2be81b4b",
+  "sessionId": "ttkfawj27kzm",
+  "message": "Gostaria de saber sobre o contrato que a IA gerar, o JSON para depois renderizar o vídeo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4229219b-942c-4021-b80c-9ab34bc12e8d",
+  "bootId": "ebbf9b73-8d9a-435a-8ecf-c3a35562b600",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T15:21:49.717Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T15:20:54.778Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T15:21:49.754Z",
+  "result": "O pacote local `video-automation` usa um protocolo em duas etapas: a IA gera o storyboard e o renderer recebe o `job_id` desse storyboard aprovado. O JSON interno de cada cena é montado e validado pelo pacote; em geral, a IA não precisa enviar esse objeto diretamente ao render.\n\nA IA deve devolver um objeto com `title`, `subject`, `creative_direction` e `scenes`. Cada cena precisa incluir narração, legenda e direção visual, além de prova visual, câmera, personagem, áudio e linha do tempo visual. Exemplo estrutural reduzido:\n\n```json\n{\n  \"title\": \"Título do vídeo\",\n  \"subject\": \"Assunto principal\",\n  \"creative_direction\": \"Direção visual e narrativa\",\n  \"scenes\": [\n    {\n      \"narration\": \"Texto falado nesta cena.\",\n      \"caption\": \"Legenda curta\",\n      \"emphasis_words\": [\"palavra\"],\n      \"visual_brief\": \"O que deve aparecer na cena\",\n      \"css\": {\n        \"template\": \"hero\",\n        \"motion\": \"Entrada com aproximação\",\n        \"palette\": \"alto contraste\",\n        \"elements\": [\"objeto principal\"]\n      },\n      \"visual_proof\": {\n        \"required\": true,\n        \"asset_id\": \"ID do catálogo\",\n        \"narration_anchor\": \"Trecho literal da narração\",\n        \"depiction\": \"O que a prova visual mostra\"\n      },\n      \"retention_beat\": {\n        \"phase\": \"hook\",\n        \"objective\": \"Prender a atenção\",\n        \"narration_anchor\": \"Trecho literal da narração\"\n      },\n      \"camera\": {\n        \"preset\": \"static\",\n        \"target\": \"objeto principal\",\n        \"intensity\": 0.3\n      },\n      \"character\": {\n        \"id\": \"none\",\n        \"animation_preset\": \"none\",\n        \"facial_state\": \"neutral\"\n      },\n      \"audio_layer\": {\n        \"sfx\": [],\n        \"music_level\": 10\n      },\n      \"visual_timeline\": [\n        {\n          \"id\": \"beat-1\",\n          \"narration_anchor\": \"Trecho literal da narração\",\n          \"start\": 0,\n          \"end\": 1,\n          \"focus\": \"objeto principal\",\n          \"elements\": []\n        }\n      ],\n      \"composition\": {}\n    }\n  ]\n}\n```\n\nEsse",
+  "completedAt": "2026-11-08T15:21:49.754Z"
+}

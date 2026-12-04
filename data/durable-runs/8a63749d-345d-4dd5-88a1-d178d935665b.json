@@ -1,0 +1,24 @@
+{
+  "id": "8a63749d-345d-4dd5-88a1-d178d935665b",
+  "taskId": "8a63749d-345d-4dd5-88a1-d178d935665b",
+  "sessionId": "orbit-18l4akk9k2mv",
+  "message": "Endpoint ADB expirado: failed to connect to /192.168.100.65 (port 38131) from /192.168.100.65 (port 46010) after 6000ms: isConnected failed: ECONNREFUSED (Connection refused)\n\nNao builde ainda, mas ainda dá problema local",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "29c148da-e023-4c37-bf1a-8df5155c82aa",
+  "bootId": "5249b942-7390-48f6-9b79-3816acf8ffd9",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T04:54:20.861Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T04:52:07.688Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T04:54:21.977Z",
+  "result": "Corrigi o fluxo local sem gerar novo APK.\n\nCausa confirmada: a ponte iniciava a redescoberta, mas devolvia imediatamente o erro da porta antiga. Além disso, o Runtime cancelava a operação após 12 segundos.\n\nAjustes:\n\n- Redescobre a nova porta mDNS após `ECONNREFUSED`.\n- Valida o novo endpoint.\n- Repete a ação original uma única vez.\n- Enquanto procura, retorna `ADB_RECONNECTING`, sem expor a falha da porta antiga.\n- Timeout local ampliado para 45 segundos, cobrindo recuperação e repetição.\n- Continua proibido cair no SSH quando a ponte local está disponível.\n\nArquivos alterados:\n\n- [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt)\n- [bridge.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/bridge.js)\n- [android_bridge_reconnect.test.mjs](/root/code/ThinkIac/apps/mobile/test/android_bridge_reconnect.test.mjs)\n\nValidação:\n\n- 5 testes específicos de reconexão aprovados.\n- 30 testes do `android-device` aprovados.\n- APK não compilado nem publicado, conforme solicitado.\n- Teste físico ainda pendente.",
+  "completedAt": "2026-09-21T04:54:21.977Z"
+}

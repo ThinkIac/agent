@@ -1,0 +1,25 @@
+{
+  "id": "26fcf421-c02f-496f-86a0-016df31c0d80",
+  "taskId": "26fcf421-c02f-496f-86a0-016df31c0d80",
+  "sessionId": "08nzp5wlgxq5",
+  "message": "Qual próximo passo para fechar e tornar funcional e útil?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ef536ab8-95d0-4adc-839e-05c49b6e7478",
+  "bootId": "b3bed98b-3f42-4a7b-91a1-f2170baa50b6",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T00:57:58.178Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T00:57:01.936Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T00:57:58.193Z",
+  "result": "O próximo passo é criar o pacote `suggestions` como interface real do `harness-lab`.\n\nHoje o laboratório já executa, compara e grava recibos, mas o resultado só pode ser consultado pelo ID do experimento. Não existe lista, comparação visual nem decisão humana registrada. O `suggestions` fecha esse primeiro ciclo útil:\n\n```text\nExecutar experimento\n  → harness-lab produz evidência e proposta\n  → Suggestions lista e compara baseline/candidatas\n  → pessoa aprova, rejeita ou repete\n  → decisão fica registrada, sem alterar produção\n```\n\nEscopo da V1:\n\n- Página “Sugestões” com propostas recentes.\n- Detalhe por experimento: variante escolhida, checks, custo, duração, falhas e hashes.\n- Ações: “aprovar para próxima etapa”, “rejeitar” e “executar novamente”.\n- Persistência da decisão e trilha de auditoria.\n- Assinatura do evento `harness-lab:proposal-created`.\n- Sem promoção automática e sem expor prompt, tarefa ou resposta bruta.\n\nIsso é o próximo passo correto porque o núcleo já emite `proposal-created`, persiste recibos e bloqueia promoção deliberadamente. A interface transformará evidência técnica em uma fila utilizável de decisões.\n\nDepois dela, o passo que realmente completa a utilidade para engenharia é o avaliador isolado de projeto: cada variante trabalharia num worktree próprio e executaria somente validações declaradas, como teste ou build. Só então faria sentido promover uma candidata aprovada via governança.\n\nOrdem recomendada:\n\n1. `suggestions` V1, revisão humana funcional.\n2. Avaliador isolado de testes/build.\n3. Promoção governada, com aprovação explícita e `runtime_commit`.\n\nO pacote atual está em [harness-lab](/root/code/ThinkIac/apps/thinkiac/packages/harness-lab), e a limitação central está documentada no [README](/root/code/ThinkIac/apps/thinkiac/packages/harness-lab/README.md:1): ele ainda avalia apenas respostas textuais.",
+  "completedAt": "2026-11-04T00:57:58.193Z"
+}

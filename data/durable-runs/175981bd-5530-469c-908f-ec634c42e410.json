@@ -1,0 +1,23 @@
+{
+  "id": "175981bd-5530-469c-908f-ec634c42e410",
+  "sessionId": "orbit-og9egrk0qd5m",
+  "message": "O que foi feito e o que falta?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T17:53:57.866Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T17:53:34.149Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T17:53:59.729Z",
+  "result": "**Pelo registro da execução anterior, a base foi restaurada e testada, mas o fluxo completo ainda não foi comprovado em produção.**\n\nO que foi feito:\n\n- Reativado o pacote `billing` em `packages/billing`.\n- Validado no código o acesso sem confirmação de e-mail e o bônus de **US$ 5 somente após confirmar**.\n- Validado no código o gateway com roteamento Auto.\n- Corrigidos dois problemas de isolamento das reservas de saldo.\n- Executados **44 testes, todos aprovados**.\n\nO que falta:\n\n1. **Resolver o carregamento no runtime:** `/billing/v1/models` redirecionou para login. Ainda precisamos identificar a causa e validar autenticação por API key.\n2. **Comprovar cadastro e ativação:** criar conta, acessar o tenant sem confirmar e-mail e permanecer sem bônus até a confirmação.\n3. **Comprovar o bônus:** confirmar e-mail e receber exatamente US$ 5, sem duplicação em reenvios ou novas tentativas.\n4. **Comprovar consumo real:** usar a credencial individual, encaminhar pela sua pool sempre em Auto e descontar corretamente da carteira do cliente. Validar também streaming e ferramentas.\n5. **Concluir e validar o estoque:** entrega exclusiva de tenants preparados, reposição automática, recuperação de falhas e medição do tempo de entrada.\n6. **Validar a experiência do produto:** entrada automática, saldo, extrato, recarga e regressão dos fluxos existentes.\n\nCaixas de e-mail, upgrades e domínios pagos pela carteira continuam como evolução posterior prevista no plano.\n\n**Os 44 testes dão evidência sobre o código testado; ainda não demonstram que um cliente novo consegue completar toda essa jornada.** Não houve nova verificação nesta resposta.",
+  "completedAt": "2026-09-05T17:53:59.729Z"
+}

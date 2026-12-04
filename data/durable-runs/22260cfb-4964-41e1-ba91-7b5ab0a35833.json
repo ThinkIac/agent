@@ -1,0 +1,25 @@
+{
+  "id": "22260cfb-4964-41e1-ba91-7b5ab0a35833",
+  "taskId": "22260cfb-4964-41e1-ba91-7b5ab0a35833",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Ao tentar enviar o glb e criar ele não faz nada não sei se é o upload, na hora de criar Source de ator",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "dffee557-6661-489a-8040-7ab00875f285",
+  "bootId": "72184139-d76c-437c-91da-77ad79fc53bb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T17:23:52.412Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T17:22:12.050Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T17:23:52.437Z",
+  "result": "Corrigi a criação de Source de Actor com GLB.\n\nCausa: o arquivo era convertido para base64 e enviado dentro de JSON, aumentando bastante o tamanho e podendo ser recusado antes de chegar ao upload.\n\nAgora:\n\n- Upload usa `multipart/form-data`.\n- Aceita GLB e GLTF de até 150 MB.\n- Exibe as etapas do processo.\n- Mostra erro quando nenhuma cena está selecionada.\n- Confirma quando o Actor foi incluído na cena.\n- O formulário só fecha após criação e inclusão bem-sucedidas.\n\nValidação: 69 testes aprovados, incluindo SSR e regressão do upload.\n\nA correção está local. Não recarreguei o pacote, então o Runtime aberto ainda precisa da recarga controlada para receber a mudança.",
+  "completedAt": "2026-10-30T17:23:52.437Z"
+}

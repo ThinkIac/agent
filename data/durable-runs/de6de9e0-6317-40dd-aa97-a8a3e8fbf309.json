@@ -1,0 +1,25 @@
+{
+  "id": "de6de9e0-6317-40dd-aa97-a8a3e8fbf309",
+  "taskId": "de6de9e0-6317-40dd-aa97-a8a3e8fbf309",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "É agora que Talking Hosting vira um pacote separado.\n\nAntes disso, adicionar uma cena e outro não pode ser mais desse jeito simplificado, tem que mostra as opções porque agora que entra o protocolo que pacotes externos criam sources para oferecer\n\nVamos chamar de Actors, em atores eu posso criar um personagem completo, um .gbl, um catalogo próprio de movimentos, um providers de voz e etc\n\nA questão aqui é que eu gostaria de animar ele de fora pra dentro, ou seja, ofereceu o Source, quero ter o ator, mas de dentro do studio eu quero poder usar uma IA que ela sim manda a fala pra ele.\n\nTambém quero que automaticamente o protocolo reconheça as entradas, e que possa formar formulários dinâmicos ou algo assim para editar opções.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "9ca577ec-a38b-444d-8249-80801c3397c9",
+  "bootId": "39065f93-dedb-473f-b98d-095a3b446128",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T06:06:53.432Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T05:59:23.820Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T06:06:53.464Z",
+  "result": "Implementei a base de Actors no pacote `tiktok-talking-host`.\n\n- Criar fonte agora abre formulário guiado, sem prompts.\n- Novo tipo `Actor`: modelo `.glb/.gltf`, avatar alternativo, catálogo de movimentos e provider/voz.\n- Actor pode receber `actor.speak`, inclusive pela ferramenta `tiktok_talking_host_actor_speak`, para IA animar a fala.\n- O Studio expõe `GET/POST /studio/source-types`. Pacotes externos podem oferecer descritores declarativos e o Studio monta os campos dinamicamente.\n- Inspetor lê o schema da fonte e adapta seus campos. No mobile, o fluxo continua acessível.\n- Compatibilidade preservada para `talking-head`, fontes e projetos existentes.\n\nDocumentação atualizada em [STUDIO_PROTOCOL.md](/root/code/ThinkIac/apps/thinkiac/packages/tiktok-talking-host/STUDIO_PROTOCOL.md).\n\nValidação aprovada: 21 testes, incluindo protocolo de Actor, schema externo e SSR do Studio.\n\nLimitação atual: descritores externos registrados por `POST /studio/source-types` ficam em memória do processo. Para persistência entre reinícios, o pacote externo deve registrá-los novamente no boot. Não reiniciei o Runtime.",
+  "completedAt": "2026-10-30T06:06:53.464Z"
+}

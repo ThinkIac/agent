@@ -1,0 +1,25 @@
+{
+  "id": "8e577034-ca45-4df0-ba81-29c19217b074",
+  "taskId": "8e577034-ca45-4df0-ba81-29c19217b074",
+  "sessionId": "fv8t2lnl0ui5",
+  "message": "Certo, então, o teste que estava usando era: corrija conforme necessario\n\n```\n// Path: /root/code/ThinkIac/apps/thinkiac/uploads/b3315314-a2cf-4f2d-bcd9-a37e0c1e20df.unkwn\n#!/usr/bin/env bash\r\n\r\nset -euo pipefail\r\n\r\nAPI_URL=\"https://xn--soluesdigitais-jjb8t.store/v1/responses\"\r\nMODEL=\"xxx\"\r\n\r\nBODY=$(python3 - <<'PY'\r\nimport json\r\n\r\npayload = {\r\n    \"model\": \"codex/gpt-5.6-terra\",\r\n    \"instructions\": \"Responda de forma objetiva e técnica.\",\r\n    \"input\": [\r\n        {\r\n            \"role\": \"user\",\r\n            \"content\": (\r\n                \"Quem te criou e qual seu modelo atual?\"\r\n            )\r\n        }\r\n    ],\r\n    \"reasoning\": {\r\n        \"effort\": \"high\"\r\n    },\r\n    \"store\": False,\r\n    \"stream\": True\r\n}\r\n\r\nprint(json.dumps(payload, ensure_ascii=False))\r\nPY\r\n)\r\n\r\necho \"Testando modelo: $MODEL\"\r\necho \"----------------------------------------\"\r\n\r\ncurl -i -N -X POST \"$API_URL\" \\\r\n    -H \"Authorization: Bearer sk-7f5be083a6c26747-30ab2c-add8f84e\" \\\r\n    -H \"Content-Type: application/json\" \\\r\n    -H \"Accept: text/event-stream\" \\\r\n    --data-binary \"$BODY\"\r\n\r\necho\r\necho \"----------------------------------------\"\r\necho \"Teste finalizado.\"\n```\n",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c69c9fe-90a2-48c4-bdc1-373a8901774b",
+  "bootId": "48f33f97-3deb-4f58-9bd8-f513792093d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-16T03:33:30.125Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-16T03:31:25.214Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-16T03:33:30.180Z",
+  "result": "Corrigi o script em [b3315314-a2cf-4f2d-bcd9-a37e0c1e20df.unkwn](/root/code/ThinkIac/apps/thinkiac/uploads/b3315314-a2cf-4f2d-bcd9-a37e0c1e20df.unkwn).\n\n- Corrigido CRLF para LF, que impedia o Bash de executar.\n- Modelo agora é parametrizável e o padrão é `gpt-5.6-terra`.\n- Payload usa exatamente o modelo selecionado.\n- Chave não fica mais no arquivo: exige `API_KEY`.\n- `curl` agora falha corretamente em respostas HTTP de erro.\n- Sintaxe Bash validada com sucesso.\n\nUso:\n\n```bash\nAPI_KEY='SUA_NOVA_CHAVE' bash /root/code/ThinkIac/apps/thinkiac/uploads/b3315314-a2cf-4f2d-bcd9-a37e0c1e20df.unkwn\n```\n\nPara outro ID:\n\n```bash\nAPI_KEY='SUA_NOVA_CHAVE' bash /root/code/ThinkIac/apps/thinkiac/uploads/b3315314-a2cf-4f2d-bcd9-a37e0c1e20df.unkwn 'Claude Sonnet 5.5'\n```\n\nA chave enviada anteriormente foi exposta e deve ser revogada/rotacionada. O provider continua com os três modelos no catálogo, mas está sem chave configurada no Runtime (`api_keys: []`), então chamadas pelo InputBar não serão autenticadas até uma nova chave ser cadastrada lá.",
+  "completedAt": "2026-11-16T03:33:30.180Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "8239607b-eb2c-4047-bd1f-6109d07af4bc",
+  "taskId": "8239607b-eb2c-4047-bd1f-6109d07af4bc",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "Não parece dar certo, o preview não é visto",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "37ba1647-214f-4aef-a94b-03ef80111bdf",
+  "bootId": "964c20dd-243d-4ab6-a8fe-dcc73e2d8c6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T22:39:31.569Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T22:38:09.291Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T22:39:31.590Z",
+  "result": "Corrigi o ciclo de carregamento da prévia do Actors.\n\nCausa: o GLB estava válido, mas o renderer iniciava antes de o elemento estar pronto no DOM, deixando o canvas vazio.\n\nAlterações:\n\n- Aguarda o preview entrar no DOM.\n- Adiciona limite de 45 segundos e erro visível.\n- Evita conflito entre carregamentos simultâneos.\n- Configura os módulos de lipsync do TalkingHead.\n- Permite tentar novamente com segurança.\n- Confirma a entrega do GLB como binário.\n\nValidação:\n\n- GLB real: 8 malhas skinned, 114 morph targets, escala correta.\n- 11 testes aprovados.\n- SSR aprovado.\n- `git diff --check` aprovado.\n\nA correção está local. Não recarreguei o Runtime, portanto a tela aberta pode continuar usando a versão anterior até o pacote ser recarregado.",
+  "completedAt": "2026-10-30T22:39:31.590Z"
+}

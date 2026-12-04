@@ -1,0 +1,24 @@
+{
+  "id": "699e4d9c-d17e-4bef-a232-b15ac55f9526",
+  "taskId": "699e4d9c-d17e-4bef-a232-b15ac55f9526",
+  "sessionId": "orbit-cyfq8zuo947w",
+  "message": "Feito?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "cd121a92-95d8-402a-ab57-11e215a48c5d",
+  "bootId": "304e77e8-d8c0-4d97-b46b-c978122a8e1f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T01:22:28.227Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T01:14:49.460Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T01:22:28.255Z",
+  "result": "Sim, com uma ressalva no Jev.\n\n- **Laya validado localmente:** bundle íntegro, hashes corretos e inferência real funcionando.\n- Corrigi a compatibilidade do tokenizer multilíngue e da saída ONNX.\n- Fluxo real **Jev → Laya** funcionou.\n- Primeira resposta: ~14,9 s para carregar o modelo.\n- Resposta aquecida: ~1,4 s.\n- No teste, escolheu `silence` com 99,94%: comportamento bastante conservador, coerente com o prompt.\n- **45 testes direcionados passaram.**\n- Espaço restante: **4,5 GB**; não foi necessário duplicar os pesos.\n\nO Jev está corretamente configurado, mas a chamada real retornou **HTTP 402 por saldo insuficiente no OpenRouter**. Portanto, enquanto não houver créditos, o Presence cai automaticamente para o Laya.\n\nAs alterações estão locais. Não encontrei processo ativo no PM2 para reiniciar, então a ativação dentro de uma instância persistente do Runtime ainda não foi comprovada.",
+  "completedAt": "2026-09-29T01:22:28.254Z"
+}

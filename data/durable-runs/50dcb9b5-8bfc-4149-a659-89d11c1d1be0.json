@@ -1,0 +1,25 @@
+{
+  "id": "50dcb9b5-8bfc-4149-a659-89d11c1d1be0",
+  "taskId": "50dcb9b5-8bfc-4149-a659-89d11c1d1be0",
+  "sessionId": "jirkkrgmlxgx",
+  "message": "atualmente tenho dois problemas no estudio, os vídeos demoram muito tempo para renderizar. E nas duas ultimas vezes deu um erro que reiniciou e não salvou o vídeo depois de gerar todos os quadros",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af8f707d-9254-489d-aa15-1f1833333ad3",
+  "bootId": "f4165280-3fe9-4fd9-ad60-5d9023c1b4a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T22:23:28.336Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T22:17:51.266Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T22:23:28.394Z",
+  "result": "Corrigi os dois problemas no Estúdio.\n\n- Captura caiu de 60 para 30 quadros reais por segundo, com saída MP4 ainda em 60 fps. Isso reduz pela metade os quadros a gerar.\n- PNGs intermediários foram trocados por JPEGs, reduzindo muito o uso de disco.\n- O MP4 agora é salvo primeiro como arquivo temporário, validado com `ffprobe` e só então publicado. Falhas não substituem o vídeo final.\n- Após sucesso, os quadros temporários são removidos automaticamente.\n- Locuções que passariam da duração solicitada são aceleradas antes da captura. Se ainda excederem, o render falha antes de desperdiçar quadros.\n- A interface agora mostra a etapa “Compactando e salvando o vídeo final”.\n\nTambém removi somente temporários cujos MP4 públicos foram validados. O espaço livre subiu de 5,4 GB para 23 GB.\n\nValidação: `npm test` aprovado, 21 testes. O teste direto do Edge TTS com ajuste de velocidade também passou.\n\nArquivos alterados: [render-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/render-engine.js), [render-jobs.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/render-jobs.js), [template](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/templates/thinkiac-html-css.json).",
+  "completedAt": "2026-11-02T22:23:28.394Z"
+}

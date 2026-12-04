@@ -1,0 +1,25 @@
+{
+  "id": "743b206f-2877-4d78-85dc-a6f59ef1e771",
+  "taskId": "743b206f-2877-4d78-85dc-a6f59ef1e771",
+  "sessionId": "ezwt1tye02ai",
+  "message": "A sugestão 2 não é uma abstração que eu goste.\nParti mais para ideia de descrever no .schema/.prisma nesses casosl\n\nMas sugira mais opções factíveis\nOu declarado dentro da linguagem\n\nget limparCache = (): void ->\n  @interval 6000\n  cache.clear()\n\nUm @ nativo dentro, mas me dê ideias além da minha.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "6ef685dd-3e4a-443c-b529-4bb22619202c",
+  "bootId": "66a3d684-652f-4307-b8ba-a24b7372ae57",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-25T03:44:15.551Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-25T03:43:43.213Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-25T03:44:15.558Z",
+  "result": "Sim. **A assinatura pode fornecer os tipos, o schema fornecer as descrições dos dados e a linguagem declarar os metadados específicos do recurso.** Assim você evita recriar `@param` em comentários.\n\nAs sintaxes abaixo são propostas, ainda não implementadas.\n\nUma distinção importante: `ID: number` explica o formato, mas não explica se é o identificador de um usuário, pedido ou conta. Essa informação precisa vir de algum lugar.\n\n**1. Descrever os dados no schema**\n\nÉ a opção mais próxima do que você sugeriu:\n\n```prisma\n/// Critérios para localizar um usuário.\ntype BuscarUsuario {\n  /// Identificador do usuário cadastrado.\n  ID Int\n}\n\n/// Usuário cadastrado.\nmodel Client {\n  id   Int    @id\n  nome String\n}\n```\n\n```coffee\ntool getUser = (entrada: BuscarUsuario): Client? ->\n  Client[entrada.ID]\n```\n\nO módulo de ferramentas poderia gerar:\n\n```text\nArgumento: entrada\nCampo: ID\nTipo: inteiro\nDescrição: Identificador do usuário cadastrado.\nRetorno: Client opcional\n```\n\nIsso exige acrescentar ou confirmar suporte a `type` e às descrições no parser compartilhado. **Não estou assumindo que o parser atual já preserve essas informações.**\n\nA limitação é que a descrição de uma operação pode ser diferente da descrição dos seus dados. “Usuário cadastrado” não descreve suficientemente a ferramenta “buscar usuário”.\n\n**2. Declarar também o contrato da operação no schema**\n\nPodemos estender o formato com uma declaração própria:\n\n```prisma\nresource getUser {\n  description \"Obtém um usuário pelo identificador.\"\n  input BuscarUsuario\n  output Client?\n}\n```\n\n```coffee\ntool getUser = (entrada: BuscarUsuario): Client? ->\n  Client[entrada.ID]\n```\n\nO compilador associa o contrato pelo nome. Se os tipos também estiverem na assinatura, verifica se coincidem.\n\nVantagem: documentação e contratos ficam juntos no schema. Custo: existe uma associação entre dois arquivos, e precisamos definir nomes, escopo e diagnósticos. Esse bloco seria **uma extensão do formato Scriba**, sem presumir compatibilidad",
+  "completedAt": "2026-11-25T03:44:15.558Z"
+}

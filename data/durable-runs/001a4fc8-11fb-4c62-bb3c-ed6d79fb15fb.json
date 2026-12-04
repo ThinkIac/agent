@@ -1,0 +1,25 @@
+{
+  "id": "001a4fc8-11fb-4c62-bb3c-ed6d79fb15fb",
+  "taskId": "001a4fc8-11fb-4c62-bb3c-ed6d79fb15fb",
+  "sessionId": "orbit-8w5y6il0vsrf",
+  "message": "Nada feito ao testar, carrega infinitamente, será que é muito contexto?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "68d989ba-3f8d-445b-a49b-b50b9ff8b2fe",
+  "bootId": "4063cb58-95e9-4ac4-9def-ee84567d7090",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:59:59.904Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:37:24.523Z",
+  "attempts": 2,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T00:00:37.810Z",
+  "recoveredAt": "2026-09-22T23:50:21.346Z",
+  "result": "Corrigido o travamento do Ollama por excesso de contexto.\n\n- Aurora agora reduz o prompt enviado ao Ollama para 800 tokens e usa janela de 2k.\n- O teste com prompt propositalmente enorme respondeu `OK` em 10,1 s, com 433 tokens reais.\n- O Instruct continua selecionável para conversa, mas não recebe tools que não suporta nativamente.\n- O Thinking continua listado com tools nativas, porém ainda não é confiável: ele gasta a saída em raciocínio e não retorna resposta útil.\n\nValidação: 25 testes passaram e o JSON de configuração está válido.\n\nArquivos: [ollama.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/llm/providers/ollama.js), [ollama.test.js](/root/code/ThinkIac/apps/thinkiac/packages/aurora/llm/providers/ollama.test.js), [aurora.config.json](/root/code/ThinkIac/apps/thinkiac/packages/aurora/aurora.config.json).\n\nFalta recarregar o Runtime para o Shell usar o novo adaptador. Não reiniciei porque isso encerra sessões ativas.",
+  "completedAt": "2026-09-23T00:00:37.810Z"
+}

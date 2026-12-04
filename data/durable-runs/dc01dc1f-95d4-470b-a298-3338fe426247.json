@@ -1,0 +1,24 @@
+{
+  "id": "dc01dc1f-95d4-470b-a298-3338fe426247",
+  "taskId": "dc01dc1f-95d4-470b-a298-3338fe426247",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Sem a experiência do GPT Live não serve!",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T18:20:05.334Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T18:19:22.313Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T18:20:09.420Z",
+  "result": "Você está certo. Sem uma sessão de voz contínua, com interrupção, escuta e resposta em tempo real, não é o produto que você quer. Reprodução de frases por evento não resolve.\n\nA solução viável para chamadas do chip não é fazer o APK “fingir” ser o áudio da ligação. É levar a ligação para um transporte de voz que o GPT Live atende nativamente:\n\n```text\nSeu número de chip\n→ encaminhamento ou portabilidade para SIP\n→ sessão GPT Live\n→ conversa bidirecional em tempo real\n```\n\nO GPT Live suporta áudio contínuo via WebRTC e também chamadas SIP, incluindo receber uma chamada SIP e associá-la a uma sessão de IA. [Documentação oficial OpenAI](https://developers.openai.com/api/reference/typescript/resources/live) [Aceitar chamada SIP](https://developers.openai.com/api/reference/cli/resources/realtime/subresources/calls/methods/accept)\n\nAssim teremos:\n\n- Voz para voz, sem fila de transcrição e TTS.\n- Interrupção natural quando a pessoa falar.\n- Especialista, ferramentas e regras no contexto da chamada.\n- Transferência, encerramento e registro no Runtime.\n- Sem hardware adicional.\n\nO APK de discador ainda pode existir, mas só como painel local para status, atender manualmente, transferir e controlar preferências. Ele não deve ser a ponte principal de áudio.\n\nA decisão que precisamos tomar é uma só: seu número aceita encaminhamento de chamadas para um número SIP ou você aceita portar o número para uma operadora SIP?",
+  "completedAt": "2026-09-15T18:20:09.420Z"
+}

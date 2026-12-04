@@ -1,0 +1,25 @@
+{
+  "id": "01e89a80-7012-46c2-a0b0-618a11da9173",
+  "taskId": "01e89a80-7012-46c2-a0b0-618a11da9173",
+  "sessionId": "y9tmxecf23pf",
+  "message": "E como resolver?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "abe6143d-15df-4fbb-950b-6c07b3c32b48",
+  "bootId": "92435037-c336-448d-a48d-ab9d4c3bc31a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T18:17:37.024Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T18:17:03.238Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T18:17:49.078Z",
+  "result": "O 404 se resolve publicando uma **nova geração do Runtime** com o compilador LogosType compatível e os pacotes `models`, `openai-vault` e `openai` no perfil e no lock. Consultei o catálogo ativo agora e confirmei que as rotas do novo `openai` continuam ausentes. As rotas de `openai-web2api` aparecem, mas pertencem a outro pacote.\n\n1. **Preparar a geração candidata.** Usar o compilador com suporte a `provider` e `provider-adapter` e incluir os três pacotes. Os fontes de `openai` e `openai-vault` estão no workspace e ainda não estão versionados. Para as rotas, a versão testada usa `@register_router`. O módulo HTTP dessa versão rejeitou `@register router`.\n2. **Validar antes de ativar.** Subir a candidata isoladamente e repetir os testes das 25 rotas. Conferir especialmente a abertura e o salvamento das abas **OpenAI API** e **Codex CLI**. Esses fluxos já retornaram HTTP 200 no teste isolado anterior.\n3. **Ativar mantendo o bridge.** Confirmar as rotas no Runtime ativo. Depois, validar a importação da chave no Vault, uma chamada autenticada por adaptador e a retomada de uma sessão Codex. Só retirar o `openai-bridge` e a cópia legada da chave depois de verificar que os consumidores atuais já migraram.\n\nA geração ativa segue sem alterações. O próximo passo concreto é preparar a candidata com o perfil e o lock atualizados. O fluxo documentado permite voltar ao perfil e ao lock anteriores se a ativação falhar. [Perfis e gerações do Think](/code/think/docs/profiles.md:80)",
+  "completedAt": "2026-12-01T18:17:49.078Z"
+}

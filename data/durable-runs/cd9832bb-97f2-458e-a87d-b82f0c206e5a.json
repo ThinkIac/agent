@@ -1,0 +1,24 @@
+{
+  "id": "cd9832bb-97f2-458e-a87d-b82f0c206e5a",
+  "taskId": "cd9832bb-97f2-458e-a87d-b82f0c206e5a",
+  "sessionId": "orbit-51pnzlvyirzq",
+  "message": "Agora aparece a para de permissão pra aceitar, aperto e não dá em nada",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "11fef620-9145-4da9-ae4c-4078ec486cc1",
+  "bootId": "034d3225-5d44-46d5-9749-4818d010d048",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:56:46.149Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:52:55.904Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:56:47.814Z",
+  "result": "Corrigido o clique de aprovação.\n\nA causa era o front enviar a decisão por WebSocket sem confirmação de entrega e travar o formulário imediatamente. Agora a aprovação chama a rota persistente, só conclui após resposta válida e mostra erro com nova tentativa se falhar.\n\nAlterado em [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/aurora/views/Home.svelte:1765) e [StructuredInput.svelte](/root/code/ThinkIac/apps/thinkiac/packages/aurora/views/components/StructuredInput.svelte:112), com o mesmo ajuste no Shell.\n\nValidação aprovada: 28 testes de governança e renderização Svelte dos dois formulários. O build do workspace Aurora não existe como script npm.\n\nRecarregue o pacote Aurora ou atualize a página para usar o front atualizado e teste “Aprovar ação” novamente.",
+  "completedAt": "2026-09-12T01:56:47.814Z"
+}

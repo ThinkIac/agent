@@ -1,0 +1,25 @@
+{
+  "id": "9a864af6-fd5a-4667-840e-e57cd70d5700",
+  "taskId": "9a864af6-fd5a-4667-840e-e57cd70d5700",
+  "sessionId": "m1yq8qb4varq",
+  "message": "Como isso pode ser feito, crie um plano.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47798adc-574c-4335-af9f-37beb7b6b9dd",
+  "bootId": "bf03cc16-a5ae-4069-824b-946d2717cdf8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-21T04:45:52.006Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-21T04:45:42.889Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-21T04:45:52.016Z",
+  "result": "Para criar um módulo interno no `MessageList` do pacote `shell` que integre a tag `<FollowUp/>`, o plano abaixo organiza a implementação em etapas reversíveis, partindo da inspeção do código real até a validação na interface.\n\n### 1. Inspeção do `MessageList` e do fluxo de mensagens\n* Localizar os arquivos do pacote `shell` (especialmente o componente `MessageList` e o parser de conteúdo de mensagens/Markdown).\n* Verificar como mensagens assistentes são parseadas, sanitizadas e renderizadas no DOM ou componente Svelte/UI.\n* Confirmar como o disparo de uma ação (como clique em sugestão ou envio de nova mensagem) se conecta ao estado da conversa e ao envio do `query`.\n\n### 2. Definição do contrato da tag `<FollowUp/>`\n* Padronizar os atributos aceitos pela tag: `label` (texto visível) e `query` (prompt disparado ao selecionar).\n* Definir regras de extração e renderização:\n  * Identificar tags `<FollowUp .../>` (ou variantes com fechamento explícito) sem quebrar blocos de código (```).\n  * Evitar renderização quando a mensagem for terminal/fechada ou quando houver pergunta direta de confirmação, caso a regra seja aplicada no cliente.\n  * Garantir fallback seguro caso algum atributo esteja ausente ou malformado.\n\n### 3. Implementação do módulo interno no `MessageList`\n* Criar um submódulo dedicado (ex.: extrator/parser + componente de apresentação de follow-up dentro do escopo do `MessageList`) para não misturar parsing com layout.\n* Separar o texto principal da mensagem dos itens de `FollowUp` extraídos, exibindo os controles de forma consistente no fim da mensagem.\n* Conectar o clique no item de `FollowUp` ao handler de envio de prompt da sessão, passando `query` como nova mensagem do usuário.\n\n### 4. Comportamento na cópia de texto e seleção\n* Validar o que ocorre ao copiar a mensagem ou selecionar texto na tela:\n  * Garantir que o componente interativo de `FollowUp` não gere lixo visual ou duplicação estranha na seleção.\n  * Alinhar se o comportamento esperado ao co",
+  "completedAt": "2026-11-21T04:45:52.016Z"
+}

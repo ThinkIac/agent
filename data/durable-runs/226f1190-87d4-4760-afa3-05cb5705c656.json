@@ -1,0 +1,25 @@
+{
+  "id": "226f1190-87d4-4760-afa3-05cb5705c656",
+  "taskId": "226f1190-87d4-4760-afa3-05cb5705c656",
+  "sessionId": "3d9acqwrw8iy",
+  "message": "Novos clip de supoclip aparecem: invalid layers",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "089b77ec-3325-402b-801f-1e7c93083bda",
+  "bootId": "54a72193-75ea-4960-8bf0-e560079c0202",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 9,
+    "reason": "assistant-final",
+    "at": "2026-11-15T20:44:59.426Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T20:42:56.159Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T20:44:59.468Z",
+  "result": "Corrigi a causa provável do erro `invalid layers` no [pipeline.js](/root/code/ThinkIac/apps/thinkiac/packages/supoclip/lib/pipeline.js): clipes com muita fala podiam gerar mais de 100 camadas de legenda, limite rejeitado pelo Creative Canvas. Agora as palavras são agrupadas para manter o total em até 100 camadas, incluindo a mídia.\n\nAdicionei um teste que gera um clip com 600 palavras e valida a especificação pelo parser real do Creative Canvas. Os cinco testes do SupoClip passaram. A correção está no workspace; não reiniciei o Runtime nem validei a geração de um clip real.",
+  "completedAt": "2026-11-15T20:44:59.468Z"
+}

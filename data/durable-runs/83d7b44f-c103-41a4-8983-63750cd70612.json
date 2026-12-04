@@ -1,0 +1,25 @@
+{
+  "id": "83d7b44f-c103-41a4-8983-63750cd70612",
+  "taskId": "83d7b44f-c103-41a4-8983-63750cd70612",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Como funciona o Agent completo?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T23:49:22.952Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T23:48:51.821Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T23:49:22.960Z",
+  "result": "O **Agent** é o pacote que transforma uma mensagem em um ciclo de trabalho: reúne contexto, chama um modelo, executa as ferramentas autorizadas que o modelo solicitar e devolve uma resposta. O modelo decide o próximo passo dentro desse ciclo; o Runtime fornece capacidades e aplica regras de acesso.\n\nO fluxo, em termos práticos, é este:\n\n1. **Recebe o pedido em uma sessão.** A sessão mantém o histórico e pode ter modelo e propósito próprios.\n2. **Monta o contexto.** O Agent combina instruções de identidade e comunicação com histórico, informações do workspace, memória e skills relevantes, conforme o contexto disponível e o orçamento da composição.\n3. **Seleciona as ferramentas candidatas.** O Lógos descobre ferramentas registradas, e o pacote `classification` reduz o catálogo para o turno. Ferramentas marcadas como `always` permanecem disponíveis; as `manual` ficam fora da seleção automática.\n4. **Consulta o modelo.** O modelo recebe a conversa, o contexto e as ferramentas selecionadas. Ele pode responder ou solicitar uma chamada de ferramenta.\n5. **Verifica e executa.** Antes de chamar uma ferramenta, o Agent confere a política e a autorização aplicáveis. A seleção pelo classificador, por si só, **não concede permissão**.\n6. **Lê o resultado e continua.** O resultado volta ao ciclo para orientar a próxima decisão. Consultas independentes podem ser agrupadas com `run_parallel`, mas cada chamada continua sujeita às mesmas verificações.\n7. **Entrega e registra a resposta.** O Agent pode comunicar progresso durante o turno e persistir a resposta na sessão. O código também contém mecanismos para recuperação de execuções duráveis e resultados de ferramentas ausentes.\n\nQuando o código fala em nível **`full`**, há um sentido mais específico: é uma composição de instruções que acrescenta protocolos para trabalho em várias etapas e uso do Runtime. Isso não significa acesso irrestrito a todas as ferramentas. A disponibilidade e a autorização continuam sendo verificadas separad",
+  "completedAt": "2026-11-29T23:49:22.960Z"
+}

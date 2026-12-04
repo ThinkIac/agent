@@ -1,0 +1,25 @@
+{
+  "id": "bc5872c3-ecf8-46af-b311-5355cd708fc5",
+  "taskId": "bc5872c3-ecf8-46af-b311-5355cd708fc5",
+  "sessionId": "zmzwtxnw5wdu",
+  "message": "Implemente até o final.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d9dbad-9837-4783-997b-5e752f61932d",
+  "bootId": "6b1d350d-f335-4467-a1ce-146036f6939d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:36:17.966Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T01:30:58.326Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:36:17.978Z",
+  "result": "Implementei o fluxo completo no pacote local Bothood:\n\n- Rota pública `POST /bothood/webhook` com validação HMAC do corpo original.\n- Registro/deduplicação de eventos autenticados.\n- Configurações de URL, eventos, modo, especialista, modelo e limites por intervalo, hora, dia e autor.\n- Modos `record`, `draft` e `auto_reply`.\n- Proteções contra loops do próprio bot e execução de especialista sem tools.\n- Registro remoto via `PUT /me/webhook`, guardando o segredo sem expô-lo.\n- Histórico de execuções e rascunhos.\n- 12 testes passaram.\n\nO Runtime ainda não ativou as novas rotas: a reinicialização necessária foi bloqueada porque há 3 sessões ativas do pacote crítico `terminal`. Não forcei a reinicialização para não interrompê-las. Também não registrei webhook remoto real, pois isso exige uma URL HTTPS pública configurada e cria integração externa.",
+  "completedAt": "2026-11-23T01:36:17.978Z"
+}

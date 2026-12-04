@@ -1,0 +1,24 @@
+{
+  "id": "971c42ba-a86f-411b-bf71-4be917e34712",
+  "taskId": "971c42ba-a86f-411b-bf71-4be917e34712",
+  "sessionId": "orbit-5pjxf3zbleay",
+  "message": "Tente usar essa Key em https://api-mytokenscata.online/v1",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5a8983eb-3c73-4976-942d-1e7fb769cb4a",
+  "bootId": "48071e47-ffc6-4ef0-b264-bb97b79f00ae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 4,
+    "reason": "assistant-final",
+    "at": "2026-09-25T21:08:32.043Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-25T21:07:33.993Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-25T21:08:32.067Z",
+  "result": "A chave funciona nesse endpoint. Resultado dos testes:\n\n| Teste | Resultado |\n|---|---|\n| `GET /v1/models` sem chave | HTTP 401 |\n| `GET /v1/models` com a chave | HTTP 200, 7 modelos |\n| `GET /v1/models` com chave falsa | HTTP 401 |\n| `POST /v1/chat/completions` (`gpt-5.6-sol`) | respondeu `pong` |\n\nOu seja, a chave é válida e específica: o servidor rejeita quem não tem autorização, e só libera a sua.\n\nO que encontrei de diferente do OpenAI oficial:\n\n- **O catálogo não é real.** Os 7 IDs são inventados/curados pelo operador: `codex-auto-review`, `gpt-5.5`, `gpt-5.6-luna/sol/terra`, `gpt-6-astra/sol`. Pedir `gpt-4o-mini` retorna `{\"error\":{\"message\":\"Falha na conexão com a API.\"}}`, que é só a mensagem genérica de \"modelo não roteável\".\n- **É um intermediário, não o OpenAI.** O `id` da resposta vem como `resp_...` em vez do `chatcmpl_...` padrão. TLS é Cloudflare, certificado válido até 24/dez/2026.\n- **Custa tokens invisíveis.** Meu \"responda apenas: pong\" consumiu **4392 prompt_tokens**, dos quais 3840 em cache. O proxy injeta um preâmbulo grande em cada requisição e cobra isso de você.\n\nDuas coisas que eu não fiz e recomendo decidir antes:\n\n1. **Não mande dado sensível por aqui.** É um proxy de terceiro: prompts, respostas e a própria chave passam pelo operador, que ainda tem tudo sob um domínio que não é da OpenAI.\n2. **A chave está exposta nesta conversa.** Como o Runtime registra comandos, o valor `sk-4sx...` foi gravado no histórico e na minha memória de trabalho. Se a chave for sua de verdade, considere rotacioná-la no painel de quem te entregou.\n\nSe quiser, eu monto a configuração para apontar o Runtime para esse base URL com a variável de ambiente em vez de hardcode.",
+  "completedAt": "2026-09-25T21:08:32.067Z"
+}

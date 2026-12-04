@@ -1,0 +1,25 @@
+{
+  "id": "c605561f-fbcf-4f3b-9efa-7462647fc6f3",
+  "taskId": "c605561f-fbcf-4f3b-9efa-7462647fc6f3",
+  "sessionId": "59smgqeku6l8",
+  "message": "Este é um pacote nosso: \n\nhttps://github.com/johanlabs/maltese\n\nA ideia é trazer ele para ser um plugin, ele deve aparecer nas opções do InputBar de Shell como um Switch ativável, deve incluir na sessão de settings uma opção de ativar ou não por padrão.\n\nEu queria que As Abas de Settings, como nesse caso de Sessão, que já tem algo declarado, possa ter um protcolo onde outros pacotes podem inserir mais ui-schema abaixo na mesma aba (para esse e outros casos).\n\nE também gostaria de usar ui-schema quando abrir o modal do InputBar nativamente, diferente dos demais hoje que geralmente usam view.\n\nA ideia no inputbar é ativar e desativar, e em settings > sessões ativar por padrão e configurar os níveis e configurações possiveis.\n\nEle ao ativar num fluxo vai pegar todo prompt de saida e mensagens e fazer o replace, depois substituir para o correto fazendo com que o provedor não enxergue os dados de fato mas no front pareça normal.\n\nIsso deve também lidar com tools e respostas de tools.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "089b77ec-3325-402b-801f-1e7c93083bda",
+  "bootId": "54a72193-75ea-4960-8bf0-e560079c0202",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-15T19:23:50.541Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-15T19:19:55.148Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-15T19:23:50.953Z",
+  "result": "Encontrei a base necessária: o Shell já aceita estados contribuídos por `manifest.inputbar`, e o Agent possui pontos onde dá para blindar histórico, tools e respostas antes de chegar ao provedor.\n\nHá uma decisão funcional importante: o repositório do Maltese implementa hoje `pseudo` e `anon`; os níveis Simple, Medium, Advanced e Raw aparecem como roadmap. Qual deve ser o padrão da sessão?\n\n```thinkiac\n[\n  {\n    \"type\": \"multi_choice\",\n    \"question\": \"Qual modo o Maltese deve usar por padrão em novas sessões?\",\n    \"options\": [\n      \"Raw — placeholders explícitos como [EMAIL] e [CPF], máxima previsibilidade\",\n      \"Pseudônimo — substitutos plausíveis para preservar melhor a fluidez da conversa\",\n      \"Desativado — o usuário ativa manualmente no InputBar\"\n    ],\n    \"mode\": \"single\"\n  }\n]\n```",
+  "completedAt": "2026-11-15T19:23:50.953Z"
+}

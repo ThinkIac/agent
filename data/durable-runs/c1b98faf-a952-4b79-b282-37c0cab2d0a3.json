@@ -1,0 +1,24 @@
+{
+  "id": "c1b98faf-a952-4b79-b282-37c0cab2d0a3",
+  "taskId": "c1b98faf-a952-4b79-b282-37c0cab2d0a3",
+  "sessionId": "orbit-z4rwgncc1xnr",
+  "message": "Acho que a estratégia vai ser criar o áudio todo e estimar as palavras sempre em conjunto na tela, tipo de 3 em 3, sem demarcar a atual para ter uma sensação de \"karaoke\" minima, hoje, tem palavra que ta mais pra cima, outra pra baixo, palavras curtas bugam e etc.\n\nPensnado em protocolo, qual é a melhor forma de fazer isso?\nSeria bom pensar em algo a nível depois de abrir o projeto, dar uma leve ajustada (como em qual palavra acende no tempo certo).\n\nMas a ideia aqui é um Viral que gere todo tipo de video, não apena esse modelo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f3b3146-4a65-4f81-a0ef-494d1cf6a208",
+  "bootId": "b41268f9-ea5c-46c2-addb-51f85d11cd5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T04:48:37.278Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T04:48:07.354Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T04:48:38.712Z",
+  "result": "Sim. Eu usaria **o áudio completo como referência de tempo** e trataria as legendas como uma camada editável do projeto. Isso também permite ao Viral Studio gerar outros formatos de vídeo.\n\nPara resolver o comportamento atual:\n\n1. Gerar a narração inteira, preservando frases, pontuação e entonação.\n2. Estimar os tempos das palavras dentro da duração real do áudio.\n3. Agrupar as legendas em blocos de aproximadamente três palavras, respeitando pausas e finais de frase.\n4. Exibir cada bloco inteiro, sem destacar a palavra atual.\n5. Manter posição, tamanho e alinhamento estáveis durante cada bloco.\n\nTrês palavras devem ser uma preferência, não uma regra rígida. Uma frase curta pode ficar inteira; um ponto deve encerrar o bloco. Isso evita cortes estranhos e reduz a percepção de imprecisão. **O agrupamento disfarça pequenas diferenças, mas não corrige o alinhamento em si.**\n\nPensando no protocolo, a base deveria ser um **projeto com linha do tempo**, salvo em formato estruturado:\n\n| Camada | Conteúdo |\n|---|---|\n| Projeto | Formato, resolução e versão do documento |\n| Cenas | Início, duração, composição e transições |\n| Mídias | Fotos, vídeos, recortes e movimento |\n| Áudio | Narração, música, volume e pausas |\n| Transcrição | Palavras, tempos e origem do alinhamento |\n| Legendas | Grupos, posição e estilo |\n| Ajustes | Correções manuais feitas pelo usuário |\n\nSeparar transcrição de legenda é essencial: as palavras e seus tempos existem independentemente de aparecerem em blocos, com destaque individual ou sem legenda.\n\nDepois de abrir o projeto, o editor pode oferecer uma primeira versão simples:\n\n- Clicar no bloco e ajustar entrada e saída.\n- Dividir ou juntar blocos.\n- Reproduzir alguns segundos ao redor do trecho.\n- No modo de destaque individual, selecionar uma palavra e marcar “começa aqui” com o vídeo pausado.\n\nAs correções manuais devem ser preservadas nas próximas renderizações. Se o roteiro mudar, apenas os trechos afetados precisam ter seus tempos revistos.\n\nPa",
+  "completedAt": "2026-09-11T04:48:38.712Z"
+}

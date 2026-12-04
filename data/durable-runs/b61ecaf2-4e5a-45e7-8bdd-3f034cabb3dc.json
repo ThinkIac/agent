@@ -1,0 +1,23 @@
+{
+  "id": "b61ecaf2-4e5a-45e7-8bdd-3f034cabb3dc",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "Eu quero agora valiar o enriquecimento e melhorar e evoluir.\nSE não tiver como resolver, temos como busca outra alterantiva publica para enriquecer gratis?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T20:34:08.900Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T20:32:49.036Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T20:34:10.118Z",
+  "result": "Sim. A Casa dos Dados está bloqueando o servidor por Cloudflare, então não é uma base confiável para enriquecimento automático.\n\nTestes práticos:\n\n- Casa dos Dados: `403 Just a moment...` para o CNPJ encontrado.\n- OpenCNPJ: respondeu `200`, sem chave, com endereço, e-mail, telefones, CNAEs, capital e sócios.\n- BrasilAPI: também respondeu `200` para CNPJs presentes na base, com dados semelhantes. Porém pode não ter CNPJs muito recentes.\n\nMinha proposta:\n\n1. Usar OpenCNPJ como fonte principal de enriquecimento.\n2. Usar BrasilAPI como fallback se o OpenCNPJ falhar ou não encontrar.\n3. Manter Casa dos Dados apenas como último fallback opcional, sem travar a busca.\n4. Registrar no CSV a fonte usada e o motivo quando nenhuma retornar dados.\n5. Criar testes para sucesso, fallback, CNPJ ausente e erro de rede.\n\nIsso remove a dependência do Cloudflare e mantém o enriquecimento gratuito. Confirma esse plano?",
+  "completedAt": "2026-09-02T20:34:10.118Z"
+}

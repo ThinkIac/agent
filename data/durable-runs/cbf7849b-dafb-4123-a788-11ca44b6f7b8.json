@@ -1,0 +1,25 @@
+{
+  "id": "cbf7849b-dafb-4123-a788-11ca44b6f7b8",
+  "taskId": "cbf7849b-dafb-4123-a788-11ca44b6f7b8",
+  "sessionId": "0gas8cz74ih3",
+  "message": "Eu gerei Motion, mas no Creative Canvas aparece sempre um círculo composition e não o Motion",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-11T17:02:50.950Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-11T16:56:42.990Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-11T17:02:50.962Z",
+  "result": "Corrigi o motivo do círculo: o editor não reconhecia `composition` e a convertia em uma forma padrão. Agora ele carrega a prévia SVG segura do Motion Canvas no próprio canvas.\n\nTambém:\n\n- Preserva `renderer` e `composition` ao mover/salvar a camada.\n- Mostra “Motion” ou a descrição da IA na timeline, não só “composition”.\n- Projetos Motion já gerados devem abrir corretamente ao reabrir/atualizar o editor.\n\nArquivos alterados: [CanvasStage.svelte](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/views/CanvasStage.svelte), [canvas-adapter.js](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/lib/canvas-adapter.js), [protocol.js](/root/code/ThinkIac/apps/thinkiac/packages/creative-canvas/lib/protocol.js) e [generator.js](/root/code/ThinkIac/apps/thinkiac/packages/canvas-generator/generator.js).\n\nValidação: 17 testes do protocolo/renderização Motion passaram, mais 10 testes do Canvas Generator. A suíte total ainda tem 2 falhas preexistentes em testes de clique do navegador; não são falhas do renderizador Motion. As alterações continuam locais, sem publicação/aceite do Runtime.",
+  "completedAt": "2026-11-11T17:02:50.962Z"
+}

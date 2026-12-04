@@ -1,0 +1,25 @@
+{
+  "id": "d271428e-03b8-41c3-966c-696ffc2e1714",
+  "taskId": "d271428e-03b8-41c3-966c-696ffc2e1714",
+  "sessionId": "uzrp2zk074jp",
+  "message": "agent-progress não aparece a mensagem em shell a cada X periodo, aparece aparentemente depois de enviar a mensagem final.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-20T20:20:51.746Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-20T20:17:34.838Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-20T20:20:51.757Z",
+  "result": "Corrigi localmente a ordem das mensagens no [shell](/root/code/ThinkIac/apps/thinkiac/packages/shell/views/Index.svelte). O histórico mostra que os resumos já eram gerados durante o turno, mas o shell os colocava antes de toda a linha de atividade. Quando ela crescia, o resumo podia ficar fora da região visível. Agora ele aparece após a atividade anterior, com a continuação abaixo.\n\nOs seis testes direcionados passaram e o componente Svelte compilou. O teste isolado do canal de mensagens não iniciou porque a capacidade `db` não estava disponível fora do Runtime.\n\nA alteração ainda precisa ser confirmada no Runtime e em um turno real no navegador. O intervalo do agent-progress continua sendo contado em **iterações**, não em tempo.",
+  "completedAt": "2026-11-20T20:20:51.757Z"
+}

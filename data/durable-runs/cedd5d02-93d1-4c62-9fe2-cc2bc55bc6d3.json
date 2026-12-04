@@ -1,0 +1,23 @@
+{
+  "id": "cedd5d02-93d1-4c62-9fe2-cc2bc55bc6d3",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "92.112.170.175:6144:sv2allanbr:proxysv2\n92.112.200.27:6610:sv2allanbr:proxysv2\n104.253.91.26:6459:allanprobr0:lumoracart1\n185.72.240.147:7183:allanprobr0:lumoracart1\n50.114.242.24:6261:allanprobr0:lumoracart1\n104.252.109.227:7160:allanprobr0:lumoracart1\n23.26.154.66:6803:allanprobr0:lumoracart1\n108.165.63.141:5878:allanprobr0:lumoracart1\n23.129.253.77:6695:sv2allanbr:proxysv2\n23.26.154.124:6861:sv2allanbr:proxysv2\n\nEsses servem?com ousar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T18:35:16.002Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T18:34:36.421Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T18:35:16.864Z",
+  "result": "Sim, o formato é aceito, mas o teste contra a API do Casa dos Dados mostrou que nenhuma está plenamente utilizável agora:\n\n- 8 proxies conseguiram chegar ao destino, mas receberam HTTP 403, bloqueio da API.\n- 2 falharam no próprio túnel proxy com erro 502: `104.253.91.26:6459` e `104.252.109.227:7160`.\n\nPara cadastrar no CNPJ Scraper, cole cada uma em uma linha neste formato:\n\n```text\nhttp://USUARIO:SENHA@IP:PORTA\n```\n\nExemplo:\n\n```text\nhttp://sv2allanbr:proxysv2@92.112.170.175:6144\nhttp://allanprobr0:lumoracart1@185.72.240.147:7183\n```\n\nMas, como a API respondeu 403 para as demais, o scraper vai descartá-las após as tentativas. Você precisará de proxies que tenham acesso liberado especificamente a `api.casadosdados.com.br`.",
+  "completedAt": "2026-09-02T18:35:16.864Z"
+}

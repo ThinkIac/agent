@@ -1,0 +1,24 @@
+{
+  "id": "caebc090-000c-4d5a-b1b1-dc8d57a3528e",
+  "taskId": "caebc090-000c-4d5a-b1b1-dc8d57a3528e",
+  "sessionId": "orbit-5pjxf3zbleay",
+  "message": "Consigo usar algum modelo? Não entendi, da pra virar Provider?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "5a8983eb-3c73-4976-942d-1e7fb769cb4a",
+  "bootId": "48071e47-ffc6-4ef0-b264-bb97b79f00ae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 11,
+    "reason": "assistant-final",
+    "at": "2026-09-25T21:11:46.606Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-25T21:09:33.302Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-25T21:11:46.673Z",
+  "result": "Sim, dá. Qualquer endpoint compatível com a API da OpenAI vira um provider pelo app Providers, sem precisar editar JSON na mão.\n\n**O que confirmei ao vivo agora**\n\n| Pool | Estado | Teste |\n|---|---|---|\n| OpenRouter | enabled, é o que está me atendendo agora | `/models` respondeu 200 com 458 modelos |\n| Pekpik | enabled, mas quebrado | `/models` respondeu **401**, a chave não está valendo mais |\n| DeepSeek, Groq, Cerebras, Google, NVIDIA, Mistral, Cloudflare, FreeLLMAPI, Anthropic, Codex | desabilitados | não testados |\n\nEstou respondendo por `stealth/space-bunny-alpha` no OpenRouter, o que é coerente com o modelo que aparece no cabeçalho.\n\n**Como transformar um modelo em provider**\n\nAbra o app Providers, botão de novo provider, e no campo Preset escolha \"OpenAI-compatible API\". O formulário pede:\n\n- **Base URL** só a raiz do API, por exemplo `https://api.exemplo.com/v1`. O ThinkIac acrescenta o `/chat/completions` sozinho, então não escreva o caminho completo.\n- **API key** e o **model ID** exato, que precisa existir no catálogo. Se o ID estiver errado o provider fica criado mas nunca é chamado.\n- **Enabled** ligado, senão ele fica configurado e fora do roteamento.\n\nO campo `provider` aceita os tipos já com adaptador no runtime, como `openai`, `openrouter`, `anthropic`, `groq`, `cerebras`, `google`, `nvidia`, `mistral`, `cloudflare` e `ollama`. Para qualquer coisa fora dessa lista, o caminho é `openai` com a base URL custom, que é o preset compatível.\n\n**Um detalhe que importa para o agente**\n\nNão é só Chat Completions. Para o provider servir à conversa com ferramentas, ele precisa suportar tool calling, e o campo de capabilities marca isso. O Pekpik tem `tools.supported: false` nos dois modelos dele, o que significa que ele não serviria para me atender mesmo com a chave consertada. Ele só serviria para texto puro.\n\n**Sobre o Pekpik**\n\nO 401 é o ponto que vale sua atenção. Posso investigar a chave e corrigir o pool agora, ou desabilitar o Pekpik para ele parar de ",
+  "completedAt": "2026-09-25T21:11:46.673Z"
+}

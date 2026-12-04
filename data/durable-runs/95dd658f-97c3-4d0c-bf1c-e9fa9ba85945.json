@@ -1,0 +1,24 @@
+{
+  "id": "95dd658f-97c3-4d0c-bf1c-e9fa9ba85945",
+  "taskId": "95dd658f-97c3-4d0c-bf1c-e9fa9ba85945",
+  "sessionId": "orbit-nl2sav054s2t",
+  "message": "Existe possibilidade de clonagem de voz?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "779d39cc-ba74-4aea-9d1e-7266e306ba5f",
+  "bootId": "39562bac-41a0-4949-9740-94ee033fbb5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-21T15:04:42.159Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-21T15:04:10.703Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-21T15:04:43.513Z",
+  "result": "Sim. O Supertonic 3 consegue falar usando uma voz personalizada, inclusive em português, mas o app não consegue criar essa voz diretamente com o pacote atual do sherpa-onnx.\n\nO caminho mais viável é:\n\n1. Usuário grava entre 15 e 30 segundos de fala limpa.\n2. Confirma que possui autorização para usar aquela voz.\n3. O Runtime transforma a gravação em um pequeno perfil de voz.\n4. O celular baixa esse perfil.\n5. A síntese continua local, offline e com o mesmo streaming das vozes atuais.\n\nA criação do perfil pode exigir processamento no Runtime ou um serviço hospedado. Depois de criado, não será necessário enviar cada texto ou áudio para a nuvem. O projeto oficial confirma suporte a voz personalizada por um arquivo de estilo, embora o repositório aberto não inclua o gerador local completo. [Supertonic 3](https://github.com/alksnd/supertonic)\n\nAs cinco gravações da palavra de ativação não servem para isso. São curtas e repetem apenas um nome. Precisaremos de uma gravação específica, com frases variadas.\n\nEu recomendaria oferecer:\n\n- “Criar minha voz”\n- gravação guiada de aproximadamente 20 segundos;\n- teste antes de salvar;\n- nome amigável para a voz;\n- exclusão definitiva da gravação e do perfil;\n- uso apenas com consentimento explícito;\n- síntese offline após a preparação.\n\nPortanto, é possível sem trocar o motor atual. A clonagem seria uma etapa de criação do perfil, enquanto a reprodução permaneceria rápida e local.",
+  "completedAt": "2026-09-21T15:04:43.513Z"
+}

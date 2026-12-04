@@ -1,0 +1,24 @@
+{
+  "id": "65f909c3-5246-4400-b520-a799f6ece141",
+  "taskId": "65f909c3-5246-4400-b520-a799f6ece141",
+  "sessionId": "orbit-nuxbws1p77ru",
+  "message": "Faz sentido recomposição de skills? Ou não?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "10939824-6b28-430a-9138-95a513ab41ae",
+  "bootId": "32deeb4f-fe7b-4a02-bc2e-35f578b74704",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T23:58:16.537Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T23:57:58.414Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T23:58:17.637Z",
+  "result": "Faz sentido, mas não a cada iteração por padrão.\n\nEu adotaria recomposição seletiva de skills quando houver evidência de mudança real:\n\n- nova instrução do usuário no meio do turno;\n- falha recuperável ou estagnação;\n- tool revela um domínio diferente do esperado;\n- mudança relevante de contexto, arquivo, app ou permissões.\n\nEm um ReAct normal, recompor sempre aumenta latência, custo e risco de o agente perder instruções importantes ou oscilar de estratégia. O melhor é manter o conjunto inicial estável e permitir no máximo 1 ou 2 recomposições por turno, com cooldown.\n\nO Jev pode decidir se vale recompor, sugerir quais skills entram ou saem, e operar em `shadow` primeiro. O roteador atual continua como fallback, preservando skills obrigatórias e pedidas explicitamente.\n\nResumo: recomposição orientada por gatilho, não contínua.",
+  "completedAt": "2026-09-20T23:58:17.637Z"
+}

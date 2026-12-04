@@ -1,0 +1,24 @@
+{
+  "id": "00c8c09d-d232-40d1-8281-b39ec1002349",
+  "taskId": "00c8c09d-d232-40d1-8281-b39ec1002349",
+  "sessionId": "orbit-s1hrpx548l1r",
+  "message": "Como funciona a integração para adb local no apps/mobile, integra com plugin Android? Como testar?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T04:10:07.621Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T04:07:18.802Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T04:10:12.735Z",
+  "result": "A integração existe, mas são duas pontes Android diferentes que não devem ser confundidas.\n\n## Fluxo do ADB local\n\nNo modo Local:\n\n```text\nPacote android-device\n        |\n        | HTTP + Bearer token\n        v\n127.0.0.1:5041\n        |\n        | KADB 2.1.1\n        v\nDepuração sem fio do próprio Android\n        |\n        v\nadbd do aparelho\n```\n\n1. O APK inicia o Runtime Node no processo Android `:edge_runtime`.\n2. O mesmo processo abre uma API privada em `127.0.0.1:5041`.\n3. Um token aleatório é criado por inicialização e injetado no Node como `THINKIAC_ANDROID_BRIDGE_TOKEN`.\n4. O pacote `android-device` detecta esse token e usa o dispositivo lógico `local`.\n5. As tools deixam de usar SSH e chamam a API local.\n6. A API executa somente ações permitidas usando KADB: captura, toque, swipe, teclas, árvore UI, abrir aplicativo, bateria, pacotes, foreground e logcat limitado.\n\nArquivos principais:\n\n- [PrivilegedBridgeController.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeController.kt)\n- [PrivilegedBridgeLocalApi.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/PrivilegedBridgeLocalApi.kt)\n- [bridge.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/bridge.js)\n- [config.js](/root/code/ThinkIac/apps/thinkiac/packages/android-device/lib/config.js)\n\nNão usa Shizuku. A dependência atual é `com.flyfishxu:kadb:2.1.1`, com Depuração sem fio do Android 11 ou superior.\n\n## Integra com o plugin Android?\n\nSim, mas há dois componentes:\n\n- `plugin-catalog/android-bridge`: ponte WebView, Dart e recursos nativos como giroscópio. Usa `window.__android`.\n- `packages/android-device`: automação visual e controle via ADB.\n\nO ADB local integra diretamente com `android-device`. A interface web pode iniciar pareamento e consultar estado através da ponte nativa Flutter:\n\n```javascript\nwindow.__android.call('android.bridge.status')\nwindow.__android.call('android.bridge.openSe",
+  "completedAt": "2026-09-19T04:10:12.735Z"
+}

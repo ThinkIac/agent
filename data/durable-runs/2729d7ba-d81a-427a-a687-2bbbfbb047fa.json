@@ -1,0 +1,25 @@
+{
+  "id": "2729d7ba-d81a-427a-a687-2bbbfbb047fa",
+  "taskId": "2729d7ba-d81a-427a-a687-2bbbfbb047fa",
+  "sessionId": "xxxj7nrm51ln",
+  "message": "Agora vamos criar Grace, antes, vamos criar o plano.\nComo Grace pode ser um bot bem convincente para Shell que explica Lógos, ThinkIac, recursos, LogosType e etc?\n\nE ele deve ter um detalhe: Se nenhuma outro provedor existir, o fallback dele deve ser ensinar configurar um modelo maior: \"Não posso te responder isso, para uma interagir com um modelo mais avançado configure um provedor em Settings > Providers\" algo assim, quando já tiver, ele pega o modelo default que tem em Sessão e esse vai ser o fallback, ou seja, o que ele não sabe, ele terceiriza para um modelo real.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "83c1368e-6e87-4122-8d43-928f04a28e00",
+  "bootId": "c6ea2d7d-e06f-4533-821c-668c11ab8680",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T14:35:55.535Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T14:35:08.713Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T14:35:55.587Z",
+  "result": "A Grace pode ser a **guia local do Shell**: conhece bem os conceitos e fluxos documentados do ThinkIac, responde de forma direta e, quando não tiver uma resposta confiável, encaminha a pergunta ao modelo padrão da sessão. Sem outro provedor disponível, ela explica como configurar um.\n\nA experiência convincente virá menos de fingir conhecimento amplo e mais de três coisas: respostas úteis com exemplos, contexto atualizado dos pacotes e reconhecimento claro dos próprios limites.\n\n## Comportamento proposto\n\nAo receber uma pergunta, a Grace segue esta ordem:\n\n1. **Identifica a intenção e o contexto da conversa.** Por exemplo, distingue “o que é um recurso?” de “como registro um recurso no meu pacote?” e entende perguntas de continuação como “e como faço isso?”.\n2. **Busca conhecimento relevante dos pacotes.** Para perguntas sobre Lógos, ThinkIac, recursos ou LogosType, usa informações estruturadas com origem identificada.\n3. **Responde localmente quando houver uma resposta suficiente e confiável.** Pode combinar uma explicação curta, exemplo e próximo passo. Se houver documentação disponível, aponta a origem.\n4. **Encaminha ao modelo padrão da sessão quando não souber responder bem.** Envia a pergunta, o contexto necessário da conversa e os trechos relevantes autorizados. A resposta deve deixar claro que houve encaminhamento.\n5. **Orienta a configuração quando não houver outro provedor utilizável.** Por exemplo: “Ainda não consigo responder a isso. Para conversar com um modelo mais avançado, configure um provedor em **Settings > Providers**.”\n\nA decisão de encaminhar deve considerar se existe uma resposta aplicável, não apenas se alguma palavra da pergunta coincidiu com uma regra. Se a correspondência for ambígua, Grace pode fazer uma pergunta curta ou encaminhar.\n\n## Conhecimento modular\n\nO Shell declara a Grace como bot. Cada pacote pode contribuir conhecimento por meio de `bot-context`, associado a ela. As contribuições devem ter, além do conteúdo:\n\n- assunto, pergun",
+  "completedAt": "2026-12-01T14:35:55.587Z"
+}

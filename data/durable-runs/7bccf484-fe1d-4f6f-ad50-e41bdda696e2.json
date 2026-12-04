@@ -1,0 +1,24 @@
+{
+  "id": "7bccf484-fe1d-4f6f-ad50-e41bdda696e2",
+  "taskId": "7bccf484-fe1d-4f6f-ad50-e41bdda696e2",
+  "sessionId": "orbit-qqa8548h0c4z",
+  "message": "Quero criar um pacote do SadTalker, faza um plano?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f3b3146-4a65-4f81-a0ef-494d1cf6a208",
+  "bootId": "b41268f9-ea5c-46c2-addb-51f85d11cd5c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T04:16:55.871Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T04:16:20.276Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T04:16:56.853Z",
+  "result": "Plano para o pacote `sadtalker`:\n\n1. Diagnóstico de ambiente  \n   Verificar GPU, VRAM, CUDA, Python e `ffmpeg`. SadTalker funciona localmente, mas a experiência em CPU tende a ser lenta. A versão inicial deve suportar CPU como fallback e habilitar GPU quando disponível.\n\n2. Base isolada  \n   Criar `packages/sadtalker/server/` com repositório SadTalker fixado por commit, ambiente Python isolado, script de instalação e download explícito dos checkpoints. Não misturar dependências Python ao runtime Node.\n\n3. Serviço local  \n   Criar um processo Python persistente que recebe trabalhos por HTTP local:\n   - imagem de retrato\n   - áudio WAV/MP3\n   - opções: modo still, preprocessamento, resolução e aprimoramento facial\n   - retorno de progresso, erro e arquivo MP4 final\n\n4. Backend do pacote  \n   Implementar upload validado, fila persistida, estados `queued`, `processing`, `completed`, `failed`, cancelamento seguro e limpeza configurável dos arquivos temporários. Reaproveitar o padrão já usado pelo Viral Studio.\n\n5. Interface  \n   Uma tela simples com:\n   - envio da imagem e do áudio\n   - prévia dos arquivos\n   - ajustes essenciais\n   - progresso do render\n   - player, download e histórico dos vídeos\n\n6. Integrações  \n   Na segunda etapa, permitir usar áudio gerado pelo `pocket-tts` ou `kokoro`, evitando que o usuário precise enviar um arquivo de voz manualmente.\n\n7. Segurança e uso responsável  \n   Exigir confirmação de que o usuário tem autorização para utilizar a imagem e a voz. Sem geração pública por padrão e com arquivos acessíveis apenas dentro da sessão.\n\n8. Validação  \n   Testar upload inválido, ausência de rosto, áudio longo, falha do processo Python, CPU e GPU, além de uma geração real curta de ponta a ponta.\n\nO SadTalker aceita uma imagem e um áudio para gerar um vídeo de rosto falante, tem licença Apache 2.0 e fornece modos como `still`, imagem completa e aprimoramento facial. Os próprios autores indicam Python, PyTorch, `ffmpeg` e checkpoints locais como requ",
+  "completedAt": "2026-09-11T04:16:56.853Z"
+}

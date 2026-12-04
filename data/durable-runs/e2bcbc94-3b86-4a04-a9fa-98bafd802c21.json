@@ -1,0 +1,23 @@
+{
+  "id": "e2bcbc94-3b86-4a04-a9fa-98bafd802c21",
+  "sessionId": "orbit-1rqnxkpe80rn",
+  "message": "Qual é o nosso próximo passo? Liste o que foi feito e o que falta no macro",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T19:41:40.990Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T19:40:57.997Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T19:41:44.771Z",
+  "result": "Feito até agora:\n\n- Validação de `aurora.config.json`, começando por `llm.pools[].enabled`.\n  - `\"true\"` e `\"false\"` legados são normalizados.\n  - Valores inválidos são rejeitados.\n  - Recargas inválidas preservam a última configuração válida.\n  - Gravações são validadas antes de persistir.\n  - `onlyPool` para testes de pools desabilitados foi preservado.\n\n- `npm run test:all` na raiz.\n  - Seleção explícita para Lógos, Auth, Aurora, governança e infraestrutura.\n  - Execução sequencial, timeout, resumo e falha consolidada.\n  - Runner testado com 6 testes aprovados.\n  - README atualizado com o uso do comando.\n\nPendências já detectadas pelo `test:all`:\n\n- Aurora: há 6 falhas ligadas a estado ou contribuições ausentes no workspace, como `.disabled-packages/projects`, `system-monitor` e `pocket-tts`.\n- Workloads: depende de `packages/vps/hosts.js`, que está ausente.\n\nMacro restante:\n\n1. Corrigir ou formalizar essas falhas do `test:all`, sem simplesmente excluí-las.\n2. Auditar todos os caminhos de execução de tools e fazê-los convergir no mecanismo de governança.\n3. Introduzir `runtime.stability` progressivamente nos pacotes com rotas, tools, dados ou efeitos externos.\n4. Extrair Auth por domínios, mantendo APIs públicas.\n5. Extrair `builtin_tools.js` por domínios, sem mudar nomes, contratos ou governança.\n6. Extrair `agent.js`, preservando ordem, estado e eventos.\n7. Consolidar o README com a arquitetura oficial:\n   - Lógos como runtime.\n   - Aurora como host agentivo.\n   - Packages como capacidades do runtime.\n\nMeu próximo passo recomendado é a auditoria dos executores de tools. Ela ataca o maior risco arquitetural, agora que existe uma base de regressão para validar a mudança.",
+  "completedAt": "2026-09-05T19:41:44.771Z"
+}

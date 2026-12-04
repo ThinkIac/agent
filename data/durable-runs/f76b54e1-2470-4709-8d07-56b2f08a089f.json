@@ -1,0 +1,25 @@
+{
+  "id": "f76b54e1-2470-4709-8d07-56b2f08a089f",
+  "taskId": "f76b54e1-2470-4709-8d07-56b2f08a089f",
+  "sessionId": "wtbi6j3afuyu",
+  "message": "Implemente uma branch em /code/think e um PR para a Issue: https://github.com/ThinkIac/ThinkIac/issues/25\n\nAssine por \"by Ada\", descreva o PR de forma cautelosa baseado na implementação focada em segurança. Algumas partes senão fizerem sentido podem ser reconsideradas.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1def9c74-0e51-47a8-aaaf-1b65962c1b4b",
+  "bootId": "570f7918-10e4-44dc-b016-c78a3028e9e2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-20T19:03:25.115Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-20T19:01:11.134Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-20T19:03:25.125Z",
+  "result": "Abri o [PR #26](https://github.com/ThinkIac/ThinkIac/pull/26), assinado por **by Ada**, a partir da branch `fix/issue-25-auth-security`.\n\nA proposta normaliza o e-mail no login, retorna HTTP 400 para credenciais inválidas, limita tentativas por endereço de conexão e aumenta o custo dos novos hashes de senha. Os testes passaram: 2 de senha e 10 de cadastro e administrador inicial.\n\nA issue está **parcialmente atendida**. O PR registra que o limite é local a cada processo, hashes antigos não são migrados automaticamente e CORS e CSP ainda precisam de análise de compatibilidade. A criação pública do administrador inicial já estava desativada na base examinada.\n\nUsei um clone gerenciado limpo porque `/code/think` contém alterações preexistentes. A `main` remota avançou desde a base local usada; o PR deve ser revisado quanto à integração com essa versão.",
+  "completedAt": "2026-11-20T19:03:25.124Z"
+}

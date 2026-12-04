@@ -1,0 +1,25 @@
+{
+  "id": "79caa9fa-9367-4d1d-b76d-0f9f0ac55f76",
+  "taskId": "79caa9fa-9367-4d1d-b76d-0f9f0ac55f76",
+  "sessionId": "orbit-3ddttav7qcwd",
+  "message": "Captura passiva de toques externos?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "47836e76-44b6-4a44-b38f-d71d0357101c",
+  "bootId": "b1cab41f-d377-482e-a008-c85471675f1b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-17T22:13:17.167Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-17T22:12:53.296Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-17T22:13:17.183Z",
+  "result": "É gravar, em tempo real, os toques que o usuário faz em qualquer app Android para montar uma rotina automaticamente.\n\nNo Android comum, não há uma API pública confiável para escutar todos os toques externos sem interferir neles. A solução viável combina:\n\n- Serviço de Acessibilidade, ativado pelo usuário: identifica app aberto, mudanças de tela e elementos acessíveis.\n- ADB quando conectado: complementa a gravação com informações do dispositivo e, onde permitido, eventos de toque.\n- Fallback por coordenadas proporcionais quando não houver elemento semântico.\n- Editor posterior: cada toque gravado aparece como etapa revisável, podendo trocar coordenada por seletor, reordenar ou excluir.\n\nImportante: o serviço de acessibilidade geralmente não entrega as coordenadas exatas de cada toque. Captura bruta via `getevent` pode funcionar em alguns aparelhos com ADB, mas depende de permissões, fabricante e mapeamento do touch para a tela. Não deve ser a única base da rotina.\n\nEntão, o caminho certo é implementar uma gravação externa assistida: observar contexto e elementos por Acessibilidade, captar coordenadas via ADB quando disponível, e sinalizar claramente etapas menos resilientes.",
+  "completedAt": "2026-10-17T22:13:17.183Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c9de77da-f750-46aa-8fbe-f7e3b049a09e",
+  "taskId": "c9de77da-f750-46aa-8fbe-f7e3b049a09e",
+  "sessionId": "orbit-qnt15tguc6mc",
+  "message": "O Matrix, invés de Tool Matrix poderia ser um cara bem transparente?\n\nEle já pega e classifica e insere no prompt? \nO meu foco aqui seria ele saber ser masterizar ao usar Tools com modelos grandes para ter maior eficiência com pequenos menos propensos",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T14:51:37.651Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T14:50:30.373Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T14:51:39.321Z",
+  "result": "**Sim. O Matrix pode funcionar automaticamente nos bastidores, preparando as ferramentas e as orientações para cada tarefa.** Pelo seu objetivo, ele também deveria transformar execuções bem resolvidas em conhecimento reutilizável pelos modelos menores.\n\nConferi o código: **parte dessa automação já existe no `classification`**. Minha resposta anterior estava incompleta.\n\nHoje, o fluxo implementado:\n\n- Descobre ferramentas e ordena candidatas por palavras da solicitação.\n- Pede a um LLM para selecionar ferramentas, preservando as essenciais e `@reach always`.\n- Entrega essa seleção à Aurora para montar as ferramentas disponíveis ao modelo.\n- Registra resultados e insere experiências anteriores no prompt.\n\nIsso aparece no [classificador](/root/code/ThinkIac/apps/thinkiac/packages/classification/hook.js:298) e na [integração com a Aurora](/root/code/ThinkIac/apps/thinkiac/packages/aurora/core/agent.js:1180). Ferramentas chegam como contratos nativos; experiências entram como texto.\n\n**Mas ainda falta a parte de dominar e ensinar o uso das ferramentas.** A [experiência atual](/root/code/ThinkIac/apps/thinkiac/packages/classification/experience.js:119) registra intenção, ferramenta, resultado resumido e sucesso. Não registra uma receita validada, a versão do contrato ou qual modelo resolveu. Além disso, “sucesso” parte da ausência de erro, o que não comprova que o objetivo foi cumprido.\n\nPara o Matrix, eu proporia este ciclo:\n\n| Etapa | Papel do Matrix |\n|---|---|\n| Preparar | Recuperar ferramentas e receitas relevantes usando `embeddings` por eventos. |\n| Orientar | Fornecer schemas atuais e instruções curtas: pré-condições, parâmetros, sequência e como verificar o resultado. |\n| Executar | Deixar o modelo menor resolver casos com procedimentos conhecidos. |\n| Escalar | Acionar um modelo mais capaz quando faltar procedimento confiável ou houver falha sem recuperação conhecida. |\n| Aprender | Extrair uma receita da execução e validá-la antes de reutilizar. |\n\nO modelo mai",
+  "completedAt": "2026-09-19T14:51:39.321Z"
+}

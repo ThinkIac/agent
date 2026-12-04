@@ -1,0 +1,24 @@
+{
+  "id": "379d1f5c-7503-4fef-b8fa-61f31b4f3cc8",
+  "taskId": "379d1f5c-7503-4fef-b8fa-61f31b4f3cc8",
+  "sessionId": "orbit-5d81hcfyql93",
+  "message": "crie um plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "0673f238-88d4-411c-ab0f-d0ae1acb3ac6",
+  "bootId": "bbb31ad8-1c8d-4106-ab16-d7999387577c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-09T01:08:09.059Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-09T01:07:27.255Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-09T01:08:09.585Z",
+  "result": "O plano é abrir **o Desktop e os apps originais**, com as restrições dos cargos aplicadas dentro deles, sem telas alternativas.\n\n1. **Corrigir a navegação**\n   Remover o encaminhamento para as telas simplificadas do Auth. Desktop, menu Aplicativos e atalhos devem abrir as mesmas interfaces usadas pelo administrador.\n\n2. **Ajustar a regra dos cargos**\n   Proposta: liberar um app concede suas funções comuns e acesso aos dados da instalação daquele app. O administrador pode restringir ações e recursos explicitamente. Apps não liberados continuam bloqueados; administração do sistema e credenciais permanecem protegidas.\n\n3. **Manter a granularidade como configuração opcional**\n   Ao adicionar um app ao cargo, ele funciona sem exigir atribuições adicionais de recursos. Em “Restrições avançadas”, será possível limitar ações, caixas, instâncias, workflows e escopos. Negações explícitas prevalecem.\n\n4. **Adaptar os quatro apps originais**\n   \n   | App | Comportamento esperado |\n   |---|---|\n   | CNPJ Scraper | Interface completa de pesquisas, resultados e templates, aplicando as restrições configuradas. |\n   | Inbox | Interface original, com caixas e ações disponíveis conforme o cargo. |\n   | WhatsApp Manager | Interface original de instâncias, conversas e campanhas, sem a tela genérica “Recurso”. |\n   | Flows | Editor e execuções originais; cada ação da automação respeita as permissões do responsável. |\n\n5. **Aplicar as regras no servidor**\n   Usar a mesma autorização em APIs, tools, arquivos e eventos. Ocultar ou desabilitar controles na interface conforme necessário, bloqueando também chamadas diretas. Revogações precisam impedir novas ações de sessões e automações abertas.\n\n6. **Migrar os cargos existentes**\n   Preservar restrições explícitas. Identificar configurações criadas pela implementação anterior que exigem recursos atribuídos e preparar sua conversão. Qualquer ampliação de acesso a dados será apresentada antes de aplicar a migração.\n\n7. **Validar no ambiente ati",
+  "completedAt": "2026-09-09T01:08:09.585Z"
+}

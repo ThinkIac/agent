@@ -1,0 +1,25 @@
+{
+  "id": "e6c72c68-98e4-4106-82f1-2f9c5ea3d996",
+  "taskId": "e6c72c68-98e4-4106-82f1-2f9c5ea3d996",
+  "sessionId": "orbit-ke7gju8h6llb",
+  "message": "Siga",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bbd07eba-6513-4268-bab4-5a389ad81993",
+  "bootId": "d234ce2a-4196-430f-8a4b-0c84adccd362",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-16T20:50:44.670Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-16T19:08:45.418Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-16T20:50:49.605Z",
+  "recoveredAt": "2026-09-16T20:45:55.969Z",
+  "result": "O pacote local está pronto como candidato `tunnel@0.1.2`, mas ainda não é seguro publicá-lo no pkgmgr.\n\nCorrigi e validei:\n\n- Código público do Edge: 6 caracteres, agora aceito pelo pacote.\n- Proxy HTTP e WebSocket para `127.0.0.1:<porta>`.\n- Tema Dark/White da interface.\n- Arquivo `.private/tunnel.json` não entra mais no pacote npm.\n- 5 testes do pacote passaram; empacotamento a seco confirmou que segredos locais ficaram fora.\n\nO bloqueio é externo e confirmado: `edge.thinkiac.cloud/_thinkiac/health` responde `200`, porém o cadastro `POST /_thinkiac/installations` responde `404`. A produção ainda executa uma versão antiga do Edge, sem o endpoint necessário.\n\nTambém confirmei acesso SSH válido apenas à VPS `129.121.44.77`, que não possui o `link-edge`. O host do Edge, `168.231.92.69`, continua recusando as chaves disponíveis.\n\nPreciso do acesso SSH correto ao host `168.231.92.69` ou de um caminho de deploy dele para publicar a versão atual do `link-edge`; depois faço o teste ponta a ponta e publico o pacote.",
+  "completedAt": "2026-09-16T20:50:49.605Z"
+}

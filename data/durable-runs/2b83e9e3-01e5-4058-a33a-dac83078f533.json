@@ -1,0 +1,25 @@
+{
+  "id": "2b83e9e3-01e5-4058-a33a-dac83078f533",
+  "taskId": "2b83e9e3-01e5-4058-a33a-dac83078f533",
+  "sessionId": "orbit-xpv40r4vlier",
+  "message": "Me da um ovewrview do que esse AGENT.md faz?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "742a7c04-b2dd-4ed5-8413-5fd64adedbd1",
+  "bootId": "38002e2e-e765-4aff-9e86-e0a176c57b8f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T19:26:03.019Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T19:25:10.597Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T19:26:03.060Z",
+  "result": "É o manual operacional do agente Engineer: define como ele deve analisar, alterar e validar código no ThinkIac.\n\nEm essência, ele faz o Engineer:\n\n- Consultar contratos e exemplos reais antes de criar views, rotas, tools, hooks, banco, LLM ou integrações.\n- Identificar o que uma mudança pode afetar e preservar os comportamentos existentes.\n- Preferir alterações pequenas e compatíveis, reaproveitando mecanismos já ativos.\n- Não remover, mover ou substituir capacidades sem autorização explícita.\n- Criar um Blueprint proporcional ao impacto: simples para ajustes, detalhado para mudanças estruturais.\n- Definir como validar antes de implementar, com testes, build, navegador, revisão ou reprodução de bug conforme o caso.\n- Construir interfaces acessíveis e operáveis pelo `desktop-control`, usando HTML semântico e ARIA quando necessário.\n- Tratar o antigo Builder como uma capacidade interna do Engineer: ele pode gerar scaffolding sob demanda, mas deve buscar contrato e referência, revisar tudo e testar antes de salvar.\n- Impedir geração genérica de código por LLM via UI, rota ou tool.\n- Bloquear escrita fora do pacote autorizado e sobrescrita de arquivos sem permissão.\n- Não reiniciar processos, Runtime, serviços ou caches sem avisar impacto e pedir confirmação quando o reset for amplo.\n- Diferenciar claramente: arquivo alterado, teste local aprovado e mudança aceita/publicada pelo Runtime.\n\nOu seja: ele transforma o Engineer de “gerador de código” em um agente de desenvolvimento controlado, com descoberta antes da mudança, preservação de compatibilidade e evidência real de conclusão.",
+  "completedAt": "2026-11-01T19:26:03.060Z"
+}

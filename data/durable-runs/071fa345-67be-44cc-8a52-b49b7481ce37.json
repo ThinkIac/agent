@@ -1,0 +1,24 @@
+{
+  "id": "071fa345-67be-44cc-8a52-b49b7481ce37",
+  "taskId": "071fa345-67be-44cc-8a52-b49b7481ce37",
+  "sessionId": "orbit-8w5y6il0vsrf",
+  "message": "Não tem Gemini na pool de gratis? Ele não tem Tool? E Ollama, está funcionando de ponta a ponta?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "505aa189-85f3-47e6-9254-cfa68fd33142",
+  "bootId": "8e8010f0-2d77-4d66-a09b-33775db07f26",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:21:51.210Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:20:15.133Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:21:55.535Z",
+  "result": "Sim, há Gemini na pool gratuita, mas está inativo e sem chave configurada.\n\n| Provider | Modelo | Tools | Estado |\n|---|---|---:|---|\n| Google AI Studio | Gemini 3 Flash-Lite | Sim | Desligado, sem API key |\n| PekPik | Smart Chat | Não | Ligado, experimental |\n| Ollama Local | LFM 2.5 Thinking | Sim, nativo | Ligado, mas não confiável no fluxo atual |\n\nO Gemini está cadastrado no `free-google`, com limite declarado de 15 RPM e 500 requisições/dia. Para entrar na rotação da Aurora, falta salvar uma chave do Google AI Studio e ativar o pool.\n\nO Ollama não está funcionando de ponta a ponta de forma confiável hoje:\n\n- Daemon ativo, versão `0.31.2`.\n- Três modelos instalados e descobertos corretamente.\n- O adaptador Aurora e o gerenciador passaram em 25 testes.\n- Porém, um turno real pelo adaptador da Aurora com o modelo padrão `lfm2.5-thinking:latest` levou 29,1 s e terminou sem texto visível: consumiu somente o orçamento em `thinking` e finalizou por limite de saída.\n- Portanto, o problema que você percebe no Shell é real. A conexão existe, mas o modelo padrão não entrega uma resposta utilizável com o limite atual, muito menos um ciclo confiável de tools.\n\nMinha conclusão: Gemini pode ser o provider gratuito com tools, após configurar a chave. Ollama precisa trocar o padrão de `LFM Thinking` por um modelo mais responsivo ou ajustar a política de tokens para reservar saída depois do raciocínio.",
+  "completedAt": "2026-09-22T23:21:55.535Z"
+}

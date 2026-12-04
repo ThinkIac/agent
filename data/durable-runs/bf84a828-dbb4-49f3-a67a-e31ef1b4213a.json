@@ -1,0 +1,23 @@
+{
+  "id": "bf84a828-dbb4-49f3-a67a-e31ef1b4213a",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "Acho que o problema é enriquecer, saca?\nTenta ver esasa parte.\nConfirmo",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T20:31:59.195Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T20:28:53.818Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T20:32:01.002Z",
+  "result": "Corrigido.\n\nAgora, quando a Casa dos Dados retornar 403 ou falhar no enriquecimento, a empresa descoberta ainda será gravada no CSV com:\n\n- dados básicos da descoberta\n- URL pública\n- `enrichmentStatus=unavailable`\n\nA tela passa a mostrar “Partial results”, com contadores de descobertas, enriquecidas e salvas sem enriquecimento. Se todos os dias de descoberta falharem, ela mostra falha, não “No results”.\n\nValidação prática:\n- descoberta: HTTP 200, 106 resultados para São Bernardo do Campo\n- página pública: HTTP 403, exatamente o bloqueio identificado\n- testes: 8 aprovados\n\nPrincipais arquivos: [core.js](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-scraper/lib/core.js), [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-scraper/views/Home.svelte), [teste](/root/code/ThinkIac/apps/thinkiac/packages/cnpj-scraper/detail-page.test.js).",
+  "completedAt": "2026-09-02T20:32:01.002Z"
+}

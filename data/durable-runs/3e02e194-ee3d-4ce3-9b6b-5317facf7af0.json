@@ -1,0 +1,25 @@
+{
+  "id": "3e02e194-ee3d-4ce3-9b6b-5317facf7af0",
+  "taskId": "3e02e194-ee3d-4ce3-9b6b-5317facf7af0",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "O Runtime ainda está estável, ele cai, não consigo abrir os aplicativos de forma estável.\n\nO que sugere?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T21:15:57.897Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T21:14:51.641Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T21:15:57.913Z",
+  "result": "Sim. Minha sugestão é interromper novas funcionalidades por uma versão e fazer uma release exclusiva de estabilização.\n\nO que encontrei no código:\n\n- O Runtime possui supervisor, watchdog, histórico de saúde e recuperação automática.\n- Porém, depois que fica saudável, a verificação ocorre a cada 60 segundos.\n- Após detectar falha, ainda aguarda uma janela de 30 segundos.\n- Na prática, uma queda pode deixar os aplicativos indisponíveis por até aproximadamente 90 segundos.\n- Se a Shell falhar durante o aquecimento, `server.cjs` encerra todo o Node com `process.exit(1)`.\n- A recuperação tenta reiniciar até seis vezes em 15 minutos. Depois disso, pausa e exige intervenção.\n- O health check apenas confirma a Shell em `5040`. Ele não confirma que cada aplicativo consegue montar sua view.\n- Os testes atuais validam principalmente contratos e presença do mecanismo. Eles não simulam repetidamente abrir aplicativos sob pressão de memória.\n\nEu faria nesta ordem:\n\n1. Criar uma versão diagnóstica\n\nRegistrar, para cada abertura:\n\n- pacote e view solicitados;\n- memória PSS antes e depois;\n- duração de compilação e carregamento;\n- status HTTP;\n- exceção da view;\n- morte do Node, WebView ou processo Android;\n- motivo da recuperação;\n- versão do APK e OTA.\n\nNada sensível e com exportação simples pelo Acess.\n\n2. Corrigir o tempo de recuperação\n\n- Reduzir a sonda saudável de 60 para 10 ou 15 segundos.\n- Recuperar após uma janela curta de falhas consecutivas.\n- Mostrar “Runtime reiniciando” no Launcher.\n- Reabrir automaticamente o aplicativo solicitado depois que `5040/__health` voltar.\n- Nunca deixar o toque parecer ignorado.\n\n3. Isolar falhas de aplicativos\n\nUma view com erro deve mostrar uma tela de falha daquele pacote, com “Tentar novamente” e “Voltar ao Launcher”. Ela não deve comprometer Shell, chat ou demais aplicativos.\n\n4. Criar teste de estabilidade real\n\nExecutar um ciclo automatizado:\n\n- iniciar o Runtime;\n- abrir todos os aplicativos;\n- alternar entre eles;\n- abrir Browser",
+  "completedAt": "2026-10-21T21:15:57.913Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c64d5f50-7f5d-4ce3-afaa-3a52308eeeac",
+  "taskId": "c64d5f50-7f5d-4ce3-afaa-3a52308eeeac",
+  "sessionId": "orbit-afwr9pi2e6td",
+  "message": "Implemente o que conversamos",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "c36f8a50-8d3a-4548-8669-e99eea6ea7ff",
+  "bootId": "eb678b71-607a-4d32-b7fe-0eb242043202",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-11T20:29:08.521Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-11T20:25:28.660Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-11T20:29:09.560Z",
+  "result": "Implementado.\n\n- Meta Cloud API agora é o provider nativo e padrão no modal.\n- Criei bridges opcionais: `whatsapp-baileys`, `whatsapp-evolution` e `whatsapp-whatsmeow`.\n- O Manager mantém dados, campanhas e conversas. Bridges cuidam somente do protocolo.\n- Catálogo `GET /whatsapp-manager/providers` lista apenas bridges disponíveis.\n- Baileys e Whatsmeow suportam QR, texto e mídia pelo contrato.\n- Evolution permanece ponte para uma API externa existente, sem criar container. Mídia está marcada indisponível até haver implementação compatível.\n- Instâncias existentes continuam compatíveis.\n- Documentação adicionada em [provider-bridges.md](/root/code/ThinkIac/apps/thinkiac/packages/whatsapp-manager/docs/provider-bridges.md).\n\nValidação: 85 testes do `whatsapp-manager` passaram e o diff não tem erros de whitespace.\n\nNão reiniciei o Runtime: só encontrei os serviços `thinkiac-node-agent` e `thinkiac-whatsmeow`, nenhum serviço do Runtime identificável para reiniciar com segurança. A nova rota e UI entram após o próximo reload/restart do Runtime.",
+  "completedAt": "2026-09-11T20:29:09.560Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ddb83e72-271e-419e-a060-7a616b2c878e",
+  "sessionId": "orbit-c0trutwlvnmv",
+  "message": "Consegue ver o que tá rolando agora?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T20:24:16.215Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T20:22:43.084Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T20:24:17.098Z",
+  "result": "Sim. O comando de “Em Teus Braços” continua pendente na fila desde 18:02.\n\nA janela registrou presença, mas não mantém uma conexão WebSocket ativa com o ID registrado. Por isso o envio em tempo real retornou zero destinatários. E o fallback por polling também não está executando ou não está usando a sessão esperada, pois a fila não foi consumida.\n\nEm resumo: o player não está recebendo comandos, apesar de a presença ficar marcada como aberta. A correção deve validar a conexão viva antes de registrá-la e fazer o polling usar a identidade da janela, não o `current_sessionId` do chat.",
+  "completedAt": "2026-09-04T20:24:17.098Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "637c3591-2ef0-488f-918a-7893d8e4238e",
+  "sessionId": "orbit-hx6etr817bqj",
+  "message": "Crie um plano",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "bba06b15-b41d-46b1-bd40-1df74fc8fc3d",
+  "bootId": "967a834a-c4b7-44c2-a8d4-262ab4806c55",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T00:29:19.082Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T00:28:36.883Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T00:29:19.415Z",
+  "result": "## Plano: evoluir o Mapa de Calor para métricas de produto\n\n### Diagnóstico confirmado\n\nO coletor atual é seguro e agregado: registra abertura, tempo ativo e cliques por coordenada percentual. Ele não retém texto, URL, seletor ou DOM.\n\nHá dois limites concretos:\n\n- O painel não possui uma referência visual da tela para sobrepor os cliques.\n- O evento já detecta `viewport` como mobile ou desktop, mas essa dimensão ainda não é persistida nem usada no agrupamento. Hoje, cliques de layouts distintos podem se misturar.\n\n## Fase 1: mapa de calor visual e responsivo\n\nCriar uma referência visual segura por `package/view/layout`, exibida atrás da camada de calor.\n\nA referência não será uma captura da sessão real. Para evitar expor mensagens, terminal, e-mails ou dados pessoais, ela será criada apenas a partir de uma destas fontes aprovadas:\n\n1. screenshot sanitizado e enviado pelo responsável pela tela;\n2. tela de demonstração com dados fictícios;\n3. representação estrutural gerada por elementos explicitamente marcados para analytics.\n\nO painel passará a permitir selecionar:\n\n- pacote e view;\n- desktop ou mobile;\n- período;\n- referência visual disponível.\n\nO heatmap será renderizado com intensidade por célula, legenda e escala de cliques, sobre a referência escolhida.\n\nCompatibilidade: os registros atuais continuam visíveis no modo “legado, sem layout”. Nenhum dado existente é perdido.\n\n## Fase 2: dados corretos por layout e scroll\n\nEstender o evento de clique com dados não sensíveis:\n\n- classe de viewport: mobile ou desktop;\n- faixa de largura e altura, sem identificação do dispositivo;\n- profundidade de scroll;\n- posição percentual no documento, além da posição na viewport.\n\nO banco passará a agregar células por `dia + pacote + view + origem + layout + faixa de scroll`.\n\nAssim será possível ver, por exemplo, onde ocorreram cliques no topo de uma página e onde ocorreram após rolagem, sem confundir versões mobile e desktop.\n\n## Fase 3: eventos semânticos\n\nAdicionar suporte o",
+  "completedAt": "2026-09-06T00:29:19.415Z"
+}

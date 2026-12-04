@@ -1,0 +1,25 @@
+{
+  "id": "04134022-8bdf-49de-b20d-8fb5d405046b",
+  "taskId": "04134022-8bdf-49de-b20d-8fb5d405046b",
+  "sessionId": "orbit-rycs9kz0n28q",
+  "message": "O Launcher manda direto para o Shell através do ícone de Chat, mas, eu acho que demora muito, Shell tem sempre que estar aquecido.\n\nO que podemos fazer para que os aplicativos de Runtime, eles não precisem de tanta demora? Sabe-se que logos já cria o cachê depois do primeiro acesso.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8c1d6e14-2ccf-4435-89ee-5eb302a2ce85",
+  "bootId": "18213d6e-7fb8-4314-9b84-095b8a0b7989",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-15T17:41:23.176Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-15T17:38:38.958Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-15T17:41:23.194Z",
+  "result": "Sim. O maior ganho é deixar o Runtime residente antes do toque no Chat e aquecer as views mais usadas em segundo plano.\n\nHoje já existe parte disso:\n\n- Ao montar o Launcher, ele chama `ensureRunning()` sem bloquear a UI.\n- O Runtime inicia como serviço foreground isolado, portanto pode permanecer vivo.\n- No boot, o `server.cjs` já faz `warmShell()`: abre a Shell uma vez para compilar e popular o cache do Lógos antes de declará-la pronta.\n- Reabrir a Shell reaproveita a WebView quando ela ainda está ativa.\n\nMas ainda há dois limites reais:\n\n1. O aquecimento só começa quando o `LauncherScreen` é montado. No primeiro boot do app, o usuário pode tocar no Chat antes de o Node, Lógos e a Shell terminarem de iniciar.\n2. Apps de Runtime são compilados sob demanda. O cache do Lógos resolve o segundo acesso, mas a primeira abertura de cada view ainda paga a compilação.\n\nMinha proposta, em ordem de impacto:\n\n1. Iniciar o serviço do Runtime logo após a UI inicial do aplicativo, em background, e não apenas ao montar o Launcher. A tela continua instantânea, enquanto Node e a Shell aquecem.\n\n2. Unificar chamadas simultâneas de `ensureRunning()` em um único `Future`. Hoje o boot em background e o toque no Chat podem consultar/iniciar juntos. Coalescer evita disputa e espera duplicada.\n\n3. Criar uma política de pré-aquecimento com orçamento:\n   - sempre: Shell/Chat;\n   - depois de o aparelho ficar ocioso: apps fixados, recentes e widgets do Launcher;\n   - parar ao entrar em economia de bateria, pouca memória ou aquecimento térmico.\n\n4. Preservar uma única WebView da superfície de Runtime e trocar sua URL para abrir apps, em vez de criar uma WebView nova para cada app. Isso remove custo de inicialização do motor web, cookies, JS e hidratação.\n\n5. Medir antes e depois no aparelho: tempo até porta `5040`, primeira resposta HTML da Shell, primeira abertura de cada app e memória do processo. O Lógos já oferece métricas de rota em `/__debug/performance`, mas ainda não há medição real do d",
+  "completedAt": "2026-10-15T17:41:23.194Z"
+}

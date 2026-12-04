@@ -1,0 +1,23 @@
+{
+  "id": "e8965ca0-3aef-4b75-a95b-22da3074a177",
+  "sessionId": "orbit-nipmdyvgn1k5",
+  "message": "Implemente os ajustes, se necessário veja como estava antes.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T20:04:47.830Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T20:01:38.741Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T20:04:49.437Z",
+  "result": "Ajuste implementado.\n\nO clique no iframe de uma janela inativa não promove mais a janela durante o próprio evento de foco. A promoção agora ocorre após o clique terminar, evitando que a ação seja perdida ao alterar a camada da janela.\n\nTambém deixei uma regressão cobrindo esse caso.\n\nValidação: 304 testes do Desktop aprovados.\n\nArquivos: [AppFrame.svelte](/root/code/ThinkIac/apps/thinkiac/packages/desktop/views/components/AppFrame.svelte) e [work-canvas.contract.test.js](/root/code/ThinkIac/apps/thinkiac/packages/desktop/views/lib/work-canvas.contract.test.js).\n\nRecarregue o Desktop e teste abrir uma janela e clicar em Dock, menu e outra janela.",
+  "completedAt": "2026-09-03T20:04:49.437Z"
+}

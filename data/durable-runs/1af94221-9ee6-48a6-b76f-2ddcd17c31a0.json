@@ -1,0 +1,25 @@
+{
+  "id": "1af94221-9ee6-48a6-b76f-2ddcd17c31a0",
+  "taskId": "1af94221-9ee6-48a6-b76f-2ddcd17c31a0",
+  "sessionId": "pr7gjx8yx1ww",
+  "message": "start:edge está estourando o CPU, por quê?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-08T23:45:24.836Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-08T23:44:03.215Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-08T23:45:24.919Z",
+  "result": "Não consegui confirmar que `start:edge` seja o causador.\n\nO CPU do host oscilou entre 14% e 46%, sem ficar saturado nas amostras. O `package.json` do Runtime também não define um script `start:edge`; ele inicia o Agent via `logos supervisor start Agent`.\n\nA causa exata depende da lista de processos, mas a ferramenta de diagnóstico do Runtime falhou repetidamente com `MCP_CLIENT_ERROR` ao executar `ps`. As hipóteses mais prováveis são um loop de reinicialização do supervisor ou um processo de watch/rebuild associado ao Edge, mas isso ainda não é evidência.\n\nPode me mandar a saída de `ps aux --sort=-%cpu | head -20` da máquina, ou restabelecer a execução de shell do Runtime?",
+  "completedAt": "2026-11-08T23:45:24.919Z"
+}

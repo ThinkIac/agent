@@ -1,0 +1,25 @@
+{
+  "id": "fc37817a-dfb8-42f9-ab38-2f6923276c86",
+  "taskId": "fc37817a-dfb8-42f9-ab38-2f6923276c86",
+  "sessionId": "orbit-imhwu8ecrt8w",
+  "message": "precisaria ter tudo em casa, ao menos",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4eb1da4b-e643-4db1-99b1-d2d7adc720d0",
+  "bootId": "e7f050b7-ffef-4aa3-acde-2e80746b2223",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T05:20:28.683Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T05:19:53.890Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T05:20:28.697Z",
+  "result": "Dá para ter tudo em casa, sim. Para começar com qualidade, eu montaria um servidor dedicado assim:\n\n- CPU: Ryzen 9 7900 ou superior\n- RAM: 64 GB\n- GPU: NVIDIA RTX 4070 Ti Super, 4080 ou melhor, para codificar várias lives\n- Disco: 2 TB NVMe, mais HDs grandes se quiser guardar gravações\n- Internet: fibra com upload real de pelo menos 300 Mbps e IP público ou túnel confiável\n- Nobreak, pois uma queda encerra todas as lives\n\nArquitetura self-hosted:\n\n```text\nApp mobile / web\n   ↓\nServidor em casa\n   ├─ API, usuários, feed e ranking\n   ├─ WebSocket para interações\n   ├─ Banco PostgreSQL\n   ├─ Redis para estado rápido\n   ├─ LiveKit ou MediaMTX para vídeo ao vivo\n   ├─ coturn para conexões WebRTC\n   ├─ MinIO para vídeos e imagens\n   └─ Nginx/Caddy para domínio e HTTPS\n```\n\nPara as lives jogáveis, o vídeo não precisa ser personalizado. Você transmite uma live única e cada celular desenha sua própria camada interativa por cima: botões, zonas de toque, teclado, missão, placar e recompensas. Seu servidor apenas decide quem recebeu cada evento e valida as ações.\n\nO limite doméstico será upload e distribuição de vídeo. Com 300 Mbps reais, uma live em 3 Mbps pode atender aproximadamente 50 pessoas antes de considerar folga, picos e outras operações. A lógica de jogo aguenta muito mais gente que o vídeo.\n\nEu começaria com um único servidor forte em casa, Docker, backups externos criptografados e um domínio. Se a audiência crescer, você mantém em casa a API, gamificação e dados, e adiciona pontos de retransmissão de vídeo em VPSs.",
+  "completedAt": "2026-10-25T05:20:28.697Z"
+}

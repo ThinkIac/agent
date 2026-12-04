@@ -1,0 +1,25 @@
+{
+  "id": "b996a691-dc3f-42bc-9d91-77e449cc663d",
+  "taskId": "b996a691-dc3f-42bc-9d91-77e449cc663d",
+  "sessionId": "r51llxroorfj",
+  "message": "**Informe a chave da API do Pexels para conectar a biblioteca.**\n\na chave da api não está disponivél no momento.\n QUero que me mostre e explique todo o procediento do estúdio de video atualmente, com detalhes e parte do código também",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ffbdab8a-5921-40f8-b4bc-8496b0f31b81",
+  "bootId": "3b21603d-d47c-4aaf-a6b9-356f14c08161",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-04T13:42:49.545Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-04T13:40:48.832Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-04T13:42:49.575Z",
+  "result": "Não há chave Pexels disponível no ambiente atual. A variável esperada é `PEXELS_API_KEY`, e ela não aparece na configuração ativa. Além disso, os dois pacotes do Estúdio estão desativados:\n\n| Componente | Estado | Desde |\n|---|---:|---:|\n| `video-studio` | legado, desativado | 03/09/2026 |\n| `video-automation` | desativado | 03/11/2026 |\n\nOu seja, hoje o Runtime não expõe o Estúdio no menu nem executa seus endpoints, embora o código e os artefatos de vídeos anteriores estejam preservados.\n\n## Existem dois fluxos de vídeo\n\n### 1. Video Studio: geração por IA via OpenRouter\n\nEste é o fluxo de gerar um vídeo diretamente por modelo de vídeo.\n\n1. O usuário descreve o vídeo e pode anexar imagens, vídeos ou áudio.\n2. Uma LLM extrai um briefing estruturado: assunto, ação, cenário, câmera, duração, proporção, resolução, áudio etc.\n3. Se faltar um campo essencial, o sistema devolve perguntas objetivas.\n4. Se o briefing estiver pronto, consulta os modelos de vídeo disponíveis no OpenRouter.\n5. Escolhe um modelo compatível, originalmente `alibaba/wan-2.6`, e estima o custo.\n6. O usuário aprova explicitamente o briefing.\n7. Só então é feita a chamada paga de geração.\n8. O status é consultado até concluir ou falhar. O resultado guarda URL, custo e erro retornado pelo provedor.\n\nA aprovação é uma proteção deliberada. O código não permite gerar enquanto o projeto estiver sem aprovação:\n\n```js\nif (project.status !== 'approved' || !project.approvedAt) {\n  throw new Error('A geração requer aprovação explícita do briefing')\n}\n```\n\nDepois da aprovação, envia ao OpenRouter o modelo, prompt, formato, duração, resolução e referências:\n\n```js\nconst body = {\n  model: project.model,\n  prompt: project.prompt,\n  aspect_ratio: project.aspectRatio,\n  duration: project.durationSeconds,\n  resolution: project.resolution,\n  generate_audio: Boolean(project.audio),\n}\nconst job = await openRouter('/api/v1/videos', {\n  method: 'POST',\n  body: JSON.stringify(body),\n})\n```\n\nCódigo principal: [service.js](/",
+  "completedAt": "2026-11-04T13:42:49.575Z"
+}

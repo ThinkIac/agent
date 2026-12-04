@@ -1,0 +1,25 @@
+{
+  "id": "b3f7bf44-9fe3-4d3a-a061-a0bc9da23e51",
+  "taskId": "b3f7bf44-9fe3-4d3a-a061-a0bc9da23e51",
+  "sessionId": "orbit-a9qejmdx1hcp",
+  "message": "PocketTTS realmente não tem português? Mas rodaria bem em sei lá 3gb livre do Android? Ou 2gb, dado que o OS usa maior parte",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T14:34:40.571Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T14:33:11.954Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T14:34:40.583Z",
+  "result": "Correção importante: o PocketTTS atual tem, sim, suporte oficial a português, inclusive voz pré-pronta `rafael (pt)`. A informação de “só inglês” vale para o pacote PocketTTS do Sherpa-ONNX que eu havia indicado: o bundle ONNX disponível ali ainda é explicitamente inglês. [PocketTTS oficial](https://github.com/kyutai-labs/pocket-tts), [bundle Sherpa-ONNX](https://k2-fsa.github.io/sherpa/onnx/tts/pocket.html).\n\nSobre o Android:\n\n- 3 GB livres de armazenamento: sobra bastante. O bundle ONNX INT8 inglês ocupa cerca de 98 MB baixado e 190 MB descompactado. Um pacote multilíngue pode ser maior, mas continua muito abaixo de 3 GB.\n- 2 GB de RAM realmente disponível: é viável para TTS isolado, mas eu trataria como limite mínimo, não ideal. O modelo tem cerca de 100M parâmetros; em INT8, a expectativa realista é algumas centenas de MB enquanto está carregado, além dos buffers de áudio e do app.\n- Se o Android tiver 2 GB totais de RAM, não recomendo manter PocketTTS e um LLM local carregados juntos. Carregaria o TTS sob demanda, geraria em streaming e descarregaria após alguns segundos de inatividade.\n- Em aparelho com 3 GB ou mais de RAM livre no momento da fala, a experiência tende a ser segura. Velocidade dependerá muito do chip, mas o streaming reduz a percepção de espera.\n\nEntão, para português offline com clonagem, PocketTTS voltou a ser um candidato forte. O ponto técnico é não usar diretamente o bundle inglês do Sherpa: precisamos validar ou gerar um export ONNX/INT8 do modelo português oficial, ou integrar o runtime original de forma nativa.",
+  "completedAt": "2026-10-18T14:34:40.583Z"
+}

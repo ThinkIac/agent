@@ -1,0 +1,24 @@
+{
+  "id": "c5a98aed-3d2a-4c7f-bafe-9d0ee3985d58",
+  "taskId": "c5a98aed-3d2a-4c7f-bafe-9d0ee3985d58",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "Anteriormente as integrações de notificações funcionavam bem, encima do Input no Android em especial eu lembro de ter um parte para aceitar notificações, no fim das mensagens,  ele mandava uma notificação direto para o device o usuário.\n\nO que houve?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:32:45.490Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:31:02.289Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:32:46.867Z",
+  "result": "Houve uma regressão na entrega em 9 de setembro.\n\nAntes, o fluxo era:\n\n`ntfy:notify → ntfy → SSE no Flutter → notificação Android`\n\nO card acima do input criava o canal do aparelho, pedia `POST_NOTIFICATIONS` e iniciava o serviço em segundo plano que mantinha o SSE vivo.\n\nDepois, `ntfy:notify` passou a priorizar Hermes para aparelhos pareados. Quando Hermes encontra o device, ele retorna sucesso e o código não publica no ntfy.\n\nO problema: o Flutter atual não trata frames Hermes do tipo `notify`. Ele trata apenas `auth`, `event`, `pong` e `error`. Portanto a mensagem é considerada entregue pelo Runtime, mas não vira notificação no Android.\n\nHá um segundo efeito: o serviço que escuta ntfy só inicia após tocar em “Enable” no card. Se o card não aparece, ou o Runtime/WebView não consegue carregar a Aurora e detectar o pacote `ntfy`, o app nunca pede a permissão nem mantém o SSE ativo.\n\nConclusão: a interface de opt-in não foi removida, ela ainda está em [NotifyOptIn.svelte](/root/code/ThinkIac/apps/thinkiac/packages/aurora/views/components/NotifyOptIn.svelte) e é montada acima do input em [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/aurora/views/Home.svelte:2097). A quebra é o desvio prematuro para Hermes em [hooks.js](/root/code/ThinkIac/apps/thinkiac/packages/ntfy/hooks.js:318), sem receptor nativo de notificações equivalente.\n\nA correção segura é restaurar ntfy como rota primária enquanto Hermes não exibir `notify` no Flutter. Depois podemos migrar para Hermes de forma completa, com recibo de exibição no aparelho.",
+  "completedAt": "2026-09-20T20:32:46.867Z"
+}

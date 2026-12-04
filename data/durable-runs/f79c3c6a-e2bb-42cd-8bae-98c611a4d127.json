@@ -1,0 +1,23 @@
+{
+  "id": "f79c3c6a-e2bb-42cd-8bae-98c611a4d127",
+  "sessionId": "orbit-s66m1a9v5b6e",
+  "message": "Então evolua o protocolo para isso.\nMas não implemente Breaboard ainda, isto é, evolua o próprio Flow com esse novo protocolo.\n\nA ideia é que pacotes possam criar ui transparent dessa forma onde usam o canvas \"do jeito que quiser\" baseado em eventos ou algo assim.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "27d549f1-8fa7-4ff8-afcb-285072acb83e",
+  "bootId": "cc5c42a7-b257-4436-b500-6bdbe985c557",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T03:57:01.226Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T03:56:19.601Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T03:57:03.082Z",
+  "result": "O contrato atual ainda usa `BroadcastChannel` específico do Flow e iframes com responsabilidades difusas. Para a evolução escalável, proponho `canvasDocument` v2:\n\n- O Desktop fornece um canal tipado por documento via `postMessage`, independente do pacote.\n- Views transparentes recebem contexto único: `documentId`, `workspaceId`, `itemId`, `componentId` e `role`.\n- Eventos seguem um envelope comum: `canvas-document:ready`, `canvas-document:event`, `canvas-document:state` e `canvas-document:request`.\n- A superfície é livre para desenhar HTML, SVG, WebGL ou Canvas e emitir eventos como seleção, criação, movimentação e mudança de viewport.\n- Painéis não conhecem o renderer. Eles apenas publicam/intencionam eventos, por exemplo `node.create`, `node.patch`, `node.delete`.\n- Flow terá um adaptador de domínio que traduz esses eventos em alterações persistidas de workflow. O Desktop não armazena nós, fios ou seleção.\n- Removo o `BroadcastChannel` do caminho novo e mantenho compatibilidade apenas durante a migração.\n- A superfície e painéis do Flow passam a ter fundo transparente quando apropriado, deixando o canvas do Desktop visível abaixo. Cada pacote continua podendo optar por fundo próprio.\n\nFluxo:\n\n```mermaid\nflowchart LR\n  S[FlowCanvas transparente] -->|node.select / node.move| B[Canal canvasDocument v2]\n  P[NodeCatalog e Inspector] -->|node.create / node.patch| B\n  B --> A[Adaptador Flow]\n  A -->|estado sincronizado| S\n  A -->|estado sincronizado| P\n  A -->|workflow| API[Rotas do pacote]\n```\n\nA mesma infraestrutura serviria ao Breadboard: ele trocaria apenas o adaptador e os eventos de domínio, como `component.add`, `wire.connect` e `simulation.run`.\n\nConfirma este blueprint para eu criar primeiro os testes do protocolo v2 e depois migrar o Flow?",
+  "completedAt": "2026-09-04T03:57:03.082Z"
+}

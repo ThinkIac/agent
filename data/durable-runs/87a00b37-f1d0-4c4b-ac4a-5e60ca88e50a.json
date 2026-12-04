@@ -1,0 +1,23 @@
+{
+  "id": "87a00b37-f1d0-4c4b-ac4a-5e60ca88e50a",
+  "sessionId": "orbit-7k2qgkujvtr4",
+  "message": "Faz assim mesmo \"always\" never, são três modos sempre, classificado e nunca. E documente.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "2a802682-0244-4504-890b-598fe76b16ae",
+  "bootId": "3aa7ab43-afb0-4562-9a9c-7888222542e8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T01:38:33.574Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T01:37:50.791Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T01:38:33.940Z",
+  "result": "O comportamento foi confirmado e os testes atuais passam.\n\nA alteração necessária é pequena:\n\n- `always: true`: sempre no prompt.\n- `always: false` ou ausente: candidato ao classificador.\n- `always: never`: disponível no catálogo/manual, mas excluído do classificador e do prompt automático.\n- `alway: true`: compatibilidade legada preservada.\n\nEla envolve `specialists/lib/discovery.js`, `aurora/core/skills.js`, testes e `engineer/docs/agent-md-system.md`.\n\nNão consegui aplicar porque esta sessão está com filesystem somente leitura.",
+  "completedAt": "2026-09-06T01:38:33.940Z"
+}

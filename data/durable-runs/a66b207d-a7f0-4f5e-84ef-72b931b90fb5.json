@@ -1,0 +1,24 @@
+{
+  "id": "a66b207d-a7f0-4f5e-84ef-72b931b90fb5",
+  "taskId": "a66b207d-a7f0-4f5e-84ef-72b931b90fb5",
+  "sessionId": "orbit-9got3qrx9tj7",
+  "message": "Gostaria de criar uma cama mais completa que torne voice-turn viva, ele é muito morto, perguntei a ChatGPT no Android, note como a própria resposta dele usa recursos para ganhar vida antes de responder: Ok, deixa eu pensá aqui... Agora sim, ficou claro. Você não tá falando só de diminuir latência técnica, cê tá querendo uma espécie de protocolo de conversação de baixa latência. Por exemplo, uma estratégia de \"acknowledgment contextual\", em vez de repetir mecanicamente o pedido, responder algo curto, tipo \"entendi\" ou \"tá, deixa eu verificá isso\". Ou seja, não é pra falar só pra tampar o silêncio. O protocolo pode definir pequenos \"moves\", tipo confirmá intenção, sinalizá que está processando, dar um progresso intermediário. E cada um desses \"moves\" deve ter uma função real, não um teatro de \"hmm entendi\". Algo como um \"Conversational Latency Protocol\", que define eventos, estágios, regras de interrupção e onde usar streaming de LLM e TTS. Aí você entrega essa especificação pro Codex e pede pra ele PRIMEIRO analisá o Voice Turn atual e adaptar a isso, sem criá um sistema paralelo.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "4543bf46-fe90-48f6-8ca3-6f1be5f18ecc",
+  "bootId": "7477dcff-5d7a-4923-86f3-7f988140f24c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T13:12:03.858Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T13:10:09.509Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T13:12:05.303Z",
+  "result": "É exatamente essa a direção. A análise do código confirma que o `voice-turn` já tem quase toda a infraestrutura necessária, mas ainda não possui um protocolo conversacional. Hoje ele alterna entre silêncio, duas frases genéricas e resposta final.\n\nO problema atual é concreto:\n\n- As frases “Deixa eu pensar…” e “Só um instante…” são escolhidas no navegador sem considerar o pedido.\n- Elas aparecem somente após 2,5 segundos.\n- `persona.js` espera a decisão completa antes de emitir qualquer fala.\n- O evento `speech` já é aceito pelo widget, mas não é produzido pela persona.\n- Progresso do executor é salvo, porém raramente vira comunicação falada.\n- A resposta final só começa no TTS depois que todo o texto já foi produzido.\n- Não há distinção entre confirmação de entendimento, confirmação de ação, progresso e resultado.\n\n## Camada proposta\n\nEu criaria dentro do pacote atual um `Conversational Latency Protocol`, ou CLP, com estes movimentos:\n\n1. `ack`\n\nConfirma que a intenção foi compreendida.\n\nExemplos:\n\n- “Tá, vou abrir o terminal.”\n- “Entendi. Você quer comparar os dois pacotes.”\n- “Certo, deixa eu verificar o que está na tela.”\n\nNão deve prometer execução antes da confirmação real.\n\n2. `clarify`\n\nPede somente a informação indispensável.\n\nExemplos:\n\n- “Qual das duas janelas você quer fechar?”\n- “Você quer apenas a análise ou também a alteração?”\n\n3. `progress`\n\nInforma uma mudança real de estágio.\n\nExemplos:\n\n- “Encontrei o pacote. Estou verificando os testes agora.”\n- “A implementação terminou. Falta validar no navegador.”\n- “Preciso da sua confirmação no Desktop para continuar.”\n\nNão deve narrar cada tool.\n\n4. `result`\n\nEntrega o resultado validado ou a limitação encontrada.\n\n5. `repair`\n\nCorrige falha de entendimento ou execução.\n\nExemplos:\n\n- “Não consegui identificar esse botão. Vou inspecionar a janela novamente.”\n- “Entendi ‘fechar’, mas há duas janelas abertas. Qual delas?”\n\n6. `social`\n\nRespostas naturais que não exigem execução, como cumprimentos, agradeciment",
+  "completedAt": "2026-09-12T13:12:05.303Z"
+}

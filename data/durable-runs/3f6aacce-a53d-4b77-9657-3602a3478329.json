@@ -1,0 +1,25 @@
+{
+  "id": "3f6aacce-a53d-4b77-9657-3602a3478329",
+  "taskId": "3f6aacce-a53d-4b77-9657-3602a3478329",
+  "sessionId": "orbit-bgm48cjnhivi",
+  "message": "O que falta para lançar a versão Android?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-12T21:31:07.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-12T21:26:27.288Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-12T21:31:07.223Z",
+  "result": "Ainda não está pronta para lançamento. A candidata pretendida é `1.0.54+60`, mas há quatro bloqueios concretos:\n\n1. **Suíte Flutter falhando:** 127 testes passaram e 1 falhou, no contrato de recuperação do Runtime antes de usar o GGUF (`local_runtime_test.dart`).\n2. **APK desatualizado:** o APK `1.0.54+60` foi compilado em 11/10, mas arquivos nativos e Dart mudaram em 12/10. É necessário gerar uma nova candidata.\n3. **Homologação Android pendente:** nenhum aparelho está conectado. Faltam instalação, atualização sobre a versão anterior, boot offline, Cloud/Local, pausa/recuperação, voz, Launcher, assistente, ADB local e permissões.\n4. **Código ainda não consolidado:** há muitos arquivos modificados e não rastreados em `apps/mobile`. É preciso revisar e fechar exatamente o conteúdo da release.\n\nTambém existe um aviso do analisador, que termina com código 1: importação desnecessária em `test/launcher_model_test.dart`.\n\nO que já está comprovado:\n\n- Keystore e configuração de assinatura estão presentes.\n- O APK existente tem package `br.com.thinkiac`, versão `1.0.54+60`, SDK alvo 36 e assinatura ThinkIac válida.\n- Os 20 testes Node passaram.\n- `git diff --check` não encontrou erros.\n- A versão pública ainda é `1.0.53+59`; `1.0.54+60` não foi publicada.\n\nOrdem mínima para lançar pelo endpoint próprio:\n\n1. Resolver o teste Flutter e o aviso do analyzer.\n2. Revisar/consolidar o working tree.\n3. Gerar novo APK release assinado.\n4. Reexecutar análise, testes, assinatura, metadados e hashes.\n5. Homologar a candidata em aparelho real.\n6. Publicar `1.0.54+60` e conferir download/hash público.\n\nPara Google Play há trabalho adicional: não encontrei AAB nem automação de Play Console no projeto. Seria necessário gerar o App Bundle e completar os requisitos de listing e políticas, especialmente permissões sensíveis como `QUERY_ALL_PACKAGES`, instalação de APK, overlay, assistente e administração do dispositivo.",
+  "completedAt": "2026-10-12T21:31:07.223Z"
+}

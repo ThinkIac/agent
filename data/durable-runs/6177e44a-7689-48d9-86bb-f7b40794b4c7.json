@@ -1,0 +1,25 @@
+{
+  "id": "6177e44a-7689-48d9-86bb-f7b40794b4c7",
+  "taskId": "6177e44a-7689-48d9-86bb-f7b40794b4c7",
+  "sessionId": "ym7zsff27xu8",
+  "message": "Eu acredito que esse creditósinsuficiente, foi um paremetro antigo que coloquei, faça a verificação e resolva esse erro",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d497fc-4dd7-46cd-bed2-f0cb7114b046",
+  "bootId": "6866b172-2c30-4b86-abf0-aaf813c08365",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T14:25:50.686Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T14:24:06.626Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T14:25:50.740Z",
+  "result": "Confirmei que o **HTTP 402 não vem de um parâmetro local antigo**. A resposta registrada pelo OpenRouter identifica `limit_source: \"openrouter_credits\"`, ou seja, a conta associada à chave usada na geração não tinha créditos suficientes.\n\nEncontrei, porém, um parâmetro antigo na **estimativa de custo**: ela não reconhecia o SKU atual do modelo padrão. Corrigi [brief.js](/root/code/ThinkIac/apps/thinkiac/packages/video-studio/lib/brief.js) para considerar os preços publicados pelo modelo. Para o Wan 2.6, em 720p por 10 segundos, a estimativa passa de **US$ 0 para US$ 0,80**. Isso corrige a informação exibida, mas não altera o saldo da conta nem remove a recusa do provedor.\n\nA verificação de sintaxe passou (`node --check`). Não tentei outra renderização porque, sem créditos suficientes, ela deve receber a mesma recusa. Para gerar o vídeo, será necessário adicionar saldo à conta OpenRouter ou configurar uma chave com saldo suficiente. A tentativa de registrar o checkpoint no Bag retornou conflito; não considero o registro salvo.",
+  "completedAt": "2026-11-09T14:25:50.740Z"
+}

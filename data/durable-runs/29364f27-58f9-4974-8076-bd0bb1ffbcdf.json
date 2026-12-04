@@ -1,0 +1,24 @@
+{
+  "id": "29364f27-58f9-4974-8076-bd0bb1ffbcdf",
+  "taskId": "29364f27-58f9-4974-8076-bd0bb1ffbcdf",
+  "sessionId": "orbit-51pnzlvyirzq",
+  "message": "?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5b4ca84-11c2-4658-be90-84f752ecf172",
+  "bootId": "6c119171-78a8-46da-892e-68e0551c5271",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-12T01:19:33.673Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-12T01:17:38.779Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-12T01:19:36.064Z",
+  "result": "Você está certo: achei uma falha real no pipeline, mais visível no OpenRouter.\n\nEm sessões recentes, a Aurora persistiu a `tool_call`, mas não o resultado da tool. O próximo request ao provider recebeu uma chamada pendente e o modelo respondeu como se tivesse concluído, por exemplo “já”.\n\nA causa observada foi interrupção/recuperação do Runtime durante tools. O durable run da sessão afetada registra 3 tentativas e estado `recovering`, com a última tool marcada como em voo. Providers tradicionais dependem dessa segunda iteração para ler o resultado; Claude/Codex com tools nativas sofrem menos.\n\nTambém confirmei que o código já tenta segurar o “vou ver...” transmitido antes da tool, então o problema central não é só visual: é a perda do resultado entre execução e continuação. A correção deve impedir resposta final se houver `tool_call` sem `tool result`, retomando ou expondo falha explícita.",
+  "completedAt": "2026-09-12T01:19:36.064Z"
+}

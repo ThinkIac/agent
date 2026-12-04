@@ -1,0 +1,24 @@
+{
+  "id": "1634a3c8-7f55-44bc-b9e6-8291a420d881",
+  "taskId": "1634a3c8-7f55-44bc-b9e6-8291a420d881",
+  "sessionId": "orbit-p78jy2qzr23o",
+  "message": "O problema é que agora eu não consigo clicar e ver, deu Launcher mas não consigo ver, enviar manual e etc, ele também não deve tipo enviar 2 de uma vez, apenas uma",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ea46ca4f-9b7a-4fd1-9c00-9c490ff5e4e2",
+  "bootId": "0e4bc8c2-5e67-44cb-9693-af24fb172022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-27T01:02:17.087Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-27T00:57:10.713Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-27T01:02:17.107Z",
+  "result": "Corrigi os dois problemas no workspace:\n\n- “Execuções recentes” agora é clicável.\n- Ao abrir, mostra campanhas, enviados, pendentes, falhas e contatos.\n- Campanhas em rascunho ou pausadas têm “Iniciar envios manualmente”.\n- Pendentes podem ter a mensagem alterada ou ser retirados da fila.\n- A campanha ganhou trava global: mesmo com várias instâncias selecionadas, envia somente uma mensagem por vez e respeita o gap antes da próxima.\n- Outras instâncias WhatsApp e campanhas de e-mail continuam suportadas.\n\nValidação:\n\n- Prospecção: 11/11 testes passaram.\n- WhatsApp Manager: 110/111 passaram.\n- O teste novo confirmou exclusão mútua entre `gb1` e uma segunda instância.\n- Tela compilou corretamente para SSR.\n- Nenhuma mensagem real foi enviada.\n\nTentei recarregar somente os dois pacotes, mas a rota operacional redirecionou para o login. Portanto, a alteração está implementada e testada localmente, mas não tenho recibo de ativação no Runtime. Recarregue a página; se ainda aparecer a interface antiga, os pacotes precisam ser recarregados pelo Gerenciador de Processos.",
+  "completedAt": "2026-09-27T01:02:17.107Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "29ac9f27-e2a5-4fe2-a331-b336d282acfc",
+  "taskId": "29ac9f27-e2a5-4fe2-a331-b336d282acfc",
+  "sessionId": "zmzwtxnw5wdu",
+  "message": "Implemente o restante.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "b2d9dbad-9837-4783-997b-5e752f61932d",
+  "bootId": "6b1d350d-f335-4467-a1ce-146036f6939d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:30:14.766Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T01:26:32.678Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:30:14.783Z",
+  "result": "A implementação **ainda está incompleta**.\n\nAcrescentei uma base local para receber e guardar eventos autenticados em [webhook-inbox.js](/root/code/ThinkIac/apps/thinkiac/packages/bothood/lib/webhook-inbox.js). Ela verifica a assinatura sobre o corpo original, limita o evento a 64 KiB e deduplica entregas idênticas. Também isolei os testes da configuração da conta real. Os **10 testes do pacote passaram**, incluindo um teste de entregas concorrentes.\n\nEssa base ainda não está ligada a uma rota do Runtime. Faltam o cadastro e armazenamento do segredo do webhook, controles de frequência e custo, execução do especialista e seleção de modelo, modos de resposta e interface. A deduplicação atual usa o conteúdo completo do evento e ainda precisa ser confrontada com os identificadores e tentativas de entrega do Bothood.\n\nNenhum webhook foi registrado ou ativado, e as alterações locais ainda não foram validadas no Runtime.",
+  "completedAt": "2026-11-23T01:30:14.783Z"
+}

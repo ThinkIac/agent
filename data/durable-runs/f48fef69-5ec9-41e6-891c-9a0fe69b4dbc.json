@@ -1,0 +1,25 @@
+{
+  "id": "f48fef69-5ec9-41e6-891c-9a0fe69b4dbc",
+  "taskId": "f48fef69-5ec9-41e6-891c-9a0fe69b4dbc",
+  "sessionId": "ozufnf0rtb8s",
+  "message": "Como Vídeo Automation Estúdio de Video funciona?\nFaz sentido ele virar um novo Formato de Canvas?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-09T22:54:19.239Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-09T22:50:39.677Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-09T22:54:19.252Z",
+  "result": "Sim, mas como integração de entrada, não como substituição do Canvas.\n\nHoje existem dois produtos diferentes:\n\n| Produto | Função | Motor final |\n|---|---|---|\n| Vídeo Automation / Estúdio de Vídeo | Produz Shorts 9:16 a partir de tema, estratégia, voz, referências e direção editorial | HTML/CSS, TTS, Puppeteer e FFmpeg |\n| Video Studio | Converte briefing em animação curta revisável, com cenas SVG | Creative Canvas, SVG e FFmpeg |\n| Creative Canvas | Editor de composição visual e temporal, com camadas, mídia, animação e exportação | SVG e FFmpeg |\n\nO Vídeo Automation funciona como uma linha de produção editorial:\n\n1. Recebe tema, plataforma, duração de 10 a 60s, estilo, CTA, voz e links de referência.\n2. Gera roteiro e storyboard com 3 a 12 cenas.\n3. Valida continuidade, prova visual por cena, retenção, transições, áudio, legendas e direção de movimento.\n4. Aguarda aprovação, quando configurado.\n5. Renderiza um MP4 vertical 1080×1920 a 60 fps, com locução, efeitos e FFmpeg.\n\nEle não gera, hoje, um documento `CreativeSpec` editável. Ele gera um protocolo próprio de storyboard e um job de render. Já o Video Studio está mais próximo do Canvas: após aprovação, cria uma animação em camadas SVG e chama diretamente o renderizador do Creative Canvas.\n\nMinha recomendação:\n\n- Manter o Vídeo Automation como fluxo especializado de produção editorial.\n- Adicioná-lo ao menu “Novo” do Creative Canvas como um formato externo, por exemplo “Short automatizado”.\n- Após a aprovação do storyboard, oferecer “Abrir versão editável no Canvas”.\n- Criar um adaptador que converta cenas em um `CreativeSpec` temporal: camadas, textos, SVGs, áudio, timing e transições.\n- Preservar no `metadata` os dados que o Canvas ainda não representa bem, como estratégia de retenção, evidência editorial e intenções semânticas de movimento.\n- Deixar o render original do Vídeo Automation como opção de fidelidade máxima; o Canvas serviria para ajustes manuais antes de exportar.\n\nNão recomendo transformar o Auto",
+  "completedAt": "2026-11-09T22:54:19.252Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a6d1b77f-6f7a-4226-9369-44f36aefa009",
+  "taskId": "a6d1b77f-6f7a-4226-9369-44f36aefa009",
+  "sessionId": "sg7p0xxn664m",
+  "message": "e como está sendo feito a renderização das falas especificas? Um exemplo: o Axelote tem uma barbatana rosa, como você lê isso para poder fazer a imagem, me passe todo o caminho e as possiveis falhas atuais do protocolo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7379cc0-176b-4037-b3be-deec44605520",
+  "bootId": "0e6942fd-f15f-44f6-ba73-7544bc712022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-06T20:54:07.978Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-06T20:52:54.440Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-06T20:54:07.991Z",
+  "result": "Hoje não existe leitura visual automática da frase “o axolote tem uma barbatana rosa”. E, no caso biológico, o traço mais próximo são as guelras externas rosas, não uma barbatana. Há dois fluxos diferentes:\n\n```text\nFala / briefing\n  → IA escreve storyboard JSON\n  → gate valida IDs e texto\n  → composição HTML/CSS\n  → Puppeteer captura quadros\n  → FFmpeg junta vídeo, voz e SFX\n```\n\nNo fluxo novo, a IA recebe o catálogo e deve declarar algo como:\n\n```json\n{\n  \"narration\": \"O axolote tem guelras externas rosas.\",\n  \"visual_proof\": {\n    \"required\": true,\n    \"asset_id\": \"…\",\n    \"narration_anchor\": \"guelras externas rosas\",\n    \"depiction\": \"Axolote em destaque com guelras rosas visíveis\"\n  }\n}\n```\n\nO gate verifica que:\n\n- a âncora aparece literalmente na fala;\n- o `asset_id` ou `renderer_preset` existe;\n- câmera, personagem, duração e áudio pertencem ao catálogo.\n\nIsso está em [editorial-catalog.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/editorial-catalog.js:28) e é chamado durante a normalização do storyboard em [storyboard.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/storyboard.js:183).\n\nO problema central: o catálogo atual só possui `studio_team` e `storyboard_team`, não possui `axolotl_pink_gills_v1`. Os presets são layouts genéricos como `hero`, `cards` e `cta`, definidos em [visual-library.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/lib/visual-library.js:3). Portanto, uma fala pode passar no gate com uma descrição de axolote, mas o renderer não sabe desenhar nem selecionar “guelras rosas”.\n\nO caso do axolote existente é separado e manual. O template [axolotl-action-figure-60s.json](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/templates/axolotl-action-figure-60s.json:6) aponta diretamente para:\n\n- `axolotl-action-figure.svg`, o personagem rosa;\n- SVGs específicos de guelras, regeneração, neotenia etc.\n\nO HTML efetivamente desenha apenas `svg_layers`, imagens de mídia e um personage",
+  "completedAt": "2026-11-06T20:54:07.991Z"
+}

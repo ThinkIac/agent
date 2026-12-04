@@ -1,0 +1,25 @@
+{
+  "id": "77a56b95-5713-45a8-9895-54b9397c5cf3",
+  "taskId": "77a56b95-5713-45a8-9895-54b9397c5cf3",
+  "sessionId": "dwpg89jwasyy",
+  "message": "Essa modificação entra em Agent e Specialists né?\nPensei em classificar a ativação dos agentes nesse modo com algo como o Jev para não ativar especialistas sem querer e aí ele rodar LLM para não gerar nada relevante, além do agente possa solicitar dos especialistas classificados (mesmo os que o Jev não ativou) um pedido específico como um bypass para quando precisar de algo que não foi classificado, como se fosse o modo que ele orquestra mas como camada de fallback leve.\n\nIdealize toda essa mudança, os agentes quando ativos seguem o modelo configurado, mas, se não declarado segue o da sessão.\n\nPara um teste inicial coloque: perplexity/pplx-decider-v1.3:free\n\nPara decisão no lugar do Jev, o detalhe importante é que isso precisa ser alterado igual se escolhe um modelo de LLM hoje, não acho que tenha arquitetura para cadastrar tipos de modelos LLM integrado (mas isso pode render apenas um  task no Board pra depois evoluir a parte de Providers)",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "1c014caa-9b39-47c2-8751-3ca9914dc103",
+  "bootId": "0fb340b3-b89e-4467-affc-04cb49fac82c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T21:12:54.814Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T21:12:03.179Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T21:12:54.823Z",
+  "result": "Sim. **Agent coordena o turno, Specialists define e executa os perfis, e Classification faz a triagem.** Eu usaria o Decider para selecionar especialistas antes do primeiro passo do agente principal. Se surgir uma lacuna durante a execução, o Agent pode consultar diretamente um especialista elegível com um pedido específico, mesmo que ele tenha ficado abaixo do limiar na triagem inicial.\n\n| Pacote | Responsabilidade |\n|---|---|\n| **Agent** | Montar os candidatos autorizados para o turno, acionar a triagem, coordenar as execuções e incorporar os resultados. Expor `consult_specialist` para consultas pontuais durante o turno. |\n| **Specialists** | Definir perfil, modelo, ferramentas permitidas e resultado esperado. Reusar `executeSpecialist` tanto na ativação automática quanto na consulta direta. |\n| **Classification** | Fazer uma chamada de decisão por turno, com uma pergunta de relevância por candidato. Validar as probabilidades e aplicar o limiar e o limite de ativações. |\n\nO código já oferece um executor com allowlist, limite de passos e schema de saída. O fluxo atual do Agent compõe o prompt do especialista fixado na sessão, enquanto a descoberta do Jev depende de um identificador `typesafe/jev-*`. O piloto precisa conectar o executor ao turno e adicionar uma via de decisão configurável para especialistas. [Executor de Specialists](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/executor.js:21) · [Composição do Agent](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1290) · [Descoberta do Jev](/root/code/ThinkIac/apps/thinkiac/packages/classification/decision-engine.js:64)\n\n### Como o turno funcionaria\n\n1. **Filtrar candidatos.** Cada perfil oferece uma descrição curta de quando é útil e dados mínimos de que precisa. Só entram perfis habilitados para o turno. Se a lista estiver vazia, o Agent segue direto.\n2. **Classificar em lote.** O Decider recebe o pedido, o contexto mínimo necessário e as descrições dos candidatos. Pode selecionar zer",
+  "completedAt": "2026-11-29T21:12:54.823Z"
+}

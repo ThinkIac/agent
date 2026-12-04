@@ -1,0 +1,24 @@
+{
+  "id": "856b13fe-4821-4182-8fbc-3f70ca962eb8",
+  "taskId": "856b13fe-4821-4182-8fbc-3f70ca962eb8",
+  "sessionId": "orbit-ulu1zqpx4w8s",
+  "message": "Leia o Agent Reflexion e em seguida em modo Read Only explore o que temos e o que falta, se faz sentido ser nativo do Aurora ou um pacote extra",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "7f0b39dc-228b-4fa8-941f-4d7bcc9c5b76",
+  "bootId": "4a9e895d-50ba-43a2-aac8-3f70cac91e5b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 13,
+    "reason": "assistant-final",
+    "at": "2026-09-17T22:16:07.118Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-17T22:12:41.787Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-17T22:16:10.002Z",
+  "result": "**Faz sentido integrar Reflexion à Aurora, mas eu não colocaria toda a implementação no core.** Minha recomendação é: contratos de execução e avaliação nativos; reflexão e aprendizado em uma camada opcional, preferencialmente evoluindo o `cognitive-learning`.\n\nTemos várias peças. O que falta principalmente é fechar o ciclo entre **resultado comprovado, lição específica e nova tentativa avaliada**.\n\n## O que li\n\nNão encontrei um arquivo chamado “Agent Reflexion”. A referência localizada no blueprint aponta para o paper [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/html/2303.11366v4), que li como base desta análise.\n\nO mecanismo é:\n\n**Executar → avaliar → refletir sobre a tentativa → guardar a lição → tentar novamente com essa lição.**\n\nSão três papéis: Actor, Evaluator e Self-Reflection. Não precisam necessariamente ser três modelos diferentes. Não há atualização de pesos: a adaptação acontece pelo contexto.\n\nTambém há limites importantes: o paper usa uma memória pequena, geralmente de 1 a 3 reflexões, e relata falta de melhoria significativa no WebShop. Portanto, não é garantia de aprendizado nem justificativa para adicionar reflexão a toda chamada.\n\n## O que já temos\n\n| Componente | Evidência no código | Distância para Reflexion |\n|---|---|---|\n| **Loop da Aurora** | Execução de tools, outcomes normalizados, eventos e controle de iterações | Já cobre o Actor e boa parte da infraestrutura |\n| **Bags e durable runs** | Objetivo, evidências, checkpoints, recuperação e contexto limitado | Dão continuidade à execução; não produzem, sozinhos, aprendizado |\n| **`OutcomeEvaluator`** | Agrega sucesso, falha, mudança de estado e verificação | Ainda não é um avaliador da resolução do objetivo |\n| **`metacore.js`** | Detecta estagnação e falhas, armazena templates e recupera sugestões entre sessões | É uma aproximação, mas baseada em padrões e pipelines |\n| **`metacognition.js`** | Gera insights sobre taxa de sucesso, latência e uso de tools",
+  "completedAt": "2026-09-17T22:16:10.002Z"
+}

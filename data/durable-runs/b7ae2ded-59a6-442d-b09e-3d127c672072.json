@@ -1,0 +1,25 @@
+{
+  "id": "b7ae2ded-59a6-442d-b09e-3d127c672072",
+  "taskId": "b7ae2ded-59a6-442d-b09e-3d127c672072",
+  "sessionId": "sg7p0xxn664m",
+  "message": "faça um vídeo novo, depois me apresente as atuais limitações e monte a estrutura lógica e altaente detalhada de qual protocolo foi utilizado",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "c7379cc0-176b-4037-b3be-deec44605520",
+  "bootId": "0e6942fd-f15f-44f6-ba73-7544bc712022",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-06T23:47:22.619Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-06T23:39:58.760Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-06T23:47:22.631Z",
+  "result": "Vídeo criado e validado: [protocolo-video-em-acao-v1.mp4](/root/code/ThinkIac/apps/thinkiac/public/videos/protocolo-video-em-acao-v1.mp4)\n\nEspecificação confirmada: MP4 H.264, áudio AAC, 1080×1920, 30 fps, 30,93 s, 4,83 MB.\n\nLimitações atuais verificadas:\n\n- Locução: somente Edge TTS local disponível. HeyGen e OpenRouter TTS não estão conectados.\n- Pesquisa e acabamento: vidIQ e Adobe exigem conexão autenticada.\n- Fotos reais: Pexels não configurado; o vídeo usou elementos HTML/CSS locais, sem mídia remota.\n- Trilha e efeitos: não foram incluídos neste vídeo, portanto não houve ducking.\n- Inspeção: validei decodificação, codecs, resolução e duração com `ffprobe`; não houve revisão humana quadro a quadro.\n- Saída: este render ficou em 30 fps. O fluxo normal do estúdio suporta configuração de 60 fps, mas a composição usada foi deliberadamente econômica.\n- Protocolo completo: o contrato prevê roteiro, aprovação editorial, ativos com procedência, legendas SRT/ASS e quality gate. Nesta execução, foi usado um briefing/configuração editorial fixa e render local direto, portanto não foram gerados SRT/ASS separados nem houve aprovação intermediária no estúdio.\n\nEstrutura lógica do protocolo efetivamente utilizado:\n\n```text\nPedido\n  ↓\nDefinição editorial\n  Tema: “do briefing ao vídeo”\n  Formato: vertical 9:16\n  Duração-alvo: 31 s\n  ↓\nConfiguração de produção JSON\n  ├─ projeto e resolução\n  ├─ voz Edge TTS\n  └─ 4 cenas com texto, movimento e locução\n  ↓\nComposição local por cena\n  ├─ HTML/CSS animado\n  ├─ tipografia e cartões\n  ├─ legendas visuais\n  └─ locução sincronizada\n  ↓\nRender\n  Puppeteer → quadros\n  Edge TTS → áudio\n  FFmpeg → MP4 H.264 + AAC\n  ↓\nValidação técnica\n  928 quadros, codec, duração e resolução confirmados\n```\n\nDetalhamento das cenas:\n\n| Cena | Tempo | Função | Conteúdo visual |\n|---|---:|---|---|\n| Gancho | 8 s | Criar contraste | “Ideia não é vídeo”, com conexão entre ideia, protocolo e vídeo |\n| Briefing | 8 s | Definir entradas | Objetivo, público, plata",
+  "completedAt": "2026-11-06T23:47:22.631Z"
+}

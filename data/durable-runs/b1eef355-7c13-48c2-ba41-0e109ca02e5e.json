@@ -1,0 +1,24 @@
+{
+  "id": "b1eef355-7c13-48c2-ba41-0e109ca02e5e",
+  "taskId": "b1eef355-7c13-48c2-ba41-0e109ca02e5e",
+  "sessionId": "orbit-f42ysqc3kfrc",
+  "message": "Agora preciso de um estudo para instruir melhor modelos pequenos \n\nPensei em viciar modelos pequenos com base nos usos anteriores do maiores",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8826aa8e-9f46-4c82-a5f9-9c0ebed70ab8",
+  "bootId": "65c087ef-1a64-41ac-94d6-52b6b459bec8",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-22T23:39:12.564Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-22T23:36:24.307Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-22T23:39:16.918Z",
+  "result": "A ideia é boa, mas eu não começaria treinando os modelos. O caminho mais seguro e rápido é criar uma camada de destilação professor-aluno: modelos maiores produzem ou revisam exemplos, e modelos pequenos recebem somente os exemplos relevantes para cada tarefa.\n\n## Diagnóstico atual\n\n| Fonte existente | Volume | Utilidade |\n|---|---:|---|\n| Sessões | 396 | Histórico de conversas |\n| Respostas de assistente | 2.412 | Candidatas a exemplos |\n| Execuções concluídas | 2.528 | Pares pedido e resultado |\n| Feedback explícito | 5 likes, 0 dislikes | Qualidade alta, volume insuficiente |\n| Evidências do `cognitive-learning` | Sucesso/falha agregado | Útil para métricas, não para ensinar respostas |\n\nO Runtime já possui parte da infraestrutura:\n\n- O modelo e o provider aparecem no `inputTrace` do turno.\n- Execuções duráveis guardam `message`, `result`, status e checkpoints.\n- Likes armazenam pedido e resposta.\n- Existe extração de `golden_nugget`.\n- Tools têm resultados observáveis de sucesso e falha.\n\nMas há lacunas:\n\n- A execução durável não registra qual modelo gerou o resultado.\n- Só 5 das 2.412 respostas receberam feedback explícito.\n- O `cognitive-learning` descarta o conteúdo necessário para exemplos.\n- A destilação atual produz apenas uma frase, não uma demonstração completa.\n- Não existe avaliação automática comparando modelo pequeno e professor.\n\n## Arquitetura recomendada\n\n```text\nUso real do modelo maior\n        |\n        v\nColeta minimizada e anonimizada\n        |\n        v\nProfessor julga e destila\n        |\n        v\nBanco de exemplos versionado\n        |\n        +------> Recuperação de 1 a 3 exemplos por tarefa\n        |                         |\n        |                         v\n        |                  Modelo pequeno\n        |                         |\n        v                         v\nConjunto de avaliação <---- Comparação em shadow\n                                  |\n                                  v\n                       promoção ou fallback\n```\n",
+  "completedAt": "2026-09-22T23:39:16.918Z"
+}

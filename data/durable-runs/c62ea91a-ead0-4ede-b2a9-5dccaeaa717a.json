@@ -1,0 +1,25 @@
+{
+  "id": "c62ea91a-ead0-4ede-b2a9-5dccaeaa717a",
+  "taskId": "c62ea91a-ead0-4ede-b2a9-5dccaeaa717a",
+  "sessionId": "orbit-7m500d7o2b8f",
+  "message": "Implemente",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2d39262a-6498-4446-8500-f7b017c10465",
+  "bootId": "8f266690-5ea8-4b90-8e89-18f0bddabd0b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-29T19:08:27.507Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-29T19:02:24.047Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-29T19:08:27.529Z",
+  "result": "Implementei a camada que faltava para gargalos CPU-bound no Lógos.\n\nPrincipais mudanças:\n\n- Pool reutilizável de `worker_threads` em [cpu-pool.ts](/root/code/ThinkIac/packages/logos/src/kernel/cpu-pool.ts:40).\n- Fila limitada com rejeição explícita via `CpuQueueFullError`.\n- Timeout por tarefa via `CpuTaskTimeoutError`.\n- Cancelamento com `AbortSignal`.\n- Worker travado é terminado e substituído automaticamente.\n- Pool disponível em `runtime.workers`.\n- Encerramento integrado ao `runtime.close()`.\n- Métricas de workers adicionadas a `/__debug/performance`.\n- Configuração pelo bootstrap:\n\n```js\nconst runtime = await bootstrap({\n  workers: {\n    size: 4,\n    maxQueue: 32,\n    taskTimeoutMs: 10_000,\n  },\n});\n\nconst result = await runtime.workers.run(\n  path.resolve('jobs/process.js'),\n  [input],\n  { exportName: 'processInput', signal },\n);\n```\n\nDocumentação adicionada em [performance.md](/root/code/ThinkIac/packages/logos/docs/performance.md).\n\nValidação:\n\n- Compilação TypeScript aprovada.\n- Testes específicos: 12/12 aprovados.\n- Suíte completa: 498 testes aprovados, 1 ignorado e 2 falharam por fixtures Android já ausentes (`runtime-template/scriba/index.cjs` e `sql.cjs`), sem relação com esta alteração.\n\nO isolamento por subprocesso e sua supervisão já existiam e foram preservados. Agora a divisão fica concreta: subprocessos contêm falhas de pacote; o novo pool remove CPU pesada do event loop; a fila limitada fornece backpressure.",
+  "completedAt": "2026-09-29T19:08:27.529Z"
+}

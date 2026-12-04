@@ -1,0 +1,25 @@
+{
+  "id": "dc7b2173-5192-4a21-9c87-2e48bddbe564",
+  "taskId": "dc7b2173-5192-4a21-9c87-2e48bddbe564",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Quero entender como funciona a ativação dos especialistas",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T23:52:19.209Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T23:51:42.113Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T23:52:19.220Z",
+  "result": "A opção **Settings → Ativação de especialistas** define se um perfil orienta o Agent durante todo o turno ou se participa de uma consulta separada. No primeiro caso, o perfil pode influenciar as instruções, o modelo e as ferramentas do próprio Agent. No segundo, o especialista faz uma consulta de leitura e o Agent usa o que ele encontrou para conduzir a tarefa. [Código do Agent](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/agent.js:1298)\n\n| Modo | O que acontece no turno |\n|---|---|\n| **No prompt** | É o padrão do código. Se você fixar um especialista na barra de entrada, as instruções dele entram no prompt do Agent. O perfil também pode definir um modelo e restringir as ferramentas disponíveis. |\n| **Sob demanda** | O Runtime faz a triagem inicial, mas ela não dispara consultas. O Agent decide se precisa chamar `consult_specialist` e pode escolher qualquer perfil elegível, mesmo fora da seleção inicial. |\n| **Observação** | O Runtime registra o resultado da triagem sem executar os perfis selecionados. O Agent ainda pode fazer consultas pontuais. |\n| **Automático** | O Runtime executa os perfis selecionados pela triagem e inclui os resultados no contexto antes da primeira chamada ao modelo principal. O Agent ainda pode fazer consultas pontuais durante o turno. |\n\n[Configuração dos modos](/root/code/ThinkIac/apps/thinkiac/packages/specialists/views/Activation.svelte) · [Implementação da ativação](/root/code/ThinkIac/apps/thinkiac/packages/agent/core/specialist_activation.js:116)\n\n**Exemplo.** Se você pedir para verificar qual branch receberia uma publicação, a triagem pode selecionar o perfil GitHub. Em **Automático**, ele pode verificar o repositório e a branch antes de o Agent começar a responder. Em **Sob demanda** ou **Observação**, essa verificação depende de o Agent chamar o perfil. A consulta devolve fatos, referências, lacunas e bloqueios. A decisão sobre como prosseguir fica com o Agent, sob as permissões do turno. [Perfis disponíveis](/root/code/Th",
+  "completedAt": "2026-11-29T23:52:19.220Z"
+}

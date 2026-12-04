@@ -1,0 +1,25 @@
+{
+  "id": "c31d20e2-df99-4d17-a645-5321298810ce",
+  "taskId": "c31d20e2-df99-4d17-a645-5321298810ce",
+  "sessionId": "9fgttppiv6vf",
+  "message": "O que falta?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "ada3ac7b-91c9-4874-8587-a3a2b437bb3a",
+  "bootId": "ec56a5c1-51c8-45b8-a4c3-1907d55144e5",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 7,
+    "reason": "assistant-final",
+    "at": "2026-11-18T08:08:33.092Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-18T08:02:14.472Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-18T08:08:33.116Z",
+  "result": "Ainda não está concluído. Há correções locais aplicadas no workspace, mas ainda faltam correções na Inbox, a revisão final do motor de disparo de campanhas e a validação de testes/cache de views.\n\n### 1. O que já está alterado localmente (não validado por completo)\n\nObservado em `git diff` no pacote `email-manager`:\n\n* [CsvUploader.svelte](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/views/components/CsvUploader.svelte): corrigido o import quebrado de `../../../file-manage/views/FilePicker.svelte` para `../../../file-manager/views/FilePicker.svelte`, que impedia carregar o seletor de CSV na criação de campanha.\n* [Home.svelte](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/views/Home.svelte): tratamento de erro HTTP/JSON ao criar ou atualizar campanha (`/email-manager/campaigns/create` e `/update`) e suporte de interface para editar o nome de exibição da caixa local (`project-mail`).\n* [sender.js](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/sender.js) e [replyToDefault.test.js](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/test/replyToDefault.test.js): provisão sob demanda da caixa padrão da Machine (`provisionDefault`) antes de resolver o `Reply-To` padrão.\n* [index.js](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/index.js) e [projectMailAdapter.js](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/projectMailAdapter.js): suporte a atualizar `displayName` de caixas `project-mail:` em `/email-manager/mailboxes/update`.\n* [events.js](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/lib/events.js), [AgentPanel.svelte](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/views/AgentPanel.svelte) e [ConversationView.svelte](file:///root/code/ThinkIac/apps/thinkiac/packages/email-manager/views/ConversationView.svelte): atualização de deep-link (`/view/agent/Home`) e referências legadas.\n* [blocklist.json](file:///root/code/ThinkIac/apps/thi",
+  "completedAt": "2026-11-18T08:08:33.116Z"
+}

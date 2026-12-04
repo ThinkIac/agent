@@ -1,0 +1,25 @@
+{
+  "id": "4f6786dd-2603-4e02-a637-a6de69cf1642",
+  "taskId": "4f6786dd-2603-4e02-a637-a6de69cf1642",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "Outro problema é a ausência freuqnete de Tools, como nessa resposta dada por Órbita:\n\nNesta sessão, as ferramentas de navegador não foram disponibilizadas, então não consigo controlar o Android agora.\n\nQuando habilitadas pelo Runtime, elas normalmente permitem:\n\n- listar e abrir abas;\n- navegar para URLs e fazer buscas;\n- ler o estado acessível da página;\n- clicar e preencher campos comuns;\n- aguardar carregamentos e cancelar navegação.\n\nPor segurança, não operam campos de senha, cartão, token, upload de arquivo ou MFA. Ações externas como enviar formulários, publicar, comprar ou apagar exigem confirmação específica.\n\nPara habilitar, procure nas configurações do Runtime/ThinkIac uma opção de permissões ou integração de navegador Android/GeckoView e conceda acesso ao navegador. Se não existir essa opção, a instalação atual precisa expor as tools `browser_*` ao agente.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T20:46:53.562Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T20:44:14.631Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T20:46:53.591Z",
+  "result": "Corrigi a ausência frequente das tools do GeckoView.\n\nCausa confirmada: o scanner ativo registrava as 14 `browser_*` como `reach: auto`, mesmo declaradas como `always`. Assim, o classificador podia removê-las do turno.\n\nMudanças:\n\n- As 14 tools de navegador agora fazem parte da lista permanente do agente.\n- Criado perfil determinístico `browser.operate` para pedidos de navegação.\n- A skill Browser declara explicitamente todas as tools necessárias.\n- Corrigido o exemplo inválido que solicitava `browser_screenshot`, uma tool inexistente.\n- Pedidos complexos continuam recebendo o ciclo completo: listar abas, observar, navegar, localizar, agir, esperar e observar novamente.\n- Restrições de governança e allowlists continuam prevalecendo.\n\nValidação:\n\n- 32 testes no conjunto ampliado: aprovados.\n- 22 testes finais de regressão: aprovados.\n- JSON válido.\n- `git diff --check`: aprovado.\n- Teste explícito confirmou disponibilidade mesmo quando o classificador omite Browser.\n\nA alteração está implementada localmente. Não reiniciei o Runtime nem gerei novo OTA/APK. Para chegar ao aparelho, será necessária uma nova publicação do Runtime, provavelmente apenas OTA, pois esta correção está na camada JavaScript do agente.",
+  "completedAt": "2026-10-21T20:46:53.591Z"
+}

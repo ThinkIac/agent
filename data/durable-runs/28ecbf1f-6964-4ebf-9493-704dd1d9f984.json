@@ -1,0 +1,25 @@
+{
+  "id": "28ecbf1f-6964-4ebf-9493-704dd1d9f984",
+  "taskId": "28ecbf1f-6964-4ebf-9493-704dd1d9f984",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "Qual o critério de Aceite desse plano?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T21:31:53.034Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T21:31:15.847Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T21:31:53.052Z",
+  "result": "O plano será aceito quando os seguintes critérios forem demonstrados:\n\n1. A interface deixa de apresentar “Auto” como estratégia de decisão e passa a oferecer “Smart” como padrão, sem quebrar configurações existentes.\n\n2. O Smart escolhe uma rota de forma determinística usando:\n   - MiniLM para intenção, domínio e confiança.\n   - Política local para segurança, conectividade, bateria, memória, perfis instalados e permissões.\n   - Fallback claro quando não houver modelo compatível.\n\n3. Existem perfis de modelo separados e declarativos:\n   - `classifier` para MiniLM, preparado para troca futura por SetFit.\n   - `chat-fast`.\n   - `coder`.\n   - `thinking`.\n   - `remote`, sempre opcional e sujeito a consentimento/política.\n\n4. Um pedido de criar ou alterar aplicativo, estando offline e com perfil `coder` instalado, inicia um ReAct local limitado:\n   - ferramentas permitidas e com schema;\n   - orçamento de passos, tokens e falhas;\n   - cancelamento;\n   - registro da execução;\n   - validação de build/teste quando aplicável.\n\n5. Ações com efeitos externos ou difíceis de reverter, como instalar, publicar, enviar dados, apagar arquivos ou comprar, exigem confirmação explícita. O modelo nunca transforma texto em autorização.\n\n6. O Smart funciona offline. Sem o modelo adequado, ele informa qual perfil está faltando e não simula capacidade inexistente.\n\n7. Quando houver rede, o uso de modelo remoto é escalonamento opcional, não dependência: respeita a preferência de privacidade, informa a rota escolhida e nunca envia conteúdo sem a política permitir.\n\n8. MiniLM pode classificar mesmo que não haja LLM generativo instalado. A ordem dos logits NLI é validada contra o `config.json` real do artefato baixado.\n\n9. O contrato de classificação permanece estável, permitindo trocar MiniLM por SetFit ONNX sem alterar transporte, UI ou executor.\n\n10. Há testes automatizados para seleção de modelo, quedas de confiança, ausência de modelo, offline/online, orçamento ReAct, bloqueio de ações sens",
+  "completedAt": "2026-10-11T21:31:53.052Z"
+}

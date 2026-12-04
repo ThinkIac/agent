@@ -1,0 +1,25 @@
+{
+  "id": "f7d85050-260e-4d84-872c-2ef08216adf1",
+  "taskId": "f7d85050-260e-4d84-872c-2ef08216adf1",
+  "sessionId": "orbit-pomgyp9vutsf",
+  "message": "FBX não tem nada haver com animações em Actors por enquanto.\n\nA ideia é ter como armazenar um .fbx gerado pelo metaperson e ele gerar um personagem válido e compatível com os movimentos d e gbl normal",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "37ba1647-214f-4aef-a94b-03ef80111bdf",
+  "bootId": "964c20dd-243d-4ab6-a8fe-dcc73e2d8c6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-30T22:36:51.320Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-30T22:34:46.805Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-30T22:36:51.349Z",
+  "result": "Corrigi o escopo do FBX no Actors.\n\n- FBX agora é somente entrada de personagem MetaPerson/AvatarSDK.\n- O arquivo é validado e convertido para GLB 2.0.\n- Talking Host recebe apenas o GLB convertido.\n- Gestos, fala, boca e movimentos usam o motor normal do TalkingHead.\n- Removi animações FBX, presets de animação, endpoint de animações e renderer FBX alternativo.\n- Configurações antigas de `animationUrl` são ignoradas e limpas ao salvar.\n\nValidação:\n\n- Actors: 9 testes aprovados.\n- Talking Host: 77 testes aprovados.\n- MetaPerson convertido validado: 83 nós, 8 malhas e 66 morph targets.\n- SSR aprovado.\n\nUm GLB antigo armazenado falhou na validação, enquanto o MetaPerson convertido passou. Portanto, Actors antigos que ainda apontem para FBX ou conversões anteriores precisam ser importados novamente.\n\nAlteração local. Não recarreguei o Runtime.",
+  "completedAt": "2026-10-30T22:36:51.349Z"
+}

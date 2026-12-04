@@ -1,0 +1,25 @@
+{
+  "id": "67d9df52-77b6-49a6-a9f0-56c6069d2a0e",
+  "taskId": "67d9df52-77b6-49a6-a9f0-56c6069d2a0e",
+  "sessionId": "vh9kwv694s9n",
+  "message": "Como seria agora pensar em Bot Especialistas? \nTIpo, hoje a experiência de treinar é fraca.\n\nMas queria pensar em cada especialista declarar suas regras de resposta.\nOutra coisa que senti é que o prompt está sendo inserido junto do bot, então a mensagem envia fica apenas como parte e o prompt todo entra (não faz sentido quando não é llm).\n\nNesse caso, sinto falta da ativação mostra no MessageList do Shell como está sendo a ativação.\n\nEntão 1. me fale sobre evoluir PyBot que temos para ele atender especialista.\nE o outro é uma ideia para evoluir o front do MessageList para ele sinalizar melhor qual tipo de ativação, os envolvidos, respostas prévias e etc, sabe?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8cda09bc-dd52-425f-bae2-1bc70da59d54",
+  "bootId": "a7fde17b-a64e-4d27-b5e0-b318330bcaeb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T20:25:49.699Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T20:24:58.609Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T20:25:49.744Z",
+  "result": "Eu faria o **Specialists configurar quem responde e quando**, e o **PyBot Studio definir como o bot responde**. No Shell, cada resposta teria uma indicação curta de quem a produziu e um painel para abrir os detalhes daquela ativação.\n\n## Especialistas que declaram como respondem\n\nO executor atual do Specialists monta um `prompt` que junta contexto do canal, histórico e a mensagem atual. Também envia as instruções do especialista separadamente em `system`. O Provider PyBot lê o conteúdo das mensagens `user` para buscar regras. Se o texto montado chegar como uma dessas mensagens, o bot avalia todos aqueles rótulos e o histórico como parte da fala da pessoa. Esse caminho existe no código. A requisição da sua sessão ainda precisaria ser inspecionada para confirmar que passou por ele. [Executor do Specialists](/root/code/ThinkIac/apps/thinkiac/packages/specialists/lib/executor.js:11) · [Leitura da conversa no PyBot](/root/code/ThinkIac/apps/thinkiac/packages/pybot/index.js:166)\n\nEu separaria o contrato de entrada por motor:\n\n| Informação | Como o PyBot receberia |\n|---|---|\n| Mensagem atual | Texto da pessoa, preservado como foi enviado |\n| Histórico | Turnos separados, com papel e autor, para continuidade |\n| Contexto do ThinkIac | Campos explícitos que o especialista pode consultar, como projeto ativo |\n| Política de resposta | Regras, prioridades, fallback e extensões da versão selecionada |\n| Tools | Lista permitida pelo Agent e resultados vinculados às chamadas |\n\nNo Specialists, **“quando me chamar”** seria uma configuração de ativação: seleção manual, encaminhamento por outro especialista ou uma condição de roteamento. No Studio, **“como eu respondo”** seria uma política editável. Por exemplo, um especialista de projetos poderia declarar: quando pedirem o status de um projeto, usar o projeto ativo se estiver disponível, perguntar qual é se estiver faltando e solicitar a Tool autorizada quando já tiver os dados. Se não houver regra aplicável, a política escolhe ent",
+  "completedAt": "2026-11-30T20:25:49.744Z"
+}

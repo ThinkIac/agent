@@ -1,0 +1,25 @@
+{
+  "id": "db31c9d0-caed-40bc-a6f4-beb66c3011ab",
+  "taskId": "db31c9d0-caed-40bc-a6f4-beb66c3011ab",
+  "sessionId": "kyrr36e2dz4z",
+  "message": "Como funciona o Flow: WhatsApp gb1: atendimento Desta Casa?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-14T02:30:02.871Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-14T02:28:54.751Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-14T02:30:02.898Z",
+  "result": "Hoje ele está desativado e não publicado, então não responde mensagens agora.\n\nQuando ativado, o fluxo opera assim:\n\n1. Recebe mensagem no WhatsApp e só continua se vier da instância `gb1`.\n2. Se for resposta do Gabriel a uma consulta pendente, transforma a informação confirmada em resposta ao cliente, envia e guarda como memória confirmada.\n3. Para mensagens comuns, espera 60 segundos para agrupar mensagens consecutivas, e só segue se aquela ainda for a última.\n4. Lê as últimas 12 mensagens, ignora conversas bloqueadas e limita o atendimento a 20 respostas automáticas. Ao atingir o limite, envia `Gabriel: 11 98672-3965` e bloqueia a automação daquela conversa.\n5. Classifica o assunto:\n   - Imóveis, saudações e mensagens vagas seguem para atendimento.\n   - Assuntos claramente alheios, como videogame, celular ou pets, aguardam 3 minutos, avisam que talvez o número esteja errado e bloqueiam a automação local.\n6. No atendimento imobiliário, carrega até 10 imóveis publicados e a memória de informações já confirmadas. O agente “Vinícius” responde com base nesses dados.\n7. Ele pode detalhar imóvel, enviar fotos, buscar memória confirmada e conduzir pedido de visita. Para dado não confirmado, responde que vai verificar e manda a pergunta ao Gabriel.\n8. O agente pode decidir entre responder, consultar o responsável ou ignorar mensagem vazia/automática.\n\nPontos de comportamento: ele não negocia, não confirma reserva ou disponibilidade sem dado confirmado, e só fornece o contato do Gabriel em situações previstas ou quando solicitado. O bloqueio é local ao atendimento automático, não bloqueia o número no aplicativo WhatsApp.",
+  "completedAt": "2026-11-14T02:30:02.898Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "df68a39d-cbcc-4cbc-944c-1f6e46592d09",
+  "taskId": "df68a39d-cbcc-4cbc-944c-1f6e46592d09",
+  "sessionId": "gplbzzihpdsk",
+  "message": "Meu único receio é deixar isso muito na mão do agente para ele ter que usar Tools para registrar, faz sentido um plugin externo que acompanha as sessões e consolida informações a cada X? Naquela sessão e injeta o contexto? \n\nUm pacote opcional",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "3c9102db-6fc8-4881-afa8-a7d76ecb7f19",
+  "bootId": "78776bc8-7d7b-4b37-86f6-25f0b4a90d56",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-29T20:40:55.794Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-29T20:40:37.956Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-29T20:40:55.802Z",
+  "result": "Sim, faz sentido. **Um pacote opcional que observa a sessão e prepara contexto automaticamente** reduz a dependência de o agente lembrar de registrar descobertas com tools.\n\nEu ajustaria a proposta para esse desenho: o Agent fornece pontos de integração; o pacote acompanha resultados e mantém um resumo estruturado de descobertas por sessão. Antes do próximo ReAct, entrega um bloco pequeno com informações relevantes, origem e referências para recuperar detalhes.\n\nO agente pode consultar ou corrigir esse registro, mas **o funcionamento básico não exige chamadas dele**.\n\nSobre consolidar “a cada X”, usaria uma combinação:\n\n- **Captura por evento:** registra resultados de consultas elegíveis conforme chegam, sem chamar outro modelo.\n- **Consolidação por limite:** organiza quando acumular determinado volume de descobertas ou tokens.\n- **Projeção antes de cada ReAct:** seleciona o que interessa à solicitação atual.\n- **Checkpoint ao encerrar ou compactar:** preserva continuidade para a próxima execução.\n\nSó um intervalo de tempo pode consolidar durante uma operação ainda incompleta ou deixar informações recentes de fora do próximo ReAct.\n\nTambém separaria **capturar evidência de resumir com IA**. Contratos, caminhos e listas estruturadas podem ser registrados por código. Um modelo seria usado apenas quando a consolidação semântica trouxesse benefício, com orçamento limitado. Caso contrário, a economia poderia virar uma chamada extra frequente.\n\nO pacote precisaria guardar, para cada descoberta: o que foi observado, fonte, escopo, validade e indicação de resultado parcial. O contexto injetado deve ser tratado como evidência histórica, sem transformar conteúdo de ferramentas em instruções ou autorização.\n\n**O Bag pode ser o armazenamento desse pacote**, se sua integração e integridade forem confirmadas. O observador e a seleção de contexto devem funcionar independentemente dele, permitindo trocar a persistência.\n\nComo pacote opcional, eu colocaria estes requisitos:\n\n- Ativa",
+  "completedAt": "2026-11-29T20:40:55.802Z"
+}

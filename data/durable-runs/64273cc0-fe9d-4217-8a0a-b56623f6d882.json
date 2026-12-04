@@ -1,0 +1,25 @@
+{
+  "id": "64273cc0-fe9d-4217-8a0a-b56623f6d882",
+  "taskId": "64273cc0-fe9d-4217-8a0a-b56623f6d882",
+  "sessionId": "orbit-a9qejmdx1hcp",
+  "message": "Quero recer umodelo de voz com clonagem de voz e streaming rodando na versao mobile, alguma candidato interessan?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "040e4f5d-3f54-46a1-9757-1d000ccf9f64",
+  "bootId": "9363f0c4-fb2a-4840-a559-928462d0265b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T14:26:44.519Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T14:24:54.597Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T14:26:44.535Z",
+  "result": "Sim. Para o mobile atual, eu indicaria começar pelo PocketTTS via Sherpa-ONNX.\n\nO app já usa `sherpa_onnx` e possui um motor local Supertonic 3 de cerca de 145 MB, mas ele só oferece vozes predefinidas. O PocketTTS entra no mesmo ecossistema e oferece:\n\n- clonagem zero-shot com áudio de referência curto;\n- não exige a transcrição do áudio de referência;\n- callback de blocos PCM durante a geração, adequado para tocar enquanto sintetiza;\n- cache de embeddings das vozes clonadas;\n- execução inteiramente offline no Android.\n\nA ressalva importante: o pacote oficial atual do PocketTTS é inglês. Há API Java e suporte de streaming no Sherpa-ONNX, porém o demo Android oficial ainda está pendente. Então é o caminho de menor risco técnico para provar a funcionalidade no APK, mas não resolve bem português neste primeiro pacote. [PocketTTS no Sherpa-ONNX](https://k2-fsa.github.io/sherpa/onnx/tts/pocket.html), [exemplo Java com clonagem e callback](https://github.com/k2-fsa/sherpa-onnx/blob/master/java-api-examples/PocketTts.java).\n\nPara português com qualidade superior, o melhor candidato é o Qwen3-TTS 0.6B Base. Ele é Apache-2.0, clona a partir de áudio e transcrição, e suporta português. Mas os pesos são grandes, cerca de 2,5 GB, e o caminho oficial é Python/GPU. Eu o usaria no Runtime ou em um servidor de inferência, com o celular recebendo PCM via streaming, não diretamente no APK. [Qwen3-TTS oficial](https://github.com/QwenLM/Qwen3-TTS).\n\nMinha proposta:\n\n1. Integrar PocketTTS como opção experimental offline para validar captura de referência, perfis de voz, cache e reprodução incremental.\n2. Criar uma interface única de voz clonada no Flutter.\n3. Depois conectar Qwen3-TTS como backend multilíngue, preservando o PocketTTS offline como fallback.\n\nSe a prioridade for português desde o primeiro teste, eu pularia o PocketTTS e começaria diretamente com Qwen3-TTS no Runtime.",
+  "completedAt": "2026-10-18T14:26:44.535Z"
+}

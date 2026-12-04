@@ -1,0 +1,25 @@
+{
+  "id": "b6b6069c-16df-486a-9b83-4a7e60e3e6a2",
+  "taskId": "b6b6069c-16df-486a-9b83-4a7e60e3e6a2",
+  "sessionId": "",
+  "message": "O Stick Stage precisa de reforma.\n\nEle deve ter a parte de projeto e a parte de personagem.\nA parte de projeto tem os vídeos e o gerador.\n\nO preview atual não é original a renderização então não serve, pode remover, mas ao editar, pode mostrar as etapas que a IA gerou pra editar falar e tal.\n\nE a parte de personagem deve criar o personagem tipo game mesmo, com ou sem IA, com preview dos que já tem e etc, com preview original \n\nProjeto palito tem que ser palito, store só story e toon só Toon de acordo com a lib.\n\nTambém queria pensar na possibilidade de refinar melhor, depois de criar um projeto ter o modo precisa que abre uma outra página em tela cheia e nela tem o protocolo de votação que fica por cima do vídeo, queria um mecanismo de rebote, já que a ideia é rodar continuo, temos a demora de geração, então queria pensar em checkpoints, tipo, durante o meio de um vídeo ter uma escolha, essa escolha já define a próxima geração, ou seja, a última escolha vai definir o fim do próximo vídeo já gerado pela primeira decisão no meio do primeiro.\n\nCris um plano claro",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "09bef505-16ea-4dc7-a849-8e65b01817ca",
+  "bootId": "a38d1620-129a-42df-a027-5b440d16a445",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-31T17:53:57.690Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-31T17:53:16.737Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-31T17:53:57.703Z",
+  "result": "## Plano de reforma do Stick Stage\n\nA divisão será em duas áreas independentes: **Projetos** e **Personagens**. O preview desenhado no navegador será removido, porque não representa o resultado real do motor oficial.\n\n### 1. Projetos\n\nA página inicial passa a ser uma biblioteca de projetos, com vídeo final, estado de geração e acesso ao gerador.\n\nCada projeto terá:\n\n- Prompt, formato, duração, idioma, voz e elenco.\n- Roteiro gerado pela IA dividido em cenas, falas, ações e escolhas.\n- Etapa de revisão textual estruturada antes de renderizar.\n- Player apenas para o MP4 oficial, nunca uma simulação visual.\n- Histórico de versões, para não perder uma versão pronta ao editar o roteiro.\n\nO gerador continua usando o pipeline oficial já presente:\n\n```text\nPrompt\n  → roteiro validado\n  → vozes\n  → direção\n  → render oficial\n  → MP4\n```\n\nA opção de estilo deixa de ser ambígua:\n\n| Opção do projeto | Saída permitida |\n|---|---|\n| Palito | somente personagens `stick` |\n| Story | somente personagens `shape` |\n| Toon | somente personagens `toon` |\n\nAssim, um projeto Palito não pode acidentalmente receber personagem Toon ou Shape.\n\n### 2. Personagens\n\nA área de personagens será uma biblioteca própria, com filtros por Palito, Story e Toon.\n\n- Presets oficiais do Stick Stage aparecem como personagens prontos.\n- Personagens criados pelo usuário guardam ficha, personalidade, aparência e rig.\n- Criação manual e assistida por IA continuam disponíveis.\n- O preview deixa de ser um desenho local aproximado.\n\nPara um preview ser realmente confiável, ele precisa ser produzido pelo motor oficial. A proposta é gerar uma **cena curta oficial de apresentação**, reutilizável e cacheada para cada personagem e versão:\n\n```text\nficha do personagem\n  → skit oficial de apresentação\n  → render curto oficial\n  → miniatura / vídeo de preview real\n```\n\nAo mudar roupa, cores ou rig, o preview anterior fica marcado como desatualizado até a nova renderização terminar. Isso evita mostrar algo que não correspo",
+  "completedAt": "2026-10-31T17:53:57.703Z"
+}

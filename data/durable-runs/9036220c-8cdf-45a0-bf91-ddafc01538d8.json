@@ -1,0 +1,25 @@
+{
+  "id": "9036220c-8cdf-45a0-bf91-ddafc01538d8",
+  "taskId": "9036220c-8cdf-45a0-bf91-ddafc01538d8",
+  "sessionId": "orbit-8gfd37w0ju94",
+  "message": "Tente analisar a live:\n\nEncontrei a LIVE do perfil @maga_maia.\n\nEstado: ao vivo\nRoom ID: 7700651376010988289\nEventos recebidos em 8 segundos: 18\nEventos: entradas e comentários\nA bridge conectou sem erro",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e6de8d21-a415-4ddd-a935-5a36ff3dbfa1",
+  "bootId": "199e1f61-b53a-4b9d-8993-b16ddbbf11ad",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-25T19:16:08.134Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-25T19:12:42.427Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-25T19:16:08.149Z",
+  "result": "Analisei a live real de `@maga_maia`.\n\nResultado validado:\n\n- Room ID: `7700651376010988289`\n- Conexão: estável\n- Amostra final: 64 eventos em 10 segundos\n- Comentários extraídos corretamente, por exemplo: `13`, `22`, `mentirosoooo`\n- Presentes identificados:\n  - `White Rose`, ID `8239`, 1 moeda\n  - `Rose`, ID `5655`, 1 moeda\n  - usuário, ID e `repeatCount`\n  - `repeatEnd` diferenciando presente finalizado de sequência em andamento\n\nTambém corrigi o normalizador:\n\n- Comentários agora usam o campo real `content`\n- Usuários preservam `displayId`\n- Presentes continuam respeitando `repeatEnd`\n\nValidação: 11 testes passaram. O `npm test` segue bloqueado pelo conflito entre as duas pastas `tiktok-live-bridge`, mas o runner nativo do Node executou todos os testes com sucesso.",
+  "completedAt": "2026-10-25T19:16:08.149Z"
+}

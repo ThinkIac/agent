@@ -1,0 +1,23 @@
+{
+  "id": "c38265e5-4fca-4f70-a9a7-edafb4d462a5",
+  "sessionId": "orbit-ezizhfmrkevj",
+  "message": "Mas a proteção precisa também ser \"parseada\" em retomadas ocmo nesse caso, já que foram justificadas",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "56a28d73-6da5-4878-af98-4c505a07886d",
+  "bootId": "71e5dba1-bab8-4ecb-a239-f4a2ae353bef",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-03T04:18:48.528Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-03T04:17:51.905Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-03T04:18:50.244Z",
+  "result": "A Q1 já possui a exceção auditável persistida: responsável, data, motivo e 807 destinatários afetados. O validador atual também a considera ao retomar.\n\nO ajuste que falta é tornar isso explícito e testado no fluxo de retomada, garantindo que uma campanha pausada reutilize a exceção registrada, sem pedir novo consentimento nem criar uma exceção nova.\n\nPlano proposto: adicionar um teste de retomada de campanha pausada com `consentOverride` válido e ajustar o runner apenas se o teste revelar que ele perde esse contexto. Confirma que sigo?",
+  "completedAt": "2026-09-03T04:18:50.244Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "a47dc57b-a686-4abf-b7e2-ce6e20926872",
+  "taskId": "a47dc57b-a686-4abf-b7e2-ce6e20926872",
+  "sessionId": "orbit-s1hrpx548l1r",
+  "message": "Certo, Aurora está atualizado? No pacote que vai para local?\n\nQual o preset atual de pacotes, todos atualizados com o que temos agora (mesmo os ainda não commitados)",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T14:35:23.143Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T14:34:08.585Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T14:35:24.968Z",
+  "result": "A Aurora está atualizada no pacote local publicado. Confirmei que `aurora/index.js` do fonte, do Runtime materializado e do ZIP público têm o mesmo conteúdo.\n\nPorém, o pacote local inteiro não está 100% atualizado.\n\nO Runtime público vigente é:\n\n- Versão: `0.1.14`\n- Gerado em: 19/09 às 04:09 UTC\n- URL usada pelo app: `https://thinkiac.cloud/pro/manifest.json`\n- O build incorpora mudanças não commitadas existentes no momento da geração.\n\nApós essa geração, o `android-device` mudou. A nova tela com “Conectar ADB local” ainda não está no ZIP `0.1.14`; ele contém a versão anterior, com pareamento manual.\n\nPreset atual, 28 pacotes:\n\n- Core: `shell`, `agent-runtime`, `agent-runtime-host-logos`, `ui-dialogs`, `views`, `pkgmgr`, `auth`, `identity-runtime`, `redirect`, `notifications`, `process-manager`, `reboot`, `system-monitor`, `tunnel`, `aurora`, `aura-system`, `memory`, `specialists`, `cognitive-governance`, `cognitive-workspace`, `classification`, `android-device`, `edge-home`\n- Experiência: `tasks`, `artifacts`, `file-manage`, `code-editor`, `usage`\n\nSituação objetiva:\n\n- Aurora: atualizada, incluindo alterações não commitadas.\n- Demais pacotes do preset: sincronizados com a geração, exceto `android-device`.\n- Mudanças Flutter posteriores, como Launcher direto no Runtime, Cloud direto no Shell e correção de “Definir assistente”, também não estão no APK público `1.0.18`.\n- Credenciais e configuração de provedores da Aurora nunca são copiadas. O Runtime local recebe `aurora.config.json` sanitizado, com `pools: []`.\n\nPortanto, para entregar tudo que temos agora, é necessário gerar um novo Runtime ZIP e um novo APK.",
+  "completedAt": "2026-09-19T14:35:24.968Z"
+}

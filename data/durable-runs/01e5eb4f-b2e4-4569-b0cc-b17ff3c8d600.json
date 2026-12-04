@@ -1,0 +1,23 @@
+{
+  "id": "01e5eb4f-b2e4-4569-b0cc-b17ff3c8d600",
+  "sessionId": "orbit-taickevvvw38",
+  "message": "O enriquecimento parece quebrar até sem proxy, na real, o enriquecimento era pra ser criadno esse formato de url e fazendo raspagem:\n\nhttps://casadosdados.com.br/solucao/cnpj/christiane-martin-ltda-48847324000196",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1ac5b1b7-a9c2-46fc-91a9-bd67fba1718f",
+  "bootId": "32eefbf8-91fa-45be-ac43-a58db1476fda",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-02T19:36:31.135Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-02T19:35:58.240Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-02T19:36:32.030Z",
+  "result": "Você tem razão. O enriquecimento atual usa `receitaws.com.br`, não a página pública da Casa dos Dados. Por isso ele falha mesmo sem proxy e não cria a URL que você indicou.\n\nPlano para corrigir:\n\n1. Gerar URL pública pela razão social e CNPJ:\n   `https://casadosdados.com.br/solucao/cnpj/<slug-da-razao>-<cnpj>`\n\n2. Buscar e extrair da página os campos de enriquecimento, como endereço, sócios e CNAEs.\n\n3. Preservar o uso opcional de proxy também nessa etapa, mas sem descartar uma proxy por bloqueio ou falha da API antiga.\n\n4. Criar testes para geração da URL, extração de HTML e falhas como página inexistente ou estrutura alterada.\n\nConfirmando esse plano, implemento a troca.",
+  "completedAt": "2026-09-02T19:36:32.030Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "e156a5da-c864-409a-a92a-77fe38580ff3",
+  "taskId": "e156a5da-c864-409a-a92a-77fe38580ff3",
+  "sessionId": "orbit-j92lz6cixq28",
+  "message": "Remova os desnecessários, como local",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "255373de-61eb-487d-842c-f13e59d7d428",
+  "bootId": "d715e3f0-d938-4470-a058-2c7d024ce41d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-01T02:58:14.036Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-01T02:55:17.846Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-01T02:58:14.059Z",
+  "result": "Removi o fluxo de usuários locais do `auth`.\n\n- Views locais, rotas `/auth/local/*`, RBAC restrito e adaptadores de Tasks, Flows e WhatsApp foram removidos.\n- O painel não mostra mais “Usuários locais”.\n- O schema não mantém `localPolicy`, `localLanding`, `LocalAccessPolicy` ou `LocalResource`.\n- Contas legadas `accountType: \"local\"` agora recebem 410 e não podem ser provisionadas como contas normais.\n- Mantidos: login normal, OAuth, permissões globais, MCP, administração e contas `develop`.\n\nValidação aprovada:\n\n- `node --check` em [index.js](/root/code/ThinkIac/apps/thinkiac/packages/auth/index.js) e [activation.js](/root/code/ThinkIac/apps/thinkiac/packages/auth/activation.js)\n- Busca sem referências ao fluxo removido nos pacotes afetados\n- `git diff --check` aprovado\n\nA suíte Vitest continua bloqueada por conflito preexistente: dois workspaces chamados `tiktok-talking-host`. Não reiniciei o Runtime nem apliquei migração no banco.",
+  "completedAt": "2026-11-01T02:58:14.059Z"
+}

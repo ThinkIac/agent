@@ -1,0 +1,25 @@
+{
+  "id": "7d3aa171-1c07-4f23-9b37-b5ebb44cd40e",
+  "taskId": "7d3aa171-1c07-4f23-9b37-b5ebb44cd40e",
+  "sessionId": "jirkkrgmlxgx",
+  "message": "RENDER INTERROMPIDO\n\nNão foi possível concluir o vídeo.\n(node:1837180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. (Use `node --trace-warnings ...` to show where the warning was created) file:///root/code/ThinkIac/apps/thinkiac/packages/video-automation/render-engine.js:22 if (!SUPPORTED_FPS.has(fps) || !Number.isInteger(captureFps) || captureFps < 1 || captureFps > fps) throw new TypeError('fps deve ser 30 ou 60 e capture_fps deve ser válido.') ^ TypeError: fps deve ser 30 ou 60 e capture_fps deve ser válido. at re o render está corrompendo",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "af8f707d-9254-489d-aa15-1f1833333ad3",
+  "bootId": "f4165280-3fe9-4fd9-ad60-5d9023c1b4a7",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T21:20:39.645Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T21:19:19.860Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T21:20:39.675Z",
+  "result": "Corrigi a interrupção do render.\n\nA causa era concreta: jobs recentes estavam chegando com `fps: 120` e `capture_fps: 120`, enquanto o motor só suporta 30 ou 60.\n\nAgora o motor converte automaticamente jobs legados de 120 para 60 fps antes de gerar quadros. Mantém o vídeo em até 1 minuto, com as 6 a 10 cenas e animações configuradas.\n\nValidação:\n\n- Job real com 120 fps normalizado para `60/60`\n- `npm test` aprovado: 21 testes\n- O aviso `NO_COLOR` é apenas do ambiente Node e não interfere no render\n\nArquivo alterado: [render-engine.js](/root/code/ThinkIac/apps/thinkiac/packages/video-automation/render-engine.js)\n\nO render que já falhou precisa ser iniciado novamente.",
+  "completedAt": "2026-11-02T21:20:39.675Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "9025db0a-a871-4aa0-a90b-ca9954847a3d",
+  "taskId": "9025db0a-a871-4aa0-a90b-ca9954847a3d",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "O runtime local cai direto e não tem supervisor, inclusive o reboot widget não funciona nele por isso, a ideia era que ao baixar e rodar, ele ficar em Background se hidratando e metendo vivo com Lógo, e aí sim o usuário pode escolher, mas ainda tem um detalhe, eu baixei e rodei e ainda não apareceu.\n\nAtualmente ele quebra quase instantaneamente depois de eu abrir o local.",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:29:50.260Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:24:20.821Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:29:51.858Z",
+  "result": "Corrigi a recuperação do Runtime local em [EdgeRuntimeService.kt](/root/code/ThinkIac/apps/mobile/android/app/src/main/kotlin/com/example/webview_app/edge/EdgeRuntimeService.kt).\n\nAgora:\n\n- o serviço usa `START_REDELIVER_INTENT`, então o Android pode recriar o Runtime em segundo plano com o mesmo entrypoint;\n- se o health check detectar que a Shell caiu, ele agenda uma VM nova antes de encerrar a atual;\n- falhas síncronas de boot também entram na retentativa limitada;\n- falha da ponte Android opcional não bloqueia o boot do Node.\n\nO pacote baixado atual contém o marcador de Shell esperado pelo health check. Portanto o assistente não aparecer era consequência do Runtime nunca chegar a `online`, não de ausência da declaração Android.\n\nValidação aprovada: 10 testes Flutter de instalação, recuperação e boot. A compilação Kotlin ficou presa no Gradle sem retorno e foi encerrada, então ainda falta validar em APK e no aparelho real.\n\nPara testar após gerar/instalar o APK: abra Local, aguarde a notificação “Runtime local online”, depois vá em Access → Use as assistant. Só então ele aparecerá no seletor do Android.",
+  "completedAt": "2026-09-20T20:29:51.858Z"
+}

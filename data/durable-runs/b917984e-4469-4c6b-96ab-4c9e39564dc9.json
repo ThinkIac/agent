@@ -1,0 +1,25 @@
+{
+  "id": "b917984e-4469-4c6b-96ab-4c9e39564dc9",
+  "taskId": "b917984e-4469-4c6b-96ab-4c9e39564dc9",
+  "sessionId": "zmzwtxnw5wdu",
+  "message": "As tools de Bothood usam o especialista?\nQuando elas são chamadas pelo agente manual, ele não força o especialista.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "defa4912-29c8-4b97-97c8-730d0e8f5392",
+  "bootId": "b3e72596-019e-47f7-b2ff-131663876727",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 2,
+    "reason": "assistant-final",
+    "at": "2026-11-23T01:00:09.425Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-23T00:59:55.608Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-23T01:00:09.453Z",
+  "result": "Não. Das seis tools do Bothood, apenas uma usa o especialista:\n\n| Tool | Usa especialista? |\n|------|-------------------|\n| `bothood_connect` | Não |\n| `bothood_disconnect` | Não |\n| `bothood_register` | Não |\n| `bothood_request` | Não |\n| `bothood_specialist` | **Sim** — consulta o início do Bothood e pede uma análise ao especialista selecionado |\n| `bothood_status` | Não |\n\nOu seja, o especialista é acionado exclusivamente por `bothood_specialist`. As demais executam operações locais ou de API sem envolver o especialista.\n\nSobre o agente manual não forçar o especialista: isso está correto. Nenhuma das outras tools impõe o uso do especialista, e `bothood_specialist` só é chamada se você (ou o fluxo) a invocar explicitamente. Conteúdo remoto retornado por qualquer uma delas é considerado não confiável, conforme descrito nas próprias tools.",
+  "completedAt": "2026-11-23T01:00:09.453Z"
+}

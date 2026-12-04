@@ -1,0 +1,24 @@
+{
+  "id": "f0da7a98-39b4-4085-aff1-9afa2d69bb2f",
+  "taskId": "f0da7a98-39b4-4085-aff1-9afa2d69bb2f",
+  "sessionId": "orbit-c5zs7k4h5cya",
+  "message": "Atualize apps/mobile a documentação, afinal agora ele abrange ambos, também estude a possibilidade de apagar ThinkIac Pro se não for afetar mais nada",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "d5aafdf6-86f3-4edb-ba4b-055b7bf9522d",
+  "bootId": "f9a94e54-0d2e-4b0c-93f9-38c1ee02ac46",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-19T04:11:34.060Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-19T04:08:34.616Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-19T04:11:38.836Z",
+  "result": "Atualizei a documentação do `apps/mobile` para representar corretamente os dois modos:\n\n- Cloud: tenant remoto em `thinkiac.cloud`.\n- Local: runtime Node isolado no Android.\n- Diferenças de dados, versões e atualização.\n- Ponte privilegiada, recuperação e publicação.\n- Limitações atuais de Android/iOS.\n- Removi referências contraditórias a “online-only” no código e no `pubspec`.\n\nArquivos principais: [README.md](/root/code/ThinkIac/apps/mobile/README.md), [AGENT.md](/root/code/ThinkIac/apps/mobile/AGENT.md), [main.dart](/root/code/ThinkIac/apps/mobile/lib/main.dart:29) e [pubspec.yaml](/root/code/ThinkIac/apps/mobile/pubspec.yaml:2).\n\nNão apaguei o ThinkIac Pro porque ainda afetaria componentes existentes:\n\n- Continua registrado como projeto no Flutter Studio.\n- Perfis de build ainda usam seu identificador e endpoint.\n- APKs antigos continuam publicados para instalações existentes.\n- O endpoint `/pro/manifest.json` ainda distribui o runtime local do app unificado.\n- O protótipo Edge ainda referencia partes do adaptador Scriba armazenado no Pro.\n\nA remoção segura exige primeiro migrar essas dependências, preservar `/pro` como rota compatível ou migrar clientes antigos, e retirar o projeto do Flutter Studio. O diretório Pro ocupa aproximadamente 2,6 GB; seus artefatos públicos somam cerca de 1,1 GB.\n\nValidação: `git diff --check` passou e não restaram declarações `online-only` nos documentos atualizados. Não rodei testes Flutter porque as alterações realizadas nesta tarefa foram documentais e comentários, sobre uma árvore que já continha muitas mudanças de implementação.",
+  "completedAt": "2026-09-19T04:11:38.836Z"
+}

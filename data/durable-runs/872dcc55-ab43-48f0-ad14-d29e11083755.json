@@ -1,0 +1,24 @@
+{
+  "id": "872dcc55-ab43-48f0-ad14-d29e11083755",
+  "taskId": "872dcc55-ab43-48f0-ad14-d29e11083755",
+  "sessionId": "orbit-la1b8szo16pu",
+  "message": "Já posso cogitar em builde e testar? E como integrar um Wake UP? Tipo palavra de ativação",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "ee1eb958-c417-4a54-a8fe-24eccad40f07",
+  "bootId": "2c41a527-3136-496b-a218-122a6c7c8bbb",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-18T23:11:19.052Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-18T23:05:59.450Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-18T23:11:23.718Z",
+  "result": "Ainda não para instalar: o código Flutter está saudável, mas o APK não foi gerado.\n\nValidação atual:\n\n- `flutter analyze`: aprovado.\n- 8 testes de Runtime, streaming, cancelamento e TTS: aprovados.\n- `flutter build apk --debug`: falhou.\n- Causa: `kadb:2.1.3` depende de `spake2-java:1.1.1`, e o Gradle não consultou corretamente o JitPack.\n- Há várias alterações do mobile ainda não versionadas.\n\nO bloqueio está na configuração Gradle em [build.gradle.kts](/root/code/ThinkIac/apps/mobile/android/build.gradle.kts:1) e na dependência KADB em [app/build.gradle.kts](/root/code/ThinkIac/apps/mobile/android/app/build.gradle.kts:117). Depois de corrigir isso, o APK precisa ser instalado e testado em aparelho real.\n\nSobre a palavra de ativação, eu faria assim:\n\n```text\nMicrofone\n  → detector local de “Aurora”\n  → confirma Runtime em 127.0.0.1:5040\n  → abre VoiceInteractionSession\n  → inicia STT Flutter\n  → envia texto à Aurora local\n```\n\nO detector deve:\n\n- Rodar localmente, sem transmitir áudio.\n- Reconhecer apenas a palavra-chave, sem STT contínuo.\n- Funcionar somente quando o ThinkIac for o assistente selecionado.\n- Exibir notificação persistente enquanto o microfone estiver ativo.\n- Parar imediatamente se o Runtime local ficar indisponível.\n- Ter opção explícita de ativar/desativar e ajuste de sensibilidade.\n- Pausar durante chamadas, gravações e uso do microfone por outro app.\n\nO Android mantém o `VoiceInteractionService` selecionado ligado justamente para invocações rápidas, mas o acesso privilegiado ao caminho de hotword por hardware varia conforme aparelho e fabricante. A permissão `CAPTURE_AUDIO_HOTWORD` é privilegiada; um APK comum não deve depender dela. [Documentação do VoiceInteractionService](https://developer.android.com/reference/android/service/voice/VoiceInteractionService), [regras de captura de áudio](https://developer.android.com/media/platform/sharing-audio-input).\n\nPortanto, para aparelhos comuns, a primeira implementação viável seria um detector local d",
+  "completedAt": "2026-09-18T23:11:23.718Z"
+}

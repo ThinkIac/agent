@@ -1,0 +1,23 @@
+{
+  "id": "6b60f3bc-4e2e-4ba9-bb76-2996fdbfe74a",
+  "sessionId": "orbit-pj4yr16qq7n7",
+  "message": "Aurora.config deve virar um vault global, deveria ter um pacote com mecanismo de vault seguro anti humanos e agentes, o que sugere?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "b1b6f8f1-4b66-4aa9-9db2-0be17fa5c5c0",
+  "bootId": "38eb8a3f-42c1-4fa5-a91f-7699e85b84f2",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-05T19:04:07.653Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-05T19:03:46.715Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-05T19:04:09.031Z",
+  "result": "Sugiro não transformar o `aurora.config.json` no vault. Ele deve virar apenas um arquivo de referência, sem segredos, apontando para um pacote global, por exemplo `vault`.\n\nO pacote teria:\n\n- Segredos cifrados em repouso, com chave mestra fora do repositório e fora do JSON.\n- Referências opacas no config, como `vault://openrouter/primary/api-key`.\n- API única para leitura por pacote, com escopo, finalidade e TTL. Nenhum pacote recebe o vault inteiro.\n- Permissões por identidade de pacote, ambiente e operação: ler, escrever, rotacionar.\n- Redação automática em logs, prompts, erros, snapshots e artefatos.\n- Auditoria imutável de acesso, sem registrar o valor secreto.\n- Rotação, revogação e versões de segredo, permitindo rollback seguro.\n- Aprovação explícita para criação, exportação, revelação e mudança de política.\n- Bloqueio de acesso direto por agentes: agentes solicitam uma capacidade, como `llm.openrouter`, e recebem uma credencial efêmera ou uma chamada intermediada, nunca a chave.\n\nA arquitetura mais segura é um “secret broker”: em vez de entregar `OPENROUTER_API_KEY` ao Aurora, o Aurora pede ao vault para executar uma requisição autorizada ao OpenRouter. Assim, mesmo um agente comprometido não consegue exfiltrar o segredo bruto.\n\n```text\naurora.config.json\n  -> referências vault:// e políticas públicas\n\nPacote Aurora / outro pacote\n  -> pede capacidade autorizada\n\nVault\n  -> valida identidade, escopo, política e aprovação\n  -> registra auditoria\n  -> fornece token curto ou faz proxy da operação\n\nProvider externo\n```\n\n“Anti humanos e agentes” precisa ser entendido como redução de acesso e dano, não impossibilidade absoluta: um administrador do host que controla processo, memória e chave mestra ainda é uma raiz de confiança. O objetivo é garantir que humanos comuns, pacotes e agentes não leiam nem vazem segredos por acidente ou privilégio excessivo.\n\nMinha recomendação é criar `packages/vault` como serviço central, começar com referências e leitura mediada para ",
+  "completedAt": "2026-09-05T19:04:09.031Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2d8f3684-e650-4054-aaf2-07f842194d88",
+  "taskId": "2d8f3684-e650-4054-aaf2-07f842194d88",
+  "sessionId": "orbit-0d7gick1hwzc",
+  "message": "Faz sentido o Jev/Laya ser um nó de Flow? Pensei na integração de gb1 por exemplo, para descobrir no acúmulo de 1 minuto se um conjunto de mensagem do usuário é sobre X ou y coisa e direcionar para os agentes certos?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "077c9c71-1f31-4c81-a446-0b5833359756",
+  "bootId": "3468449b-9ef2-4776-825f-607cbcef2bae",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-24T23:45:41.729Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-24T23:45:07.229Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-24T23:45:41.743Z",
+  "result": "Sim. É um bom uso de Flow, mas eu modelaria o Jev/Laya como um nó de classificação e roteamento, não como o agente que responde diretamente a cada evento.\n\nO Flow da `gb1` já tem a base desse padrão: ele espera mensagens, confirma se aquela ainda é a última da conversa e então lê o histórico antes de chamar o agente. Hoje a janela está em 12 segundos.\n\nPara o caso de 1 minuto:\n\n```text\nwhatsapp:message:received (gb1)\n  → espera 60 s\n  → “esta ainda é a última mensagem?”\n  → carrega mensagens recentes da conversa\n  → Jev/Laya: classifica intenção + confiança\n  → switch por destino\n      → Desta Casa\n      → agente X\n      → agente Y\n      → ignore / pedir esclarecimento\n```\n\nCada mensagem recebida inicia uma execução, mas só a execução da última sobrevive à verificação. Assim, cinco mensagens enviadas em sequência viram uma única decisão, com contexto conjunto, sem precisar criar um buffer global novo.\n\nEu faria Jev/Laya devolver somente um contrato pequeno e determinístico, por exemplo:\n\n```json\n{\n  \"route\": \"desta-casa\",\n  \"intent\": \"interesse_em_imovel\",\n  \"confidence\": 0.91,\n  \"reason\": \"Pergunta sobre venda e visita de imóvel\",\n  \"shouldReply\": true\n}\n```\n\nO ponto importante é separar responsabilidades:\n\n- Jev/Laya: entende “sobre o que é isso?” e escolhe a fila/agente.\n- Especialista destino: decide conteúdo, consulta ferramentas e redige a resposta.\n- Flow: controla atraso, deduplicação, políticas, fallback e envio.\n\nTambém colocaria uma rota `unknown` para baixa confiança, em vez de encaminhar para o agente errado. Nela, pode pedir uma pergunta curta de desambiguação ou deixar sem resposta, conforme a política da instância.\n\nPara a `gb1`, eu evitaria a classificação antes da janela de silêncio: ela classificaria fragmentos como “quero saber” e depois “da casa da rua X” separadamente. O acumulado de 60 s resolve exatamente isso.",
+  "completedAt": "2026-09-24T23:45:41.743Z"
+}

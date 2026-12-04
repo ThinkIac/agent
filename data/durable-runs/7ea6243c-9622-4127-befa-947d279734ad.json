@@ -1,0 +1,23 @@
+{
+  "id": "7ea6243c-9622-4127-befa-947d279734ad",
+  "sessionId": "orbit-h98k9095rjo5",
+  "message": "Faz sentido o próximo passo é colocar suporte a evolution API?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "80767e1a-1e62-42ae-be08-002a3e02be72",
+  "bootId": "55d2bbe6-b93c-4e54-a7ab-603e6d7fc4ac",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-04T23:06:19.702Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-04T23:05:42.596Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-04T23:06:20.780Z",
+  "result": "Sim, faz sentido como próximo passo, desde que entre como provedor adicional, sem substituir a Meta Cloud API.\n\nEvolution API permite conectar via QR e atende casos em que o cliente ainda usa um WhatsApp comum ou não tem estrutura Meta configurada. Já a Meta continua sendo o caminho mais seguro para operação oficial, templates e escala.\n\nEu estruturaria assim:\n\n- manter `meta_cloud` para integrações oficiais;\n- adicionar `evolution` como provedor com QR, status de conexão e webhooks próprios;\n- reutilizar o mesmo motor de conversas: agente, acúmulo, atraso, opt-out, handoff humano e políticas;\n- deixar claro no painel que Evolution depende de uma sessão de WhatsApp Web e pode ter risco operacional e de conformidade maior que a API oficial;\n- não misturar QR no fluxo Meta, que deve continuar sem QR.\n\nAntes de implementar, eu confirmaria qual Evolution API será usada: URL do servidor, versão, autenticação e se será uma instalação interna ou de terceiros.",
+  "completedAt": "2026-09-04T23:06:20.780Z"
+}

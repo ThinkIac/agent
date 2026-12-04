@@ -1,0 +1,25 @@
+{
+  "id": "3530f139-a081-48d7-b95a-ad0581fa4358",
+  "taskId": "3530f139-a081-48d7-b95a-ad0581fa4358",
+  "sessionId": "hjdu8roa16nt",
+  "message": "Sim!",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cb3de9e5-ac1a-41fe-a81b-0bee870bcfc1",
+  "bootId": "b7b47ee0-8bf2-46d1-88a2-f5e5e13c7b9c",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T02:20:42.249Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T02:17:41.586Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T02:20:42.262Z",
+  "result": "Migração concluída: o beta agora roda pelo Supervisor do Lógos, sem processo ativo no PM2.\n\n- Serviço persistente criado e habilitado: `logos-thinkiac-beta.service`\n- Supervisor: `running`, saúde `ready`\n- Runtime: porta `5041`, PID `410918`\n- Login local e `https://beta.thinkiac.cloud/view/auth/Login`: HTTP 200\n- PM2 `Aurora`: parado, preservado apenas como configuração de reversão\n\nA causa inicial foi o Supervisor não herdar as portas antes fornecidas pelo PM2. Registrei `PORT=5041`, `HOST=0.0.0.0`, `MCP_PORT=3341` e `MCP_HOST=127.0.0.1` em `logos.supervisor.json`.",
+  "completedAt": "2026-11-13T02:20:42.262Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "06596795-2a6f-432f-a1e3-75b983367986",
+  "taskId": "06596795-2a6f-432f-a1e3-75b983367986",
+  "sessionId": "orbit-ehc5p5g091z8",
+  "message": "Será que poderíamos ter uma extensão para escutar áudios e atender chamadas? Adb podia monitorar e chamar um evento que roda a IA, configurado com gpt-live de um especialista?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1747d6ca-b916-4582-9b77-1b5d46c5aded",
+  "bootId": "b7123652-711f-43a9-a0f4-df4c3240129b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-15T17:53:35.496Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-15T17:51:55.277Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-15T17:53:36.935Z",
+  "result": "**Sim, podemos criar essa extensão, com eventos que acionam um especialista de voz. A limitação principal é acessar o áudio das chamadas pelo Android.**\n\n### O que seria possível\n\n| Função | Caminho |\n|---|---|\n| Interpretar mensagens de áudio | Obter o arquivo por uma integração autorizada e enviar à IA. |\n| Escutar o microfone | App auxiliar no Android, com permissão e indicação de escuta. |\n| Detectar chamadas | Monitor pelo ADB ou app auxiliar, conforme o tipo de chamada. |\n| Atender pela interface | Automação Android, validada por aparelho e aplicativo. |\n| Ouvir e falar na chamada | Exige uma conexão de áudio bidirecional própria. |\n\n**O ADB pode controlar a interface, mas não garante acesso ao áudio da ligação.** O Android restringe a captura da conversa a aplicativos privilegiados em determinados cenários. Atender com um toque não resolve essa restrição. [Documentação Android](https://developer.android.com/media/platform/sharing-audio-input)\n\n### Como eu estruturaria\n\n```text\nMonitor detecta chamada ou áudio\n    → emite evento no Runtime\n    → regra seleciona o especialista\n    → abre sessão de voz\n    → conecta o áudio disponível\n    → encerra e registra o resultado\n```\n\nO monitor funcionaria sem consultar a LLM continuamente. **A IA seria acionada apenas quando surgisse um evento relevante**, evitando custo e demora desnecessários.\n\nPor aparelho, configuraríamos:\n\n- Especialista, modelo de voz e ferramentas permitidas.\n- Aplicativos e contatos autorizados.\n- Atendimento automático ou confirmação.\n- Horários, duração máxima e transferência para você.\n- Política de armazenamento de áudio e transcrição.\n\nConfirmei no código que o catálogo de especialistas já comporta **prompt, ferramentas e provider/modelo**. Precisaríamos acrescentar o adaptador de sessão de voz; apenas selecionar “gpt-live” não implementa essa conexão.\n\nPara chamadas por **SIP, um protocolo de telefonia pela internet**, a OpenAI documenta transporte de áudio e controle de sessões. Isso ofer",
+  "completedAt": "2026-09-15T17:53:36.935Z"
+}

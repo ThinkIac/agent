@@ -1,0 +1,25 @@
+{
+  "id": "a645d1b4-7558-40d3-a6c6-7f435d015baf",
+  "taskId": "a645d1b4-7558-40d3-a6c6-7f435d015baf",
+  "sessionId": "3mvyp11gnp6v",
+  "message": "Perfeito, mãos a obra, faça TDD para ficar 100%.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "691d5094-4afa-4967-a77a-bd3370c8ac1a",
+  "bootId": "8dfbf69c-85a8-46ae-8f72-0d21b83ed90e",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-30T00:16:31.851Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-30T00:06:07.127Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-30T00:16:31.858Z",
+  "result": "Implementei o [agent-evidence](/root/code/ThinkIac/apps/thinkiac/packages/agent-evidence) como pacote separado e integrado ao Agent. Ele fica desligado por padrão. Em **Settings → Sessões → Evidências do Agent**, você pode ativá-lo, definir o intervalo em mensagens do usuário e selecionar o modelo de revisão.\n\nA cada bloco, o modelo revisa a conversa e os resultados das ferramentas elegíveis. As evidências selecionadas ficam em gavetas com **ID, título e descrição**, com a saída original disponível para consulta. A cada iteração, o Agent recebe um índice curto e as evidências breves mais relevantes. Para uma evidência longa, recebe só a referência e precisa abrir o conteúdo integral com `consult_agent_evidence` antes de usá-lo.\n\nAs gavetas sobrevivem à compactação e ficam no escopo da sessão e, quando informado, da tarefa. A primeira versão revalida os contratos do Creative Canvas e os catálogos do ElevenLabs antes de reutilizá-los.\n\n**Validação:** 42 testes focados passaram, incluindo 11 novos. Confirmei também a descoberta das rotas e o salvamento das preferências em uma fixture isolada do Lógos. A cobertura de linhas do pacote ficou em **89,9%**. A suíte ampliada ainda apresentou falhas em `agent-progress`, na disponibilidade do módulo `db` e na ausência do pacote Cloudflare.\n\nA implementação está local. O piloto com o vídeo 3D e a medição de chamadas e tokens no Runtime seguem pendentes. O Bag retornou conflito de revisão ao gravar o checkpoint.",
+  "completedAt": "2026-11-30T00:16:31.858Z"
+}

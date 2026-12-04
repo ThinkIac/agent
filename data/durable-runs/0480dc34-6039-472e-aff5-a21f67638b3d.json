@@ -1,0 +1,24 @@
+{
+  "id": "0480dc34-6039-472e-aff5-a21f67638b3d",
+  "taskId": "0480dc34-6039-472e-aff5-a21f67638b3d",
+  "sessionId": "orbit-alff22dwa00f",
+  "message": "Não tem como ir direto com Hermes, o que falta?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8b2f93d8-eb49-4f52-bb19-52fd7753bcba",
+  "bootId": "e741b48a-d77a-46d9-95b2-5fb59e62dc93",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-20T20:35:06.213Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-20T20:34:06.013Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-20T20:35:08.273Z",
+  "result": "Dá para ir direto pelo Hermes. O servidor já envia `type: \"notify\"` e o `ntfy:notify` já desvia para ele.\n\nO que falta é o Flutter consumir esse frame no `NtfySSEHandler`:\n\n1. Tratar `case 'notify'` em `LogosLink._onFrame`. Hoje ele reconhece somente `auth`, `event`, `pong` e `error`, então descarta a notificação Hermes.\n\n2. Entregar o frame ao handler em background e reproduzir a mesma lógica atual do SSE:\n   - `display.mode: discrete` chama `_dispararNotificacao`\n   - `display.mode: principal` chama `_atualizarTextoNotificacao` pelo `holdSec`\n   - enviar `ack` ao Hermes após exibir\n\n3. Implementar `interaction` no Android ou rejeitá-la explicitamente por enquanto. O contrato Hermes prevê confirmar e prompt, mas o Flutter ainda não cria os botões nem devolve `respond`.\n\n4. Ajustar a fila offline. Hoje Hermes guarda notificações por até 24h e as entrega ao reconectar. Para alertas de resposta da Aurora, isso pode tocar algo velho. O frame precisa de `expiresAt` ou uma política de descarte por idade no cliente.\n\n5. Para receber com app realmente encerrado, WebSocket não basta. Aí entra FCM. Hermes já guarda token de push, mas não há entrega FCM configurada nem cliente Flutter registrado. Enquanto o foreground service estiver vivo, Hermes direto funciona sem ntfy.\n\nPortanto, a migração imediata é viável para app aberto ou serviço foreground ativo. O maior bloqueio funcional atual é só o receptor Flutter de `notify`; o maior limite de background é a ausência de FCM.",
+  "completedAt": "2026-09-20T20:35:08.273Z"
+}

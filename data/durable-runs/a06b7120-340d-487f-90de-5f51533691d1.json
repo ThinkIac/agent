@@ -1,0 +1,25 @@
+{
+  "id": "a06b7120-340d-487f-90de-5f51533691d1",
+  "taskId": "a06b7120-340d-487f-90de-5f51533691d1",
+  "sessionId": "2blthz3u3o5z",
+  "message": "Análise TODOS pacotes de WhagsApp ativos e me diz o que cada um faz",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4d428b8a-f047-4fa6-a425-785a54713a5b",
+  "bootId": "01aee07d-077d-4be5-a5dc-22e5314e8106",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T21:15:34.441Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T21:13:07.127Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T21:15:34.460Z",
+  "result": "Encontrei 6 pacotes WhatsApp ativos:\n\n| Pacote | O que faz | Estado prático |\n|---|---|---|\n| `whatsapp-campaign` | Cria, pausa, cancela e acompanha campanhas de texto. Importa contatos, substitui variáveis como `{{nome}}`, alterna instâncias e aplica intervalo mínimo de 3 minutos. | É o único com rotas HTTP registradas e interface. |\n| `whatsapp-baileys` | Bridge para Baileys: conexão por QR, envio de texto e mídia, grupos, proxy e recursos anti-ban. | Depende do Manager desativado. |\n| `whatsapp-whatsmeow` | Bridge experimental WhatsMeow: QR ou código de pareamento, texto, mídia e gestão completa de grupos. | Depende do Manager desativado. |\n| `whatsapp-evolution` | Bridge para uma Evolution API externa; oferece envio de texto e recebimento via API externa. | Depende do Manager desativado. |\n| `whatsapp-agents` | Ponto de observação para intenções de entrega originadas por agentes. Não envia mensagens nem acessa provedores. | Só marca eventos como observados. |\n| `whatsapp-antiban` | Ponto de observação para políticas de risco e entregabilidade. Não possui credenciais nem executa bloqueio técnico por si só. | Só marca eventos como observados. |\n\nPonto importante: o pacote central `whatsapp-manager` está desativado. Ele era quem mantinha instâncias, conversas, contatos, aprovações, fila de entrega, eventos, integração Meta Cloud e o roteamento para os bridges.\n\nConsequência: embora os seis pacotes acima estejam marcados como ativos, o fluxo completo não funciona hoje. As campanhas conseguem expor suas 7 rotas, mas não conseguem listar instâncias nem solicitar entregas com sucesso sem o Manager. Os bridges também importam módulos do Manager que não estão no diretório ativo.\n\nO `whatsapp-manager` desativado contém a maior parte da operação: painel multi-instância, QR, Meta Cloud API, Evolution, WhatsMeow, contatos, conversas, mídia, templates, ferramentas para agentes e a esteira segura de entrega: intenção → aprovação humana → fila → envio.",
+  "completedAt": "2026-11-13T21:15:34.460Z"
+}

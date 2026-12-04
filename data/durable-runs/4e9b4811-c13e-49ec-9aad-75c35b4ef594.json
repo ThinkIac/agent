@@ -1,0 +1,25 @@
+{
+  "id": "4e9b4811-c13e-49ec-9aad-75c35b4ef594",
+  "taskId": "4e9b4811-c13e-49ec-9aad-75c35b4ef594",
+  "sessionId": "orbit-u63pbdj89zv7",
+  "message": "A ideia é que o app ofereça tools de forma quase nativa para o Runtime trabalhar e agir.\n\nCrie um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2fb534e2-ce00-45bf-9d6e-a96274fcb3db",
+  "bootId": "c3ea228c-74ab-4ebf-8bec-84afd9b57e6a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-21T19:17:44.056Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-21T19:16:09.402Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-21T19:17:44.072Z",
+  "result": "## Plano: Browser como ferramenta nativa do Runtime\n\nA base já existe: o Runtime executa function-calling com rastreio, a governança já decide confirmação por sessão, e o Desktop Control já opera controles semânticos sem tocar campos de senha. O plano é estender esses contratos, não criar automação paralela.\n\n### Objetivo\n\nPermitir que o Runtime use o Browser por tools pequenas, previsíveis e auditáveis:\n\n```text\nPedido do usuário\n  → Runtime planeja\n  → tools de Browser observam e navegam\n  → governança avalia cada efeito\n  → Browser mostra o que ocorreu\n  → Runtime entrega resultado, fontes e recibo\n```\n\n### Fase 1: Fundação de Browser Control\n\nCriar um broker por sessão, no mesmo modelo do `DesktopControlRegistry`.\n\n- Conexão autenticada entre Browser e Runtime.\n- Estado efêmero por sessão: abas, URL atual, título, carregamento e revisão.\n- Heartbeat, timeout e cancelamento de comandos pendentes.\n- Uma sessão não acessa abas nem estado de outra.\n- Ações serializadas por aba para evitar clique ou preenchimento concorrente.\n- Recibos estruturados: intenção, domínio, URL inicial/final, horário, tool, resultado e decisão de governança.\n\nContrato inicial de tools:\n\n- `browser_list_tabs`\n- `browser_open_tab`\n- `browser_focus_tab`\n- `browser_navigate`\n- `browser_back`\n- `browser_reload`\n- `browser_close_tab`\n- `browser_get_page_state`\n- `browser_cancel_action`\n\nCritério de aceite: o Runtime consegue abrir, trocar, navegar e observar abas da sua própria sessão, com timeouts e sem vazamento entre sessões.\n\n### Fase 2: Leitura semântica e pesquisa\n\nO Browser expõe uma representação segura da página, não o HTML inteiro por padrão.\n\n- Título, URL e origem.\n- Texto visível segmentado em blocos.\n- Links, botões, campos e seletores semânticos.\n- Elementos ocultos e duplicados descartados.\n- Conteúdo de senha, cartão, cookies, tokens, dados autofill e campos sensíveis ocultado.\n- Limites de tamanho, paginação e resumo para não despejar páginas inteiras no contexto.\n- Captura vis",
+  "completedAt": "2026-10-21T19:17:44.072Z"
+}

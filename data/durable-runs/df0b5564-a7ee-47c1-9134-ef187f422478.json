@@ -1,0 +1,25 @@
+{
+  "id": "df0b5564-a7ee-47c1-9134-ef187f422478",
+  "taskId": "df0b5564-a7ee-47c1-9134-ef187f422478",
+  "sessionId": "orbit-ouxgv63e4gnb",
+  "message": "Poderia ser um corpus externo? Que a própria LLM com o tempo pode ir adicionando?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "582a189c-f835-4155-9571-6a3f7cd55c89",
+  "bootId": "d03357be-197f-4285-9e97-c839958577d0",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-09T17:55:59.040Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-09T17:55:28.974Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-09T17:55:59.065Z",
+  "result": "Pode, e provavelmente é melhor como complemento externo, mas não como substituto dos exemplos declarados pelo pacote.\n\nEu usaria três camadas:\n\n| Camada | Origem | Função |\n|---|---|---|\n| Manifesto | Autor do pacote | Exemplos estáveis e confiáveis |\n| Corpus externo | Runtime e administradores | Sinônimos, linguagem do domínio e casos compartilhados |\n| Aprendizado | Uso observado | Frases reais associadas a tools que funcionaram |\n\nCada registro aprendido poderia guardar:\n\n```json\n{\n  \"utterance\": \"coloca isso no meu kanban\",\n  \"tools\": [\"tasks.createTaskFromText\"],\n  \"capabilities\": [\"tasks.create\"],\n  \"source\": \"runtime_observation\",\n  \"outcome\": \"confirmed_success\",\n  \"confidence\": 0.94,\n  \"packageVersion\": \"2.3.1\",\n  \"scope\": \"workspace\",\n  \"createdAt\": \"2026-10-09T17:55:00Z\"\n}\n```\n\nA LLM poderia propor novas entradas, porém não gravá-las diretamente no corpus confiável. O fluxo seguro seria:\n\n```text\nPedido → seleção → execução → resultado verificado\n                              ↓\n                       entrada candidata\n                              ↓\n             deduplicação + sanitização + validação\n                              ↓\n                corpus experimental ou aprovado\n```\n\nSó aprenderia automaticamente quando houver evidência objetiva, por exemplo:\n\n- a tool executou com sucesso;\n- o resultado correspondeu à intenção;\n- não houve correção posterior do usuário;\n- a mesma associação apareceu mais de uma vez;\n- pacote, versão, escopo e contexto foram registrados.\n\nFalhas, sugestões da própria LLM e seleção sem execução ficariam apenas como candidatas. Caso contrário, um erro inicial passa a reforçar a si mesmo e contamina o índice.\n\nTambém separaria os níveis de confiança:\n\n- `declared`: exemplos fornecidos pelo pacote;\n- `approved`: corpus revisado;\n- `observed`: aprendizado confirmado pelo resultado;\n- `candidate`: hipótese ainda sem força para decidir;\n- `rejected`: exemplo negativo, útil para evitar associações ruins.\n\nO corpus deveria aceita",
+  "completedAt": "2026-10-09T17:55:59.065Z"
+}

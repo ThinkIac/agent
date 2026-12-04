@@ -1,0 +1,25 @@
+{
+  "id": "c50e8340-b0c7-4cc5-a299-9fd9c832dc56",
+  "taskId": "c50e8340-b0c7-4cc5-a299-9fd9c832dc56",
+  "sessionId": "orbit-lmukdnscit1f",
+  "message": "Implemente, mas faça ser transparente essa feature, além do cancelar que deve entrar, deve apertar baixar e se tiver ele continua e tal.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "e0fcbddd-d0f4-49d9-80e7-7f4b91fe5519",
+  "bootId": "e67766e0-6ac1-4ca9-9b26-b531a6a18e0d",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-18T18:30:04.075Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-18T18:23:16.600Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-18T18:30:04.213Z",
+  "result": "Implementado no Mobile.\n\n- “Baixar” agora retoma automaticamente um download parcial compatível.\n- “Cancelar” interrompe o download de modelos sem apagar o progresso.\n- A próxima ação em “Baixar” continua do ponto salvo.\n- Retomada usa `Range`, exige `206` e valida `Content-Range`.\n- Parciais são vinculados a URL, tamanho e SHA-256. Mudanças incompatíveis descartam apenas o parcial afetado.\n- SHA-256 e tamanho são validados antes da promoção atômica.\n- O ZIP OTA do Runtime usa o mesmo mecanismo, incluindo suporte de cancelamento na API.\n\nArquivos principais:\n\n- [runtime_installer.dart](/root/code/ThinkIac/apps/mobile/lib/runtime_installer.dart:300)\n- [model_access.dart](/root/code/ThinkIac/apps/mobile/lib/access/model_access.dart:157)\n- [local_runtime_test.dart](/root/code/ThinkIac/apps/mobile/test/local_runtime_test.dart:104)\n\nValidação aprovada:\n\n- `flutter analyze`: sem problemas.\n- 47 testes relevantes passaram.\n\nLimitação atual: o botão Cancelar foi adicionado aos modelos do catálogo. PocketTTS e TTS mantêm seus downloaders próprios e ainda não receberam cancelamento ou retomada.",
+  "completedAt": "2026-10-18T18:30:04.213Z"
+}

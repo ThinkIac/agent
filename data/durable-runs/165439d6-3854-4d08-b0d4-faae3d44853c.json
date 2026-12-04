@@ -1,0 +1,25 @@
+{
+  "id": "165439d6-3854-4d08-b0d4-faae3d44853c",
+  "taskId": "165439d6-3854-4d08-b0d4-faae3d44853c",
+  "sessionId": "orbit-qr4pl4kecihl",
+  "message": "Mas nessa que quebra a regra de que a ocntagem precisa ser baseada em BUs diferente da do proprio que vir na API",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "caf3da12-b52f-4b84-8afd-34805571727d",
+  "bootId": "d0fecb92-2e33-45dd-8e49-94a20e1cb923",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-05T21:51:21.470Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-05T21:50:47.984Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-05T21:51:21.489Z",
+  "result": "Você tem razão. Minha regra anterior confundia “validar o BU” com “confirmar contra a apuração oficial”.\n\nA apuração independente precisa ter contagem própria, formada exclusivamente pelos BUs enviados pela comunidade e validados pelo QR assinado. A API do TSE entra apenas como comparação posterior, nunca como fonte para completar, corrigir ou contar a seção.\n\nModelo correto:\n\n| Métrica | Fonte |\n|---|---|\n| Apuração independente | BUs cidadãos com QR válido |\n| Cobertura independente | Seções com ao menos um BU cidadão válido |\n| Resultado oficial | Dados/API do TSE |\n| Convergência | Comparação entre as duas bases separadas |\n\nUma seção receberia `apurada_independentemente` quando houver BU submetido por cidadão, QR criptograficamente válido e dados extraídos incorporados à base própria. Mesmo que o TSE ainda não tenha publicado nada.\n\nDepois, quando chegar o dado oficial, o estado adicional seria:\n\n- `convergente_com_tse`: os números independentes e oficiais coincidem.\n- `divergente_do_tse`: há diferença, preservando ambas as evidências.\n- `aguardando_resultado_oficial`: BU independente válido, sem contraparte oficial disponível.\n\nO total publicado da iniciativa deve sempre deixar explícito o escopo, por exemplo:\n\n> Apuração cidadã independente: 12.480 de 475.000 seções cobertas, com 3,1 milhões de votos válidos contabilizados a partir de BUs enviados e verificados.\n\nNunca somar seções sem BU cidadão usando números da API para parecer uma apuração independente nacional. A API pode ser usada para localizar a seção, obter chaves públicas, e comparar resultados, mas não para alimentar a contagem cidadã.",
+  "completedAt": "2026-10-05T21:51:21.489Z"
+}

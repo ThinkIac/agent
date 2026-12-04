@@ -1,0 +1,25 @@
+{
+  "id": "61fc5ddb-baf4-4ffb-83a7-a292d665c7a1",
+  "taskId": "61fc5ddb-baf4-4ffb-83a7-a292d665c7a1",
+  "sessionId": "a771i7lvmlqe",
+  "message": "Juntar PDF na hora de baixar não força o download",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "0bbebacd-311c-4b4f-9ba1-5d7d1eee6ff1",
+  "bootId": "3265b953-b0ab-4e0b-885c-466e2d6a3625",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-11T22:22:13.613Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-11T22:20:21.968Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-11T22:22:13.622Z",
+  "result": "Corrigi o bloqueio de download do Junta PDF.\n\n- Os iframes de apps agora incluem `allow-downloads`, permitindo que o link com `download=\"pdf-combinado.pdf\"` force o salvamento.\n- Cobri tanto a aba do app quanto widgets embutidos.\n- Adicionei teste de contrato e ele passou: `1/1`.\n\nArquivos alterados:\n\n- [Home.svelte](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/Home.svelte:2193)\n- [PackageWidget.svelte](/root/code/ThinkIac/apps/thinkiac/packages/agent/views/components/PackageWidget.svelte:77)\n- [download_sandbox.test.js](/root/code/ThinkIac/apps/thinkiac/packages/agent/test/download_sandbox.test.js:1)\n\nNão reiniciei o Runtime. A ativação depende do mecanismo de recarga já em execução.",
+  "completedAt": "2026-11-11T22:22:13.622Z"
+}

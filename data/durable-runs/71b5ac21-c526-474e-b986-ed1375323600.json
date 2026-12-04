@@ -1,0 +1,25 @@
+{
+  "id": "71b5ac21-c526-474e-b986-ed1375323600",
+  "taskId": "71b5ac21-c526-474e-b986-ed1375323600",
+  "sessionId": "orbit-eyxmedvgfuc6",
+  "message": "Desktop pesa em pc ruinzao, como seria um estudo para performance total em Dekstop Mode?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "8d45bdc0-75d3-4ccf-9d00-19c2e472bddd",
+  "bootId": "27fe5fce-6884-41d4-9d5c-39e71102f8bd",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T21:22:02.973Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T21:20:21.000Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T21:22:03.153Z",
+  "result": "Eu faria o estudo em quatro frentes, pensando no pior cenário como alvo: notebook antigo, 4 GB RAM, CPU de dois núcleos e GPU integrada.\n\nO Desktop atual é um canvas Svelte com várias janelas, widgets e iframes. Os suspeitos principais já aparecem na estrutura:\n\n- cada app/janela pode manter um `iframe` vivo;\n- o canvas recalcula câmera, grid, seleção e documentos reativamente;\n- há polling de catálogo a cada 30 s e de alertas a cada 20 s;\n- arrastar e redimensionar podem disparar atualizações de estado muitas vezes por segundo.\n\nO estudo deve produzir um perfil mensurável, não só impressões de lentidão:\n\n| Área | Medir | Meta para modo fraco |\n|---|---:|---:|\n| Entrada | clique, drag, zoom, teclado | resposta visual em até 100 ms |\n| Renderização | FPS e tempo por frame | 30 FPS mínimo, 60 quando parado |\n| Carga inicial | LCP, JS transferido, requests | desktop utilizável em até 3 s |\n| Memória | heap com 1, 5 e 10 apps abertos | crescimento limitado e recuperável ao fechar |\n| CPU ociosa | uso após 30 s sem interação | próximo de zero |\n| Rede | polls, streams e recargas de iframe | nada periódico sem necessidade |\n\nO roteiro seria:\n\n1. Criar um “perfil PC fraco” no navegador e uma cena reproduzível: abrir Desktop, abrir cinco apps, mover janelas, usar zoom, minimizar, alternar workspace e ficar parado por dois minutos.\n\n2. Instrumentar o Desktop com métricas locais: `PerformanceObserver` para long tasks, FPS durante interação, tempo de montagem por janela/iframe, heap quando disponível e contagem de requests/polls. O resultado vira um painel de diagnóstico, ativado só em desenvolvimento.\n\n3. Gravar um trace de CPU e memória por cenário. Assim separa se o gargalo é:\n   - DOM/layout e efeitos visuais;\n   - reatividade Svelte e persistência;\n   - iframe e aplicações internas;\n   - rede/polling;\n   - imagens de fundo, blur, sombras e animações.\n\n4. Implementar um “Modo desempenho” automático e manual, com degradação progressiva, sem mudar a funcionalidade.\n\nA ordem ",
+  "completedAt": "2026-10-06T21:22:03.153Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ed83a5d5-6bd0-4922-92b0-b222a40955a0",
+  "taskId": "ed83a5d5-6bd0-4922-92b0-b222a40955a0",
+  "sessionId": "orbit-4ra1ycecf63n",
+  "message": "O foco é o aandroid, Laya é bom pra obapk? Ou ver outros modelos? Para default",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "cadd201e-3b81-4f3a-9ad8-23f6f2b82335",
+  "bootId": "01233f29-e69c-426b-9f8a-9b6a9f2c3dff",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-11T05:07:48.086Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-11T05:06:42.340Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-11T05:07:48.102Z",
+  "result": "Para o APK, eu não usaria Laya como modelo padrão.\n\nEle é bom como decisor especializado, mas o bundle real está grande demais para essa função: cerca de 1,33 GB, contra 688 MB do MiniCPM5 atual, 484 MB do Qwen3 0.6B e 229 MB do LFM 2.5 350M.\n\nAlém disso, hoje o Laya no app só escolhe entre critérios já definidos. Ele não está ligado ao fluxo de conversa nem decide livremente `local | runtime | clarify`. O caminho atual usa o modelo generativo para produzir essa decisão e, quando local, a própria resposta.\n\nMinha decisão para o default seria:\n\n- Manter MiniCPM5 1B como padrão por enquanto. É o único já integrado e validado com o prompt de decisão + fala em português.\n- Não instalar Laya por padrão. Deixá-lo como download opcional para, depois, decidir capacidades estruturadas, por exemplo agenda vs. arquivos vs. navegador.\n- Testar Qwen3 0.6B como provável sucessor para decisão estruturada: bem menor que MiniCPM e tende a ser uma opção mais promissora para JSON e português.\n- Testar LFM 2.5 350M pelo tempo de resposta, mas não promovê-lo a padrão sem avaliação em português e erros de roteamento. É pequeno e rápido, porém pode ser fraco demais para decidir e responder no mesmo turno.\n\nEm resumo: para o padrão atual, MiniCPM; para a próxima aposta, Qwen3 0.6B; Laya como componente opcional de decisão, não como download obrigatório do APK.\n\nTambém encontrei uma inconsistência concreta: o catálogo marca Laya como `recommended: true`, embora ele não participe da conversa automática. Eu retiraria esse “recomendado” até ligarmos o decisor ao `turn_transport.dart`, para não induzir o usuário a baixar 1,3 GB sem benefício imediato.",
+  "completedAt": "2026-10-11T05:07:48.102Z"
+}

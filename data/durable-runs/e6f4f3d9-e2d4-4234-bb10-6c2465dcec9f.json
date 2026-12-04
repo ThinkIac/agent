@@ -1,0 +1,25 @@
+{
+  "id": "e6f4f3d9-e2d4-4234-bb10-6c2465dcec9f",
+  "taskId": "e6f4f3d9-e2d4-4234-bb10-6c2465dcec9f",
+  "sessionId": "orbit-hjsusrmr5xv0",
+  "message": "Sincronizar a base PNCP ou migrar os 26 achados legados para PncpNotice e PncpItem.\nExcluir automaticamente disputas vencidas do ranking operacional.\nSubstituir palavras individuais por expressões comerciais controladas.\nExigir correspondência concreta de item antes de conceder bônus de CNAE.\nSeparar aderência comercial de disponibilidade operacional.\nIntegrar validade documental à nota, reduzindo ou bloqueando oportunidades quando uma certidão vencer antes da proposta.\nExecutar inteligência de fornecedores somente para a oportunidade ativa de EPI de 14/10/2026.\nConsolidar JSON legado e banco estruturado para evitar sessões, tarefas e oportunidades divergentes",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "74cb3b09-b9db-4fe5-a0cc-3ce562e352f4",
+  "bootId": "607b6106-0869-48c9-90bf-8b6d5dacca7a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-07T20:36:44.875Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-07T20:28:38.142Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-07T20:36:45.167Z",
+  "result": "Implementei a consolidação e o novo ranking no pacote `licitacoes`.\n\nPrincipais mudanças:\n\n- Migração idempotente preparada para 26 achados e 148 itens em `PncpNotice` e `PncpItem`.\n- Espelho estruturado para achados, participações, análises, tarefas, resultados e sessões.\n- JSON mantido como compatibilidade e recuperação.\n- Disputas vencidas são removidas do ranking operacional, inclusive quando venceram há poucos minutos.\n- Correspondência passou a usar expressões comerciais controladas.\n- CNAE só pontua quando existe correspondência concreta em algum item.\n- Nota comercial e disponibilidade operacional agora são estados separados.\n- Documentos vencidos ou com validade anterior à proposta bloqueiam operacionalmente a oportunidade sem apagar sua aderência comercial.\n- Resultados indisponíveis permanecem acessíveis em `indisponiveis` para histórico.\n\nResultado sobre os 26 achados:\n\n| Estado operacional | Quantidade |\n|---|---:|\n| Disponíveis | 11 |\n| Prazo encerrado | 9 |\n| Bloqueados por documentação | 6 |\n\nA oportunidade EPI ativa `11800731000138-1-000218/2026` tem aderência comercial, mas ficou bloqueada porque documentos obrigatórios vencem antes da disputa de 14/10/2026. A oportunidade EPI `...212/2026`, encerrada hoje às 12h, agora é corretamente excluída.\n\nA inteligência de fornecedores foi executada somente para `...218/2026`. O PNCP não respondeu dentro do orçamento da consulta e retornou:\n\n- zero editais históricos;\n- zero itens consultados;\n- zero fornecedores;\n- consulta marcada como parcial;\n- BNC identificado como portal de origem;\n- link municipal preservado para conferência manual.\n\nValidação:\n\n- Suíte completa: 129 testes aprovados.\n- Após a correção do prazo no mesmo dia: 10 testes focados aprovados.\n- Nenhuma disputa, lance, sessão ou participação foi alterada.\n\nA migração ainda não foi aplicada ao banco ativo. O processo isolado não conseguiu abrir as tabelas do tenant, e o novo schema precisa de recarga isolada do pacote `licitacoes`. Não reinic",
+  "completedAt": "2026-10-07T20:36:45.167Z"
+}

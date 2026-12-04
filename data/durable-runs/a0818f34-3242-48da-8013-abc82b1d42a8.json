@@ -1,0 +1,25 @@
+{
+  "id": "a0818f34-3242-48da-8013-abc82b1d42a8",
+  "taskId": "a0818f34-3242-48da-8013-abc82b1d42a8",
+  "sessionId": "orbit-wtr1icdm5nnx",
+  "message": "Quero criar um pacote para vídeos verticais estilo o Live Studio Jornal, para apresentação.\n\nhttps://github.com/tamtree-ai/stick-stage?utm_source=chatgpt.com\n\nA ideia é usar Stick Stage e a base ter um protocolo legal para se criar novelas, séries e vídeos\n\nA ideia é ter um modo IA que é procedural, eu crio um projeto e ele roda até o final e gera duas escolhas, dali a IA começa a gerar.\n\nCrie um plano",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "d7bef5ad-2971-40ac-9e74-49c7b9861e79",
+  "bootId": "0f779265-a67d-4345-8c1d-677d8674bb3a",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-31T02:02:33.932Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-31T02:00:37.152Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-31T02:02:33.959Z",
+  "result": "## Plano: pacote `vertical-studio`\n\nCriar um novo pacote para novelas, séries e vídeos verticais, integrado ao `live-studio` sem mexer no `live-studio-jornal`.\n\nA base será o [StickStage](https://github.com/tamtree-ai/stick-stage), que já entrega vídeos 9:16 em MP4, com legenda, voz, lip-sync, direção de planos e arquivos declarativos em JSON. Ele roda localmente com Remotion e tem licença MIT, mas a licença comercial do Remotion deve ser conferida conforme o tamanho da equipe.\n\n### Resultado esperado\n\n```text\nIdeia do usuário\n  ↓\nIA propõe 2 caminhos de projeto\n  ↓\nUsuário escolhe um\n  ↓\nIA cria a bíblia, personagens, cenários e episódios\n  ↓\nCada episódio passa por roteiro, direção, voz, render e validação\n  ↓\nMP4 + legendas + roteiro + dados do episódio\n```\n\nO modo procedural terá início controlado pelo usuário, mas continuará sozinho até concluir o projeto, parando apenas em falhas, custos configuráveis ou pontos de aprovação definidos.\n\n## Estrutura proposta\n\nNovo pacote: `packages/vertical-studio`\n\n| Parte | Responsabilidade |\n|---|---|\n| `views/Index.svelte` | Painel de criação, acompanhamento da temporada, escolhas e prévia |\n| `index.js` | Rotas, tools, eventos e orquestração |\n| `schema.prisma` | Projetos, propostas, episódios, cenas, jobs, versões e aprovações |\n| `lib/protocol.js` | Contrato versionado de comandos e estados |\n| `lib/story-engine.js` | Cria bíblia, arcos, episódios, continuidade e escolhas |\n| `lib/stick-stage-adapter.js` | Converte cenas do Runtime para o JSON válido do StickStage |\n| `lib/render-queue.js` | Fila, retomada, progresso, logs e artefatos |\n| `lib/quality-gates.js` | Validação estrutural, safe area, duração, texto, render e consistência |\n\nO novo pacote seguirá o padrão já existente do `live-studio`: protocolo explicitamente versionado, comandos idempotentes, estado persistido e eventos para atualização de interface.\n\n## Protocolo de criação\n\n### 1. Projeto\n\nCampos iniciais:\n\n- título provisório\n- formato: novela, série, qua",
+  "completedAt": "2026-10-31T02:02:33.959Z"
+}

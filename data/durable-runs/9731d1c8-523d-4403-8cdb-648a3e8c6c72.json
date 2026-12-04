@@ -1,0 +1,25 @@
+{
+  "id": "9731d1c8-523d-4403-8cdb-648a3e8c6c72",
+  "taskId": "9731d1c8-523d-4403-8cdb-648a3e8c6c72",
+  "sessionId": "7sk9zz6tmdlv",
+  "message": "Testar fala continua sem reprodduzir e animar o personagem.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "24ceab41-b8f7-427e-b22e-2231a1670d64",
+  "bootId": "876b780e-77e9-4cd9-9d23-32afe52794cc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-02T03:16:08.616Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-02T03:13:15.188Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-02T03:16:08.639Z",
+  "result": "Corrigido o fluxo de fala do Actor.\n\n- O módulo de visemas pt-BR agora entra no bundle da prévia. Antes ele falhava ao ser carregado dinamicamente, deixando a boca sem animação.\n- `Testar fala` do Jornal inicia voz e animação local imediatamente. Falha de sincronização com Live Studio não interrompe mais o teste.\n- A biblioteca de Actors agora envia o texto ao preview e inicia a voz do navegador quando selecionado.\n- A narração automática também começa localmente antes da sincronização externa.\n\nValidação aprovada:\n\n- Live Studio Jornal: 10 testes.\n- Actors: testes de contrato e SSR aprovados.\n- O teste Chromium não apresentou mais o erro de MIME do módulo de visemas; o ambiente headless bloqueia áudio por autoplay, algo que não ocorre ao clicar no botão no navegador real.\n\nReabra o Live Studio Jornal e teste novamente após o Actor terminar de carregar.",
+  "completedAt": "2026-11-02T03:16:08.639Z"
+}

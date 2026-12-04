@@ -1,0 +1,23 @@
+{
+  "id": "dda190d7-0222-42ba-bc2f-79834924347e",
+  "sessionId": "orbit-c5t7jsm8ehuw",
+  "message": "preciso de duas colunas adionais no arquivo consolidado com latitude e longitude",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "775b87db-c392-4fe3-a071-8c8d11b4116a",
+  "bootId": "abe7a7ba-63c2-4eb1-867c-a0184855ef29",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-06T14:30:08.041Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-06T14:29:38.744Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-06T14:30:08.800Z",
+  "result": "Posso gerar uma nova versão com `latitude` e `longitude`, preservando as 1.663 empresas e todas as colunas atuais.\n\nPlano:\n1. Geocodificar cada endereço com cidade/UF/CEP.\n2. Adicionar as duas colunas ao final do CSV.\n3. Manter linhas sem coordenada quando o endereço não puder ser localizado.\n4. Validar quantidade de registros, CNPJs únicos e formato das coordenadas.\n5. Salvar como um novo arquivo, sem sobrescrever o consolidado atual.\n\nA geocodificação de todos os endereços pode levar cerca de 30 minutos, pois precisa respeitar o limite do serviço público de mapas. Confirma que posso seguir?",
+  "completedAt": "2026-09-06T14:30:08.800Z"
+}

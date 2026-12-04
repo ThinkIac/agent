@@ -1,0 +1,25 @@
+{
+  "id": "b593217d-376e-4f45-98d5-65a65b3f7b20",
+  "taskId": "b593217d-376e-4f45-98d5-65a65b3f7b20",
+  "sessionId": "orbit-kxbp9b9tz0dh",
+  "message": "Quero oferecer mais modelos para o apps/mobile alem de Qwen 0.5b o que sugere?",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "48d590ae-10e3-4e12-bd7e-7bdbbe353a49",
+  "bootId": "2e5ca41b-54d1-4eba-885e-cb0f97ef219b",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-10-06T20:18:13.929Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-10-06T20:15:53.012Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-10-06T20:18:14.034Z",
+  "result": "Eu ofereceria uma escada simples, por perfil de aparelho:\n\n| Modelo | Quantização | Uso recomendado | Perfil |\n|---|---:|---|---|\n| Qwen3 0.6B | Q4_K_M | padrão leve | sucessor natural do Qwen 2.5 0.5B, com suporte multilíngue e tool calling |\n| Gemma 3 1B IT | Q4_K_M | respostas em português e contexto longo | melhor qualidade em aparelhos intermediários; licença/termos da Google precisam ser aceitos |\n| Qwen2.5 1.5B Instruct | Q4_K_M | melhor equilíbrio | minha principal recomendação para o plano “equilibrado” |\n| SmolLM3 3B | Q4_K_M | qualidade local | boa alternativa aberta Apache 2.0; o arquivo Q4_K_M tem cerca de 1,92 GB |\n| Qwen2.5 3B Instruct | Q4_K_M | aparelhos fortes | opção de maior qualidade, liberada apenas para RAM e armazenamento suficientes |\n\nMinha sugestão inicial para o produto:\n\n1. Manter o Qwen 2.5 0.5B como “Leve”.\n2. Adicionar Qwen 3 0.6B como novo padrão.\n3. Adicionar Qwen 2.5 1.5B como “Equilibrado”.\n4. Adicionar SmolLM3 3B como “Avançado”, para aparelhos com pelo menos 6 GB de RAM livre e espaço disponível.\n\nEu não colocaria modelos de 4B ou maiores como oferta geral agora. O `apps/mobile` roda no `llama.cpp`, aceita GGUF e baixa pesos sob demanda, mas a inferência atual é CPU local. Modelos maiores elevariam muito o tempo de resposta, consumo de bateria e risco de encerramento pelo Android.\n\nO Qwen3 0.6B já possui GGUF mantido pelo projeto `ggml-org` e é compatível com llama.cpp. [Qwen3 0.6B GGUF](https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF)  \nO SmolLM3 3B também possui GGUF oficial, licença Apache 2.0 e Q4_K_M de 1,92 GB. [SmolLM3 3B GGUF](https://huggingface.co/ggml-org/SmolLM3-3B-GGUF)  \nGemma 3 1B agrega contexto de até 128K e suporte a mais de 140 idiomas, mas exige atenção aos termos de uso próprios. [Gemma 3 1B GGUF](https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF)\n\nAntes de publicar, eu validaria cada modelo no APK real com: texto em pt-BR, resposta estruturada para tools, uso de RAM, velocidade e temperatura/bateria.",
+  "completedAt": "2026-10-06T20:18:14.034Z"
+}

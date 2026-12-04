@@ -1,0 +1,25 @@
+{
+  "id": "dfa05b26-d195-4dd2-944e-9acca5c8ff3d",
+  "taskId": "dfa05b26-d195-4dd2-944e-9acca5c8ff3d",
+  "sessionId": "rj60cs7je6yx",
+  "message": "O modelo selecionado \"LiquidAI/lfm2.5-1.2b-instruct:latest\" falhou no pool \"ollama-local\"; não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "2d69c558-f16e-4687-87ef-36971ae870ef",
+  "bootId": "530e6b97-5213-4b06-bb6a-0358ae63fb85",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-11-13T19:38:24.382Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-11-13T19:35:30.042Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-11-13T19:38:24.390Z",
+  "result": "Verificação concluída:\n\n- O pool `ollama-local` está habilitado, autenticado e marcado como disponível.\n- O modelo `LiquidAI/lfm2.5-1.2b-instruct:latest` está registrado e é o padrão desse pool.\n- Ollama local não usa chave de API nem possui cota externa. Portanto, não há chave ou saldo para corrigir.\n- Há outros dois modelos locais disponíveis: `thinkiac-edge-validation:0.5b` e `lfm2.5-thinking:latest`.\n\nA disponibilidade reportada pelo Runtime contrasta com a falha anterior. Isso sugere erro transitório na execução ou no daemon/modelo no momento da chamada, não configuração ausente do pool.\n\nA checagem direta do processo e da API do Ollama não pôde executar porque o Shell do Runtime falhou ao iniciar `bash` (`spawn bash ENOENT`). Esse é um problema do executor Shell, separado do pool Ollama.",
+  "completedAt": "2026-11-13T19:38:24.390Z"
+}

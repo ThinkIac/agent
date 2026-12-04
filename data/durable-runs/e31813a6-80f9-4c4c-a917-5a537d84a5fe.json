@@ -1,0 +1,25 @@
+{
+  "id": "e31813a6-80f9-4c4c-a917-5a537d84a5fe",
+  "taskId": "e31813a6-80f9-4c4c-a917-5a537d84a5fe",
+  "sessionId": "y9tmxecf23pf",
+  "message": "O pacote antigo deve morrer com segurança em detrimento do mais novo construído quando ele estiver 100%.\nA parte da Chave eu quero usar Vault sim, o OpenAI pode declarar no UI comportamentos em provider com UI-schema.\n\nNo caso, ele instalado já poderia oferecer lá os adapter com os formularios que fizerem sentido para cada caso, como no codex, não é tradicional, com suporte ativar e desativar.\n\nHoje as apikeys ficam nesse arquivo, eu quero migrar para o Vault para ter mais segurança, cada provedor pode ter seu próprio vault e usar ele em si para chamar ou até mesmo Settings ter um vault, a questão é a segurança de outros pacotes com acesso ao mesmo settings.",
+  "maxIterations": null,
+  "origin": null,
+  "status": "completed",
+  "ownerId": "4aa5acd8-473b-4ce8-80a1-456bc888fc0c",
+  "bootId": "5add4ab2-a1d1-4d0b-a554-1fd586eae954",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-12-01T17:21:46.712Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-12-01T17:18:18.725Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-12-01T17:21:58.757Z",
+  "result": "O pacote `openai` agora declara duas abas de UI-schema no Settings, **OpenAI API** e **Codex CLI**. Cada adaptador pode ser ativado ou desativado separadamente. A desativação tira os modelos do catálogo e bloqueia novas chamadas via `call:llm`. O Codex continua usando o login do Terminal. [Pacote OpenAI](/root/code/ThinkIac/apps/thinkiac/packages/openai/README.md)\n\n**A chave ainda está no fluxo legado.** O Vault do Lógos restringe o banco ao pacote isolado que o possui, mas esse pacote ainda precisa de acesso mediado à API da OpenAI para usar a chave sem entregá-la ao Agent ou ao Settings. O desenho é manter a credencial no Vault do provedor e usar o Settings apenas para renderizar o formulário e mostrar o estado da configuração. [Contrato do Vault](/root/code/ThinkIac/packages/logos/docs/private-vault.md)\n\nOs **16 testes locais passaram**, incluindo descoberta, chamadas simuladas e desativação dos adaptadores. O `openai-bridge` segue instalado. Sua retirada fica condicionada à migração da chave e à validação de chamadas autenticadas e sessões no Runtime ativo.",
+  "completedAt": "2026-12-01T17:21:58.757Z"
+}

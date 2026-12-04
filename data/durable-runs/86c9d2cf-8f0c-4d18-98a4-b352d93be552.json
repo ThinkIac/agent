@@ -1,0 +1,25 @@
+{
+  "id": "86c9d2cf-8f0c-4d18-98a4-b352d93be552",
+  "taskId": "86c9d2cf-8f0c-4d18-98a4-b352d93be552",
+  "sessionId": "orbit-rik418blpm73",
+  "message": "Prévia indisponível: Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\".  Resolve isso",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "1b68e47a-639c-4dc1-9e85-eef04e785a97",
+  "bootId": "f3b26259-c27e-40e0-acff-0035df7bcfdc",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 19,
+    "reason": "assistant-final",
+    "at": "2026-09-25T06:21:21.809Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-25T05:54:42.872Z",
+  "attempts": 1,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-25T06:21:21.879Z",
+  "recoveredAt": "2026-09-25T06:04:09.589Z",
+  "result": "Resolvido localmente.\n\n### Correção\n\nAdicionei o `importmap` do Three.js nas páginas que renderizam a prévia 3D sem depender do Andar principal:\n\n- `packages/andar-pet/views/Index.svelte`\n- `packages/andar/views/Portal.svelte`\n\nO mapa aponta:\n\n```text\nthree → https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js\n```\n\nIsso corrige os módulos auxiliares `RoundedBoxGeometry`, `OrbitControls` e `GLTFLoader`, que internamente usam o especificador `three`.\n\n### Validação\n\n- Smoke Puppeteer do `Meu Andar`: aprovado\n  - HTTP 200\n  - canvas 3D criado\n  - zero `pageerror`\n  - zero requests falhos\n  - erro de resolução ausente\n- HTML compilado do Andar, Meu Andar e Portal: `importmap` válido\n- Testes do `andar-pet`: **6/6 aprovados**\n- Testes de SSR, materiais e madeira do Andar: **5/5 aprovados**\n- Busca nos fontes de produção: nenhum import cru de `three`\n- Cache compilado invalidado:\n  - `andar`: 9 arquivos\n  - `andar-pet`: 7 arquivos\n\nA suíte completa do Andar terminou com **331 aprovados e 5 falhas em fluxos de simulação, jogos e elevador**, fora do escopo desta correção.\n\nA alteração é local, sem commit, push ou reinício completo do Runtime. Recarregue a página para carregar o novo bundle.",
+  "completedAt": "2026-09-25T06:21:21.879Z"
+}

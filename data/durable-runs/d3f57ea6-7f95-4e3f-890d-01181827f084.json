@@ -1,0 +1,24 @@
+{
+  "id": "d3f57ea6-7f95-4e3f-890d-01181827f084",
+  "taskId": "d3f57ea6-7f95-4e3f-890d-01181827f084",
+  "sessionId": "orbit-6g8mxqrpnq0o",
+  "message": "Tem como pausar confiávelmenre aplicativos permitidos em modo foco?",
+  "maxIterations": null,
+  "status": "completed",
+  "ownerId": "8ad0b859-7ea2-42d7-8440-067cc9e57b3f",
+  "bootId": "5cc65138-0708-4772-ac75-9c021c43d66f",
+  "leaseExpiresAt": null,
+  "checkpoint": {
+    "phase": "finalized",
+    "iteration": 1,
+    "reason": "assistant-final",
+    "at": "2026-09-23T21:16:07.955Z"
+  },
+  "inFlightTool": null,
+  "createdAt": "2026-09-23T21:15:20.390Z",
+  "attempts": 0,
+  "recoverAfter": null,
+  "updatedAt": "2026-09-23T21:16:07.979Z",
+  "result": "Sim, mas de forma confiável só com o ThinkIac como Device Owner ou Profile Owner do Android.\n\nO Android permite suspender apps selecionados: eles não abrem atividades, não aparecem em recentes e têm notificações bloqueadas. Porém, ser apenas “Administrador do dispositivo”, que o app já suporta, não basta. O modo Device Owner exige provisionamento explícito do aparelho. [Android DevicePolicyManager](https://developer.android.com/reference/android/app/admin/DevicePolicyManager)\n\nPara o Modo Foco, eu faria assim:\n\n- Uma allowlist de apps que podem ser suspensos.\n- O usuário escolhe cada app e confirma a política.\n- No modo automático, suspende quando uma inferência local começa e restaura ao fim da última tarefa.\n- No modo ativo, mantém a suspensão até desativar.\n- ThinkIac, launcher, teclado, discador, sistema e apps críticos ficam sempre excluídos.\n- Registro de cada suspensão e restauração, com recuperação após falha ou reinicialização.\n\nLimite importante: suspender é confiável para impedir uso e notificações, mas não é garantia de matar processos já em execução ou liberar imediatamente toda RAM/CPU. Para isso, ADB com `force-stop` seria mais agressivo, mas não é seguro como política automática.\n\nO projeto já tem o receptor de administrador Android, mas precisaremos adicionar a verificação específica de Device Owner antes de habilitar essa tela. A API oficial de suspensão é voltada exatamente para esse cenário de gerenciamento de aparelhos. [Documentação Android Enterprise](https://developer.android.com/work/dpc/security)",
+  "completedAt": "2026-09-23T21:16:07.979Z"
+}
