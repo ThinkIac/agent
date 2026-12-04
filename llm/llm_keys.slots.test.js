@@ -26,3 +26,29 @@ test('slot lease queues work above the configured concurrency', async () => {
   assert.equal(acquired, true)
   releaseSecond()
 })
+
+test('Codex defaults to unlimited concurrency and explicit limits remain supported', async () => {
+  const pool = { id: 'codex-test', provider: 'codex-cli', enabled: true }
+  const slots = buildSlots({ llm: { pools: [pool] } })
+  assert.ok(slots.length > 0)
+  assert.ok(slots.every(slot => slot.maxConcurrency === 0))
+  const slot = { id: 'unlimited-test', maxConcurrency: 0 }
+  const first = await acquireSlotLease(slot)
+  const second = await acquireSlotLease(slot)
+  first(); second()
+  assert.ok(buildSlots({ llm: { pools: [{ ...pool, maxConcurrency: 2 }] } }).every(slot => slot.maxConcurrency === 2))
+})
+
+test('a released lease is reserved for its queued waiter', async () => {
+  const slot = { id: 'lease-handoff-test', maxConcurrency: 1 }
+  const first = await acquireSlotLease(slot)
+  const queued = acquireSlotLease(slot)
+  first()
+  let thirdAcquired = false
+  const third = acquireSlotLease(slot).then(release => { thirdAcquired = true; return release })
+  const second = await queued
+  await Promise.resolve()
+  assert.equal(thirdAcquired, false)
+  second()
+  ;(await third)()
+})

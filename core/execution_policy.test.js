@@ -29,3 +29,10 @@ test('allowlist expandida autoriza somente o alvo exato no wrapper',async()=>{
  assert.doesNotThrow(()=>assertExecutionTool({name:'run_runtime_tool',input:{tool:'browser_find'}},['browser_find','request_tool_access']));
  assert.throws(()=>assertExecutionTool({name:'run_runtime_tool',input:{tool:'browser_click'}},['browser_find','request_tool_access']),/não autorizada/);
 });
+
+test('allowlist de especialista mantém wrappers operacionais e valida o alvo real',()=>{
+ const catalog=['list_runtime_tools','run_runtime_tool','request_tool_access','domainRead'].map(name=>({name}));
+ assert.deepEqual(names(selectExecutionTools(catalog,{allowlist:['domainRead']})),['list_runtime_tools','run_runtime_tool','domainRead']);
+ assert.deepEqual(selectExecutionTools(catalog,{allowlist:[]}),[]);
+ assert.doesNotThrow(()=>selectExecutionTools([{name:'run_runtime_tool'}],{allowlist:['domainRead']}));
+});

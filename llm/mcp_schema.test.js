@@ -14,7 +14,7 @@ function assert(cond, msg) {
   else { failed++; console.error(`  ❌ ${msg}`) }
 }
 
-
+// 1) O caso REAL que quebrou o chat: filemanage_copy com colchetes de JSDoc.
 {
   const tools = [{
     name: 'filemanage_copy',
@@ -36,7 +36,7 @@ function assert(cond, msg) {
   assert(/filemanage_copy\.\[input/.test(aviso), 'avisa qual tool/chave foi removida')
 }
 
-
+// 2) Chaves válidas (inclusive snake_case e dot) são preservadas intactas.
 {
   const tools = [{
     name: 'ok_tool',
@@ -58,7 +58,7 @@ function assert(cond, msg) {
   assert(aviso === '', 'nada a avisar quando tudo é válido')
 }
 
-
+// 3) Mistura: só a chave ruim sai, a boa fica (degrada a tool, não a mata).
 {
   const [out] = sanitizeTools([{
     name: 'mix',
@@ -72,7 +72,7 @@ function assert(cond, msg) {
   assert(out.inputSchema.required.join() === 'bom', 'required perde só a inválida')
 }
 
-
+// 4) Recursão: propriedades aninhadas e items de array também são saneados.
 {
   const dropped = []
   const s = sanitizeSchema({
@@ -87,7 +87,7 @@ function assert(cond, msg) {
   assert(dropped.length === 2, 'reporta as duas chaves aninhadas removidas')
 }
 
-
+// 5) Robustez: entrada estranha não explode.
 {
   assert(sanitizeTools(null).length === 0, 'tools null → lista vazia')
   assert(sanitizeTools([{ name: 'sem_schema' }])[0].name === 'sem_schema', 'tool sem schema passa intacta')
@@ -96,7 +96,7 @@ function assert(cond, msg) {
   assert(snake.inputSchema === undefined, 'não inventa inputSchema quando veio input_schema')
 }
 
-
+// 6) Limite de 64 caracteres do padrão.
 {
   const longa = 'a'.repeat(65)
   assert(VALID_KEY.test('a'.repeat(64)) === true, 'chave de 64 chars é válida')

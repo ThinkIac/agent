@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { attachEvidence, buildModelCatalog, resolveModel } from './model_catalog.js'
 import { buildSlots } from './llm_keys.js'
+import { getConfig } from '../utils/config.js'
 
 const config = {
   llm: {
@@ -131,6 +132,30 @@ test('tools emuladas do runtime local satisfazem o contrato do Agent sem fingir 
   assert.equal(result.ok, true)
 })
 
+test('Elisa do Provider PyBot satisfaz o contrato de Tools exigido pelo Shell', () => {
+  const pybotConfig = getConfig()
+  const catalog = buildModelCatalog(pybotConfig, { slots: buildSlots(pybotConfig) })
+  const access = catalog.accesses.find(item => item.id === 'elisa@pybot')
+  assert.ok(access)
+  assert.equal(access.capabilities.tools.supported, true)
+  assert.equal(access.capabilities.tools.native, true)
+  assert.equal(access.provider, 'pybot')
+
+  const slot = buildSlots(pybotConfig).find(item => item.poolName === 'pybot')
+  assert.ok(slot)
+  assert.equal(slot.key, null)
+  assert.equal(slot.keyless, true)
+  assert.equal(slot.headers.Authorization, undefined)
+  assert.match(slot.url, /\/pybot\/openai\/v1\/chat\/completions$/)
+  assert.equal(access.authenticated, true)
+
+  const result = resolveModel(catalog, { requires: { tools: true }, override: 'elisa@pybot' })
+  assert.equal(result.ok, true)
+  assert.equal(result.selected.id, 'elisa@pybot')
+  const original = resolveModel(catalog, { requires: { tools: true }, override: 'pybot-original@pybot' })
+  assert.equal(original.selected?.id, 'pybot-original@pybot')
+})
+
 test('um provider pode expor vários modelos, cada um com propósito e capacidades próprias', () => {
   const multiModel = {
     llm: { pools: [{
@@ -171,10 +196,10 @@ test('capacidades do pool não vazam para outro modelo do mesmo acesso', () => {
 })
 
 test('num pool cli as capacidades são do harness e valem para todos os modelos', () => {
-  
-  
-  
-  
+  // O binário (claude/codex) resolve tool-calling via MCP dentro do subprocesso,
+  // então o modelo secundário do pool não pode nascer sem tools — era o que
+  // fazia fixar "Claude Opus"/"GPT-5.6 Sol" na InputBar morrer com
+  // `override_incompatible` já na primeira iteração do agentLoop.
   const cliPool = {
     llm: { pools: [{
       name: 'claude-engineer', provider: 'claude-cli', model: 'opus', enabled: true,
@@ -222,4 +247,12 @@ test('descrição do propósito serve como sinal para o Auto quando recebe a int
   }] } })
   const result = resolveModel(catalog, { prefers: { intent: 'Faça uma revisão de código e escreva testes.' } })
   assert.equal(result.selected.id, 'vendor/code@shared-access')
+})
+
+test('Both atende ao requisito de seleção de modelo do InputBar', () => {
+  const config = getConfig()
+  const catalog = buildModelCatalog(config, { slots: buildSlots(config) })
+  const result = resolveModel(catalog, { requires: { tools: true }, override: 'both@pybot' })
+  assert.equal(result.selected?.id, 'both@pybot')
+  assert.equal(result.selected?.name, 'Both')
 })

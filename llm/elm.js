@@ -1,22 +1,22 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ── ELM · Elastic Language Models ─────────────────────────────────────────────
+//
+// Um ELM é um modelo de fachada que expande para uma cadeia ordenada de modelos
+// reais. A seleção global continua sendo feita por capacidades; a ordem interna
+// serve apenas como fallback operacional explícito.
+//
+// Consequências que caem de graça por expandir na camada de execução (callLLM):
+//  - O billing cobra o CUSTO REAL do membro que respondeu (callLLM emite
+//    `agent:token:usage` com o `chainModel` já resolvido). Por isso o preço
+//    publicado de um ELM é uma FAIXA [min,max], e o tenant paga o real dentro dela.
+//  - O bridge OpenAI e o `think call:llm` funcionam sem tocar (só repassam `model`).
+//
+// Precedência do registro (menor → maior): DEFAULT_ELMS (código) < config.llm.elm.
 
 import { getConfig } from '../utils/config.js'
 
-
-
-
+// Cada tier: { tier, members[], modalities?, description }.
+// members[] aceita string ou { id }. O config por-tenant estende/sobrescreve.
+// O config por-tenant (config.llm.elm) estende/sobrescreve.
 export const DEFAULT_ELMS = {
   'ada-thin': {
     tier: 'thin',
@@ -61,7 +61,7 @@ export function getElmMap(config = null) {
   const merged = {}
   for (const layer of [DEFAULT_ELMS, cfg?.llm?.elm ?? {}]) {
     for (const [id, entry] of Object.entries(layer)) {
-      const raw = entry?.members ?? entry?.models 
+      const raw = entry?.members ?? entry?.models // aceita alias legado `models`
       if (!entry || !Array.isArray(raw) || !raw.length) continue
       merged[id] = { ...(merged[id] || {}), ...entry }
     }

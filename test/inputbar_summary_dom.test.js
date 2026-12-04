@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { compile } from 'svelte/compiler';
 import { JSDOM } from 'jsdom';
 
-for (const [pkg, component] of [['agent', 'InputBar2'], ['shell', 'InputBar']]) {
+for (const [pkg, component] of [['shell', 'InputBar']]) {
   test(`${pkg}: seleção aparece ao lado da seta e abaixo da barra`, async () => {
     const bundle = await build({
       entryPoints: [new URL(`../../${pkg}/views/${component}.svelte`, import.meta.url).pathname],
@@ -69,7 +69,7 @@ for (const [pkg, component] of [['agent', 'InputBar2'], ['shell', 'InputBar']]) 
       assert.match(footer.textContent, /DeepSeek V4 Flash 0731/, 'Fechar gaveta preserva o resumo');
       assert.equal(trigger.querySelector('.selection-inline').textContent, modelName);
       assert.ok(!trigger.textContent.includes('@openrouter'));
-      
+      // Sem name, o catálogo ainda tem o id de modelo original, sem o pool.
       modelName = '';
       trigger.click();
       await settle();

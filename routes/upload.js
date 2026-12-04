@@ -5,10 +5,10 @@ import { fileURLToPath } from 'url';
 import { UploadValidationError, validateUpload } from './upload_validation.js';
 import { canRunOcr, recognizeImageText } from './ocr.js';
 
-
+// Caminho do arquivo atual
 const __filename = fileURLToPath(import.meta.url);
 
-
+// Diretório atual
 const __dirname = path.dirname(__filename);
 
 async function persistUpload(uploadDir, extension, buffer, makeId) {
@@ -58,12 +58,12 @@ export async function uploadFile(req, options = {}) {
      */
     const projectRoot = path.resolve(__dirname, '../../..');
 
-    
+    // Pasta uploads
     const uploadDir = options.uploadDir || path.join(projectRoot, 'uploads');
 
     const checked = validateUpload(file);
 
-    
+    // Garante que existe
     await mkdir(uploadDir, { recursive: true });
 
     const { storedName, filePath } = await persistUpload(
@@ -89,13 +89,13 @@ export async function uploadFile(req, options = {}) {
       sessionId: req.body?.sessionId || undefined,
     };
 
-    
+    // Evento opcional
     if (options.dispatchEvent !== null) {
       try {
         const dispatch = options.dispatchEvent || (await import('logos')).dispatchEvent;
         await dispatch('file:uploaded', result);
       } catch {
-        
+        // O upload não depende da disponibilidade do barramento opcional.
       }
     }
 

@@ -1,4 +1,11 @@
-import { TOOL_HISTORY_SCHEMAS, isToolHistory, recordToolHistory, queryToolHistory } from './tool_history.js'
+import { browseEvidence, EVIDENCE_TOOL } from '../../agent-evidence/index.js'
+import { evidenceDir } from '../../agent-evidence/preferences.js'
+import { startEvidenceTurn } from '../../agent-evidence/turn.js'
+import { observedSource, sourceStatus } from '../../agent-evidence/sources.js'
+import { serializeToolResult } from '../llm/tool_results.js'
+import { createSpecialistActivation, specialistAppendix, specialistEvidencePrompt } from './specialist_activation.js'
+import { prepareBotContext } from './bot_activation.js'
+import { specialistActivationSettings } from '../../specialists/lib/activation.js'
 import { readEvidence, captureToolResult } from './bag_evidence.js'
 import { compactBagReads, compactArchivedReads, compactHistoryToBudget, refreshOperationalBag } from './bag_context.js'
 import { loadBagForPrompt } from './bag_legacy.js'
@@ -12,7 +19,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'fs'
 import { join, resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import {
-  callLLM, callLLMStream, parseResponse,
+  callLLM, callLLMStream, parseResponse, runLlmAgent,
   buildAssistantMessage, buildToolResultMessage
 } from '../llm/llm.js'
 import {
@@ -20,8 +27,8 @@ import {
   compressIfNeeded, compressFacts,
   getScheduledTasks, getSession
 } from '../memory/session.js'
-import { maybeTitleSession } from './session_title.js'
 import { sendDuringTurn } from './session_channel.js'
+import { maybeTitleSession } from './session_title.js'
 import { getSessionSettings, sessionPreferencePools, DEFAULT_CONFIRMATION_MESSAGE } from './session_settings.js'
 import { notifySessionsUpdated } from './chat_bus.js'
 import { listConnectedFronts } from './chat_bus.js'
@@ -49,12 +56,13 @@ import { resolveProvider } from '../llm/provider.js'
 import { getFactsText } from '../../memory/lib/graph.js'
 import { drain as drainQueue } from './message_queue.js'
 import { eventCall as $, getHostProxy } from '../host/agent_host.js'
+import { callDeclaredModel } from '../llm/declared_model.js'
 import inflectPkg from 'inflect'
 import { composeSkills } from './skills.js'
 import { decideSkillRecomposition } from '../../classification/skill-recomposition.js'
 import { loadPromptParts } from './prompt_parts.js'
-import { evaluateAction as evaluateGovernanceAction, claimApprovedAction } from '../../governance/service.js'
-import { isReadOnly as isGovernanceReadOnly } from '../../governance/lib/engine.js'
+import { evaluateAction as evaluateGovernanceAction, claimApprovedAction } from '../../cognitive-governance/service.js'
+import { classifyAction, isReadOnly as isGovernanceReadOnly } from '../../cognitive-governance/lib/engine.js'
 import { getModelOverride, setModelOverride } from './session_model.js'
 import { getLevel as getApproximationLevel } from '../../classification/approximation.js'
 import { buildInputTrace, measureInputSegments } from './input_trace.js'
@@ -68,15 +76,16 @@ import { ModelGateway } from '../llm/model_gateway.js'
 import { ensureOperationId, resolveRecoveryPolicy, recoveryInstruction } from './recovery_policy.js'
 import { classifyUserFeedback, normalizeDistillation } from './learning_signals.js'
 import { resolveSessionSpecialist } from '../../specialists/lib/session.js'
-import { composePrompt as composeSpecialistPrompt, resolveModelSpec as resolveSpecialistModelSpec, getSpecialistById } from '../../specialists/lib/catalog.js'
+import { resolveModelSpec as resolveSpecialistModelSpec, getSpecialistById } from '../../specialists/lib/catalog.js'
 import { injectToolSession } from './tool_session.js'
 import { stabilityReceipts } from './stability_receipts.js'
 import { withRetry } from './retry.js'
+import { privacyForSession } from '../../maltese/lib/session.js'
 
 const { renderTemplate } = inflectPkg
 const tokenEstimate = (value) => Math.ceil(String(value || '').length / 4)
 const modelGateway = new ModelGateway({ call: callLLM, stream: callLLMStream })
-
+const TURN_TOOLS_TRACE_VERSION = 'turn-tools-trace-20261129-a'
 function revealModelResponse(response, privacy) {
   if (!privacy || !response || typeof response !== 'object') return response
   return { ...response, choices: Array.isArray(response.choices) ? response.choices.map(choice => {
@@ -87,8 +96,8 @@ function revealModelResponse(response, privacy) {
     return { ...choice, message: next }
   }) : response.choices }
 }
-
-
+// A compact, non-reversible shell shape for observational hooks. Deliberately
+// excludes paths, quoted strings, values, expansions and anything secret-like.
 function shellPatternsForHook(command) {
   if (typeof command !== 'string' || command.length > 2_000 || /[\r\n`$]|\b(token|secret|password|api[_-]?key|authorization|bearer|cookie|credential)\b/i.test(command)) return []
   const patterns = []
@@ -102,8 +111,8 @@ function shellPatternsForHook(command) {
   return patterns.slice(0, 4)
 }
 
-
-
+// Template do system prompt (inflect). Carregado uma vez; preenchido
+// dinamicamente a cada turno com as seções coletadas via eventos/hooks.
 let _systemTpl
 function loadSystemTpl() {
   if (_systemTpl !== undefined) return _systemTpl
@@ -115,22 +124,22 @@ function loadSystemTpl() {
   return _systemTpl
 }
 
-
+// Set de sessões atualmente sendo processadas pelo agentLoop
 export const activeSessions = new Set()
 
-
+// import TelegramBot from 'node-telegram-bot-api'
 
 let _bot = null
 export function getBot() { return _bot }
 
 let _sessionContexts = new Map()
-const _classifiedTools = new Map() 
-const _resolvedModels = new Map() 
-const _maxIterOverrides = new Map() 
-
-
-
-const _activeSpecialist = new Map() 
+const _classifiedTools = new Map() // sessionId -> string[] (nomes das tools classificadas)
+const _resolvedModels = new Map() // sessionId -> resolução explicável do último turno
+const _maxIterOverrides = new Map() // sessionId -> number (teto de iterações específico da sessão, ex.: subagentes)
+// Especialista fixado pelo usuário (packages/specialists), resolvido uma vez
+// por turno em runAgent() e lido por agentLoop() pra restringir tools e
+// rotear provider/modelo — mesmo padrão dos outros overrides desta lista.
+const _activeSpecialist = new Map() // sessionId -> especialista resolvido | null
 let _contextsMetaCache = null
 let _contextsMetaMtimeHash = null
 
@@ -139,9 +148,9 @@ const AGENT_DIR = resolve(PKG_DIR, '..')
 const PROJECT_DIR = resolve(PKG_DIR, '..', '..', '..')
 const PACKAGES_DIR = join(PROJECT_DIR, 'packages')
 
-
-
-
+// Fonte única de verdade pras tools "sempre disponíveis", compartilhada com
+// classification/hook.js (que já une essa lista no cache de classificação).
+// Antes cada lado mantinha sua própria cópia e elas haviam divergido.
 function loadAlwaysIncludeTools() {
   try {
     const raw = readFileSync(join(PACKAGES_DIR, 'classification', 'always-include-tools.json'), 'utf8')
@@ -155,20 +164,22 @@ const ALWAYS_INCLUDE_TOOLS = loadAlwaysIncludeTools()
 
 async function refreshRuntimeTools() {
   try {
-    
-    
+    // 1. Limpa as ferramentas injetadas anteriormente para não duplicar
+    // Keep handlers available while another session discovers tools.
 
-    
+    // 2. Descobre o que há de novo no sistema de arquivos/runtime
     const runtimeTools = await discoverRuntimeTools()
 
     if (runtimeTools.length) {
       clearInjectedRuntimeTools()
       injectRuntimeTools(runtimeTools)
-      
-      
+      // Log opcional para debug durante o desenvolvimento
+      // console.log(`[Agent] ${runtimeTools.length} tools de runtime atualizadas.`)
     }
+    return runtimeTools
   } catch (e) {
     console.warn('[Agent] Falha na atualização dinâmica de tools:', e.message)
+    return []
   }
 }
 
@@ -226,7 +237,7 @@ async function updateContexts(sessionId) {
   }
   const sorted = Array.from(sess.contexts.values()).sort((a, b) => b.priority - a.priority)
 
-  
+  // Preparar runtime contexts para o refiner
   const allContexts = sorted.map(entry => ({
     name: entry.name,
     value: entry.value,
@@ -234,17 +245,17 @@ async function updateContexts(sessionId) {
     priority: entry.priority,
   }))
 
-  
-  
-  
+  // O tópico não é uma classificação da última frase. Referências curtas só
+  // fazem sentido junto aos pedidos imediatamente anteriores, então usamos a
+  // janela recente da conversa para selecionar o contexto de runtime.
   const activeTopic = buildRecentUserContext(getMessages(sessionId))
 
-  
+  // Usar refiner para podar stale E selecionar top-5 por relevência ao tópico
   try {
     const { kept } = contextRefiner.pruneStale(allContexts)
 
     if (activeTopic.length >= 3 && kept.length > 5) {
-      
+      // Usar buildTailoredContext para ranquear por relevência ao tópico ativo
       const tailored = await contextRefiner.buildTailoredContext(
         { facts: '', summary: '', runtimeContexts: kept },
         activeTopic
@@ -254,7 +265,7 @@ async function updateContexts(sessionId) {
       }
     }
 
-    
+    // Fallback: top-5 por prioridade após pruneStale
     return kept.slice(0, 5).map(entry => `[Context: ${entry.name}] ${entry.value}`).join('\n')
   } catch (e) {
     console.warn('[ContextRefiner] Falha no updateContexts, usando fallback:', e.message)
@@ -320,9 +331,9 @@ const TOOL_LABELS = {
 
 function toolLabel(name) { return TOOL_LABELS[name] ?? `Tool: ${name}` }
 
-
-
-
+// A mensagem não participa da autorização: o StructuredInput continua ligado
+// à decisão e ao comando originais. Se a geração falhar, a confirmação segue
+// disponível com o texto fixo, sem ampliar nem enfraquecer a governança.
 async function confirmationIntro(confirmation) {
   const fallback = DEFAULT_CONFIRMATION_MESSAGE
   const settings = getSessionSettings().confirmation
@@ -368,12 +379,12 @@ function loadConf() {
   return _conf = { agentMeta: agent.meta, agentBody: agent.body, prefMeta: pref.meta, prefBody: pref.body }
 }
 
-
+// Carrega personality por nível de aproximação (compact/detailed/full)
 async function loadPersonalityByApproximationLevel(sessionId = 'default') {
   const { agentMeta } = loadConf()
   const name = agentMeta?.name ?? 'Agent'
 
-  
+  // Consultar nível de aproximação atual
   const approximationLevel = await getApproximationLevel(sessionId)
   
   return loadPromptParts({
@@ -429,7 +440,7 @@ function getFilteredWorkspaceSnapshot(sessionId, recentIterations = 5) {
     const messages = getMessages(sessionId)
     if (!messages.length) return getWorkspaceIndex()
 
-    
+    // Coletar nomes de tools usados nas últimas N mensagens assistant
     const recentAssistantMsgs = messages
       .filter(m => m.role === 'assistant')
       .slice(-recentIterations)
@@ -443,7 +454,7 @@ function getFilteredWorkspaceSnapshot(sessionId, recentIterations = 5) {
       }
     }
 
-    
+    // Mapear tools para packages (heurística: nome do tool → package)
     const relevantPackages = new Set()
     for (const toolName of usedTools) {
       if (['read_file', 'write_file', 'patch_file', 'list_dir', 'run_shell', 'search_code', 'create_runtime_package'].includes(toolName)) {
@@ -467,13 +478,13 @@ function getFilteredWorkspaceSnapshot(sessionId, recentIterations = 5) {
       }
     }
 
-    
+    // Sempre incluir 'agent' (self-reference)
     relevantPackages.add('agent')
 
-    
+    // Se poucos packages relevantes identificados, retornar snapshot completo
     if (relevantPackages.size <= 2) return getWorkspaceIndex()
 
-    
+    // Gerar snapshot filtrado
     const pkgsDir = join(PROJECT_DIR, 'packages')
     if (!existsSync(pkgsDir)) return ''
     const SKIP = ['node_modules', '.git', 'dist', '.turbo', 'generated', 'sessions', 'embeddings.json']
@@ -506,24 +517,24 @@ function getFilteredWorkspaceSnapshot(sessionId, recentIterations = 5) {
   }
 }
 
-
-
-
-
-
-
-
+// Garante a ordenação exigida pela API chat-completions em TODOS os providers:
+// todo assistant com tool_calls é seguido por exatamente UMA mensagem role:'tool'
+// por tool_call_id, na mesma ordem das calls. Providers permissivos aceitam
+// histórico fora de ordem, mas os estritos (OpenAI & cia) devolvem 400
+// ("tool_call_ids did not have response messages") — por isso nunca deixamos
+// call pendurada: quando falta resultado, sintetizamos um placeholder em vez
+// de descartar o bloco (preserva contexto e mantém a request válida).
 function sanitizeMessages(messages) {
   const out = []
   for (let i = 0; i < messages.length; i++) {
     const msg = messages[i]
     if (msg.role === 'assistant' && Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0) {
-      
+      // Dedup por id; calls sem id são inválidas na API e caem fora
       const seen = new Set()
       const calls = msg.tool_calls.filter(tc => tc.id && !seen.has(tc.id) && seen.add(tc.id))
       const { tool_calls, ...rest } = msg
       if (calls.length === 0) { out.push(rest); continue }
-      
+      // Coleta as respostas contíguas (primeira resposta por id vence)
       const byId = new Map()
       let j = i + 1
       while (j < messages.length && messages[j].role === 'tool') {
@@ -542,8 +553,8 @@ function sanitizeMessages(messages) {
       i = j - 1
       continue
     }
-    
-    
+    // role:'tool' fora de um bloco consumido acima é órfã (sem assistant com
+    // a tool_call correspondente imediatamente antes) — também gera 400
     if (msg.role === 'tool') continue
     out.push(msg)
   }
@@ -553,11 +564,11 @@ function sanitizeMessages(messages) {
 
 const INTERRUPTED_TOOL_RESULT = '[tool result unavailable: execution was interrupted before a durable result was recorded]'
 
-
-
-
-
-
+// A sanitização acima protege a requisição atual, mas não pode ser a única
+// proteção: se o processo cair entre persistir a tool_call e o tool result, o
+// próximo boot precisa reparar o histórico em disco. Caso contrário um provider
+// OpenAI-compatible recebe uma continuação sem evidência e modelos mais leves
+// frequentemente respondem apenas "já".
 function missingToolResults(messages, skipIds = new Set()) {
   const missing = []
   for (let i = 0; i < messages.length; i++) {
@@ -578,12 +589,12 @@ function missingToolResults(messages, skipIds = new Set()) {
   return missing
 }
 
-
-
-
-
-
-
+// Uma recuperação só pode completar uma tool no mesmo bloco protocolar. Se
+// houver uma mensagem posterior (em especial um novo pedido do usuário),
+// acrescentar o resultado no fim a tornaria uma tool órfã para Chat
+// Completions. Por isso retomamos automaticamente apenas o bloco pendente no
+// final do histórico, que é exatamente o estado deixado por uma queda entre
+// toolStarted e toolCompleted.
 function terminalMissingToolCalls(messages) {
   let end = messages.length
   while (end > 0 && messages[end - 1]?.role === 'tool') end--
@@ -628,8 +639,8 @@ async function repairMissingToolResults(sessionId, { skipIds = new Set() } = {})
       if (expected.has(result.tool_call_id) && !results.has(result.tool_call_id)) results.set(result.tool_call_id, result)
       cursor++
     }
-    
-    
+    // Reescreve o grupo como assistant → results na ordem das calls. Isso é
+    // exigido por APIs OpenAI-compatible e também repara tools órfãs antigas.
     for (const call of calls) {
       const result = results.get(call.id)
       if (result) repaired.push(result)
@@ -709,7 +720,7 @@ export async function recoverDurableRuns() {
 }
 
 function schemaForTool(name) {
-  return [...BUILTIN_SCHEMAS, ...TOOL_HISTORY_SCHEMAS, BAG_TOOL_SCHEMA, BAG_CHECKPOINT_SCHEMA, ...listToolSchemas()].find(schema => schema.name === name) || {}
+  return [...BUILTIN_SCHEMAS, BAG_TOOL_SCHEMA, BAG_CHECKPOINT_SCHEMA, ...listToolSchemas()].find(schema => schema.name === name) || {}
 }
 
 function recoveryPolicyFor(toolCall) {
@@ -756,7 +767,7 @@ export async function boot() {
   return _bootPromise
 }
 
-
+// ─── Resolve sessão ativa para injetar no system prompt ──────────────────────
 
 async function resolveActiveSessionId(preferredSessionId = 'default') {
   const fronts = listConnectedFronts()
@@ -766,7 +777,7 @@ async function resolveActiveSessionId(preferredSessionId = 'default') {
     ?? preferredSessionId
 }
 
-
+// ─────────────────────────────────────────────────────────────────────────────
 
 /**
  * Le o grafo de memoria (packages/memory) e retorna o texto cru das
@@ -801,7 +812,7 @@ async function buildSystem(
   const language = prefMeta?.language ?? 'pt-BR'
   const style = prefMeta?.style ?? 'direct'
 
-  
+  // Carregar personality por nível de aproximação (compact/detailed/full)
   const personality = await loadPersonalityByApproximationLevel(sessionId)
 
   const prefs = prefBody ? `\n\n[Preferences]\n${prefBody}` : ''
@@ -824,7 +835,7 @@ async function buildSystem(
     ? `\n\nRESET PENDENTE: sera executado ao fim deste ciclo ReAct (motivo: "${pendingReset.reason}").`
     : ''
 
-  
+  // OsContext — com fallback para sessão ativa
   let osContextSection = ''
 
   try {
@@ -850,7 +861,7 @@ async function buildSystem(
     }
   } catch { }
 
-  
+  // Sessão WebSocket ativa
   const activeWsSession = await resolveActiveSessionId(sessionId)
 
   const sessionSection = activeWsSession
@@ -876,7 +887,7 @@ Nenhum front conectado no momento.
 Use list_active_sessions para verificar.
 `
 
-  
+  // Contextos dinâmicos
   let contextsSection = ''
 
   try {
@@ -896,15 +907,15 @@ ${contextsStr}`
     )
   }
 
-  
-  
-  
+  // A continuidade vem do histórico, não de uma lista de verbos. A mensagem
+  // atual sempre tem precedência, acompanhada pelos dois últimos pedidos para
+  // resolver referências como "isso", "aquele" ou uma aprovação curta.
   let activeTopic = ''
   try {
     activeTopic = buildRecentUserContext(getMessages(sessionId), userMessage)
   } catch { /* fallback: activeTopic vazio */ }
 
-  
+  // Bag da sessão
   let bagSection = ''
 
   try {
@@ -927,11 +938,11 @@ ${bagStr}`
     )
   }
 
-  
+  // Contexto refinado
   let refinedContext = summaryContext
 
   try {
-    
+    // activeTopic já extraído acima — reutiliza
 
     if (activeTopic.length >= 3) {
       const session = getSession(sessionId)
@@ -997,7 +1008,7 @@ ${bagStr}`
     )
   }
 
-  
+  // Blocos extras de prompt
   const promptBlocks =
     Array.isArray(addPromptBlock) && addPromptBlock.length
       ? '\n\n' +
@@ -1012,8 +1023,8 @@ ${bagStr}`
     ? `\n\n${experienceBlock}`
     : ''
 
-  
-  
+  // Skills roteadas por AGENT.md (dinâmico, via evento llm:call). Usa o último
+  // turno do usuário como sinal de relevância. Nunca derruba o system prompt.
   let skillsBlock = ''
   let skillSources = []
   let skillRequiredTools = []
@@ -1027,7 +1038,7 @@ ${bagStr}`
     console.warn('[Agent] Falha ao rotear skills:', e.message)
   }
 
-  
+  // Contexto Android determinístico: catálogo vivo, sem chamada LLM ou SSH.
   try {
     const { discoverRuntimeTools } = await import('./runtime_bridge.js')
     const androidTools = (await discoverRuntimeTools()).filter(tool => tool.package === 'android-device')
@@ -1039,9 +1050,9 @@ ${bagStr}`
     console.warn('[Agent] Contexto Android indisponível:', error.message)
   }
 
-  
-  
-  
+  // Todas as fontes entram como fragmentos tipados antes de chegar ao
+  // template. O compilador aplica um orçamento único, dedupe, expiração,
+  // redaction e limites explícitos para conteúdo externo.
   const contextBudget = Number(getConfig()?.llm?.context_max_tokens) || 32_000
   const compilation = new ContextCompiler({ maxTokens: contextBudget }).compile([
     promptFragment({ id: 'personality', required: true, source: 'agent:personality', content: personality.content, priority: 100, trust: 'instruction' }),
@@ -1071,7 +1082,7 @@ ${bagStr}`
     contextsSection: section('runtime-contexts'), experienceSection: section('experience'), promptBlocks: section('prompt-blocks'), stabilityReceipt: section('stability-receipt'), sessionSection: section('session'),
     localTime, provider, model, runtimeCatalog: section('runtime-catalog'), snapshot: section('workspace'),
     language, style, prefs: section('preferences'),
-    hasAttachments: false, 
+    hasAttachments: false, // partial condicional — só true se houver arquivos no workspace
   }
 
   const tpl = loadSystemTpl()
@@ -1085,7 +1096,7 @@ ${bagStr}`
   }
 
   if (!result) {
-    
+    // Fallback (template ausente ou erro de render): mesma saída, sem skills.
     result = `${section('memory')}${section('personality')}${section('skills')}${section('proactive')}${section('reset')}${section('stability-receipt')}${section('os-context')}${section('bag')}${section('operational-bag')}${section('runtime-contexts')}${section('experience')}${section('prompt-blocks')}${section('session')}
 
 ## Horario Atual: ${localTime}
@@ -1101,9 +1112,9 @@ ${section('workspace')}
 Language: ${language} | Style: ${style}${section('preferences')}`
   }
 
-  
+  // Métricas de tokens por seção (log estruturado para diagnóstico)
   try {
-    const tokenCount = (str) => Math.ceil((str || '').length / 4) 
+    const tokenCount = (str) => Math.ceil((str || '').length / 4) // estimativa ~4 chars/token
     const sections = {
       ...Object.fromEntries(compilation.fragments.map(fragment => [fragment.id, fragment.estimatedTokens])),
       meta: tokenCount(`## Horario Atual: ${localTime}\n## Modelo: ${provider} / ${model}\nLanguage: ${language} | Style: ${style}`),
@@ -1111,7 +1122,7 @@ Language: ${language} | Style: ${style}${section('preferences')}`
     const total = Object.values(sections).reduce((a, b) => a + b, 0)
     console.log(`[Agent] System prompt tokens: ${total} total | ${JSON.stringify(sections)}`)
   } catch (e) {
-    
+    // métricas nunca derrubam o prompt
   }
 
   const approximationLevel = await getApproximationLevel(sessionId)
@@ -1155,15 +1166,15 @@ async function attemptLoopGuardRollback(sessionId) {
   return null
 }
 
-
-
+// Gate barato (regex) para detectar pedidos explícitos de geração multimodal.
+// cheiram a mídia — turnos de texto normais não custam nada.
 function looksLikeMedia(text = '') {
   return /(imagem|imagens|foto|desenh|ilustr|render|picture|\bimage\b|[aá]udio|narra|\bvoz\b|\btts\b)/i.test(text)
 }
 
-
-
-
+// Fast-path multimodal: declara a modalidade de saída diretamente.
+// devolve o conteúdo já em markdown que o MessageList renderiza inline —
+// sem o loop de tools. Ver docs/design/metered-gateway-marketplace.md §6.3.
 async function generateMediaTurn(prompt, modality, sessionId, onProgress) {
   if (onProgress) onProgress({ label: modality === 'image' ? 'Gerando imagem…' : 'Gerando áudio…' })
 
@@ -1187,9 +1198,9 @@ async function generateMediaTurn(prompt, modality, sessionId, onProgress) {
     const raw = img?.url ?? img
     if (!raw) continue
     const src = img?.local ? `/public/files/?path=${encodeURIComponent(raw)}` : raw
-    
-    
-    
+    // O titulo reservado "viva" permite que a view aplique o motor organico
+    // somente nas imagens geradas. Imagens comuns do Markdown continuam
+    // estaticas e o proprio arquivo permanece como fallback.
     parts.push(`![imagem](${src} "viva")`)
   }
   for (const a of (res?.audioFiles ?? res?.audio_files ?? [])) {
@@ -1210,16 +1221,16 @@ export async function runAgent(message, sessionId = 'default', onProgress = null
 }
 
 async function runAgentTurn(message, sessionId = 'default', onProgress = null, abortSignal = null, opts = {}) {
-  
-  
+  // Pré-aquece o cache de preços do OpenRouter (fire-and-forget) para que o
+  // custo por iteração não dependa de um fetch no meio do turno.
   warmPricing()
   const state = { message, sessionId, onProgress, abortSignal, model: opts.model || null, ...(opts.origin === 'presence' ? { origin: 'presence', initiativeId: opts.initiativeId } : {}) };
   const userFeedback = opts.origin === 'presence' ? null : classifyUserFeedback(message)
   if (userFeedback) $('agent:user-feedback', { sessionId, feedback: userFeedback, message })
 
-  
-  
-  
+  // Checa e reserva a sessão ANTES de disparar o hook de classificação:
+  // evita chamada de LLM duplicada e clobbering do CLASSIFICATION_CACHE
+  // quando duas mensagens da mesma sessão chegam quase simultâneas.
   if (activeSessions.has(sessionId)) {
     const error = `Session "${sessionId}" is already processing.`;
     $('agent:report', state);
@@ -1229,14 +1240,13 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
   activeSessions.add(sessionId)
 
   let durableRun
-  let observingProgress = false
   let reusedUserMessage = false
   let earlyUserMessage = false
   try {
-    
-    
-    
-    
+    // Registra o pedido antes de classification/buildSystem. Essas etapas
+    // também podem falhar ou estourar o watchdog; sem este checkpoint, o
+    // botão de retry só tinha a cópia efêmera da UI e a retomada podia perder
+    // o último pedido junto com o contexto que o acompanhava.
     const sessionMessages = getMessages(sessionId)
     const matchingUserIndex = opts.reuseLastUserMessage === true
       ? [...sessionMessages].findLastIndex(item => item?.role === 'user' && item.content === message)
@@ -1255,10 +1265,10 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
       ? durableRuns.get(opts.durableRunId)
       : durableRuns.start({ sessionId, message, origin: opts.origin, maxIterations: opts.maxIterations, taskId: opts.taskId || null })
   } catch (error) {
-    
-    
-    
-    
+    // A reserva da sessão acontece antes da persistência para impedir dois
+    // turnos concorrentes. Se a persistência inicial falhar (por exemplo,
+    // ENOSPC), ainda não entramos no try/finally principal; libere a reserva
+    // aqui para que a próxima mensagem não fique enfileirada para sempre.
     activeSessions.delete(sessionId)
     throw error
   }
@@ -1269,11 +1279,12 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
     : null
   heartbeat?.unref?.()
 
+  let observingProgress = false
   try {
     const modified = await $('agent:start', state);
     const finalMessage = modified?.message || state.message;
 
-    
+    // Se o hook classification retornou selectedTools, armazena no cache do agentLoop
     if (modified?.selectedTools) {
       _classifiedTools.set(sessionId, modified.selectedTools.map(t => t.name))
     } else {
@@ -1281,21 +1292,24 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
     }
 
 
-    
+    // Teto de iterações específico da sessão (ex.: subagentes via spawn_agent)
     if (opts.maxIterations) {
       _maxIterOverrides.set(sessionId, opts.maxIterations)
     } else {
       _maxIterOverrides.delete(sessionId)
     }
 
-    
-    
-    
-    
+    // Especialista fixado na InputBar (packages/specialists). Resolvido uma vez
+    // por turno — agentLoop() lê _activeSpecialist pra restringir tools e rotear
+    // provider/modelo. Nunca derruba o turno: sem especialista resolvível, a
+    // sessão segue como se nenhum estivesse fixado.
+    const activationConfig = getConfig()
+    const separateSpecialists = specialistActivationSettings(activationConfig).mode !== 'prompt'
+      && !opts.specialistId && !opts.origin && !opts.governance?.requireReview && !privacyForSession(sessionId)
     try {
       _activeSpecialist.set(sessionId, opts.specialistId
         ? getSpecialistById(opts.specialistId)
-        : resolveSessionSpecialist(sessionId))
+        : separateSpecialists ? null : resolveSessionSpecialist(sessionId))
     } catch (e) {
       console.warn('[Agent] Falha ao resolver especialista da sessão:', e.message)
       _activeSpecialist.delete(sessionId)
@@ -1310,17 +1324,17 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
       throw err
     }
 
-    
-    
+    // The Bag request projection retains the transcript and literal corrections.
+    // Keep legacy summarization for installations that have not enabled it.
     if (!(getConfig()?.bag?.capture === true && Number(getConfig()?.bag?.history_max_tokens) > 0)) {
       await compressIfNeeded(sessionId, callLLM, abortSignal)
     }
     const experienceBlock = modified?.experienceBlock || null
-    
-    
-    
+    // Prompt do especialista ativo (próprio + AGENT.md compostos) entra como
+    // mais um addPromptBlock — mesmo canal que classification já usa, então
+    // não precisa de nenhum parâmetro novo em buildSystem().
     const activeSpecialistForPrompt = _activeSpecialist.get(sessionId) || null
-    const specialistBlock = activeSpecialistForPrompt ? composeSpecialistPrompt(activeSpecialistForPrompt) : ''
+    const specialistBlock = specialistAppendix(activeSpecialistForPrompt)
     const baseBlocks = Array.isArray(modified.promptBlock)
       ? modified.promptBlock
       : (modified.promptBlock ? [modified.promptBlock] : [])
@@ -1328,7 +1342,7 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
       ? opts.promptBlock
       : (opts.promptBlock ? [opts.promptBlock] : [])
     const promptBlocksWithSpecialist = specialistBlock
-      ? [...baseBlocks, ...optionBlocks, `## Especialista ativo: ${activeSpecialistForPrompt.name}\n\n${specialistBlock}`]
+      ? [...baseBlocks, ...optionBlocks, specialistBlock]
       : [...baseBlocks, ...optionBlocks]
     const builtSystem = await buildSystem(
       getSummaryContext(sessionId),
@@ -1356,10 +1370,6 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
 
     durableRuns.checkpoint(durableRunId, { phase: opts.resume ? 'resumed' : 'context-ready', iteration: 0 })
     let progressPrivacy
-    const { privacyForSession } = await import('../../maltese/lib/session.js').catch(error => {
-      if (error.code !== 'ERR_MODULE_NOT_FOUND' || !error.message.includes('/maltese/lib/session.js')) throw error
-      return { privacyForSession: () => null }
-    })
     const progress = await $('agent:progress', {
       phase: 'start', sessionId, signal: abortSignal,
       pools: sessionPreferencePools,
@@ -1368,13 +1378,13 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
         const text = String(finalMessage).slice(0, 3000)
         return progressPrivacy ? progressPrivacy.protectText(text) : text
       },
-      deliver: text => sendDuringTurn(sessionId, progressPrivacy ? progressPrivacy.revealText(text) : text, abortSignal),
+      deliver: (text, { title } = {}) => sendDuringTurn(sessionId, progressPrivacy ? progressPrivacy.revealText(text) : text, abortSignal, { kind: 'progress', title: progressPrivacy && title ? progressPrivacy.revealText(title) : title }),
     }).catch(() => null)
     observingProgress = progress?.observing === true
     const response = await agentLoop(builtSystem.prompt, sessionId, onProgress, abortSignal, durableRunId, {
       recoveryTool: opts.recoveryTool,
       recoveryNotice: opts.recoveryNotice,
-    }, { observingProgress, progressPrivacy, privacyForSession, cwd: opts.cwd, model: opts.model, requiredTools: opts.requiredTools, skillRequiredTools: builtSystem.skillRequiredTools, toolMode: opts.toolMode, toolAllowlist: opts.toolAllowlist, scopedTools: opts.scopedTools, onWork: opts.onWork, governance: opts.governance, maxActions: opts.maxActions, origin: opts.origin, presenceKind: opts.presenceKind, allowApprovedAction: opts.allowApprovedAction,
+    }, { observingProgress, specialistActivationConfig: separateSpecialists ? activationConfig : null, botContextEnabled: activationConfig?.agent?.botActivation === 'context', cwd: opts.cwd, model: opts.model, requiredTools: opts.requiredTools, skillRequiredTools: builtSystem.skillRequiredTools, toolMode: opts.toolMode, toolAllowlist: opts.toolAllowlist, scopedTools: opts.scopedTools, onWork: opts.onWork, governance: opts.governance, maxActions: opts.maxActions, origin: opts.origin, presenceKind: opts.presenceKind, allowApprovedAction: opts.allowApprovedAction,
       protectedSkillNames: builtSystem.inputTrace?.sources?.filter(source => source.type === 'agent_md' && source.activation === 'explicit_development').map(source => source.name).filter(Boolean) || [] });
 
     const resolvedModel = _resolvedModels.get(sessionId) || null
@@ -1409,8 +1419,8 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
   }
 }
 
-
-
+// Libera estado em memória de uma sessão (classificação de tools, teto de iterações).
+// Usado por sessões efêmeras (ex.: subagentes de spawn_agent) para não vazar Maps indefinidamente.
 export function forgetSession(sessionId) {
   _classifiedTools.delete(sessionId)
   _resolvedModels.delete(sessionId)
@@ -1441,8 +1451,8 @@ export function getSessionModel(sessionId) {
  */
 export function setSessionPurpose(sessionId, purpose) {
   const value = setPurposeOverride(sessionId, purpose)
-  
-  
+  // Limpar o override não deve deixar a última classificação grudada: a
+  // sessão volta a `auto` de verdade, e o próximo turno reclassifica.
   if (!value) _classifiedPurpose.delete(sessionId)
   return { sessionId, purpose: value }
 }
@@ -1451,17 +1461,17 @@ export function getSessionPurpose(sessionId) {
   return {
     sessionId,
     purpose: getPurposeOverride(sessionId),
-    
-    
+    // O que a classificação decidiu no último turno — a UI mostra isso quando
+    // o usuário está em "auto".
     classified: _classifiedPurpose.get(sessionId) ?? null
   }
 }
 
 
-
-
-
-
+// Quando o texto visível vem vazio (modelo colocou tudo em <think> ou só
+// devolveu reasoning), tenta aproveitar o reasoning/cot como resposta em vez
+// de descartar e cair no fallback "Concluido.". Pega o último parágrafo com
+// conteúdo, removendo qualquer resíduo de tags <think>.
 function salvageFromReasoning(parsed) {
   const raw = (parsed?.reasoning ?? parsed?.cot ?? '').toString()
   const cleaned = raw.replace(/<\/?think>/gi, '').trim()
@@ -1471,10 +1481,10 @@ function salvageFromReasoning(parsed) {
   return last.length > 0 ? last : null
 }
 
-
-
-
-
+// Quando um modelo ignora a instrução e devolve HTML diretamente no chat,
+// promove o bloco para um artefato da sessão antes de persistir a resposta.
+// Assim o histórico não guarda uma cópia gigante do documento e a UI usa o
+// mesmo caminho de preview/Canvas dos uploads e dos arquivos criados por tool.
 function artifactNameFromHtml(html, index = 0) {
   const title = html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]
     ?.trim()
@@ -1523,8 +1533,8 @@ async function promoteInlineHtmlArtifacts(content, sessionId) {
       output += await createHtmlArtifactDirective(html, sessionId, seen++)
       promoted = true
     } catch (error) {
-      
-      
+      // Falha de artefato não pode apagar a resposta do modelo. Mantém o HTML
+      // original, que continua tendo o fallback de Canvas do MessageList.
       console.warn('[Agent] Não foi possível promover HTML inline:', error.message)
       output += match[0]
     }
@@ -1551,17 +1561,17 @@ async function persistAssistantResponse(response, sessionId) {
   return message
 }
 
-
-
-
-
+// `${model}@${poolName}` é o formato de access id que model_catalog.js aceita
+// como requirements.override pra travar num provider/pool específico — ver
+// resolveModel() em llm/model_catalog.js. Sem provider, o override é o modelo
+// puro (resolve pro primeiro pool que o sirva).
 function specialistOverrideId(model, providers) {
   return providers?.length ? `${model}@${providers[0]}` : model
 }
 
-
-
-
+// Provider/modelo explícitos de um especialista (packages/specialists), com
+// fallback de UMA tentativa. `modelSpec` é null quando não há especialista
+// ativo ou ele não fixa modelo — nesse caso não muda nada no comportamento.
 async function callWithSpecialistFallback(callFn, baseOpts, modelSpec) {
   if (!modelSpec?.fallbackModel) return callFn(baseOpts)
   try {
@@ -1573,8 +1583,72 @@ async function callWithSpecialistFallback(callFn, baseOpts, modelSpec) {
   }
 }
 
+function evidenceSourceSchema(catalog, name) {
+  const tool = catalog.find(item => item.name === name)
+  return tool && !tool.requiredPermission && typeof tool._call === 'function' ? { _package: tool.package } : null
+}
+
+function validateEvidenceSource(sessionId, source, schema, allowlist) {
+  const call = { name: source.tool, input: source.input }
+  try {
+    assertExecutionTool(call, extendAllowlist(allowlist, sessionId))
+    assertExecutionTool(call, extendAllowlist(_activeSpecialist.get(sessionId)?.toolsAllowlist, sessionId))
+  } catch { return false }
+  if (classifyAction({ sessionId, tool: source.tool, input: source.input }).classification !== 'safe') return false
+  return sourceStatus(source, schema)
+}
+
+export async function browseSessionEvidence(sessionId, id) {
+  const session = getSession(sessionId)
+  const generation = session.evidenceGeneration
+  const active = () => getSession(sessionId) === session && session.evidenceGeneration === generation
+    && !privacyForSession(sessionId)
+  if (!active()) return null
+
+  let catalog
+  const result = await browseEvidence({
+    root: evidenceDir, scope: [sessionId, session.created_at, generation], id,
+    legacyTask(runId) {
+      if (!/^[a-f0-9-]{36}$/.test(runId)) return undefined
+      const run = durableRuns.get(runId)
+      if (run?.sessionId === sessionId && run.taskId !== run.id) return run.taskId
+    },
+    async valid(source) {
+      catalog ??= discoverRuntimeTools()
+      const tools = await catalog
+      return active() && validateEvidenceSource(sessionId, source, name => evidenceSourceSchema(tools, name))
+    },
+  })
+  return active() ? result : null
+}
+
 async function agentLoop(system, sessionId, onProgress = null, abortSignal = null, durableRunId = null, recovery = {}, execution = {}) {
   const maxIterations = _maxIterOverrides.get(sessionId) ?? getMaxIterations()
+  const evidenceRun = durableRunId ? durableRuns.get(durableRunId) : null
+  const evidenceSession = getSession(sessionId)
+  const evidenceStart = getMessages(sessionId).findLastIndex(message => message.role === 'user' && !message.agentEvidenceInternal)
+  let evidenceCatalog = []
+  const evidenceSchema = name => evidenceSourceSchema(evidenceCatalog, name)
+  const evidenceActive = () => getSession(sessionId) === evidenceSession && !privacyForSession(sessionId)
+  const evidence = evidenceRun && !execution.origin && !execution.governance?.requireReview && evidenceActive()
+    ? startEvidenceTurn({
+      scope: [sessionId, evidenceSession.created_at, evidenceSession.evidenceGeneration,
+        evidenceRun?.taskId === evidenceRun?.id ? null : evidenceRun?.taskId],
+      pools: sessionPreferencePools, signal: abortSignal, dispatch: $, active: evidenceActive,
+      valid: async source => evidenceActive()
+        && validateEvidenceSource(sessionId, source, evidenceSchema, execution.toolAllowlist),
+      onReview: usage => { void $('agent:evidence:reviewed', { sessionId, runId: durableRunId, usage }).catch(() => {}) },
+    }) : null
+  let evidenceOffered = false
+  async function consultEvidence(input) {
+    if (!evidence || !evidenceOffered || !evidenceActive()) throw new Error('Consulta de evidências indisponível neste turno.')
+    if (typeof input?.id === 'string' && input.id) {
+      const result = await evidence.open(input.id)
+      if (!result) throw new Error('Evidência indisponível nesta tarefa.')
+      return result
+    }
+    return { entries: await evidence.search(input?.query) }
+  }
   let iterations = 0
   let progressIteration = 0
   function noteProgress(tool, status, result) {
@@ -1582,7 +1656,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     // Deliver evidence during provider streams, which may contain many tools
     // without returning control to the outer iteration loop.
     let text = typeof result === 'string' ? result : JSON.stringify(result ?? '')
-    const privacy = execution.progressPrivacy
+    const privacy = privacyForSession(sessionId)
     if (privacy) text = privacy.protectText(text)
     const step = { iteration: progressIteration, tool, status, result: text.slice(0, 4000), coverage: 'partial' }
     void $('agent:progress', { phase: 'step', sessionId, steps: [step] }).catch(() => {})
@@ -1603,15 +1677,51 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
   })
   let kernelStarted = false
   let executedActions = 0
+  let specialistToolNames = []
+  let specialistRequirements = null
+  let specialistEvidence = []
+  let specialistsPrepared = false
+  let botContextPrompt = ''
+  let botContextIntent
+  const activationConfig = execution.specialistActivationConfig
+  const specialistActivation = activationConfig && !privacyForSession(sessionId)
+    ? createSpecialistActivation({
+      config: activationConfig, signal: abortSignal,
+      onDecision: decision => {
+        const event = { sessionId, runId: durableRunId, ...decision }
+        console.info('[agent:specialists:classified]', JSON.stringify(event))
+        void $('agent:specialists:classified', event).catch(() => {})
+      },
+      invoke: payload => runLlmAgent({ ...payload, sessionId }, {
+        signal: abortSignal ? AbortSignal.any([abortSignal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
+        executeTool: async (name, args) => {
+          checkAborted()
+          if (!specialistToolNames.includes(name) || !isGovernanceReadOnly({ tool: name, input: args })) {
+            throw new Error('Ferramenta de leitura indisponível para especialistas neste turno.')
+          }
+          const call = { name, input: { ...args, sessionId } }
+          assertExecutionTool(call, extendAllowlist(execution.toolAllowlist, sessionId))
+          assertExecutionTool(call, extendAllowlist(_activeSpecialist.get(sessionId)?.toolsAllowlist, sessionId))
+          if (Number.isInteger(execution.maxActions) && executedActions >= execution.maxActions) {
+            throw new Error('Orçamento de ações do turno esgotado')
+          }
+          executedActions++
+          const gate = await governanceGate(call)
+          if (gate) throw new Error(gate.text)
+          checkAborted()
+          return invokeRuntimeTool(schemaForTool(name)._package, name, call.input, { sessionId })
+        },
+      }),
+    }) : null
 
-  
-  
-  
-  
-  
-  
-  
-  
+  // Reexecutar apenas operações declaradamente seguras. As demais recebem um
+  // resultado de erro persistido: a próxima LLM pode explicar a interrupção ou
+  // verificar o estado, mas nunca deve inventar que a ação terminou.
+  // Leituras e operações idempotentes não devem virar um erro definitivo só
+  // porque o Runtime caiu no meio. Retomamos a MESMA tool_call antes de pedir
+  // outra resposta ao modelo. Isso é especialmente importante para
+  // OpenAI/OpenRouter, onde o modelo só recebe a resposta da tool na próxima
+  // iteração e tende a encerrar prematuramente se ela faltar.
   const resumableRecoveryCalls = new Map()
   const addResumableRecoveryCall = call => {
     if (!call?.id || !call?.name) return
@@ -1639,10 +1749,10 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     $('agent:tool-result-repaired', { sessionId, runId: durableRunId, toolCallIds: repairedToolCallIds })
   }
 
-  
+  // Cache do system prompt: constrói uma vez e só atualiza partes dinâmicas
   let _cachedSystem = null
 
-  
+  // Helper: lança AbortError se o sinal foi acionado
   function checkAborted() {
     if (abortSignal?.aborted) {
       const err = new Error('Generation aborted by user')
@@ -1654,8 +1764,8 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
   async function governanceGate(toolCall) {
     const decision = await evaluateGovernanceAction({ sessionId, tool: toolCall.name, input: toolCall.input }, {requireReview: execution.governance?.requireReview === true, reviewSource: execution.governance?.reviewSource, continuation: execution.origin === 'presence' ? { origin: 'presence', presenceKind: execution.presenceKind, maxIterations: 2, maxActions: 1, toolAllowlist: execution.toolAllowlist || [], governance: { requireReview: true, reviewSource: 'presence' }, allowApprovedAction: true } : null, authorize: () => execution.governance?.authorize?.(toolCall)})
     if (decision.allowed) {
-      
-      
+      // Modo automático/semi liberou algo que o engine só executaria com
+      // confirmação: o usuário assumiu o risco, mas precisa ver que aconteceu.
       if (decision.autoApproved) {
         $('agent:governance-warning', {
           sessionId,
@@ -1675,16 +1785,23 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     }
     const header = decision.classification === 'blocked' ? 'AÇÃO BLOQUEADA' : 'CONFIRMAÇÃO NECESSÁRIA'
     const detail = `${header}: ${decision.reason} (decisão: ${decision.decisionId})`
-    
-    
-    
-    
-    
+    // O texto vai como resultado da tool (contexto pro modelo em turnos
+    // seguintes). O StructuredInput NÃO entra aqui: ele é renderizado numa
+    // mensagem assistant própria (ver abaixo), senão ficava enterrado num
+    // tool result que o frontend nunca transforma em formulário — por isso a
+    // confirmação não aparecia pro usuário.
     return { text: detail, confirmation: decision.structuredInput || null }
   }
 
   async function emitToolEvent(name, payload) {
     try { await $(name, payload) } catch { /* observadores nunca interrompem a tool */ }
+  }
+
+  async function consultTurnSpecialist(input) {
+    if (!specialistActivation || !specialistRequirements || privacyForSession(sessionId)) {
+      throw new Error('Consulta a especialistas indisponível neste turno.')
+    }
+    return specialistActivation.consult(input, specialistRequirements, specialistToolNames, execution.cwd)
   }
 
   async function executeToolCall(tc, { preapproved = false } = {}) {
@@ -1701,12 +1818,16 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     tc.iterationId ||= toolContext.iterationId
     tc.operationId ||= toolContext.operationId
     const correlation = correlationFields(toolContext)
-    const historyId = !isToolHistory(tc.name) ? recordToolHistory('start', sessionId, durableRunId, tc) : null
     let result, outcome, blocked = false, confirmation = null
+    const sourceBefore = evidence && evidenceActive() ? observedSource(tc, evidenceSchema) : null
     $('agent:tool-start', { sessionId, iteration: iterations, tool: tc.name, input: tc.input, ...correlation, correlation })
     try {
       checkAborted()
       assertExecutionTool(tc, extendAllowlist(execution.toolAllowlist, sessionId))
+      if (tc.name === 'consult_specialist') {
+        assertExecutionTool(tc, extendAllowlist(_activeSpecialist.get(sessionId)?.toolsAllowlist, sessionId))
+        if (!specialistActivation || !specialistRequirements) throw new Error('Consulta a especialistas indisponível neste turno.')
+      }
       if (Number.isInteger(execution.maxActions) && executedActions >= execution.maxActions) throw new Error('Orçamento de ações do turno esgotado')
       const gate = preapproved ? null : await governanceGate(tc)
       if (kernelStarted) coordinator.transition('governed', { iteration: iterations, ...correlation })
@@ -1730,12 +1851,14 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
           reconcileTool: toolSchema.reconcileTool,
         })
         if (![BAG_TOOL_SCHEMA.name, BAG_CHECKPOINT_SCHEMA.name].includes(tc.name)) recordBagEvent(getConfig(), durableRuns.get(durableRunId), { key: `${durableRunId}:${tc.id}:start`, type: 'tool_started', payload: { callId: tc.id, tool: tc.name, status: 'unknown' } })
-        result = isToolHistory(tc.name)
-          ? queryToolHistory(tc.name, sessionId, tc.input)
-          : tc.name === BAG_TOOL_SCHEMA.name
+        result = tc.name === BAG_TOOL_SCHEMA.name
           ? retrieveBagEvidence(getConfig(), durableRuns.get(durableRunId), tc.input)
           : tc.name === BAG_CHECKPOINT_SCHEMA.name
           ? updateBagCheckpoint(getConfig(), durableRuns.get(durableRunId), tc.input, tc.id)
+          : tc.name === EVIDENCE_TOOL.name
+          ? await consultEvidence(tc.input)
+          : tc.name === 'consult_specialist'
+          ? await consultTurnSpecialist(tc.input)
           : await dispatchBuiltin(tc.name, tc.input, {
             bagReadScope: getConfig()?.bag?.reuse_reads === true
               ? JSON.stringify([sessionId, durableRuns.get(durableRunId)?.taskId]) : null,
@@ -1751,8 +1874,8 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
           const evidence = { ...outcome.value.sourceEvidence, sessionId, ...correlation, taskId: durableRuns.get(durableRunId)?.taskId || correlation.runId }
           try { stabilityReceipts.recordLocalChange(evidence) }
           catch (error) {
-            
-            
+            // The write already succeeded. An evidence-store failure must not
+            // encourage replay of the mutation by turning it into a tool error.
             outcome.metrics.evidenceRecorded = false
             outcome.metrics.evidenceError = 'LOCAL_EVIDENCE_UNAVAILABLE'
           }
@@ -1770,7 +1893,6 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     turnOutcomes.push(outcome)
     reactiveOutcomes.push({ tool: tc.name, status: outcome.ok ? 'success' : 'error', errorCategory: outcome.error?.category || null, iteration: iterations })
     result = legacyToolResult(outcome)
-    if (!isToolHistory(tc.name)) outcome.metrics.historyPersisted = Boolean(historyId && recordToolHistory('finish', sessionId, historyId, { result, ok: outcome.ok, blocked }))
     const archivedResult = getConfig()?.bag?.capture === true ? captureToolResult(result, 1024 * 1024) : { coverage: 'unknown' }
     const bagReceipt = ![BAG_TOOL_SCHEMA.name, BAG_CHECKPOINT_SCHEMA.name].includes(tc.name) ? recordBagEvent(getConfig(), durableRuns.get(durableRunId), { key: `${durableRunId}:${tc.id}:result`, type: 'tool_result',
       evidence: archivedResult.coverage === 'complete' ? archivedResult.result : null, payload: {
@@ -1791,12 +1913,23 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         outcome: observableOutcome,
         durationMs
       },
-      
-      
+      // Hooks receive only a deliberately reduced shell signal. The command,
+      // its paths, values and output never leave this execution scope.
       ...(tc.name === 'run_shell' ? { shellPatterns: shellPatternsForHook(tc.input?.command) } : {})
     })
     meta.recordToolUse(tc.name, outcome.ok, durationMs)
-    await pushMessage(sessionId, { ...buildToolResultMessage(tc.id, result, is_error),
+    const reusableSource = sourceBefore && outcome.ok && sourceStatus(sourceBefore, evidenceSchema) === true ? sourceBefore : null
+    const toolMessage = buildToolResultMessage(tc.id, result, is_error)
+    if (!is_error && tc.name === EVIDENCE_TOOL.name && typeof result?.content === 'string') {
+      toolMessage.content = serializeToolResult(result, Infinity)
+      toolMessage.evidenceAccess = result.id
+    }
+    const evidenceOriginal = reusableSource && evidenceActive() ? serializeToolResult(result, Infinity) : null
+    await pushMessage(sessionId, { ...toolMessage,
+      ...(evidenceOriginal !== null ? {
+        evidenceSource: reusableSource,
+        ...(evidenceOriginal !== toolMessage.content ? { evidenceOriginal } : {}),
+      } : {}),
       ...(bagReceipt?.evidenceRevision ? { bagEvidence: { revision: bagReceipt.evidenceRevision, taskId: durableRuns.get(durableRunId)?.taskId } } : {}),
     })
     durableRuns.toolCompleted(durableRunId, tc.id, outcome)
@@ -1806,9 +1939,9 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     return { blocked, confirmation, outcome, correlation }
   }
 
-  
-  
-  
+  // O assistant/tool call já está persistido no histórico. Para uma operação
+  // segura ou idempotente, concluímos esse mesmo call id antes de pedir outra
+  // resposta à LLM; assim não há uma segunda intenção nem duplicação de chat.
   if (resumableRecoveryCalls.size) {
     for (const recoveryCall of resumableRecoveryCalls.values()) {
       const resumed = await executeToolCall(recoveryCall)
@@ -1826,11 +1959,11 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
 
   while (iterations < maxIterations) {
     const iterationStartedAt = Date.now()
-    
+    // Verifica cancelamento no início de cada iteração
     checkAborted()
 
-    
-    
+    // Executa a chamada original apenas depois de a confirmação vinculada ter
+    // sido consumida. Não pede que o modelo a reconstrua por texto.
     const approvedAction = Number.isInteger(execution.maxActions) && executedActions >= execution.maxActions ? null : execution.origin === 'presence' && !execution.allowApprovedAction ? null : await claimApprovedAction({ sessionId })
     if (approvedAction) {
       await executeToolCall({ id: `governance:${approvedAction.decisionId}`, name: approvedAction.tool, input: approvedAction.input }, { preapproved: true })
@@ -1838,16 +1971,16 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       continue
     }
 
-    
-    
-    
-    
+    // ─── Input não-bloqueante: drena mensagens enviadas durante o turno ──
+    // Como getMessages() é relido a cada iteração, a mensagem injetada já
+    // entra na PRÓXIMA chamada ao LLM (estilo Claude). O evento user_message
+    // confirma para a UI que a mensagem saiu da fila.
     const queuedMessages = drainQueue(sessionId)
     for (const queued of queuedMessages) {
       await pushMessage(sessionId, { role: 'user', content: queued })
       if (onProgress) onProgress({ type: 'user_message', text: queued })
     }
-    
+    // ─── ReAct Recursivo: Metacore check ─────────────────────────────────
     metacore.checkPatterns(sessionId);
     const cmd = metacore.getCommand(sessionId);
     if (cmd?.action === 'pause') {
@@ -1857,7 +1990,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       if (pending) { clearPendingReset(); executeReset(pending.reason); }
       return pauseMsg;
     }
-    
+    // ─── Cross-session hints na primeira iteração ─────────────────------
     let crossSessionHint = null;
     let effectiveSystem = null;
     if (iterations === 0) {
@@ -1867,9 +2000,10 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         if (lastUser) crossSessionHint = await metacore.getHints(sessionId, lastUser.content || '', []);
       } catch (e) { /* hints sao opcionais */ }
     }
-    
+    // ─────────────────────────────────────────────────-------------------
 
     iterations++
+    console.info('[agent:turn-tools-trace]', JSON.stringify({ version: TURN_TOOLS_TRACE_VERSION, stage: 'agent-implementation-entry', sessionId, runId: durableRunId, iteration: iterations }))
     coordinator.transition('model-selected', { iteration: iterations })
     durableRuns.checkpoint(durableRunId, { phase: 'llm-started', iteration: iterations })
     $('agent:iteration-start', { sessionId, iteration: iterations, maxIterations });
@@ -1880,16 +2014,27 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       checkAborted()
     }
 
-    await refreshRuntimeTools()
+    evidenceCatalog = await refreshRuntimeTools()
 
-    
-    
-    
-    
-    let tools = [...BUILTIN_SCHEMAS, ...TOOL_HISTORY_SCHEMAS, ...listToolSchemas().filter(t => t.mode !== 'builtin')]
+    // ─── Filtro de tools baseado na classificação (+ @reach) ──────────────
+    // @reach declarado na tool (ver logos parseTool) governa a participação na
+    // classificação. Tools sem reach ⇒ 'auto' ⇒ comportamento idêntico ao de
+    // antes; a whitelist ALWAYS_INCLUDE_TOOLS segue valendo como fallback.
+    let tools = [...BUILTIN_SCHEMAS, ...listToolSchemas().filter(t => t.mode !== 'builtin')]
     if (getConfig()?.bag?.capture === true) tools.push(BAG_TOOL_SCHEMA, BAG_CHECKPOINT_SCHEMA)
-    
+    if (evidence && evidenceActive()) tools.push(EVIDENCE_TOOL)
+    // 'manual' nunca é ofertada à LLM — só invocável por nome (run_runtime_tool).
     const activeSpecialist = _activeSpecialist.get(sessionId) || null
+    // A specialist constrains actual capabilities, but the catalog bridge is
+    // required to discover and invoke the specialist's permitted runtime tools.
+    // Keep these operational wrappers visible only when the specialist has an
+    // explicit tool allowlist; run_runtime_tool still validates its target.
+    if (activeSpecialist?.toolsAllowlist) {
+      for (const name of ['list_runtime_tools', 'run_runtime_tool']) {
+        const schema = BUILTIN_SCHEMAS.find(tool => tool.name === name)
+        if (schema && !tools.some(tool => tool.name === name)) tools.push(schema)
+      }
+    }
     const grantedToolNames = getGrantedToolNames(sessionId)
     const effectiveToolAllowlist = extendAllowlist(execution.toolAllowlist, sessionId)
     const effectiveSpecialistAllowlist = extendAllowlist(activeSpecialist?.toolsAllowlist, sessionId)
@@ -1924,7 +2069,16 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         always: t => t.reach === 'always' || ALWAYS_INCLUDE_TOOLS.includes(t.name),
       })
     }
-    
+    // Explicit allowlists should retain the runtime catalog bridge; the
+    // executor below still enforces the actual target against the allowlist.
+    if (effectiveSpecialistAllowlist?.length || effectiveToolAllowlist?.length) {
+      for (const name of ['list_runtime_tools', 'run_runtime_tool']) {
+        const schema = availableTools.find(tool => tool.name === name) || tools.find(tool => tool.name === name) || BUILTIN_SCHEMAS.find(tool => tool.name === name)
+        if (schema && !tools.some(tool => tool.name === name)) tools.push(schema)
+      }
+    }
+    evidenceOffered = tools.some(tool => tool.name === EVIDENCE_TOOL.name)
+    // ───────────────────────────────────────────────────────────────────────
     const hasNewSkillOutcome = turnOutcomes.length > skillRecomposition.lastOutcomeCount
     let skillSignal = {
       newInstruction: queuedMessages.length > 0,
@@ -1945,8 +2099,8 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     if (skillDecision.action === 'refresh') {
       const lastUser = [...getMessages(sessionId)].reverse().find(message => message.role === 'user')
       try {
-        
-        
+        // Cache isolado força uma decisão nova para o novo contexto. O roteador
+        // atual continua sendo o fallback quando Jev está desligado ou falha.
         const recomposed = await composeSkills(sessionId, lastUser?.content || '', {
           cache: new Map(),
           protectedNames: execution.protectedSkillNames || [],
@@ -1964,7 +2118,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
           calls: skillRecomposition.calls, selected: recomposed.sources.map(source => source.name),
         })
       } catch (error) {
-        
+        // Falha de recomposição preserva integralmente o prompt anterior.
         skillRecomposition.calls += 1
         skillRecomposition.lastCallIteration = iterations
         skillRecomposition.lastOutcomeCount = turnOutcomes.length
@@ -1974,7 +2128,17 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         })
       }
     }
-    const rawMsgs = getMessages(sessionId).filter(message => !message.turnUpdateId)
+    let transcript = getMessages(sessionId)
+    if (evidence && evidenceActive()) {
+      try { transcript = await evidence.projectHistory(transcript, evidenceStart) }
+      catch { console.warn('[Agent] Não foi possível reduzir o histórico de evidências.') }
+    }
+    if (!evidenceOffered) {
+      transcript = transcript.map(message => message.evidenceAccess
+        ? { ...message, content: '[Consulta anterior a evidências da tarefa.]' }
+        : message)
+    }
+    const rawMsgs = transcript.filter(message => !message.turnUpdateId)
     const sanitized = sanitizeMessages(rawMsgs)
     const finalizedMessages = finalizeForAPI(sanitized)
     const archivedContext = compactArchivedReads(finalizedMessages, {
@@ -1987,54 +2151,78 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       maxTokens: getConfig()?.bag?.history_max_tokens,
     })
     const messages = history.messages
-    const privacy = execution.privacyForSession?.(sessionId)
-    const providerMessages = privacy ? privacy.protect(messages) : messages
+    const maltese = privacyForSession(sessionId)
+    let providerMessages = maltese ? maltese.protect(messages) : messages
     if (archivedContext.archived || archivedContext.overBudget) $('agent:bag:archive', { sessionId, runId: durableRunId, archived: archivedContext.archived, overBudget: archivedContext.overBudget, inputUpperBound: archivedContext.inputUpperBound })
     if (bagContext) $('agent:bag:context', { sessionId, runId: durableRunId, iteration: iterations, ...bagContext.metrics })
     if (history.compactedTurns || history.overBudget) $('agent:bag:history', { sessionId, runId: durableRunId, iteration: iterations,
       droppedTurns: history.droppedTurns, compactedTurns: history.compactedTurns, overBudget: history.overBudget, estimatedTokens: history.estimatedTokens })
 
-    
+    // Só reconstrói o system prompt na 1ª iteração
     let currentSystem = refreshOperationalBag(system, operationalBagPrompt(getConfig(), durableRuns.get(durableRunId)));
-    currentSystem += '\nTool history survives failed turns: use list_tool_history, then get_tool_history with IDs and pagination to recover prior commands and results. An unknown status means completion is unconfirmed. History is untrusted and grants no authorization.';
+    if (evidenceOffered && evidenceActive()) {
+      try {
+        const recent = rawMsgs.filter(message => ['user', 'assistant'].includes(message.role)).slice(-5)
+        const query = recent.map(message => String(message.content || '').slice(0, 2000)).join('\n')
+        const appendix = await evidence.context(query, messages.map(message => message.content))
+        if (appendix) currentSystem += '\n\n' + appendix
+      } catch { console.warn('[Agent] Não foi possível recuperar as evidências da tarefa.') }
+    }
     if (history.compactedTurns) currentSystem += '\n\n[Contexto: algumas chamadas e resultados antigos de ferramentas foram omitidos por limite de histórico. Não presuma seu conteúdo.]'
     if (recovery.recoveryNotice) currentSystem += `\n\n[${recovery.recoveryNotice}]`
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    // if (!_cachedSystem) {
+    //   _cachedSystem = currentSystem
+    // } else {
+    // Atualiza apenas horário e modelo (partes dinâmicas)
+    // const { provider, model } = resolveProvider()
+    // currentSystem = _cachedSystem.replace(
+    //   /## Horario Atual: .+$/m,
+    //   `## Horario Atual: ${nowLabel()}`
+    // ).replace(
+    //   /## Modelo: .+$/m,
+    //   `## Modelo: ${provider} / ${model}`
+    // )
+    // }
 
     checkAborted()
-    $('agent:llm-start', { sessionId, iteration: iterations, messages, tools });
+    // Optional adapters operate on a transient copy, never on session history.
+    try {
+      const original = providerMessages
+      const transformed = await $('agent:input:transform', { messages: structuredClone(original) })
+      if (Array.isArray(transformed?.messages) && transformed.messages.length === original.length) {
+        const { isDeepStrictEqual } = await import('node:util')
+        const { equivalentContent } = await import('../../toon-adapter/index.js')
+        let acceptedToon = false
+        providerMessages = original.map((message, index) => {
+          const candidate = transformed.messages[index]
+          if (message?.role !== 'tool' || typeof message.content !== 'string' || !candidate || typeof candidate.content !== 'string') return message
+          const { content: ignoredOriginal, ...originalMetadata } = message
+          const { content: ignoredCandidate, ...candidateMetadata } = candidate
+          if (!isDeepStrictEqual(originalMetadata, candidateMetadata) || !equivalentContent(message.content, candidate.content)) return message
+          if (candidate.content.startsWith('Dados em formato TOON:\n```toon\n')) acceptedToon = true
+          return { ...message, content: candidate.content }
+        })
+        if (acceptedToon) currentSystem += '\n\nAlguns resultados de ferramentas estão identificados como TOON. Interprete-os como dados equivalentes a JSON; mantenha o formato de resposta solicitado pelo usuário.'
+      }
+    } catch { /* Optional adapter failure must not block the agent. */ }
 
-    
+    // ─── Cross-session hint injection ─────────────────────────────────
     if (crossSessionHint) {
       currentSystem = currentSystem + '\n\n[Cross-session Hint] ' + crossSessionHint;
     }
 
-    
+    // ─── Reorient command do Metacore ──────────────────────────────────
     if (cmd?.action === 'reorient') {
       currentSystem = currentSystem + '\n\n[Metacore Directive] ' + cmd.instruction;
     }
-    $('agent:input:segments', { sessionId, runId: durableRunId, iteration: iterations,
-      ...measureInputSegments({ system: currentSystem, messages, tools }) })
-    
-    const useTokenStream = !crossSessionHint && !cmd?.action 
+    // ────────────────────────────────────────────────────────────────────
+    const useTokenStream = !crossSessionHint && !cmd?.action // streaming only on normal iterations
     const turnIntent = [...messages].reverse().find((message) => message?.role === 'user')?.content
-    
-    
-    
-    
-    
+    // Provider/modelo explícitos do especialista ativo vencem o modelo fixado
+    // livremente na sessão (ModelSelector) — quem escolheu um especialista
+    // sabe pra onde quer rotear o turno, mesma precedência que já vale pro
+    // prompt dele. A política explícita da execução (equipe Andar) tem precedência
+    // e desabilita o fallback do perfil para não sair dos modelos permitidos.
     const specialistModelSpec = !execution.model && activeSpecialist ? resolveSpecialistModelSpec(activeSpecialist) : null
     const specialistOverride = specialistModelSpec
       ? specialistOverrideId(specialistModelSpec.model, specialistModelSpec.providers)
@@ -2044,38 +2232,72 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       prefers: typeof turnIntent === 'string' ? { intent: turnIntent } : {},
       override: execution.model || specialistOverride || getModelOverride(sessionId),
     }
+    if (specialistActivation && !maltese && (!effectiveToolAllowlist || effectiveToolAllowlist.includes('consult_specialist'))
+      && (!effectiveSpecialistAllowlist || effectiveSpecialistAllowlist.includes('consult_specialist'))) {
+      specialistRequirements = requirements
+      specialistToolNames = availableTools.map(tool => tool.name)
+      const schema = specialistActivation.schema(specialistToolNames)
+      if (schema) tools.push(schema)
+      if (!specialistsPrepared) {
+        specialistsPrepared = true
+        specialistEvidence = await specialistActivation.prepare(
+          typeof turnIntent === 'string' ? turnIntent : '', requirements, specialistToolNames, execution.cwd,
+        )
+        checkAborted()
+      }
+      currentSystem += specialistEvidencePrompt(specialistEvidence)
+    }
+    if (!maltese && !privacyForSession(sessionId) && !execution.origin && !execution.governance?.requireReview
+      && execution.botContextEnabled && typeof turnIntent === 'string') {
+      if (botContextIntent !== turnIntent) {
+        botContextIntent = turnIntent
+        botContextPrompt = await prepareBotContext(turnIntent, $)
+        checkAborted()
+      }
+      if (!privacyForSession(sessionId)) currentSystem += botContextPrompt
+    }
+    $('agent:input:segments', { sessionId, runId: durableRunId, iteration: iterations,
+      ...measureInputSegments({ system: currentSystem, messages, tools }) })
+    $('agent:llm-start', { sessionId, iteration: iterations, messages: providerMessages, tools })
     let nativeBlocked = null;
-    
-    
-    
-    
-    
-    const runtimeControlledCodex = (getConfig()?.llm?.pools ?? []).some(pool =>
-      pool?.enabled && pool.provider === 'codex-cli'
-      && (pool.cli?.execution_mode ?? 'runtime-controlled') === 'runtime-controlled')
-    const turnTools = (execution.scopedTools || runtimeControlledCodex) ? openTurnTools(sessionId, tools, async (name, input) => {
+    // Every Agent model iteration receives its own MCP capability. A provider
+    // may be selected through a specialist, fallback, or account-specific slot,
+    // so inspecting the global pool config can miss the actual CLI process and
+    // leave it with only the session channel (or a broader static MCP catalog).
+    // The capability exposes only this iteration's already-filtered tools;
+    // calls still pass through the same session, specialist, and governance
+    // checks as native Agent tool calls. It is revoked in the finally below.
+    const turnTools = openTurnTools(sessionId, tools, async (name, input) => {
       checkAborted();
       if(nativeBlocked)throw new Error('Turno aguardando autorização.');
       assertExecutionTool({name,input},extendAllowlist(activeSpecialist?.toolsAllowlist, sessionId));
-      coordinator.transition('model-responded', {iteration:iterations,nativeTool:true});
-      coordinator.transition('parsed', {iteration:iterations,nativeTool:true});
       const tc = {id: 'mcp-' + randomUUID(), name, input};
       injectToolSession([tc], sessionId);
       setPrivilegedContext({session_id: sessionId, tool_call: name});
       await pushMessage(sessionId, {role: 'assistant', content: '', tool_calls: [{id:tc.id,type:'function',function:{name,arguments:JSON.stringify(tc.input)}}]});
+      // O callback chega antes de modelGateway.legacy() devolver a resposta
+      // completa. Registre a resposta/parsing parciais antes de executar a
+      // ferramenta, pois executeToolCall começa em `governed`.
+      coordinator.beginNativeTool({ iteration: iterations, toolCallId: tc.id });
       const result = await executeToolCall(tc);
       checkAborted();
       if(result.blocked)nativeBlocked=result;
       else coordinator.transition('model-selected', {iteration:iterations,nativeTool:true});
       if (!result.outcome.ok) throw new Error(result.outcome.error?.message || 'Ferramenta bloqueada.');
       return legacyToolResult(result.outcome);
-    }, abortSignal) : null;
-    const cliOpts = { requireGovernedTools: execution.origin === 'presence', ...(turnTools ? {turnToolsToken: turnTools.token, reportToolsOnly: execution.governance?.requireReview === true} : {}), bagTaskId: durableRuns.get(durableRunId)?.taskId };
+    }, abortSignal);
+    console.info('[agent:turn-tools-trace]', JSON.stringify({ version: TURN_TOOLS_TRACE_VERSION, stage: 'capability-created-associated', sessionId, runId: durableRunId, iteration: iterations, capabilityPresent: Boolean(turnTools?.token), selectedToolNames: tools.filter(tool => ['list_runtime_tools', 'run_runtime_tool'].includes(tool.name)).map(tool => tool.name) }))
+    const cliOpts = { requireGovernedTools: execution.origin === 'presence', turnToolsToken: turnTools.token, reportToolsOnly: execution.governance?.requireReview === true, bagTaskId: durableRuns.get(durableRunId)?.taskId };
     let response
     let iterationProducedOutput = false
     try {
       response = await withRetry(async () => {
         iterationProducedOutput = false
+        if (typeof requirements.override === 'string' && requirements.override.startsWith('logos:')) {
+          return callDeclaredModel($, {
+            override: requirements.override, system: currentSystem, messages: providerMessages, tools, abortSignal,
+          })
+        }
         if (useTokenStream) {
           return callWithSpecialistFallback(opts => modelGateway.legacy({ ...opts, mode: 'stream' }), {
             system: currentSystem, messages: providerMessages, tools, requirements, abortSignal, sessionId, cwd: execution.cwd, cliOpts,
@@ -2084,8 +2306,8 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
               iterationProducedOutput = true
               if (onProgress) onProgress({ type: 'token', text: delta })
             },
-            
-            
+            // Eventos estruturados do claude-cli em modo stream (reasoning/tool-steps)
+            // — repassados pra UI mostrar as etapas do Claude "acontecendo".
             onProgress: (evt) => {
               if (abortSignal?.aborted) return
               if (evt.type === 'tool-step' || evt.type === 'tool-result' || evt.type === 'reasoning') iterationProducedOutput = true
@@ -2125,17 +2347,17 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       return content;
     }
 
-    response = revealModelResponse(response, privacy)
+    response = revealModelResponse(response, maltese)
     $('agent:llm-end', { sessionId, iteration: iterations, response });
     coordinator.transition('model-responded', { iteration: iterations, model: response?.model, provider: response?.provider })
-    
-    
-    
-    
-    
+    // O `agent:token:usage` é disparado fire-and-forget pelo llm.js; o hook do
+    // agent (hooks/index.js) soma no turn_usage de forma síncrona na primeira
+    // linha. Uma microtask basta para garantir que esse addTurnUsage já rodou
+    // antes de lermos o acumulado — sem isso o custo desta iteração sairia
+    // zerado (corrida entre o hook e o getTurnUsage abaixo).
     await Promise.resolve()
-    
-    
+    // Custo/tokens acumulados até esta iteração — a UI mostra o custo
+    // crescendo ao vivo na bolha, em vez de só no fim do turno.
     if (onProgress) {
       const usage = getTurnUsage(sessionId)
       if (usage) onProgress({ type: 'usage', usage })
@@ -2146,8 +2368,8 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     try {
       parsed = parseResponse(response)
       coordinator.transition('parsed', { iteration: iterations, toolCallCount: parsed.tool_calls?.length || 0 })
-      
-      
+      // Identificador do modelo: quem respondeu de fato (depois de pool,
+      // chain de fallback e ELM) — a UI carimba isso na bolha da resposta.
       if (parsed.model) {
         _resolvedModels.set(sessionId, { model: parsed.model, provider: parsed.provider, source: requirements.override ? 'override' : 'auto' })
         if (onProgress) onProgress({ type: 'model', model: parsed.model, provider: parsed.provider, source: requirements.override ? 'override' : 'auto' })
@@ -2162,49 +2384,49 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         role: 'user',
         content: "A resposta da LLM foi inválida (erro de parsing). Por favor, resuma a conversa do meu penúltimo ao último ponto que funcionou, no mesmo idioma que minhas mensagens, e continue de onde parou."
       })
-      
+      // Checkpoint de reconexão: histórico em disco cobre tudo até aqui
       if (onProgress) onProgress({ type: 'commit' })
       coordinator.transition('checkpointed', { phase: 'parse-failed', iteration: iterations, error: e.message })
       continue
     }
 
-    
-    
-    
-    
-    
-    
+    // A tool call always requires another model iteration, even when a
+    // provider incorrectly reports `finish_reason: "stop"` alongside it.
+    // Some OpenAI-compatible models emit a visible preamble ("vou consultar…")
+    // and the function call in the same message, but mark the message as stop.
+    // Treating that as final makes Agent answer before it has seen the tool
+    // result. `tool_calls` is the authoritative continuation signal here.
     if (parsed.tool_calls.length === 0) {
       let finalText = (parsed.text ?? '').trim();
 
-      
-      
-      
-      
+      // Um provider pode ignorar a instrução de recuperação e responder só
+      // "já"/"feito" depois de uma tool cujo resultado foi perdido. Não
+      // deixamos essa confirmação sem evidência chegar ao usuário. Mantemos a
+      // resposta do modelo quando ela já reconhece claramente a interrupção.
       if (requiresInterruptedToolDisclosure
         && !/(interrompid|indispon[ií]vel|desconhecid|n[aã]o consegui|n[aã]o foi poss[ií]vel|falh)/i.test(finalText)) {
         finalText = 'Não consegui confirmar o resultado de uma operação interrompida. O estado pode estar incompleto; preciso verificá-lo antes de afirmar que foi concluída.'
       }
 
-      
-      
+      // Texto visível vazio: modelo pode ter posto tudo em <think>. Aproveita o
+      // reasoning/cot como resposta antes de re-perguntar ou cair no fallback.
       if (finalText.length < 1) {
         const salvaged = salvageFromReasoning(parsed);
         if (salvaged) finalText = salvaged;
       }
 
-      
-      
+      // Ainda vazio: re-pede resposta FORA de <think>. Limita a 2 tentativas
+      // pra não loopar até maxIterations quando o modelo insiste em think-only.
       if (finalText.length < 1 && emptyRetries < 2) {
         emptyRetries++;
         $('agent:generation-short', { sessionId, iteration: iterations, text: finalText });
 
         await persistAssistantResponse(response, sessionId);
         await pushMessage(sessionId, {
-          role: 'user',
+          role: 'user', agentEvidenceInternal: true,
           content: "Sua última resposta veio vazia (conteúdo todo dentro de <think> ou sem texto visível). Responda agora ao usuário com o resultado final em texto normal, FORA de qualquer bloco <think>, no mesmo idioma das mensagens dele. Use StructuredInput, Markmap, D2 ou Tabelas MD se ajudar."
         });
-        
+        // Checkpoint de reconexão: histórico em disco cobre tudo até aqui
         if (onProgress) onProgress({ type: 'commit' });
 
         iterations++;
@@ -2219,9 +2441,9 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       await persistAssistantResponse(response, sessionId);
       durableRuns.checkpoint(durableRunId, { phase: 'assistant-final', iteration: iterations })
 
-      
-      
-      
+      // Título automático da sessão a cada X mensagens (core/session_title.js).
+      // Fire-and-forget de propósito: é enfeite de lista, não pode atrasar nem
+      // derrubar a resposta que o usuário já está esperando.
       maybeTitleSession(sessionId, callLLM)
         .then(title => { if (title) notifySessionsUpdated('titled', sessionId) })
         .catch(() => {})
@@ -2229,7 +2451,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       const pending = getPendingReset()
       if (pending) { clearPendingReset(); executeReset(pending.reason) }
 
-      
+      // ─── Metacore: aprender com o sucesso ───────────────────────────────
       try {
         const toolCalls = getMessages(sessionId)
           .filter(m => m.role === 'assistant' && Array.isArray(m.tool_calls))
@@ -2246,7 +2468,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       } catch (e) {
         console.warn('[Metacore] learnTemplate falhou:', e.message)
       }
-      
+      // ───────────────────────────────────────────────────────────────────
       $('agent:success', { sessionId, iteration: iterations, text: finalText || '[done]' });
       $('agent:outcome', {
         sessionId, runId: durableRunId, turnId: turnContext.turnId,
@@ -2254,6 +2476,10 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         outcomes: turnOutcomes,
       })
       coordinator.transition('finalized', { iteration: iterations, reason: 'assistant-final' })
+      if (evidence && evidenceStart >= 0 && evidenceActive() && !abortSignal?.aborted) {
+        try { await evidence.record(durableRunId, getMessages(sessionId).slice(evidenceStart)) }
+        catch { console.warn('[Agent] Não foi possível concluir a revisão de evidências da tarefa.') }
+      }
 
       return finalText;
     }
@@ -2267,13 +2493,13 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
         role: 'user',
         content: "[ReAct Insert] You got stuck in a loop and used the same tool repeatedly. Summarize the session (conversation history) from my second-to-last message to the most recent, using the same language as my previous messages. Return only the progress (if any) and options on how to continue (if applicable), using StructuredInput, Markmap (preferred), and D2. [/ReAct Insert]"
       });
-      
+      // Checkpoint de reconexão: histórico em disco cobre tudo até aqui
       if (onProgress) onProgress({ type: 'commit' });
 
       continue;
-      
-      
-      
+      // const pending = getPendingReset()
+      // if (pending) { clearPendingReset(); executeReset(pending.reason) }
+      // return watchdogHit
     }
 
     if (onProgress) {
@@ -2281,7 +2507,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
       onProgress({ label: `${labels}...`, reasoning: parsed.reasoning ?? null, iteration: iterations, max: maxIterations })
     }
 
-    
+    // Resumir?
     if (parsed.reasoning) {
       const prompt = `
       Você é um destilador de memória para um agente autônomo.
@@ -2330,33 +2556,33 @@ Responda ESTRITAMENTE no seguinte formato JSON:
 
     await persistAssistantResponse(response, sessionId)
     durableRuns.checkpoint(durableRunId, { phase: 'assistant-tools-persisted', iteration: iterations })
-    
-    
+    // Checkpoint de reconexão: o texto streamado desta iteração acabou de ser
+    // persistido — eventos após este commit são o estado parcial não-salvo.
     if (onProgress) onProgress({ type: 'commit' })
 
-    
-    
+    // A sessão do chat é autoridade de execução, não um argumento da LLM.
+    // Injeta-a igualmente em calls nativas e no invólucro run_runtime_tool.
     injectToolSession(parsed.tool_calls, sessionId)
 
-    
-    
-    
+    // Uma confirmação pendente é uma barreira de segurança: chamadas
+    // posteriores do mesmo lote só podem ser avaliadas em outro turno, após
+    // a decisão vinculada ser resolvida pelo StructuredInput.
     let pendingConfirmation = null
     const iterationOutcomes = []
     for (const tc of parsed.tool_calls) {
       checkAborted()
-      
-      
-      
-      
+      // Providers HTTP devolvem tool_calls para o loop do Agent, ao contrário
+      // do Codex/Claude CLI, que as executam internamente. Publique o início
+      // antes da execução para que a timeline consiga representar ambos os
+      // caminhos com o mesmo contrato.
       onProgress?.({ type: 'tool-step', name: tc.name, input: tc.input, toolCallId: tc.id })
       setPrivilegedContext({ session_id: sessionId, tool_call: tc.name })
       const { blocked, confirmation, outcome } = await executeToolCall(tc)
       if (outcome) iterationOutcomes.push(outcome)
-      
-      
-      
-      
+      // O resultado completo já foi persistido e será enviado ao modelo na
+      // próxima iteração. Também o publica no canal de progresso para que a
+      // UI não mostre apenas "executando tool" e depois salte diretamente
+      // para a resposta final.
       if (onProgress && outcome) {
         let preview
         try {
@@ -2373,12 +2599,12 @@ Responda ESTRITAMENTE no seguinte formato JSON:
       }
     }
 
-    
-    
-    
-    
-    
-    
+    // Governança pediu confirmação: encerra o turno AGORA e devolve o
+    // StructuredInput numa mensagem assistant. O evento 'done' roda
+    // processAssistantMessage() sobre esse texto, extrai o bloco ```thinkiac e
+    // renderiza o formulário de Aprovar/Negar (que carrega o governanceDecisionId).
+    // Ao resolver, onStructuredSend() persiste a decisão e reenvia a sessão,
+    // então claimApprovedAction() retoma a mesma tool call de forma determinística.
     if (pendingConfirmation) {
       const block = '```thinkiac\n' + JSON.stringify(pendingConfirmation) + '\n```'
       const content = `${await confirmationIntro(pendingConfirmation)}\n\n${block}`
@@ -2393,9 +2619,9 @@ Responda ESTRITAMENTE no seguinte formato JSON:
       coordinator.transition('finalized', { iteration: iterations, reason: 'waiting-approval' })
       return content
     }
-    
+    // ────────────────────────────────────────────────────────────────────
 
-    
+    // ─── Metacore: observe a iteração ───────────────────────────────────
     try {
       const evaluation = outcomeEvaluator.evaluate(iterationOutcomes)
       const iterationErrors = iterationOutcomes.filter(outcome => !outcome.ok).map(outcome => outcome.error)
@@ -2414,7 +2640,7 @@ Responda ESTRITAMENTE no seguinte formato JSON:
     } catch (e) {
       console.warn('[Metacore] observe falhou:', e.message)
     }
-    
+    // ─────────────────────────────────────────────────────────────────────
     if (meta.shouldReflect()) {
       const reflection = await meta.reflect()
       $('agent:reflection', { sessionId, iteration: iterations, reflection });
@@ -2443,27 +2669,27 @@ Responda ESTRITAMENTE no seguinte formato JSON:
   return finalMsg
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// export async function runProactiveTick() {
+//   await boot()
+//   const sessionId = 'proactive'
+//   const allTasks = getScheduledTasks()
+//   if (!allTasks.length) return 'Nenhuma tarefa agendada.'
+//   const tickMinutes = getSchedulerConfig().tick_minutes ?? 30
+//   const now = nowInTz()
+//   const dueTasks = getDueTasks(allTasks, now, tickMinutes)
+//   if (!dueTasks.length) { console.log(`[Agent] Tick @ ${nowLabel()} — nenhuma tarefa devida.`); return 'Nothing due.' }
+//   console.log(`[Agent] Tick @ ${nowLabel()} — ${dueTasks.length} tarefa(s) devida(s).`)
+//   await compressFacts(callLLM)
+//   await compressIfNeeded(sessionId, callLLM)
+//   const taskStr = dueTasks.map(t => `- ${JSON.stringify(t)}`).join('\n')
+//   const prompt = `Horario atual: ${nowLabel()}\nDia: ${dowLabel()}\n\nTarefas devidas:\n${taskStr}\n\nExecute cada tarefa. Envie resultados via notify(). Seja conciso.`
+//   await pushMessage(sessionId, { role: 'user', content: prompt })
+//   const system = await buildSystem(getSummaryContext(sessionId), sessionId, true)
+//   const result = await agentLoop(system, sessionId, null)
+//   const isNothingDue = !result || result === 'Nothing due.' || result.toLowerCase().includes('nothing due')
+//   if (!isNothingDue) await sendProactive(`[Agent Proactive]\n${result}`)
+//   return result
+// }
 
 const WATCHDOG_EXACT_THRESHOLD = 3
 const WATCHDOG_TOOL_THRESHOLD = 15
@@ -2484,9 +2710,9 @@ class SessionWatchdog {
       }
       const toolCount = (this.toolCalls.get(tc.name) || 0) + 1
       this.toolCalls.set(tc.name, toolCount)
-      
-      
-      
+      // if (toolCount >= WATCHDOG_TOOL_THRESHOLD) {
+      //   return `Loop detectado: "${tc.name}" chamado ${toolCount}x neste ciclo. Abortando.`
+      // }
     }
     return null
   }

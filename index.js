@@ -29,8 +29,8 @@ const { getProxy } = require('logos')
 const { authorize } = require('../auth/permissions.cjs')
 
 const PKG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
-
-
+// A raiz automática deve seguir a instalação do Runtime, não o diretório
+// incidental usado pelo supervisor ao iniciar o processo.
 const workspaceResolver = createWorkspaceResolver(workspaceRootsFromModule(import.meta.url))
 
 export async function inferenceCapabilities(payload = {}) {
@@ -44,9 +44,9 @@ export async function inferenceRun(payload = {}) {
     return runInference(payload, (event, value) => $(event, value))
 }
 
-
-
-
+// FIX: removido prefixo "agent/" — o runtime já prepende o folder name (agent)
+// Antes: @register_router agent/chat → URL final /agent/agent/chat ❌
+// Agora: @register_router chat        → URL final /agent/chat          ✅
 
 export async function chat(req) {
     /**
@@ -56,7 +56,7 @@ export async function chat(req) {
     const { message, session_id = 'default' } = req.body ?? {}
     if (!message) return { status: 400, data: { error: '`message` is required' } }
     try {
-        
+        // Notifica outros packages (ex: Reflexo) sobre a mensagem recebida
         await $('agent:message', { message, sessionId: session_id }).catch(() => {});
 
         const workspace = await resolveWorkspaceSelection(workspaceResolver, getSessionWorkspace(session_id))
@@ -111,15 +111,17 @@ export async function sessionModelGet(req) {
      * @method GET
     */
     const { session_id = 'default' } = req.query ?? {}
-    
-    
-    
-    
-    
-    
-    
-    
-    try { return { data: { ...getSessionModel(session_id), catalog: await getFreshModelCatalog() } } }
+    try {
+        // A Inputbar precisa do mesmo catálogo fresco usado pelo roteamento.
+        // `models:picker` não é um evento obrigatório e, quando não há um
+        // fornecedor registrado, retornava uma lista vazia apesar de existirem
+        // modelos disponíveis no Runtime.
+        const catalog = await getFreshModelCatalog()
+        const accesses = catalog.accesses ?? []
+        const state = getSessionModel(session_id)
+        const model = accesses.some(access => access.id === state.model) ? state.model : null
+        return { data: { ...state, model, catalog } }
+    }
     catch (e) { return { status: 500, data: { error: e.message } } }
 }
 
@@ -138,16 +140,16 @@ export async function toolsList(req) {
      * @register_router tools
      * @method GET
      */
-    
-    
-    
-    
-    
-    
-    
+    // Mesma união que o agentLoop usa de fato (ver core/agent.js): BUILTIN_SCHEMAS
+    // já carrega os builtins fixos + o que injectRuntimeTools() injetou de outros
+    // pacotes (discoverRuntimeTools) durante o boot/turnos. listToolSchemas() por
+    // si só é só o registro interno de tools "sandbox"/"permanent" criadas pela
+    // própria agent (create_tool) — quase sempre vazio, e devolver só ele aqui
+    // fazia qualquer consumidor externo (ex.: allowlist de especialistas) achar
+    // que o runtime não tem tools nenhuma.
     try {
-        
-        
+        // A descoberta é a fonte canônica: ela informa o folder do pacote
+        // mesmo antes de um turno do Agent injetar a tool em BUILTIN_SCHEMAS.
         const discoveredRuntimeTools = await discoverRuntimeTools()
         const runtimeByName = new Map(discoveredRuntimeTools.map(tool => [tool.name, tool]))
         const runtimeTools = listToolSchemas().filter(t => t.mode !== 'builtin')
@@ -155,6 +157,7 @@ export async function toolsList(req) {
         const tools = [
             ...discoveredRuntimeTools.map(tool => ({
                 name: tool.name,
+                title: tool.title ?? tool.annotations?.title ?? null,
                 description: tool.description,
                 input_schema: tool.parameters,
                 package: tool.package,
@@ -166,8 +169,8 @@ export async function toolsList(req) {
             })),
             ...runtimeTools.map(tool => ({ ...tool, package: tool.package ?? 'agent' })),
         ].filter(t => {
-            
-            
+            // A allowlist é por nome, logo uma tool não pode ficar em dois
+            // grupos e induzir uma seleção ambígua.
             if (seen.has(t.name)) return false
             seen.add(t.name)
             if (!t.requiredPermission) return true
@@ -243,8 +246,8 @@ export async function listModels() {
      * @register_tool listModels
      * @description Lista modelos por acesso com capacidades, estado operacional e evidências atuais.
      */
-    
-    
+    // Fresco: a tool é usada pra decidir roteamento, e a lista de modelos locais
+    // (ollama) muda por fora do processo.
     return await getFreshModelCatalog()
 }
 

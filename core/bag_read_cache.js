@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto'
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const version = s => [s.dev, s.ino, s.size, s.mtimeNs, s.ctimeNs].join(':')
 
-
-
-
+// Caller must authorize the path on EVERY call, before entering this cache.
+// Revalidation reads the bytes: this saves decoding and enables context dedupe,
+// not filesystem I/O. No raw file content is persisted here.
 export class BagReadCache {
   constructor({ maxBytes = 8 * 1024 * 1024, maxEntryBytes = 1024 * 1024 } = {}) {
     this.maxBytes = maxBytes

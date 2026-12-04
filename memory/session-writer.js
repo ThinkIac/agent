@@ -9,10 +9,12 @@ export class SessionWriter {
         this.versions = new Map();
         this.committed = new Map();
         this.pending = new Map();
+        this.removed = new Set();
     }
     path(id) { return join(this.directory, `${id}.json`); }
     next(id) { const version = (this.versions.get(id) || 0) + 1; this.versions.set(id, version); return version; }
     writeSync(session) {
+        if (!session.id || this.removed.has(session.id)) return false;
         const version = this.next(session.id);
         mkdirSync(this.directory, { recursive: true });
         const target = this.path(session.id);
@@ -21,10 +23,12 @@ export class SessionWriter {
             writeFileSync(temporary, JSON.stringify(session, null, 2), 'utf8');
             renameSync(temporary, target);
             this.committed.set(session.id, version);
+            return true;
         } finally { try { unlinkSync(temporary); } catch {} }
     }
     write(session) {
         const id = session.id;
+        if (!id || this.removed.has(id)) return Promise.resolve();
         const version = this.next(id);
         const content = JSON.stringify(session, null, 2);
         const write = async () => {
@@ -34,8 +38,8 @@ export class SessionWriter {
             const temporary = `${target}.${randomUUID()}.tmp`;
             try {
                 await fs.writeFile(temporary, content, 'utf8');
-                
-                
+                // Check and rename together on the JS thread. A synchronous
+                // legacy save/delete cannot race between them and be overwritten.
                 if ((this.committed.get(id) || 0) < version) {
                     renameSync(temporary, target);
                     this.committed.set(id, version);
@@ -47,6 +51,10 @@ export class SessionWriter {
         const cleanup = () => { if (this.pending.get(id) === result) this.pending.delete(id); };
         result.then(cleanup, cleanup);
         return result;
+    }
+    removeSync(id) {
+        this.deleteSync(id);
+        this.removed.add(id);
     }
     deleteSync(id) {
         const version = this.next(id);

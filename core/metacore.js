@@ -1,16 +1,16 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
+// packages/agent/core/metacore.js
+// N3 — Metacore: Observação ativa do Executor com emissão de comandos
+//
+// Diferente do Metacognition (logger passivo), o Metacore:
+// 1. OBSERVA o Executor a cada iteração sem interferir
+// 2. DETECTA padrões: loops, falhas consecutivas, estagnação
+// 3. EMITE comandos que o Executor lê no início da próxima iteração
+// 4. APRENDE entre sessões: similaridade de objetivos gera hints
+// 5. AUTO-APRENDE: gera hints automaticamente de iterações bem-sucedidas
+// 6. CONSOLIDA: mescla hints similares para evitar duplicação
+// 7. PODA: remove hints não utilizados periodicamente
+//
+// Metacore NÃO TEM TOOLS — só observa e orienta.
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
@@ -21,7 +21,7 @@ const PKG_DIR = dirname(fileURLToPath(import.meta.url))
 const DATA_DIR = join(PKG_DIR, '..', 'data')
 const BAG_FILE = join(DATA_DIR, 'metacore-bag.json')
 
-
+// ── Bag Global Persistente ──────────────────────────────────────────────────
 
 function ensureDataDir() {
   if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true })
@@ -55,7 +55,7 @@ function getDefaultBag() {
   }
 }
 
-
+// ── Tenta disparar evento runtime de forma segura (sem await) ──────────────
 
 function fireEvent(name, payload) {
   try {
@@ -65,7 +65,7 @@ function fireEvent(name, payload) {
   } catch {}
 }
 
-
+// ── Classe Metacore ─────────────────────────────────────────────────────────
 
 class Metacore {
   constructor() {
@@ -84,7 +84,7 @@ class Metacore {
     }
   }
 
-  
+  // ── API Pública ───────────────────────────────────────────────────────────
 
   /**
    * Chamado pelo Executor ao final de cada iteração.
@@ -148,12 +148,12 @@ class Metacore {
     this._recordSessionStats(sessionId, data)
     this._observeCount++
 
-    
+    // Auto-aprendizado: gera hints automaticamente
     if (this._observeCount % this.config.autoLearnInterval === 0 && madeProgress && state.totalSuccesses > 2) {
       await this._autoLearn(data, state)
     }
 
-    
+    // Auto-prune + consolidação periódica
     if (this._observeCount % this.config.autoPruneInterval === 0) {
       this.pruneOldHints()
       this._consolidateHints()
@@ -220,7 +220,7 @@ class Metacore {
 
     let command = null
 
-    
+    // Padrão 3: Estagnação (≥5 sem progresso)
     if (!command && state.noProgressCount >= this.config.noProgressThreshold) {
       command = {
         action: 'pause',
@@ -233,7 +233,7 @@ class Metacore {
       fireEvent('metacore:pattern-detected', { sessionId, pattern: 'stagnation', noProgressCount: state.noProgressCount, command: command.reason })
     }
 
-    
+    // Padrão 2: Falhas consecutivas (≥3)
     if (!command && state.consecutiveFailures >= 3) {
       command = {
         action: 'reorient',
@@ -246,8 +246,8 @@ class Metacore {
       fireEvent('metacore:pattern-detected', { sessionId, pattern: 'failure_cascade', consecutiveFailures: state.consecutiveFailures, command: command.reason })
     }
 
-    
-    
+    // Padrão 1: Loop de tool (mesma tool 3x)
+    // Usa toolSequence (acumulado) em vez de lastToolCalls (só última iteração)
     const recentTools = state.toolSequence.slice(-10)
     if (recentTools.length > 0) {
       const toolCounts = {}
@@ -291,7 +291,7 @@ class Metacore {
     let bestScore = 0
     const wordMatchCandidates = []
 
-    
+    // Passo 1: Matching por palavras + tools (rápido)
     for (const hint of bag.crossSessionHints) {
       let score = 0
 
@@ -321,7 +321,7 @@ class Metacore {
       }
     }
 
-    
+    // Passo 2: Se matching de palavras falhou mas há overlap de tools, tenta LLM
     if (!bestMatch && wordMatchCandidates.length > 0 && this.config.useLlmMatching && objective) {
       bestMatch = await this._llmMatch(objective, wordMatchCandidates, currentTools)
     }
@@ -401,7 +401,7 @@ class Metacore {
 
     const now = new Date().toISOString()
 
-    
+    // Tenta consolidar com hint existente similar
     const existingSimilar = bag.crossSessionHints.find(h => {
       if (h.signature === signature) return true
       if (toolsUsed.length >= 2 && h.tools) {
@@ -482,7 +482,7 @@ class Metacore {
     saveBag(bag)
   }
 
-  
+  // ── Métodos Internos ──────────────────────────────────────────────────────
 
   _learnPattern(pattern) {
     const bag = loadBag()

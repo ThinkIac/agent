@@ -4,16 +4,16 @@ import { __testables } from '../llm/llm.js'
 
 const { textFromCliNdjson } = __testables
 
-
-
-
-
-
-
-
-
-
-
+// Regressão: o Chat com Claude Code às vezes respondia com o protocolo NDJSON
+// inteiro no lugar do texto — incluindo os blocos `tool_use` com o input
+// completo ("vazamento de tool calls"). A causa era o fallback `|| stdout` em
+// runCliProvider: um turno que termina com `result:""` (legítimo — o modelo
+// gastou o turno em thinking/tools, ou falou pelo say_to_user do MCP) produzia
+// texto final vazio e, como "" é falsy, o `||` caía no stdout cru.
+//
+// O fixture abaixo é o formato real capturado numa sessão que vazou
+// (--output-format stream-json do claude-cli, turno com is_error:false e
+// result:"").
 const LEAKED_TURN = [
   '{"type":"system","subtype":"init","cwd":"/root/.agent/cli-workspaces/orbit-x","session_id":"c42b5077","tools":[],"model":"claude-fable-5"}',
   '{"type":"stream_event","event":{"type":"message_start","message":{"role":"assistant","content":[]}}}',
@@ -41,7 +41,7 @@ test('o texto do evento result é a palavra final', () => {
     '{"type":"assistant","message":{"content":[{"type":"text","text":"Olá"}]}}',
     '{"type":"result","subtype":"success","result":"Olá, tudo certo."}',
   ].join('\n')
-  
+  // Não concatena result + blocos assistant: o result já repete o texto deles.
   assert.equal(textFromCliNdjson(ndjson), 'Olá, tudo certo.')
 })
 

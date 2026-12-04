@@ -1,19 +1,19 @@
-
-
-
+// runtime_bridge.js — ponte entre Agent e os outros packages do runtime
+// Cache inteligente: invalida apenas quando arquivos .js mudam (mtime).
+// Suporta Hot-Reloading via cache-busting dinâmico.
 
 import { join, dirname, resolve } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { existsSync, readdirSync, statSync, readFileSync } from 'fs'
 import { createRequire } from 'module'
-import { evaluateAction } from '../../governance/service.js'
-import { isReadOnly } from '../../governance/lib/engine.js'
+import { evaluateAction } from '../../cognitive-governance/service.js'
+import { isReadOnly } from '../../cognitive-governance/lib/engine.js'
 import { withRuntimeExecutionContext, getRuntimeExecutionContext } from './runtime_execution_context.js'
 
 const PKG_DIR = dirname(fileURLToPath(import.meta.url))
 const AGENT_DIR = resolve(PKG_DIR, '..')
-const PROJECT_DIR = resolve(PKG_DIR, '..', '..', '..')  
-const PACKAGES_DIR = join(PROJECT_DIR, 'packages')        
+const PROJECT_DIR = resolve(PKG_DIR, '..', '..', '..')  // → thinkiac/
+const PACKAGES_DIR = join(PROJECT_DIR, 'packages')        // → thinkiac/packages/
 const MODULES_DIR = join(PROJECT_DIR, '..', '..')
 const require = createRequire(import.meta.url)
 const { requiredToolPermission } = require('../../auth/discovery_permissions.cjs')
@@ -22,20 +22,20 @@ function packageManifest(pkgPath) {
   try { return JSON.parse(readFileSync(join(pkgPath, 'package.json'), 'utf8')) } catch { return null }
 }
 
+// ── Cache state ───────────────────────────────────────────────────────────────
 
+let _tools = null   // [{ package, name, description, parameters, _call }]
+let _routes = null   // [{ package, path, method, handler }]
+let _contexts = null   // [{ package, name, priority, ttl, call }]
+let _mtimeHash = null   // string — hash dos mtimes
+let _salt = Date.now() // Salt para forçar recarregamento no import()
 
-let _tools = null   
-let _routes = null   
-let _contexts = null   
-let _mtimeHash = null   
-let _salt = Date.now() 
-
-
+// ── mtime fingerprint ─────────────────────────────────────────────────────────
 
 function computeMtimeHash() {
   if (!existsSync(PACKAGES_DIR)) return ''
   const parts = []
-  
+  // Agora varre TUDO, incluindo 'agent'
   const dirs = readdirSync(PACKAGES_DIR).sort()
 
   for (const dir of dirs) {
@@ -57,21 +57,21 @@ function isCacheValid() {
   if (!_tools || !_routes || !_contexts) return false
   const current = computeMtimeHash()
   const valid = current === _mtimeHash
-  if (!valid) _salt = Date.now() 
+  if (!valid) _salt = Date.now() // Atualiza o salt se algo mudou
   return valid
 }
 
-
+// ── Runtime registry loader ───────────────────────────────────────────────────
 
 async function getRuntimeRegistry() {
   try {
-    
-    
-    
-    
-    
-    
-    
+    // Runtime único: logos (v2). O antigo runtime-js foi removido. logos já
+    // gerencia seu próprio cache mtime-fingerprinted (scanCache) e nunca desce
+    // em node_modules nem em dirs iniciados com "." (kernel/scan.ts) — por isso
+    // não precisamos mais do cache-busting via `?update=` aqui.
+    //
+    // @register_context não existe no v2 (nenhum package o usa há tempos), então
+    // registerContexts é um no-op — discoverRuntimeContexts já retornava [] antes.
     const rt = await import('logos')
 
     return {
@@ -84,12 +84,12 @@ async function getRuntimeRegistry() {
   }
 }
 
+// ── Discovery ─────────────────────────────────────────────────────────────────
 
-
-
-
-
-
+// Timeout por pacote na descoberta: um pacote cujo import trave (await pendurado,
+// top-level await em recurso indisponível) segurava TODO o catálogo para sempre —
+// era a causa de "as tools não carregam nunca". Com o race, o pacote lento é
+// pulado (com aviso) e o restante do catálogo carrega normalmente.
 const PKG_DISCOVERY_TIMEOUT_MS = 8000
 function withTimeout(promise, ms, label) {
   let timer
@@ -100,9 +100,9 @@ function withTimeout(promise, ms, label) {
 }
 
 export async function discoverRuntimeTools() {
-  
-  
-  
+  // Providers MCP são configuráveis em tempo de execução. As tools estáticas
+  // permanecem cacheadas por mtime, mas a camada virtual é lida a cada catálogo
+  // para uma sincronização recém-feita aparecer no Agent e nos Flows sem reload.
   if (isCacheValid()) {
     const { discoverMcpTools } = await import('../mcp_providers.js')
     return [..._tools, ...discoverMcpTools()]
@@ -121,6 +121,7 @@ export async function discoverRuntimeTools() {
         allTools.push({
           package: dir,
           name: tool.name,
+          title: tool.title ?? tool.annotations?.title ?? null,
           description: tool.description ?? null,
           parameters: tool.parameters ?? { type: 'object', properties: {} },
           reach: tool.reach || 'auto',
@@ -198,7 +199,7 @@ export async function discoverRuntimeContexts() {
   return _contexts
 }
 
-
+// ── Invocation ────────────────────────────────────────────────────────────────
 
 /**
  * A ausência de uma sessão só é aceitável para consultas demonstravelmente
@@ -222,9 +223,9 @@ export async function invokeRuntimeTool(packageName, toolName, args = {}, govern
   }
   const needsGovernance = requiresRuntimeGovernance(packageName, toolName, args)
 
-  
-  
-  
+  // Chamadores externos não podem executar uma mutação sem identidade. O
+  // marcador `alreadyGoverned` só é usado pelo dispatcher do agentLoop, após a
+  // decisão do mesmo turno; ele evita criar uma segunda decisão para a ação.
   if (needsGovernance && !governance?.sessionId) {
     const error = new Error('AÇÃO BLOQUEADA: a tool mutável exige sessionId rastreável.')
     error.code = 'GOVERNANCE_SESSION_REQUIRED'
@@ -260,14 +261,14 @@ export async function invokeRuntimeTool(packageName, toolName, args = {}, govern
     throw new Error(`Tool "${toolName}" (package: ${tool.package}) não tem implementação invocável.`)
   }
 
-  
-  
-  
+  // O contexto é interno ao processo: tools nunca o recebem como argumento.
+  // Assim, uma tool composta pode herdar uma autorização já validada, sem que
+  // um cliente consiga fabricá-la em JSON.
   signal?.throwIfAborted()
   return await withRuntimeExecutionContext({ ...governance, signal }, () => tool._call(args))
 }
 
-
+// ── Compact discovery guide for system prompt ────────────────────────────────
 
 export function buildRuntimeCatalogGuide() {
   return [

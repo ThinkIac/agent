@@ -5,9 +5,9 @@ import { callSTT } from '../llm/llm2.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-
-
-
+// Recebe áudio do InputBar diretamente pelo provider configurado. Esta rota é
+// parte do Agent; não depende do antigo app Talk só para manter o microfone.
+// A cópia em uploads/ é mantida para diagnóstico de falhas e auditoria.
 export async function transcribe(req) {
   /**
    * @register_router transcribe

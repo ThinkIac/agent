@@ -1,5 +1,5 @@
-
-
+// Opt-in integration checks: AGENT_CODEX_LIVE_TEST=1 node --test llm/codex_live.test.js
+// Requires a logged-in Codex; creates and removes only temporary probe directories.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises'

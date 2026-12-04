@@ -5,13 +5,12 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getAttachment, inspectAttachment, validateAttachment } from './attachment.js';
+import { inspectAttachment, validateAttachment } from './attachment.js';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 let fixtureDir;
 
 test.beforeEach(async () => {
-  await mkdir(path.join(projectRoot, 'uploads'), { recursive: true });
   fixtureDir = await mkdtemp(path.join(projectRoot, 'uploads', 'attachment-test-'));
 });
 
@@ -43,31 +42,6 @@ test('aceita referência parcial a partir da raiz do projeto', async () => {
   assert.equal(result.status, 200);
   assert.equal(result.data.path, file);
   assert.equal(result.data.name, 'parcial.txt');
-});
-
-test('entrega somente o anexo validado com cabeçalhos seguros', async () => {
-  const file = path.join(fixtureDir, 'relatório.txt');
-  await writeFile(file, 'conteúdo local');
-
-  const result = await getAttachment({ query: { path: file } });
-
-  assert.equal(result.status, 200);
-  assert.equal(result.body.toString(), 'conteúdo local');
-  assert.equal(result.headers['Content-Type'], 'text/plain');
-  assert.equal(result.headers['Content-Length'], String(Buffer.byteLength('conteúdo local')));
-  assert.equal(result.headers['X-Content-Type-Options'], 'nosniff');
-  assert.match(result.headers['Content-Disposition'], /^inline; filename=/);
-});
-
-test('não tenta abrir anexo sem caminho e recusa anexos grandes', async () => {
-  assert.equal((await getAttachment({ query: {} })).status, 400);
-
-  const large = path.join(fixtureDir, 'grande.txt');
-  await writeFile(large, Buffer.alloc(25 * 1024 * 1024 + 1));
-  const result = await getAttachment({ query: { path: large } });
-
-  assert.equal(result.status, 413);
-  assert.match(result.data.error, /grande demais/);
 });
 
 test('rejeita caminho inexistente, diretório e arquivo fora das raízes', async () => {

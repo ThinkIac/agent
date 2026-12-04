@@ -1,20 +1,20 @@
+// text_tool_protocol.js — Protocolo de tools em texto + achatamento de
+// system+histórico num único prompt de texto.
+//
+// Extraído de llm.js (era messagesToPrompt(), usado só pelo modo `cli`) porque
+// tanto os binários `cli` quanto o provider `maritaca`
+// (llm/providers/maritaca.js) precisam exatamente da mesma lógica: essas APIs
+// só aceitam um texto por turno (não uma lista de mensagens estruturada) e não
+// têm function-calling nativo — as tools são simuladas via a convenção de
+// blocos ```tool_call``` no prompt.
+//
+// Por isso a convenção de tools (buildCliToolsPreamble/extractCliToolCalls) e o
+// achatamento (flattenToPrompt) vivem aqui, compartilhados entre llm.js (modo
+// cli) e providers/maritaca.js — sem import circular, já que ambos só importam
+// deste módulo. O preâmbulo entra no flatten já pronto como string
+// (`extraPreamble`).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Regex dos blocos de chamada de ferramenta. `g` + captura do corpo JSON.
 const CLI_TOOL_CALL_RE = /```tool_call\s*([\s\S]*?)```/g
 
 /**
@@ -86,8 +86,8 @@ export function flattenToPrompt(system, messages, extraPreamble = '') {
   for (const m of messages ?? []) {
     let content = typeof m.content === 'string' ? m.content : JSON.stringify(m.content)
     if (m.role === 'assistant') {
-      
-      
+      // Re-serializa tool_calls que o próprio modelo emitiu num turno anterior
+      // no formato ```tool_call, pra ele reconhecer o próprio padrão.
       if (Array.isArray(m.tool_calls) && m.tool_calls.length) {
         const callsText = m.tool_calls.map(tc => {
           let input = {}
@@ -99,7 +99,7 @@ export function flattenToPrompt(system, messages, extraPreamble = '') {
       parts.push(`Assistant: ${content}`)
     }
     else if (m.role === 'tool') parts.push(`Tool result (${m.tool_call_id ?? '?'}): ${content}`)
-    else parts.push(content) 
+    else parts.push(content) // 'user' e afins — sem prefixo
   }
 
   return parts.join('\n\n')

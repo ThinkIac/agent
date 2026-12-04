@@ -1,10 +1,10 @@
-
-
-
-
-
-
-
+// Testes das frases de "pensando" geradas por classificação.
+//
+// O que importa aqui não é a qualidade da frase (isso é do modelo) e sim que a
+// UI NUNCA fique sem título: resposta torta, vazia ou fora de formato precisa
+// degradar para a lista estática em vez de deixar o cabeçalho em branco.
+//
+// Rodar: node --test packages/agent/core/thinking_titles.test.js
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -27,8 +27,8 @@ test('duplicatas (ignorando caixa) entram uma vez só', () => {
 })
 
 test('item inválido é descartado sem invalidar os demais', () => {
-  
-  
+  // Uma frase quilométrica ou de tipo errado não pode custar a resposta toda —
+  // refazer a chamada sairia mais caro que perder o item.
   const out = sanitizeTitles([null, 42, 'x'.repeat(80), 'Parsing the schema', {}])
   assert.deepEqual(out, ['Parsing the schema'])
 })

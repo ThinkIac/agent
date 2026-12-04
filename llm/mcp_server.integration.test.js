@@ -81,6 +81,48 @@ test('MCP do turno lista e chama ferramentas sem credencial MCP global',async()=
  }finally{bridge.close();await client.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
 });
 
+test('turnos consecutivos recebem capabilities distintas e revogam a anterior', async () => {
+ const {openTurnTools,getTurnTools}=await import('../core/turn_tools.js');
+ const executions=[];
+ const first=openTurnTools('ada-session',[{name:'readAllowed',input_schema:{type:'object',properties:{}}}],async name=>{executions.push(['first',name]);return 'read-one';});
+ const second=openTurnTools('ada-session',[{name:'readAllowed',input_schema:{type:'object',properties:{}}}],async name=>{executions.push(['second',name]);return 'read-two';});
+ assert.notEqual(first.token,second.token);
+ const server=createServer(async(req,res)=>{
+  let raw='';for await(const chunk of req)raw+=chunk;
+  res.setHeader('Content-Type','application/json');
+  const token=String(req.headers.authorization||'').replace(/^Bearer /,'');
+  const turn=getTurnTools(token);
+  if(req.url!=='/agent/session/tools'||!turn){res.statusCode=403;res.end(JSON.stringify({success:false,error:'Turno ausente ou encerrado.'}));return;}
+  const body=JSON.parse(raw);
+  try{res.end(JSON.stringify(body.operation==='list'?{success:true,tools:turn.tools}:{success:true,result:await turn.call(body.name,body.args)}));}
+  catch(error){res.statusCode=400;res.end(JSON.stringify({success:false,error:error.message}));}
+ });
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ const makeClient=async token=>{
+  const transport=new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('./mcp_server.js',import.meta.url))],stderr:'pipe',env:{...process.env,THINKIAC_MCP_TOKEN:'',AGENT_TURN_TOOLS_TOKEN:token,AGENT_BASE_URL:`http://127.0.0.1:${server.address().port}`}});
+  const client=new Client({name:'turn-rotation-test',version:'1'});await client.connect(transport);return client;
+ };
+ let firstClient,secondClient;
+ try{
+  firstClient=await makeClient(first.token);
+  assert.deepEqual((await firstClient.listTools()).tools.map(tool=>tool.name),['readAllowed']);
+  assert.equal((await firstClient.callTool({name:'readAllowed',arguments:{}})).content[0].text,'read-one');
+  assert.equal((await firstClient.callTool({name:'outsideAllowlist',arguments:{}})).isError,true);
+  first.close();
+  assert.equal(getTurnTools(first.token),undefined);
+  secondClient=await makeClient(second.token);
+  assert.deepEqual((await secondClient.listTools()).tools.map(tool=>tool.name),['readAllowed']);
+  assert.equal((await secondClient.callTool({name:'readAllowed',arguments:{}})).content[0].text,'read-two');
+  const stale=await fetch(`http://127.0.0.1:${server.address().port}/agent/session/tools`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${first.token}`},body:JSON.stringify({operation:'list'})});
+  assert.equal(stale.status,403);
+  assert.deepEqual(executions,[['first','readAllowed'],['second','readAllowed']]);
+ }finally{
+  first.close();second.close();
+  await firstClient?.close();await secondClient?.close();
+  server.closeAllConnections();await new Promise(resolve=>server.close(resolve));
+ }
+});
+
 test('modelo real chama ferramenta vinculada ao turno sem MCP global', {skip:process.env.AGENT_TURN_TOOLS_LIVE!=='1',timeout:120000},async()=>{
  const {openTurnTools,getTurnTools}=await import('../core/turn_tools.js');
  const {runCliSlot}=await import('./llm.js');const {buildSlots}=await import('./llm_keys.js');

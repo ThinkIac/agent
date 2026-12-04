@@ -103,6 +103,16 @@ export class TurnCoordinator {
     return event
   }
 
+  beginNativeTool(details = {}) {
+    // A tool nativa é chamada enquanto o gateway ainda mantém a resposta do
+    // modelo em streaming. Para a máquina de estados, a chamada já é uma
+    // resposta parcial analisada: somente então ela pode passar pela
+    // governança. Depois do resultado, o fluxo volta a model-selected e o
+    // retorno final do gateway registra a resposta seguinte normalmente.
+    this.transition('model-responded', { nativeTool: true, ...details })
+    this.transition('parsed', { nativeTool: true, toolCallCount: 1, ...details })
+  }
+
   async replay({ compileContext, callModel, interpreter, gate, executor, evaluator }) {
     const compiled = await compileContext()
     this.transition('context-compiled')

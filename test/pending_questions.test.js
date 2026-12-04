@@ -8,8 +8,8 @@ import {
   cancelPendingQuestion,
 } from '../core/pending_questions.js'
 
-
-
+// Map de módulo compartilhado: cada teste usa um sessionId próprio e encerra o
+// que abriu, senão o estado vaza para o caso seguinte.
 let seq = 0
 const nextSession = () => `q-${process.pid}-${seq++}`
 
@@ -28,7 +28,7 @@ test('registro marca pendência e expõe pergunta e horário', async () => {
   const espiada = peekPendingQuestion(sessionId)
   assert.equal(espiada.question, 'qual o ambiente?')
   assert.match(espiada.createdAt, /^\d{4}-\d{2}-\d{2}T/)
-  
+  // peek não pode vazar as funções de controle da promise.
   assert.equal(espiada.resolve, undefined)
   assert.equal(espiada.reject, undefined)
 
@@ -61,7 +61,7 @@ test('duas perguntas na mesma sessão são recusadas', async () => {
     () => registerPendingQuestion(sessionId, 'segunda'),
     /Já existe uma pergunta pendente/,
   )
-  
+  // A primeira sobrevive intacta à tentativa recusada.
   assert.equal(peekPendingQuestion(sessionId).question, 'primeira')
 
   resolvePendingQuestion(sessionId, 'r')

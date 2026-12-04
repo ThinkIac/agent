@@ -34,7 +34,7 @@ export function createConfigStore(file, { warn = console.warn, rename = renameSy
         dirty = false
       } catch (error) {
         if (!cached) throw error
-        
+        // JSON parser messages may include source text containing credentials.
         warn('[Agent] recarga recusada; última configuração válida preservada')
       }
       return structuredClone(cached)

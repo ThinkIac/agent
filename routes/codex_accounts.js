@@ -1,6 +1,6 @@
 import { saveConfig as persistAgentConfig, normalizeConfig } from '../utils/config.js'
-
-
+// Gerencia apenas o registro e o estado de contas Codex CLI. A autenticação é
+// sempre feita no Terminal; este módulo nunca lê o conteúdo de auth.json.
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname, resolve, isAbsolute } from 'path'
 import { fileURLToPath } from 'url'
@@ -40,9 +40,9 @@ function state(config) {
     name: a.name, config_dir: a.config_dir, source: a.source ?? 'manual', status: status(a.config_dir), login_command: loginCommand(a.config_dir),
     enabled: !disabledAccounts.has(a.name),
   }))
-  
-  
-  
+  // O failover do callLLM só pode escolher pools que estejam ativos. Expor
+  // isto na tela evita a falsa impressão de que listar Claude/Anthropic na
+  // Pools desabilitados não constituem fallback.
   const fallbackProviders = [...new Set(buildSlots(config)
     .filter(slot => slot.provider !== 'codex-cli')
     .map(slot => slot.provider))]

@@ -1,37 +1,37 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// cli_exec.js — Invocação genérica e segura de LLM providers via CLI local
+//
+// Compartilhado pelos providers "modo cli" do catálogo em llm_keys.js
+// (claude-cli, ollama-cli). Usa spawn — argv puro, sem shell — e injeta o
+// prompt via stdin, nunca via argumento de linha de comando, para não vazar
+// o conteúdo do prompt em `ps`/logs do processo nem abrir espaço para
+// injeção de comando via texto do usuário. Mesmo princípio de segurança já
+// usado em packages/claude/index.js (stdin > argv), generalizado para
+// qualquer binário CLI.
+//
+// IMPORTANTE — spawn, não execFileSync: execFileSync bloqueia o event loop
+// inteiro do processo Node até o subprocesso terminar. Isso é inaceitável
+// para invocações longas (uma tarefa de Engineer pode ficar minutos
+// esperando uma pergunta ser respondida via ask_user) — com execFileSync,
+// nenhuma outra sessão/webhook do Agent seria processado nesse meio tempo,
+// incluindo o próprio webhook que resolveria a pergunta pendente. Com
+// spawn (assíncrono), o resto do processo continua respondendo.
 
 import { spawn } from 'node:child_process'
 import { processGroupOptions, terminateProcessTree } from './process_tree.js'
 import { classifyCliFailure, describeCliFailure } from './cli_failures.js'
 
 const DEFAULT_TIMEOUT_MS = 120_000
-const DEFAULT_MAX_BUFFER = 10 * 1024 * 1024 
+const DEFAULT_MAX_BUFFER = 10 * 1024 * 1024 // 10MB
 
-
-
-
-
-
-
-
-
-
+// stderr é a explicação canônica dos CLIs (login expirado, cota, configuração
+// inválida etc.). Sem ele, o usuário só recebe "saiu com código 1" e o
+// failover fica impossível de diagnosticar. Limita e normaliza o texto para
+// manter erros úteis sem despejar uma saída inteira no chat/log.
+// Ruído conhecido e INOFENSIVO no stderr do `claude`. Estes avisos saem mesmo
+// quando o turno é 100% bem-sucedido (exit 0) — se forem tratados como "o erro",
+// mascaram a causa real, que costuma vir no evento `result` do stdout. Ex. real:
+// um `--resume` de sessão inexistente exibia o aviso de trust do workspace em
+// vez de "No conversation found with session ID".
 const BENIGN_STDERR = [
   /Ignoring \d+ permissions?\.allow entries/i,
   /has not been trusted/i,
@@ -46,9 +46,9 @@ function stripBenign(text) {
     .trim()
 }
 
-
-
-
+// Em --output-format stream-json o erro real do turno vai no evento `result`
+// (is_error:true + errors:[...]), não no stderr. Varre o NDJSON e devolve essas
+// mensagens, que são a explicação canônica da falha.
 function ndjsonErrors(stdout) {
   const out = []
   for (const line of String(stdout || '').split('\n')) {
@@ -60,10 +60,10 @@ function ndjsonErrors(stdout) {
       for (const e of obj.errors) out.push(typeof e === 'string' ? e : JSON.stringify(e))
     } else if (obj?.is_error && typeof obj.result === 'string') {
       out.push(obj.result)
-    
-    
-    
-    
+    // Codex (--json) usa um formato próprio: {"type":"error","message":…} e
+    // {"type":"turn.failed","error":{"message":…}}. Sem estes dois casos, a
+    // mensagem real ("You've hit your usage limit… try again at …") ficava
+    // enterrada e o erro exposto virava o dump NDJSON inteiro.
     } else if (obj?.type === 'error' && typeof obj.message === 'string') {
       out.push(obj.message)
     } else if (obj?.type === 'turn.failed' && typeof obj.error?.message === 'string') {
@@ -73,29 +73,29 @@ function ndjsonErrors(stdout) {
   return out.join(' | ').trim()
 }
 
-
-
+// Devolve { suffix, kind }: o texto a concatenar na mensagem do erro e a causa
+// classificada (ver cli_failures.js), que vira `err.failureKind` pro failover.
 function analyzeFailure(stderr, stdout, bin, account) {
-  
-  
+  // Ordem de prioridade: erro estruturado do NDJSON > stderr sem o ruído
+  // benigno > stderr cru (último recurso, melhor que mensagem vazia).
   const detail = (
     ndjsonErrors(stdout) ||
     stripBenign(stderr) ||
     String(stderr || stdout || '')
   ).replace(/\s+/g, ' ').trim()
-  
-  
-  
-  
-  
-  
+  // Guard amigável (em inglês, a pedido) para a falha mais comum do Codex: nenhuma
+  // conta logada. O CLI só devolve "exited with code 1" + um 401/"Missing bearer"
+  // cru, inútil pra quem só quer usar o chat. Aqui traduzimos isso pra uma
+  // instrução acionável. Ver discoverTerminalCodexAccounts em terminal_accounts.js:
+  // basta um `codex login` em qualquer perfil do Terminal pra a conta ser
+  // descoberta automaticamente.
   if (bin === 'codex' && /401|missing bearer|unauthorized|not logged in|please login/i.test(detail)) {
     const hint = 'No Codex account is logged in. Open a Terminal profile and run `codex login` — Agent auto-discovers any logged-in profile.'
     return { suffix: detail ? `: ${hint} (codex: ${detail.slice(0, 800)})` : `: ${hint}`, kind: 'auth' }
   }
-  
-  
-  
+  // Causa nomeada primeiro (crédito, cota, login, modelo) e só então o texto
+  // cru do CLI — sem isso, "saiu com código 1" é tudo que o usuário vê quando
+  // o saldo da conta acaba.
   const kind = classifyCliFailure(detail)
   const explanation = describeCliFailure(kind, { bin, account })
   if (explanation) {
@@ -136,11 +136,10 @@ export function execCliProvider({
   maxBuffer = DEFAULT_MAX_BUFFER,
   signal,
 }) {
+  if (signal?.aborted) return Promise.reject(Object.assign(new Error('Generation aborted by user'), { name: 'AbortError' }))
   if (!bin || typeof bin !== 'string') {
     return Promise.reject(new Error('[cli_exec] "bin" é obrigatório (nome do binário CLI)'))
   }
-
-  if (signal?.aborted) return Promise.reject(Object.assign(new Error('Generation aborted by user'), { name: 'AbortError' }))
 
   const commandExecuted = [bin, ...args].join(' ')
 
@@ -275,14 +274,13 @@ export function execCliProviderStream({
   signal,
   onEvent,
 }) {
+  if (signal?.aborted) return Promise.reject(Object.assign(new Error('Generation aborted by user'), { name: 'AbortError' }))
   if (!bin || typeof bin !== 'string') {
     return Promise.reject(new Error('[cli_exec] "bin" é obrigatório (nome do binário CLI)'))
   }
   if (typeof onEvent !== 'function') {
     return Promise.reject(new Error('[cli_exec] execCliProviderStream requer onEvent (use execCliProvider p/ modo não-streaming)'))
   }
-
-  if (signal?.aborted) return Promise.reject(Object.assign(new Error('Generation aborted by user'), { name: 'AbortError' }))
 
   const commandExecuted = [bin, ...args].join(' ')
 
@@ -305,7 +303,7 @@ export function execCliProviderStream({
 
     let rawOut = Buffer.alloc(0)
     let stderr = Buffer.alloc(0)
-    let lineBuf = '' 
+    let lineBuf = '' // acumula bytes até o próximo '\n' pra parsear NDJSON linha-a-linha
     let settled = false
     let timedOut = false
     let externallyAborted = false
@@ -335,12 +333,12 @@ export function execCliProviderStream({
       try {
         obj = JSON.parse(trimmed)
       } catch {
-        return 
+        return // avisos soltos do CLI que não são JSON — ignora
       }
       try {
         onEvent(obj)
       } catch (e) {
-        
+        // onEvent não deve derrubar o parse do resto do stream
         console.warn(`[cli_exec] onEvent lançou (evento ignorado): ${e.message}`)
       }
     }
@@ -377,7 +375,7 @@ export function execCliProviderStream({
     child.on('close', async (code, killSignal) => {
       cleanup()
       await termination
-      if (lineBuf.length) emitLine(lineBuf) 
+      if (lineBuf.length) emitLine(lineBuf) // última linha sem '\n' final
       finish(() => {
         const out = rawOut.toString('utf8').trim()
         const err = stderr.toString('utf8').trim()

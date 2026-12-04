@@ -1,5 +1,5 @@
-
-
+// Catálogo e transporte da inferência que continua no Android, acessada pelo
+// Cloud exclusivamente através do socket Hermes autenticado.
 import { listMobileLlmModels, requestMobileLlm } from '../../../hermes/index.js'
 
 const cache = { at: 0, models: [] }
@@ -18,8 +18,8 @@ function toModel(appId, item) {
       name: 'Android Local',
       description: `${tools ? 'tools nativas verificadas' : 'tools emuladas por texto'} · ${item.name ?? item.id.slice(6)} · execução no Android pareado`,
     },
-    
-    
+    // A ponte Hermes usa o mesmo middleware de tool_call emulado do Runtime
+    // local. `native` é apenas a evidência do modelo, não o contrato do Agent.
     capabilities: {
       modalities: { text: { input: true, output: true } },
       tools: { supported: true, native: tools, emulated: !tools, parallel: false },

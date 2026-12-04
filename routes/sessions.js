@@ -1,5 +1,5 @@
 import { promises as fs } from 'fs';
-import { createHash } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { gunzip } from 'zlib';
@@ -10,7 +10,14 @@ import { eventCall as $ } from '../host/agent_host.js';
 import { activeSessions } from '../core/agent.js';
 import { notifySessionsUpdated } from '../core/chat_bus.js';
 import { resetCliSession } from '../llm/cli_sessions.js';
-import { setAssistantFeedback } from '../memory/session.js';
+import { persistClearedSession, removeSession, setAssistantFeedback } from '../memory/session.js';
+import { removeSessionEvidence } from '../../agent-evidence/index.js';
+import { evidenceDir } from '../../agent-evidence/preferences.js';
+
+async function discardEvidence(sessionId) {
+    try { await removeSessionEvidence(evidenceDir, sessionId); }
+    catch { console.warn('[Agent] Não foi possível excluir as evidências da sessão.'); }
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,9 +41,9 @@ async function removeArchivedSession(sessionId, archive) {
     try { await fs.unlink(path.join(ARCHIVE_DIR, archive.path)); } catch (error) { if (error?.code !== 'ENOENT') throw error; }
 }
 
-
-
-const metaCache = new Map(); 
+// Cache de metadados por mtime: arquivos de sessão podem passar de 2MB e a
+// lista relia+parseava todos a cada chamada. Só reparseia quando o mtime muda.
+const metaCache = new Map(); // fileName → { mtimeMs, meta }
 
 let listing = null;
 async function listSessions(req) {
@@ -44,7 +51,10 @@ async function listSessions(req) {
      * @register_router sessions/list
      * @method GET
      */
-    if (!listing) listing = readSessionList().finally(() => { listing = null; });
+    if (!listing) {
+        const current = readSessionList().finally(() => { if (listing === current) listing = null; });
+        listing = current;
+    }
     const result = await listing;
     if (result.error) return result;
     return req?.query?.includeStatus === '1' ? result : result.sessions;
@@ -69,7 +79,8 @@ async function readSessionList() {
         while (nextFile < pendingFiles.length) {
             const fileIndex = nextFile++;
             const file = pendingFiles[fileIndex];
-            // Skip unreadable files and flag the listing as partial.
+            // Falha em um arquivo (corrompido, deletado no meio) não pode
+            // derrubar a lista inteira — pula e segue.
             try {
                 const filePath = path.join(SESSION_DIR, file);
                 const stat = await fs.stat(filePath);
@@ -129,20 +140,20 @@ async function getHistory(req, res, ctx) {
         const content = await fs.readFile(filePath, 'utf8');
         const data = JSON.parse(content);
 
-        
-        
+        // Um stub mantém mensagens recentes para o chat ativo. Para o histórico,
+        // reidrata o original validado e acrescenta qualquer turno posterior.
         let messages = data.messages || [];
         if (data.archive) {
             const archived = await loadArchivedSession(data.archive);
             messages = [...(archived.messages || []), ...(data.messages || [])];
         }
 
-        
-        
-        
-        
+        // Filtra apenas o necessário para o front. Mensagens assistant com
+        // tool_calls e conteúdo vazio são parte do protocolo, não ruído: o
+        // MessageList usa esses registros para reconstruir as etapas ReAct ao
+        // reabrir/reconciliar a sessão.
         const filtered = messages.filter(m => {
-            if (m.role === 'tool') return false;          
+            if (m.role === 'tool') return false;          // resultados de tool calls
             if (m.role === 'assistant' && !m.content
                 && (!Array.isArray(m.tool_calls) || m.tool_calls.length === 0)) return false;
             return true;
@@ -173,8 +184,8 @@ function trigrams(value) {
     return grams;
 }
 
-
-
+// Pontua as correspondências mais úteis primeiro: frase literal, cobertura dos
+// termos e, por último, trigramas para tolerar acentos, plural e pequenos erros.
 function similarityScore(query, text) {
     const haystack = normaliseSearchText(text);
     if (!query || !haystack) return 0;
@@ -191,8 +202,8 @@ function similarityScore(query, text) {
         ? (2 * shared) / (queryGrams.size + textGrams.size)
         : 0;
 
-    
-    
+    // Uma busca de uma palavra não deve trazer tudo por uma vaga coincidência
+    // de trigramas. Duas letras também exigem correspondência literal.
     if (!phrase && coverage === 0 && (query.length < 4 || dice < 0.18)) return 0;
     return (phrase ? 1000 : 0) + coverage * 500 + dice * 100;
 }
@@ -203,8 +214,8 @@ function searchSnippet(text, query) {
     const normalisedSource = normaliseSearchText(source);
     const firstTerm = query.split(' ').find(Boolean) || '';
     const position = normalisedSource.indexOf(firstTerm);
-    
-    
+    // A posição normalizada pode divergir ao remover acentos, mas continua uma
+    // âncora suficientemente próxima para um trecho curto e legível.
     const start = Math.max(0, position - 72);
     const end = Math.min(source.length, start + 200);
     return `${start > 0 ? '…' : ''}${source.slice(start, end)}${end < source.length ? '…' : ''}`;
@@ -327,14 +338,16 @@ async function clearSession(req, res, ctx) {
         data.summary = null;
         data.archive = null;
         data.compactedAt = null;
-        
+        data.evidenceGeneration = randomUUID();
+        // O título descrevia a conversa que acabou de ser apagada.
         data.title = null;
         data.title_message_count = 0;
 
-        await fs.writeFile(filePath, JSON.stringify(data, null, 2));
-        
-        
-        
+        if (!persistClearedSession({ ...data, id: sessionId })) return false;
+        await discardEvidence(sessionId);
+        // "Limpar chat" também esquece a sessão Claude Code nativa: o próximo
+        // turno começa uma sessão limpa em vez de dar --resume num contexto que
+        // o usuário acabou de apagar (ver llm/cli_sessions.js).
         resetCliSession('claude-cli', sessionId);
         notifySessionsUpdated('cleared', sessionId);
         return true;
@@ -350,18 +363,32 @@ async function deleteSession(req, res, ctx) {
      * @register_router sessions/:sessionId
      * @method DELETE
      */
-    const { params } = req;
-    const sessionId = params?.sessionId;
-
-    if (!sessionId) {
-        return { success: false, message: "sessionId is required" };
+    const sessionId = req.params?.sessionId;
+    if (typeof sessionId !== 'string' || !sessionId || /[/\\\0]/.test(sessionId)) {
+        return { success: false, message: "Invalid sessionId" };
     }
 
+    return deleteStoredSession(sessionId);
+}
+
+async function deleteLegacyEmptySession() {
+    /**
+     * @register_router sessions/legacy/empty
+     * @method DELETE
+     */
+    return deleteStoredSession('');
+}
+
+async function deleteStoredSession(sessionId) {
     try {
         const filePath = path.join(SESSION_DIR, `${sessionId}.json`);
         const data = JSON.parse(await fs.readFile(filePath, 'utf8'));
         await removeArchivedSession(sessionId, data.archive);
-        await fs.unlink(filePath);
+        removeSession(sessionId);
+        await discardEvidence(sessionId);
+        metaCache.delete(path.basename(filePath));
+        // Deixe consultas iniciadas após o DELETE lerem o diretório novamente.
+        listing = null;
         resetCliSession('claude-cli', sessionId);
         notifySessionsUpdated('deleted', sessionId);
 
@@ -373,11 +400,11 @@ async function deleteSession(req, res, ctx) {
     }
 }
 
-
-
-
-
-
+// ── Configuração do título automático ────────────────────────────────────────
+// Mora AQUI e não no index.js do pacote de propósito: o logos escaneia todos os
+// .js, mas descarta em silêncio as rotas de um arquivo que estoura ao carregar —
+// e o index.js estoura (utils/stream.js importa named exports do 'logos', que é
+// CJS). Por isso as rotas declaradas lá nunca sobem. Ver core/session_title_settings.js.
 
 async function getTitleConfig(req, res, ctx) {
     /**
@@ -402,14 +429,14 @@ async function setTitleConfig(req, res, ctx) {
         const { saveTitleSettings } = await import('../core/session_title_settings.js');
         return saveTitleSettings(req.body ?? {});
     } catch (err) {
-        
-        
+        // Erro aqui é payload inválido (modelo fora das pools, `every` fora de
+        // faixa) — devolve a mensagem pra tela mostrar o motivo.
         await $('session:error', `setTitleConfig: ${err.message}`);
         return { error: err.message };
     }
 }
 
 export {
-    listSessions, searchSessions, getHistory, getSessionStatus, clearSession, deleteSession,
+    listSessions, searchSessions, getHistory, getSessionStatus, clearSession, deleteSession, deleteLegacyEmptySession,
     getTitleConfig, setTitleConfig, setMessageFeedback
 };

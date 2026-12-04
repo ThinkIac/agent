@@ -9,9 +9,9 @@ import {
   cancelSessionPermissions,
 } from '../core/pending_permissions.js'
 
-
-
-
+// O registro é um Map de módulo, compartilhado entre os testes. Cada teste usa
+// um sessionId próprio para não enxergar os pedidos dos outros, e limpa o que
+// registrou — senão listPendingPermissions vaza entre casos.
 let seq = 0
 const nextSession = () => `sess-${process.pid}-${seq++}`
 
@@ -58,7 +58,7 @@ test('peek expõe os metadados da ferramenta sem vazar resolve nem timer', async
   assert.deepEqual(meta.toolInput, { command: 'ls' })
   assert.equal(meta.toolUseId, 'tu_1')
   assert.match(meta.createdAt, /^\d{4}-\d{2}-\d{2}T/)
-  
+  // Detalhes internos não podem chegar na UI.
   assert.equal(meta.resolve, undefined)
   assert.equal(meta.timeoutHandle, undefined)
 
@@ -117,7 +117,7 @@ test('resolver duas vezes o mesmo pedido devolve false na segunda', async () => 
 
   assert.equal(resolvePendingPermission(requestId, 'allow'), true)
   assert.equal(resolvePendingPermission(requestId, 'deny'), false)
-  
+  // A primeira decisão é a que vale — a segunda não pode reescrevê-la.
   assert.equal((await promise).decision, 'allow')
 })
 
@@ -137,7 +137,7 @@ test('cancelamento nega todos os pedidos da sessão e conta quantos', async () =
   for (const p of [a, b]) {
     assert.deepEqual(await p.promise, { decision: 'deny', reason: 'turno abortado' })
   }
-  
+  // A outra sessão segue intacta.
   assert.equal(peekPendingPermission(c.requestId)?.sessionId, preservada)
 
   cancelSessionPermissions(preservada)
@@ -162,7 +162,7 @@ test('timeout nega o pedido em vez de rejeitar a promise', async t => {
 
   t.mock.timers.tick(30 * 60_000)
 
-  
+  // Resolve (não rejeita): o hook do subprocesso sempre recebe decisão bem-formada.
   const decisao = await promise
   assert.equal(decisao.decision, 'deny')
   assert.match(decisao.reason, /Tempo esgotado \(30min sem resposta\)/)

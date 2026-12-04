@@ -1,7 +1,7 @@
 import { registerPendingPermission, resolvePendingPermission } from '../core/pending_permissions.js'
 
-
-
+// Same pending requests and Chat cards as /agent/permission/ask. An absent
+// session, cancellation, timeout or failed UI delivery never grants permission.
 export async function requestCodexApproval(request, { sessionId, signal, timeoutMs, emit } = {}) {
   if (!sessionId || signal?.aborted) return { decision: 'decline' }
   const { requestId, promise } = registerPendingPermission({

@@ -18,7 +18,7 @@ export async function onAgentTokenUsage({ usage, model, provider, sessionId }) {
 }
 
 export function onGovernanceApproved({ sessionId }) {
-    /** @register_hook governance:approved */
+    /** @register_hook cognitive-governance:approved */
     scheduleGovernanceResume(sessionId)
     return { sessionId }
 }
@@ -53,15 +53,15 @@ export async function chat({ message, sessionId = 'default', onProgress = null }
      * @register_hook chat
      */
 
-    
-    
-    
+    // Sessão está com uma pergunta de ask_user pendente (ver
+    // core/pending_questions.js e routes/engineer.js) — essa mensagem é a
+    // resposta, não um novo turno do agente.
     if (message && hasPendingQuestion(sessionId)) {
         resolvePendingQuestion(sessionId, message)
         return '(resposta encaminhada para a tarefa em andamento)'
     }
 
-    
+    // Notifica outros packages (ex: Reflexo) sobre a mensagem
     $('agent:message', { message, sessionId }).catch(() => {});
 
     try {

@@ -12,7 +12,7 @@ export function resolveRecoveryPolicy(toolCall, schema = {}, { isReadOnly = fals
   const declared = schema.recoveryPolicy || toolCall?.recoveryPolicy
   if (POLICIES.has(declared)) return declared
   if (isReadOnly) return 'read-only'
-  
+  // An argument called operationId does not prove that the tool deduplicates.
   return 'reconcile'
 }
 

@@ -1,19 +1,19 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// gemini_cli.js — Descritor do Gemini CLI (binário `gemini`, do Google).
+//
+// Diferente do antigravity_cli.js, aqui NÃO há suposição: as flags abaixo foram
+// conferidas contra `gemini --help` da versão instalada nesta máquina.
+//
+//   - modo headless: `-p <prompt>`; o texto do stdin é PREPENDADO ao valor de -p,
+//     então passamos -p '' e mandamos o prompt inteiro por stdin (mesma regra de
+//     segurança do cli_exec.js: prompt nunca vai em argv, pra não vazar em `ps`);
+//   - modelo: `-m`; aprovação: `--approval-mode default|auto_edit|yolo|plan`;
+//   - saída: `-o text|json|stream-json` (deixamos em text — o parser de stream
+//     do Agent hoje entende os formatos do claude/codex, não o do Gemini);
+//   - retomar sessão: `--resume latest|<índice>`, listagem com `--list-sessions`.
+//
+// O Gemini CLI não tem env var de "home" própria: o estado fica em <HOME>/.gemini.
+// Como o package `terminal` já troca HOME por perfil, cada perfil ganha uma conta
+// isolada — o isolamento é feito por HOME, e não por env específica do binário.
 
 export const GEMINI = {
   pool:     'gemini-cli',

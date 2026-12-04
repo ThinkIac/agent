@@ -1,15 +1,15 @@
 import { createMcpHttpClient } from '../agent/llm/mcp_http_client.js'
-
-
-
-
-
-
-
-
-
-
-
+// commands.js — `think agent:claude` abre o Claude Code CLI real (o binário
+// `claude`, tomando o terminal atual) já plugado nos MCPs do ThinkIac Agent
+// (tools do runtime via agent/llm/mcp_server.js — mesmo servidor MCP que o
+// provider "claude-cli" do Agent usa, gerado por ensureMcpConfig() abaixo,
+// espelhando agent/llm/llm_keys.js) e usando uma conta já logada — perfil do
+// Terminal (packages/terminal/profiles/*) ou conta manual da tela Claude
+// Accounts (agent.config.json → llm.pools[claude-cli].cli.accounts).
+//
+// Login continua manual (CLAUDE_CONFIG_DIR=<dir> claude auth login) — este
+// comando só escolhe qual conta já logada usar e sobe o MCP, não automatiza
+// aquisição de credencial.
 
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -158,11 +158,11 @@ async function runClaude(subcommand, { account: accountName, claude_args: claude
   const env = { ...process.env }
   applyAccountEnv(env, account)
 
-  
-  
-  
-  
-  
+  // `dir` = diretório onde o `claude` deve rodar (não onde o `think` foi
+  // chamado). Necessário pro `--resume <uuid>`: o Claude Code filtra as sessões
+  // retomáveis pelo projeto (cwd), então o resume precisa acontecer NO cwd
+  // original da sessão — mesmo que o `think` tenha sido invocado de outro lugar
+  // (ex.: pra achar o pacote de comandos do workspace ThinkIac).
   const spawnCwd = typeof dir === 'string' && dir.trim() ? dir.trim() : undefined
 
   await new Promise((resolve, reject) => {
@@ -197,21 +197,21 @@ export async function claudeAgents(args = {}) {
   await runClaude(['agents'], args)
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ─── think agent:codex — o mesmo, pro Codex CLI (OpenAI) ─────────────────────
+//
+// Espelha `think agent:claude`: abre o binário `codex` (TUI interativo) já
+// plugado no MESMO servidor MCP do runtime (agent/llm/mcp_server.js) e usando
+// uma conta Codex já logada — perfil do Terminal (packages/terminal/profiles/*,
+// auto-descoberto) ou conta manual (agent.config.json → pool codex-cli).
+//
+// Diferenças em relação ao Claude:
+//   • Codex não tem flag `--mcp-config`: os MCP servers entram por overrides de
+//     config `-c mcp_servers.<nome>.command=... -c mcp_servers.<nome>.args=[...]`
+//     (ver `codex exec --help`). Aponta pro mesmo MCP_SERVER.
+//   • Login/estado do Codex vive em <HOME>/.codex/auth.json (ou $CODEX_HOME).
+//     Conta de perfil do Terminal → troca HOME; conta manual → CODEX_HOME.
+//   • Aprovação de tools é resolvida interativamente no próprio TUI (igual às
+//     permissões do Claude) — nada a configurar aqui.
 
 function loadManualCodexAccounts() {
   try {
@@ -312,16 +312,16 @@ function codexMcpArgs() {
   return [
     '-c', `mcp_servers.thinkiac-runtime.command="node"`,
     '-c', `mcp_servers.thinkiac-runtime.args=["${MCP_SERVER.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"]`,
-    
-    
-    
+    // O Codex spawna o MCP server com o ambiente higienizado, então a sessão só
+    // chega se for declarada aqui. Sem ela o mcp_server.js roda anônimo e a
+    // governança barra toda ação de estado (MISSING_SESSION). Ver llm_keys.js.
     ...(sessionEnv.length
       ? ['-c', `mcp_servers.thinkiac-runtime.env={${sessionEnv.map(([k, v]) => `${k}=${tomlString(v)}`).join(',')}}`]
       : []),
-    
-    
-    
-    
+    // Sem isto, o Codex 0.145 pede aprovação por chamada de tool MCP e o modo
+    // não-interativo cancela o pedido sozinho ("user cancelled MCP tool call"),
+    // derrubando até consultas de leitura. Ver a nota longa no codexMcpArgs()
+    // de agent/llm/llm_keys.js, que este espelha.
     '-c', `mcp_servers.thinkiac-runtime.default_tools_approval_mode="approve"`,
   ]
 }
@@ -366,15 +366,15 @@ export async function codex(args = {}) {
   await runCodex([], args)
 }
 
-
-
-
-
-
-
-
-
-
+// ─── think agent:opencode — o mesmo, pro OpenCode CLI (opencode.ai) ──────────
+//
+// Abre o binário `opencode` (TUI ou headless) já plugado no MESMO servidor MCP
+// do runtime (agent/llm/mcp_server.js) e usando uma conta já logada — perfil
+// do Terminal (packages/terminal/profiles/*, auto-descoberto) ou conta manual
+// (agent.config.json → pool opencode-cli).
+//
+// O OpenCode aceita --mcp-config (como o Claude Code) e --auto pra aprovação
+// automática. Login via `opencode providers login`.
 
 function loadManualOpencodeAccounts() {
   try {

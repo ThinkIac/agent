@@ -1,5 +1,5 @@
 import { assertSurface } from '../../ui-schema/index.js'
-import { getSessionSettings, saveSessionSettings } from '../core/session_settings.js'
+import { getSessionSettings, saveSessionSettings, sessionPreferencePools } from '../core/session_settings.js'
 
 const SYSTEM_SURFACE = Object.freeze({
   version: 1,
@@ -18,6 +18,11 @@ const SYSTEM_SURFACE = Object.freeze({
   },
   actions: { 'sessions.save-preferences': { intent: 'write' } },
 })
+
+export function sessionModelPools(payload) {
+  /** @register_hook agent:session-model-pools */
+  return { ...payload, pools: sessionPreferencePools() }
+}
 
 export function systemView() {
   /** @register_router system/view @method GET */

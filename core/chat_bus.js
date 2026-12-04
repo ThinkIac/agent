@@ -1,17 +1,17 @@
-
-
-
-
-
-
-
-
-
+// Ponte de widgets/UI documentada em ../docs/package-widgets-and-ui-bus.md.
+// chat_bus.js — fan-out de eventos de chat sobre o hub WS do logos.
+//
+// Uma conexão WS por aba do navegador (`/ws?session=agent-ui-<tabId>`); a aba
+// se subscreve nas sessões de CHAT que tem abertas via mensagem
+// `{ type:'chat:subscribe', sessions:[ids] }` (conjunto completo — o diff é
+// feito aqui). Eventos de turno (`chat:event`) vão só para sockets subscritos;
+// invalidação da lista (`sessions:updated`) é broadcast hub-wide (sockets de
+// outros canais ignoram tipos desconhecidos).
 
 import { broadcastMessage, eventCall, onHostMessage } from '../host/agent_host.js'
 
-const subs = new Map() 
-const fronts = new Map() 
+const subs = new Map() // chatSessionId → Set<ws>
+const fronts = new Map() // tabId → estado declarado pela própria aba Agent
 
 export class FrontRegistry {
   constructor() { this.items = new Map() }
@@ -58,20 +58,20 @@ export function init() {
   if (initialized) return
   initialized = true
 
-  
-  
-  
-  
+  // Ponte front→back do bus de UI: a aba manda { type:'bus:emit', event, detail }
+  // e nós disparamos no bus do runtime → aciona os @register_hook <event>.
+  // De volta (back→front), qualquer pacote faz broadcast({ type:'bus:event',
+  // event, detail }) e o front re-emite no bus local (ver agent chatSocket.js).
   onHostMessage('bus:emit', (msg) => {
     if (!msg?.event) return
     eventCall(msg.event, msg.detail).catch(() => {})
   })
 
-  
-  
-  
-  
-  
+  // Heartbeat app-level: o cliente manda { type:'ping', t } e respondemos
+  // { type:'pong', t }. O browser não expõe os pings nativos do transporte, então
+  // é esse pong que deixa o cliente detectar uma conexão morta em silêncio e
+  // forçar reconexão (ver chatSocket.js). O ws-level ping (logos ws.ts) cuida da
+  // limpeza no servidor; este cobre o lado do cliente.
   onHostMessage('ping', (msg, ws) => {
     try { ws.send(JSON.stringify({ type: 'pong', t: msg?.t })) } catch { /* socket morreu */ }
   })

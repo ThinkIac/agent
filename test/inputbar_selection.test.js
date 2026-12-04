@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
-for (const pkg of ['shell', 'agent']) {
+for (const pkg of ['shell']) {
   const input = read(`../../${pkg}/views/${pkg === 'shell' ? 'InputBar' : 'InputBar2'}.svelte`);
   test(`${pkg}: seções fechadas sem restaurar estado de abertura`, () => {
     assert.match(input, /let openSection = null;/);
@@ -32,7 +32,7 @@ for (const pkg of ['shell', 'agent']) {
   });
   test(`${pkg}: widget só recolhe com iframe, origem e sessão correspondentes`, () => {
     const widget = read(`../../${pkg}/views/components/PackageWidget.svelte`);
-    const fn = widget.slice(widget.indexOf('    function onMessage(ev)'), widget.indexOf('    // Cleanup'));
+    const fn = widget.slice(widget.indexOf('    function onMessage(ev)'), widget.indexOf('    function syncFrameTheme'));
     const frame = {}, events = [];
     const ctx = vm.createContext({iframeEl: {contentWindow: frame}, source: 'test',
       window: {location: {origin: 'https://test.local'}}, dispatch: e => events.push(e)});

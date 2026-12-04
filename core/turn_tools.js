@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 
-
+// Ephemeral capability: only this model call can access its bound tool executor.
 const turns = new Map();
 export function openTurnTools(sessionId, tools, execute, signal) {
  const selected=Array.isArray(tools)?tools:[];

@@ -1,13 +1,13 @@
-
-
-
-
-
-
-
-
-
-
+// Regressão do card b3724ce7 — "structured output (outputSchema) na rota crua".
+//
+// Pedir JSON de volta desviava o nó agent pro runAgent, que cai no slot CLI e
+// troca as tools selecionadas pelo catálogo MCP inteiro (~50k tokens). A rota
+// crua passou a aceitar `output_schema`; o que estes testes travam é o parser
+// e a validação que tornam isso possível — a parte que erra na prática, porque
+// modelo respondendo JSON erra a moldura (cerca de código, prosa antes), não o
+// conteúdo.
+//
+// Rodar: node --test packages/agent/llm/agent_output_schema.test.js
 
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -30,8 +30,8 @@ test('prosa antes e depois do JSON não impede a extração', () => {
 })
 
 test('chave de fechamento DENTRO de string não corta o JSON no lugar errado', () => {
-    
-    
+    // O caso que uma varredura ingênua por "}" quebraria: cortaria em a}b e
+    // produziria JSON inválido a partir de uma resposta perfeitamente válida.
     assert.deepEqual(extractJsonBlock('{"texto":"a}b","n":1}'), { texto: 'a}b', n: 1 })
 })
 
@@ -68,8 +68,8 @@ test('schemaMismatch cobra o tipo do topo', () => {
 })
 
 test('campo obrigatório presente com valor null/false conta como presente', () => {
-    
-    
+    // Só `undefined` é ausência. Tratar `false`/`null`/0 como falta faria o
+    // agente refazer a chamada por uma resposta que já estava certa.
     const schema = { type: 'object', required: ['ativo', 'total', 'nota'] }
     assert.equal(schemaMismatch({ ativo: false, total: 0, nota: null }, schema), null)
 })

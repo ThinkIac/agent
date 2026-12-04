@@ -1,21 +1,21 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// mcp_schema.js — Saneamento dos schemas de tool antes de expô-los ao Claude.
+//
+// POR QUE ISTO EXISTE: a API da Anthropic valida o schema de TODAS as tools na
+// mesma requisição e rejeita a requisição INTEIRA (HTTP 400) se qualquer chave
+// de propriedade fugir de ^[a-zA-Z0-9_.-]{1,64}$. Ou seja: uma única tool
+// malformada, entre ~300, derruba todo o chat — não só ela.
+//
+// Foi o que aconteceu em produção: no JSDoc de filemanage_copy/create/cut, a
+// sintaxe de parâmetro opcional `@param {string} [input.path]` era parseada
+// literalmente e virava a chave "[input.path]". Todo turno morria com:
+//   API Error: 400 tools.N.custom.input_schema.properties: Property keys should
+//   match pattern '^[a-zA-Z0-9_.-]{1,64}$'
+// e o erro não dizia qual tool era.
+//
+// A origem foi corrigida (file-manager/index.js), mas o catálogo de tools é
+// dinâmico e escrito por muita gente/geradores: qualquer definição nova pode
+// reintroduzir uma chave inválida. Este módulo é a rede de segurança —
+// degradar UMA tool é infinitamente melhor que derrubar o chat inteiro.
 
 /** Padrão que a API aceita para chave de propriedade de schema de tool. */
 export const VALID_KEY = /^[a-zA-Z0-9_.-]{1,64}$/
@@ -42,8 +42,8 @@ export function sanitizeSchema(schema, toolName, dropped) {
     }
     out = { ...out, properties: clean }
     if (Array.isArray(out.required)) {
-      
-      
+      // `required` não pode citar chave que acabou de sair — o schema ficaria
+      // internamente inconsistente e alguns validadores rejeitam de novo.
       out.required = out.required.filter(k => k in clean)
     }
   }

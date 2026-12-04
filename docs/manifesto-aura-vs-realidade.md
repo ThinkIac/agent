@@ -148,7 +148,7 @@ Docker **existe** (`docker-registry`, `workloads`, `aura-system`) mas não é o 
 
 **Realidade a favor:**
 
-- **IA operacional e adaptativa:** a Agent observa e opera o sistema via tools (`run_shell`, `terminal`, `process-manager`, `system-monitor`); `observability` grava cada tool call; a stack cognitiva mais `governance` é exatamente o "agente que observa, compreende e auxilia" — e foi construída **sem** controlar o agente (recomendações, não comandos).
+- **IA operacional e adaptativa:** a Agent observa e opera o sistema via tools (`run_shell`, `terminal`, `process-manager`, `system-monitor`); `observability` grava cada tool call; a stack `cognitive-*` (`cognitive-perception`, `cognitive-attention`, `cognitive-workspace`, `cognitive-governance`, `cognitive-learning`, `cognitive-homeostasis`) é exatamente o "agente que observa, compreende e auxilia" — e foi construída **sem** controlar o agente (recomendações, não comandos).
 - **Orientada:** catálogo de modelos por `purpose` (geral, raciocínio, auxiliar), `benchmark/evidence.json`, slots com cooldown/failover (`llm_keys.js`).
 
 **Realidade contra:**

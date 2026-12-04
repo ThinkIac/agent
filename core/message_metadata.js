@@ -58,3 +58,7 @@ export function formatMessageForModel(message) {
   lines.push('[/Message metadata]')
   return `${lines.join('\n')}\n\n${content}`
 }
+
+export function stripMessageMetadata(content) {
+  return content.replace(/^\[Message metadata\]\r?\ntimestamp: [^\r\n]+\r?\ntimezone: [^\r\n]+\r?\nreceived_at: [^\r\n]+\r?\n(?:origin: [^\r\n]+\r?\n)?(?:location: [^\r\n]+\r?\n)?\[\/Message metadata\]\r?\n\r?\n/, '')
+}

@@ -125,7 +125,7 @@ test('espera humana não consome timeout de execução', () => withFixture(async
 test('provider conecta sessão auto, overrides por chamada, cwd e credencial MCP', () => withFixture(async options => {
   const { runCliSlot } = await import('./llm.js')
   const { buildSlots } = await import('./llm_keys.js')
-  const { setPoliciesForTest } = await import('../../governance/lib/policy.js')
+  const { setPoliciesForTest } = await import('../../cognitive-governance/lib/policy.js')
   setPoliciesForTest({ 'provider-test': { mode: 'auto', preset: 'read_only', updatedAt: '2026-01-01' } })
   const [slot] = buildSlots({ llm: { pools: [{ name: 'codex-test', provider: 'codex-cli', enabled: true,
     cli: { sandbox: 'danger-full-access', approval_policy: 'never' } }] } })

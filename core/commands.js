@@ -1,23 +1,23 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// commands.js — comandos especiais da InputBar.
+//
+// ── Por que o parsing mora no SERVIDOR ─────────────────────────────────
+//
+// Já existem dois clientes (a web e o app Flutter), e vem mais. Se cada um
+// interpretar `/comando` do seu lado, cada um precisa reimplementar a mesma
+// gramática e mantê-la em sincronia — foi exatamente isso que aconteceu com
+// as tags do ntfy (`notify_id:`, `hold:`, `ui:confirm`), convenção decodificada
+// em cada cliente. O cliente aqui manda o texto cru e só consulta
+// `GET /agent/commands` para montar o autocomplete.
+//
+// ── As três naturezas ──────────────────────────────────────────────────
+//
+//   /algo         comando   executa e/ou muda a sessão
+//   !cmd / !!cmd  shell     roda bash (sessão / isolado)
+//   @arq  #pkg    referência  NÃO executa: injeta contexto na mensagem
+//
+// Referência é diferente de comando de propósito: ela não toma a vez da
+// mensagem. Um texto pode ter várias, misturadas com o que o usuário está
+// dizendo, e todas viram contexto anexado ao turno.
 
 /** Prefixo de shell. `!!` é o isolado e precisa ser testado ANTES de `!`. */
 const SHELL_RE = /^(!!?)\s*([\s\S]+)$/;
@@ -87,7 +87,7 @@ export function parseInput(raw = "", { commands = NATIVE_COMMANDS } = {}) {
         const [, marca, comando] = shell;
         return {
             kind: "shell",
-            
+            // `!!` = descartável, sem estado compartilhado com a sessão.
             isolated: marca === "!!",
             command: comando.trim(),
             refs: [],
@@ -99,9 +99,9 @@ export function parseInput(raw = "", { commands = NATIVE_COMMANDS } = {}) {
         const [, nome, resto] = slash;
         const conhecido = commands.find((c) => c.name === nome.toLowerCase());
         if (!conhecido) {
-            
-            
-            
+            // Comando desconhecido não vira mensagem silenciosamente: o usuário
+            // digitou `/` de propósito, e mandar isso pro modelo como texto
+            // esconderia o erro de digitação atrás de uma resposta plausível.
             return {
                 kind: "unknown-command",
                 name: nome.toLowerCase(),
@@ -159,7 +159,7 @@ export function mergeCommands(packageCommands = []) {
 
     for (const cmd of packageCommands) {
         const name = String(cmd?.name || "").replace(/^\//, "").toLowerCase();
-        if (!name || nativos.has(name)) continue; 
+        if (!name || nativos.has(name)) continue; // nativo sempre ganha
         extras.push({
             name,
             summary: cmd.summary || cmd.label || name,

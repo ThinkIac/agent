@@ -1,5 +1,5 @@
-
-
+// A única ponte da Agent para infraestrutura de host. O núcleo importa estas
+// portas, nunca Logos diretamente; outro host pode chamar configureAgentHost().
 import { createAgentHost } from '../runtime/index.js'
 import { broadcast, dispatchEvent, getProxy, onMessage, pushToSession } from 'logos'
 

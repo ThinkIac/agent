@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 import { isAbsolute } from 'node:path'
 
-
-
+// Hash exactly the returned UTF-8 text, never a second read of a mutable file.
+// This describes an observation, not a guarantee of current filesystem state.
 export function readEvidence(tool, outcome) {
   const value = outcome?.value
   if (tool !== 'read_file' || outcome?.ok !== true || value?.success !== true

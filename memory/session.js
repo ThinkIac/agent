@@ -40,10 +40,10 @@ export function getSession(id = 'default') {
     try {
       const raw = JSON.parse(readFileSync(fp(id), 'utf8'))
 
-      
-      
-      
-      
+      // Uma resposta de function calling pode ter content vazio por contrato
+      // (OpenAI/OpenRouter). Ela ainda é uma mensagem essencial: sem o bloco
+      // assistant/tool_calls, o resultado posterior vira uma tool órfã e o
+      // modelo não recebe o que acabou de executar após um restart.
       const isToolProtocolMessage = m => m?.role === 'tool' && typeof m.tool_call_id === 'string'
         || m?.role === 'assistant' && Array.isArray(m.tool_calls) && m.tool_calls.length > 0
       const cleanMessages = Array.isArray(raw.messages)
@@ -65,7 +65,7 @@ export function getSession(id = 'default') {
       sessions.set(id, s)
       return s
     } catch {
-      
+      // fallback abaixo
     }
   }
 
@@ -96,7 +96,8 @@ export async function pushMessageAsync(sid, msg) {
 }
 export function getMessages(sid) { return getSession(sid).messages }
 
-// Persist extension metadata through the same writer as conversation history.
+// Persistência de metadados de sessão pertencentes a extensões, sem inserir
+// uma mensagem artificial no histórico de conversa.
 export function saveSessionState(sid) { return sessionWriter.writeSync(getSession(sid)) }
 
 export async function replaceMessagesAsync(sid, messages) {
@@ -206,6 +207,17 @@ export async function setAssistantFeedback(sid, assistantOrdinal, feedback) {
 export function clearSession(id) {
   sessions.delete(id)
   sessionWriter.deleteSync(id)
+}
+
+export function removeSession(id) {
+  sessionWriter.removeSync(id)
+  sessions.delete(id)
+}
+
+export function persistClearedSession(data) {
+  if (!sessionWriter.writeSync(data)) return false
+  sessions.delete(data.id)
+  return true
 }
 
 function save(s) { sessionWriter.writeSync(s) }

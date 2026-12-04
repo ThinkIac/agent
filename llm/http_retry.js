@@ -6,9 +6,9 @@ const DEFAULT_RETRY = Object.freeze({
 })
 
 export function normalizeRetryPolicy(value = {}) {
-  
-  
-  
+  // Pools without an explicit retry policy carry `null` through the slot
+  // builder. Treat it exactly like an omitted policy so a newly provisioned
+  // Orbit pool can make its first request.
   value ??= {}
   const number = (candidate, fallback) => Number.isFinite(Number(candidate)) ? Number(candidate) : fallback
   return {

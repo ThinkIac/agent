@@ -1,20 +1,20 @@
-
-
-
-
-
-
-
-
-
-
-
+// packages/agent/core/micro.js
+// N1 — MicroManager: Execução atômica paralela de tools
+//
+// Responsabilidades:
+// 1. Executar uma tool atômica e retornar resultado estruturado
+// 2. Suportar execução paralela (Promise.all com limite de concorrência)
+// 3. Sem decisão — só executa comandos do Executor
+// 4. Timeout por worker (30s)
+// 5. Log estruturado para debug
+//
+// MicroManager NÃO TEM ACESSO A LLM — só executa tools e retorna.
 
 import { dispatchBuiltin } from './builtin_tools.js'
 import { invokeTool } from './registry.js'
 
-
-
+// ── MicroWorker ─────────────────────────────────────────────────────────────
+// Um worker executa uma única tool atômica e retorna resultado estruturado.
 
 class MicroWorker {
   /**
@@ -74,7 +74,7 @@ class MicroWorker {
   }
 
   async _execute() {
-    
+    // Tenta dispatchBuiltin primeiro (tools nativas), depois invokeTool (runtime)
     let result = await dispatchBuiltin(this.toolName, this.args)
     if (result === null) {
       result = await invokeTool(this.toolName, this.args)
@@ -83,8 +83,8 @@ class MicroWorker {
   }
 }
 
-
-
+// ── MicroManager ────────────────────────────────────────────────────────────
+// Gerencia workers, concorrência e callbacks de progresso.
 
 export class MicroManager {
   /**
@@ -144,7 +144,7 @@ export class MicroManager {
 
     this._log(`[Micro] executeAll: ${total} work item(s), concorrência=${this.concurrencyLimit}`)
 
-    
+    // Processa em lotes de acordo com o limite de concorrência
     for (let i = 0; i < total; i += this.concurrencyLimit) {
       const batch = workItems.slice(i, i + this.concurrencyLimit)
       const batchResults = await Promise.all(
@@ -168,7 +168,7 @@ export class MicroManager {
       }
     }
 
-    
+    // Estatísticas
     const successCount = results.filter(r => r.success).length
     const totalDuration = results.reduce((acc, r) => acc + r.duration, 0)
     this._log(`[Micro] executeAll concluído: ${successCount}/${total} sucesso, ${(totalDuration / total).toFixed(0)}ms média`)
@@ -207,7 +207,7 @@ export class MicroManager {
     }
   }
 
-  
+  // ── Internos ──────────────────────────────────────────────────────────────
 
   _logExecution(result) {
     this._executionLog.push({
@@ -225,7 +225,7 @@ export class MicroManager {
   }
 }
 
-
+// ── Singleton para uso no agentLoop ─────────────────────────────────────────
 
 let _microManagerInstance = null
 

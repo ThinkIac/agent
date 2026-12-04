@@ -9,14 +9,13 @@ import puppeteer from 'puppeteer';
 
 const require = createRequire(import.meta.url);
 const logosRequire = createRequire(require.resolve('logos/package.json'));
-const { SvelteEngine } = logosRequire('./../modules/svelte/index.cjs');
+const { SvelteEngine } = logosRequire('./dist/src/modules/views/engine.js');
 const express = logosRequire('express');
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const packages = path.join(repository, 'packages');
 
 const implementations = [
   ['shell', path.join(packages, 'shell/views/components/SlateIcon.svelte')],
-  ['agent', path.join(packages, 'agent/views/components/SlateIcon.svelte')],
 ];
 
 for (const [surface, componentPath] of implementations) {

@@ -1,13 +1,13 @@
 import { createConfigStore } from '../utils/config_store.js'
 import { normalizeConfig } from '../utils/config.js'
-
-
-
-
-
-
-
-
+// Configuração do titulador de sessão (ver core/session_title.js) a partir do
+// que JÁ está configurado no tenant: as pools de agent.config.json e os ELMs.
+//
+// A lista de opções sai do config, não de uma chamada a cada provider: abrir o
+// seletor não pode depender de rede nem de key válida — o widget de sessões
+// precisa abrir instantaneamente e funcionar offline.
+//
+// Gravar mexe apenas em sessions.title.{model,enabled,every}.
 
 import { readFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -47,9 +47,9 @@ export function buildModelOptions(config = null) {
   }
 
   for (const pool of cfg?.llm?.pools ?? []) {
-    
-    
-    
+    // `model` é o padrão da pool, não seu catálogo completo. Isso é
+    // especialmente relevante para codex-cli, que expõe vários modelos no
+    // mesmo login. Mantemos o padrão primeiro e depois os itens declarados.
     const declared = [
       pool?.model,
       ...(Array.isArray(pool?.models) ? pool.models.map(item => typeof item === 'string' ? item : item?.id) : []),
@@ -79,8 +79,8 @@ export function getTitleSettings(config = null) {
   const model = configured
 
   const options = buildModelOptions(cfg)
-  
-  
+  // O modelo em uso sempre aparece na lista, mesmo que venha de uma pool que
+  // saiu do config — senão o seletor abriria sem nada selecionado.
   if (model && !options.some(o => o.id === model)) {
     options.unshift({
       id: model, label: model, group: 'atual', provider: null,
@@ -110,7 +110,7 @@ export function saveTitleSettings(patch = {}, deps = {}) {
   const load = deps.load ?? (() => normalizeConfig(JSON.parse(readFileSync(file, 'utf8'))))
   const save = deps.save ?? ((cfg) => {
     createConfigStore(file).save(cfg)
-    clearConfigCache() 
+    clearConfigCache() // getConfig() cacheia — sem isso o runtime só veria a mudança no restart
   })
 
   if (!deps.load && !existsSync(file)) throw new Error('agent.config.json não encontrado')
@@ -120,8 +120,8 @@ export function saveTitleSettings(patch = {}, deps = {}) {
   if ('model' in patch) {
     const model = patch.model ? String(patch.model) : null
     if (model) {
-      
-      
+      // Só modelo que o próprio tenant configurou: a rota é aberta pela UI e
+      // não deve virar um jeito de escrever string arbitrária no config.
       const allowed = buildModelOptions(config).some(o => o.id === model)
       if (!allowed) throw new Error(`Modelo "${model}" não está nas pools configuradas`)
     }
@@ -150,7 +150,7 @@ export function saveTitleSettings(patch = {}, deps = {}) {
 }
 
 function safeConfig() {
-  
-  
+  // Config ausente (checkout sem tenant) devolve vazio: a tela abre mostrando
+  // só os ELMs e os defaults, em vez de estourar.
   try { return getConfig() } catch { return {} }
 }

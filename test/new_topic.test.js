@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createNewTopicWorkspace } from "../views/lib/new_topic.js";
+import { createNewTopicWorkspace } from "../../shell/views/lib/new_topic.js";
 
 const current = {
     tabs: [{ sessionId: "orbit-old", name: "Em andamento", pinned: true }],
@@ -23,9 +23,9 @@ assert.deepEqual(next.loadingMap, current.loadingMap);
 assert.deepEqual(next.unreadMap, current.unreadMap);
 
 const [sidebar, menuList, sessions] = await Promise.all([
-    readFile(new URL("../views/Sidebar.svelte", import.meta.url), "utf8"),
-    readFile(new URL("../views/MenuList.svelte", import.meta.url), "utf8"),
-    readFile(new URL("../views/Sessions.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../../shell/views/Sidebar.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../../shell/views/MenuList.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../../shell/views/Sessions.svelte", import.meta.url), "utf8"),
 ]);
 
 assert.equal(sidebar.includes("<!-- Footer -->"), false);

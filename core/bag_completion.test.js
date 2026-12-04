@@ -5,9 +5,53 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { BagReadCache } from './bag_read_cache.js'
 import { compactBagReads, compactArchivedReads, compactHistoryToBudget, prepareBagDelivery, refreshOperationalBag } from './bag_context.js'
-import { bagScopeForRun, createCodexBagBinding } from './bag_runtime.js'
+import { bagScopeForRun, buildOperationalBagPrompt, createCodexBagBinding, summarizeOperationalBag } from './bag_runtime.js'
+
+test('widget summary exposes only aggregate operational metadata', () => {
+  const result = summarizeOperationalBag({ get: () => ({ status: 'ready', revision: 7, state: {
+    request: { message: 'private conversation' }, checkpoint: { nextStep: 'private detail' },
+    pending: { call: { result: 'private result' } },
+  } }) }, {}, 'BAG_PERSISTENCE_UNAVAILABLE')
+  assert.deepEqual(result, { status: 'ready', revision: 7, pendingCount: 1, hasCheckpoint: true, warning: true })
+  assert.doesNotMatch(JSON.stringify(result), /private/)
+})
 import { BagStore } from './bag_store.js'
-import { isReadOnly, classifyAction } from '../../governance/lib/engine.js'
+import { isReadOnly, classifyAction } from '../../cognitive-governance/lib/engine.js'
+
+test('automatic bag projection searches by current request and keeps evidence alongside warnings', () => {
+  const key = { taskId: 'session:test' }
+  let query
+  const db = {
+    get: () => ({ state: { request: { message: 'retome o foguete' } } }),
+    retrieve: (scope, options) => {
+      assert.equal(scope, key)
+      query = options.query
+      return { revision: 3, state: { pending: {} }, items: [{ revision: 2, type: 'delivery', payload: { text: 'foguete vermelho' } }] }
+    },
+    resources: () => [],
+  }
+  const prompt = buildOperationalBagPrompt(db, key, { max_tokens: 1500 }, 'BAG_COMMIT_CONFLICT')
+  assert.equal(query, 'retome o foguete')
+  assert.match(prompt, /foguete vermelho/)
+  assert.match(prompt, /BAG_COMMIT_CONFLICT/)
+  assert.match(prompt, /mensagem atual do usuário tem precedência/)
+})
+
+test('automatic projection recovers previous session evidence without leaking another session', () => {
+  const store = new BagStore(':memory:')
+  const session = { tenantId: 't', workspaceId: 'w', taskId: 'session:a' }
+  const other = { ...session, taskId: 'session:b' }
+  try {
+    store.append(session, { key: 'request-1', type: 'request', payload: { message: 'Preparar foguete' } })
+    store.append(session, { key: 'delivery-1', type: 'delivery', payload: { text: 'O foguete é vermelho' } })
+    store.append(other, { key: 'delivery-other', type: 'delivery', payload: { text: 'SEGREDO DA OUTRA SESSÃO' } })
+    store.append(session, { key: 'request-2', type: 'request', payload: { message: 'Retome o foguete' } })
+    const prompt = buildOperationalBagPrompt(store, session, { max_tokens: 4000 })
+    assert.match(prompt, /O foguete é vermelho/)
+    assert.match(prompt, /Retome o foguete/)
+    assert.doesNotMatch(prompt, /SEGREDO DA OUTRA SESSÃO/)
+  } finally { store.close() }
+})
 
 test('evidence recovery is read-only; checkpoint writes retain governance', () => {
   assert.equal(isReadOnly({ tool: 'bag_retrieve_evidence' }), true)
@@ -25,7 +69,7 @@ test('read cache revalidates bytes, isolates tasks, invalidates edits/deletion a
     assert.equal(cache.read(path, 'a').readVersion.reused, false)
     assert.equal(cache.read(path, 'a').readVersion.reused, true)
     assert.equal(cache.read(path, 'b').readVersion.reused, false)
-    writeFileSync(path, 'new') 
+    writeFileSync(path, 'new') // same size must not produce a stale hit
     const changed = cache.read(path, 'a')
     assert.equal(changed.content, 'new')
     assert.equal(changed.readVersion.invalidated, true)

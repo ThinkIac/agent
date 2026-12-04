@@ -1,54 +1,54 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// llm.js v2.0 — Multi-pool LLM router com suporte multimodal completo (OpenRouter)
+//
+// ════════════════════════════════════════════════════════════════════════════════
+//  ARQUITETURA
+// ════════════════════════════════════════════════════════════════════════════════
+//
+//  callLLM / callLLMStream
+//    └─ resolveMessagePaths()      extrai paths de arquivos de mensagens
+//         └─ classifyMedia()       detecta tipo pelo ext/mimetype/magic bytes
+//         └─ pathToBlock()         converte path → content block correto
+//    └─ detectRequiredModalities() analisa msgs e parâmetros → modalities array
+//    └─ buildRequestBody()         monta body com todos os campos multimodal
+//
+//  Funções de output especializado (endpoints separados do OpenRouter):
+//    callTTS()    → POST /api/v1/audio/speech       (texto → áudio)
+//    callSTT()    → POST /api/v1/audio/transcriptions (áudio → texto)
+//    callVideoGen() → POST /api/v1/videos + polling  (texto → vídeo assíncrono)
+//
+// ════════════════════════════════════════════════════════════════════════════════
+//  SUPORTE MULTIMODAL (input via chat/completions)
+// ════════════════════════════════════════════════════════════════════════════════
+//
+//  Tipo        Block gerado             Notas
+//  ──────────  ───────────────────────  ────────────────────────────────────────
+//  image       { type:"image_url" }     URL pública ou base64 data URL
+//  audio       { type:"input_audio" }   base64 puro + format (sem data: prefix)
+//  pdf         { type:"file" }          base64 data URL application/pdf
+//  video       { type:"video_url" }     URL pública ou base64 data URL
+//
+//  Output gerado pelo modelo:
+//  image_gen   modalities:["image"]     → salva PNG/JPG em outputDir
+//  audio_out   modalities:["text","audio"] → salva WAV/MP3 em outputDir
+//  video_gen   /api/v1/videos           → polling + download em outputDir
+//
+// ════════════════════════════════════════════════════════════════════════════════
+//  EXTRAÇÃO DE PATHS DE MENSAGENS
+// ════════════════════════════════════════════════════════════════════════════════
+//
+//  Qualquer string que pareça um caminho de arquivo em qualquer campo de
+//  mensagem é identificada, lida do disco e convertida no block correto.
+//  Funciona em:
+//    • content: "caminho/arquivo.png"          → array com image_url block
+//    • content: [ "texto", "arquivo.mp3" ]     → texto + input_audio block
+//    • content: [ { type:"image_url",
+//                   image_url: { url: "./foto.png" } } ]  → base64 substituído
+//    • content: [ { type:"text", text: "veja arquivo.pdf aqui" } ]
+//                 ↑ texto é escaneado por padrões de path embutidos
+//
+//  Texto livre é escaneado com regex para extrair paths embutidos em frases
+//  como "analise o arquivo /data/relatorio.pdf e me diga..." — o path é
+//  extraído, o arquivo lido, e um block extra é adicionado à mensagem.
 
 import { eventCall as $ } from '../host/agent_host.js'
 import fs from 'node:fs'
@@ -71,53 +71,53 @@ import {
 import { getFreshModelCatalog, resolveGlobalModelFresh } from './model_registry.js'
 import { resolveModel } from './model_catalog.js'
 
-
+// ── Constantes ────────────────────────────────────────────────────────────────
 
 const FATAL_ERRORS = new Set([401, 402, 403, 429])
 
-
+// Classificação por extensão
 const MEDIA_TYPES = {
-  
+  // Imagens
   '.png': 'image', '.jpg': 'image', '.jpeg': 'image',
   '.webp': 'image', '.gif': 'image',
-  
+  // Áudio
   '.wav': 'audio', '.mp3': 'audio', '.ogg': 'audio',
   '.flac': 'audio', '.aac': 'audio', '.m4a': 'audio',
   '.aiff': 'audio', '.pcm': 'audio', '.webm': 'audio',
-  
+  // PDF
   '.pdf': 'pdf',
-  
+  // Vídeo
   '.mp4': 'video', '.mpeg': 'video', '.mov': 'video',
   '.mkv': 'video',
 }
 
 const MIME_MAP = {
-  
+  // Imagem
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.gif': 'image/gif',
-  
+  // Áudio
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg',
   '.flac': 'audio/flac', '.aac': 'audio/aac', '.m4a': 'audio/mp4',
   '.aiff': 'audio/aiff', '.pcm': 'audio/L16', '.webm': 'audio/webm',
-  
+  // PDF
   '.pdf': 'application/pdf',
-  
+  // Vídeo
   '.mp4': 'video/mp4', '.mpeg': 'video/mpeg', '.mov': 'video/quicktime',
   '.mkv': 'video/x-matroska',
 }
 
-
+// Formato sem prefixo para input_audio
 const AUDIO_FMT = {
   '.wav': 'wav', '.mp3': 'mp3', '.ogg': 'ogg', '.flac': 'flac',
   '.aac': 'aac', '.m4a': 'm4a', '.aiff': 'aiff', '.pcm': 'pcm16',
   '.webm': 'webm',
 }
 
-
-
+// Regex que captura caminhos de arquivo embutidos em texto livre
+// Captura: /abs/path/file.ext  ./rel/path.ext  ../parent.ext  C:\Windows\file.ext
 const PATH_REGEX = /(?:^|[\s"'(,])((\.{0,2}[/\\][\w\-./\\]+|[A-Za-z]:\\[\w\-./\\]+)\.(?:png|jpe?g|webp|gif|wav|mp3|ogg|flac|aac|m4a|aiff|pcm|webm|pdf|mp4|mpeg|mov|mkv))(?:$|[\s"').,])/gi
 
-
+// ── Classificação e leitura de mídia ─────────────────────────────────────────
 
 /**
  * Retorna o tipo de mídia ('image'|'audio'|'pdf'|'video'|null) de um path/url.
@@ -166,9 +166,9 @@ function pathToBlock(src, hint) {
       return { type: 'image_url', image_url: { url } }
     }
     case 'audio': {
-      
+      // input_audio exige base64 puro (sem data: prefix) + format
       if (!isLocal) {
-        
+        // URLs de áudio não são suportadas pelo OpenRouter — avisa e ignora
         console.warn(`[LLM] Audio via URL não suportado pelo OpenRouter: ${src}. Use path local.`)
         return null
       }
@@ -189,7 +189,7 @@ function pathToBlock(src, hint) {
   }
 }
 
-
+// ── Resolução de paths em mensagens ──────────────────────────────────────────
 
 /**
  * Escaneia um texto livre em busca de paths de arquivo embutidos.
@@ -202,7 +202,7 @@ function scanTextForPaths(text) {
     if (fs.existsSync(filePath)) {
       foundPaths.push(filePath)
     }
-    return match 
+    return match // mantém o texto original (só extrai, não remove)
   })
   return { cleanText, foundPaths }
 }
@@ -217,16 +217,16 @@ function scanTextForPaths(text) {
  *   block estruturado: url/data interna resolvida se for path local
  */
 function resolveMessageContent(content) {
-  
+  // ── String simples ──────────────────────────────────────────────────────────
   if (typeof content === 'string') {
-    
+    // Path puro?
     if (isLocalPath(content) && fs.existsSync(content)) {
       const block = pathToBlock(content)
       return block ? [block] : [{ type: 'text', text: content }]
     }
-    
+    // Texto livre — escaneia por paths embutidos
     const { foundPaths } = scanTextForPaths(content)
-    if (foundPaths.length === 0) return content 
+    if (foundPaths.length === 0) return content // nenhum arquivo → passa direto
 
     const blocks = [{ type: 'text', text: content }]
     for (const p of foundPaths) {
@@ -236,11 +236,11 @@ function resolveMessageContent(content) {
     return blocks
   }
 
-  
+  // ── Array de blocks ─────────────────────────────────────────────────────────
   if (Array.isArray(content)) {
     const result = []
     for (const entry of content) {
-      
+      // String solta no array
       if (typeof entry === 'string') {
         if (isLocalPath(entry) && fs.existsSync(entry)) {
           const block = pathToBlock(entry)
@@ -255,7 +255,7 @@ function resolveMessageContent(content) {
         continue
       }
 
-      
+      // Block texto — escaneia texto por paths
       if (entry?.type === 'text' && typeof entry.text === 'string') {
         const { foundPaths } = scanTextForPaths(entry.text)
         result.push(entry)
@@ -266,7 +266,7 @@ function resolveMessageContent(content) {
         continue
       }
 
-      
+      // Block image_url com url local
       if (entry?.type === 'image_url') {
         const url = entry.image_url?.url ?? entry.imageUrl?.url ?? ''
         if (isLocalPath(url)) {
@@ -277,7 +277,7 @@ function resolveMessageContent(content) {
         result.push(entry); continue
       }
 
-      
+      // Block input_audio com data que é path
       if (entry?.type === 'input_audio') {
         const data = entry.input_audio?.data ?? ''
         if (isLocalPath(data)) {
@@ -288,7 +288,7 @@ function resolveMessageContent(content) {
         result.push(entry); continue
       }
 
-      
+      // Block file (pdf) com file_data que é path
       if (entry?.type === 'file') {
         const fd = entry.file?.file_data ?? entry.file?.fileData ?? ''
         if (isLocalPath(fd)) {
@@ -299,7 +299,7 @@ function resolveMessageContent(content) {
         result.push(entry); continue
       }
 
-      
+      // Block video_url com url local
       if (entry?.type === 'video_url') {
         const url = entry.video_url?.url ?? entry.videoUrl?.url ?? ''
         if (isLocalPath(url)) {
@@ -329,7 +329,7 @@ function resolveMessagePaths(messages) {
   })
 }
 
-
+// ── Detecção automática de modalities ────────────────────────────────────────
 
 /**
  * Inspeciona mensagens resolvidas + parâmetros explícitos para determinar
@@ -344,20 +344,20 @@ function resolveMessagePaths(messages) {
  *   - Caso contrário → null (API usa default text)
  */
 function detectRequiredModalities({ messages, modalities, imageConfig, audioConfig, model }) {
-  if (modalities) return modalities 
+  if (modalities) return modalities // já explícito
 
-  
+  // Presença de imageConfig sugere geração de imagem
   if (imageConfig) return ['image', 'text']
 
-  
+  // audioConfig de output sugere audio output
   if (audioConfig) return ['text', 'audio']
 
-  
-  
+  // Se mensagens contêm audio input, não forçamos modalities de output
+  // (o modelo recebe áudio mas responde em texto normalmente)
   return null
 }
 
-
+// ── Salvar arquivos gerados ───────────────────────────────────────────────────
 
 /**
  * Salva uma string base64 (ou data URL) como arquivo binário.
@@ -406,7 +406,7 @@ async function downloadVideo(url, outputDir = './generated', authHeader = null) 
   return file
 }
 
-
+// ── Construção do body ────────────────────────────────────────────────────────
 
 /**
  * Monta o body da requisição para /api/v1/chat/completions.
@@ -447,7 +447,7 @@ function buildRequestBody({
   return body
 }
 
-
+// ── Pós-processamento de output multimodal ────────────────────────────────────
 
 /**
  * Inspeciona a mensagem da resposta, salva arquivos gerados (imagens, áudio)
@@ -459,7 +459,7 @@ function processOutputMedia(msg, { outputDir = './generated' } = {}) {
   const savedImages = []
   const savedAudios = []
 
-  
+  // Imagens geradas (msg.images[])
   if (Array.isArray(msg.images)) {
     msg.images = msg.images.map((img, i) => {
       const url = img.image_url?.url ?? img.imageUrl?.url ?? ''
@@ -470,7 +470,7 @@ function processOutputMedia(msg, { outputDir = './generated' } = {}) {
     })
   }
 
-  
+  // Áudio gerado (non-streaming: msg.audio.data)
   if (msg.audio?.data && !msg.audio._saved) {
     const fmt = msg.audio.format ?? 'wav'
     const mime = {
@@ -486,7 +486,7 @@ function processOutputMedia(msg, { outputDir = './generated' } = {}) {
   return { savedImages, savedAudios }
 }
 
-
+// ── callLLMStream ─────────────────────────────────────────────────────────────
 
 /**
  * Versão streaming de callLLM.
@@ -533,9 +533,9 @@ export async function callLLMStream({
   if (!slots.length) throw new Error('Nenhum pool LLM ativo.')
 
   const slot = getNextSlot(slots)
-  
-  
-  
+  // ELM ('ada-*') no stream: resolve pro 1º membro compatível com o formato do
+  // slot (Anthropic usa id "bare"; OpenAI-compatible usa id vendor-prefixado),
+  // O caminho de streaming escolhe um único membro na ordem declarada.
   let elmModel = null
   if (isElm(model, config)) {
     const members = expandModelChain([model], config)
@@ -604,14 +604,14 @@ export async function callLLMStream({
         onToken?.(delta.content)
       }
 
-      
+      // reasoning_content: DeepSeek, Qwen e compatíveis via OpenRouter
       if (delta.reasoning_content) {
         fullReasoning += delta.reasoning_content
         onReasoningToken?.(delta.reasoning_content)
       }
 
-      
-      
+      // thinking: Anthropic extended thinking via OpenRouter
+      // chega como array de content blocks com type: "thinking"
       if (Array.isArray(delta.thinking)) {
         for (const block of delta.thinking) {
           if (block?.type === 'thinking' && block.thinking) {
@@ -633,7 +633,7 @@ export async function callLLMStream({
         }
       }
 
-      
+      // Imagens geradas via streaming
       if (delta.images) {
         for (const img of delta.images) {
           const url = img.image_url?.url ?? img.imageUrl?.url ?? ''
@@ -641,21 +641,21 @@ export async function callLLMStream({
         }
       }
 
-      
+      // Áudio gerado via streaming (delta.audio.data em chunks)
       if (delta.audio?.data) audioChunks.push(delta.audio.data)
     }
   }
 
   reportSlotSuccess(slot.id)
 
-  
+  // Salva imagens geradas
   const savedImages = imagesAccum.map(url => {
     const fp = saveGeneratedFile(url, outputDir, 'image')
     onImage?.(fp)
     return fp
   })
 
-  
+  // Salva áudio gerado
   const savedAudios = []
   if (audioChunks.length > 0) {
     const full = audioChunks.join('')
@@ -692,7 +692,7 @@ export async function callLLMStream({
   }
 }
 
-
+// ── callLLM ───────────────────────────────────────────────────────────────────
 
 /**
  * Executa uma chamada chat/completions com round-robin + failover automático.
@@ -713,14 +713,14 @@ export async function callLLMStream({
  */
 export async function callLLM({
   system, messages, tools = [], model = null, requirements = null,
-  pool = null, cliOpts = null,
+  pool = null, cliOpts = null, exactModel = false,
   abortSignal = null, sessionId = null, requestOptions = null, remoteRequest = false,
   modalities = null, imageConfig = null, audioConfig = null,
   plugins = null, outputDir = './generated',
 }) {
   const config = getConfig()
-  
-  
+  // `pool` pina um pool específico (por id/name), mesmo desabilitado — usado pelo
+  // benchmark pra medir provider+modelo exato sem depender do round-robin.
   let slots = buildSlots(config, pool ? { onlyPool: pool } : {})
   const resolution = !model && !pool ? await resolveGlobalModelFresh(requirements ?? {
     requires: {
@@ -743,17 +743,17 @@ export async function callLLM({
 
   let usableSlots = slots
 
-  
+  // Resolve paths uma única vez antes dos retries
   const resolved = remoteRequest ? messages : resolveMessagePaths(messages)
   const maxRetries = Math.min(usableSlots.length, 5)
   let lastError = null
-  
-  
-  
-  
+  // Contas de CLI que caíram por saldo/cota. Se no fim TODAS as tentativas
+  // forem disso, o erro final precisa dizer isso em vez de repetir o último
+  // "[cli:claude] saiu com código 1" — é o caso que a task pede não falhar
+  // silenciosamente.
   const outOfCredit = new Set()
-  
-  
+  // Horários de retomada anunciados pelos CLIs — o mais cedo deles é o que o
+  // usuário precisa saber ("volta às 19h"), em vez de só "acabou o crédito".
   const retryTimes = []
   let nonCreditFailure = false
 
@@ -764,20 +764,22 @@ export async function callLLM({
       : [slot.model ?? getDefaultModel()]
     let modelChain = expandModelChain(rawChain, config)
 
-    
-    
-    
-    
-    
-    if (slot.provider === 'codex-cli') {
+    // Codex tem auth própria e usa o modelo do SEU config — nunca um ID de
+    // modelo do OpenRouter. Sem isto, um chat automático cai no getDefaultModel()
+    // (openai/gpt-4o-mini) e vira --model openai/gpt-4o-mini, que o backend do
+    // ChatGPT não serve → erro. Só o modelo explícito do pool; senão null → o
+    // binário codex usa o default dele (ver mesma nota em llm.js).
+    if (exactModel && model && pool) {
+      modelChain = [model]
+    } else if (slot.provider === 'codex-cli') {
       modelChain = [slot.model]
-    
-    
-    
-    
-    
-    
-    
+    // Demais slots "modo cli" (claude-cli, ollama-cli, opencode-cli): o binário
+    // usa a própria nomenclatura de modelo, nunca IDs do OpenRouter. Iterar uma
+    // uma cadeia externa aqui mandaria `--model google/gemma-3-12b-it` pro `claude`,
+    // que responde "issue with the selected model" em CADA item — e 3 recusas
+    // idênticas desabilitavam o slot (MAX_FAILURES) numa única invocação. Foi o
+    // que derrubou claude-engineer[terminal:secodary]. Colapsa pra 1 tentativa
+    // com o modelo do próprio slot, como o caminho de llm.js sempre fez.
     } else if (slot.mode === 'cli' || isMaritacaProvider(slot.provider)) {
       modelChain = [slot.model ?? modelChain[0]]
     }
@@ -795,20 +797,20 @@ export async function callLLM({
       try {
         let data
 
-        
-        
-        
+        // ── Providers "modo cli" (claude-cli, ollama run, …) — sem HTTP ──
+        // Sem esse branch, um slot cli cai no fetch(slot.url) com url undefined
+        // e o Claude nunca responde via llm:call/benchmark.
         if (slot.mode === 'cli') {
           try {
             data = await runCliSlot(slot, chainModel, { system, messages: resolved, tools, sessionId, cliOpts, abortSignal })
           } catch (e) {
-            
-            
-            
+            // Sem crédito/cota não é falha transitória: a conta não volta
+            // sozinha, então sai do rodízio já na 1ª ocorrência em vez de
+            // queimar mais MAX_FAILURES-1 chamadas nela.
             const noCredit = isCreditFailure(e)
-            
-            
-            
+            // Cota/limite de assinatura reabre sozinha, e o CLI diz quando —
+            // vira cooldown, não aposentadoria. Sem isto, as 3 contas do Codex
+            // saíam do pool de vez no primeiro estouro de cada uma.
             const blob = `${e?.message || ''} ${e?.stderr || ''} ${e?.stdout || ''}`
             const cooldownMs = noCredit ? cooldownFor(e.failureKind ?? 'credit', blob) : 0
             const state = reportSlotFailure(slot.id, e.message, {
@@ -834,7 +836,7 @@ export async function callLLM({
             lastError = e
             break
           }
-        
+        // ── Maritaca: provider especial (2 requests HTTP, auth JWT+Cookie) ──
         } else if (isMaritacaProvider(slot.provider)) {
           try {
             data = await runMaritacaTurn(slot, { chainModel, system, messages: resolved, tools, abortSignal })
@@ -862,7 +864,7 @@ export async function callLLM({
             nonCreditFailure = true
             if (state.disabled) notifySlotDisabled(slot).catch(() => { })
             lastError = new Error(`[${slot.poolName}] HTTP ${res.status}: ${text}`)
-            break 
+            break // tenta próximo slot
           }
 
           if (!res.ok) throw new Error(`[${slot.poolName}] HTTP ${res.status}: ${await res.text()}`)
@@ -874,7 +876,7 @@ export async function callLLM({
 
         if (data.usage && typeof $ !== 'undefined') $('agent:token:usage', { usage: data.usage, model: chainModel, provider: slot.provider, sessionId })
 
-        
+        // Pós-processa output multimodal (salva imagens/áudio gerados)
         const msg = data.choices?.[0]?.message
         if (msg) processOutputMedia(msg, { outputDir })
 
@@ -891,13 +893,13 @@ export async function callLLM({
     }
   }
 
-  
-  
-  
+  // Todas as tentativas caíram por saldo/cota: avisa o usuário explicitamente
+  // (proativo, uma vez) e lança um erro que diz a causa, em vez de propagar o
+  // "[cli:claude] saiu com código 1" da última conta.
   if (outOfCredit.size && !nonCreditFailure) {
     const contas = [...outOfCredit].join(', ')
-    
-    
+    // Quando o CLI anuncia a retomada, essa é a informação útil: a conta volta
+    // sozinha, não precisa recarregar nada.
     const proximo = retryTimes.length
       ? new Date(Math.min(...retryTimes)).toLocaleString('pt-BR')
       : null
@@ -920,7 +922,7 @@ async function notifyAllCreditsExhausted(message) {
   await sendProactive(`[Agent] ${message}`)
 }
 
-
+// ── callTTS — Text-to-Speech ──────────────────────────────────────────────────
 
 /**
  * Gera áudio a partir de texto usando o endpoint dedicado /api/v1/audio/speech.
@@ -945,7 +947,7 @@ export async function callTTS({
   if (!slots.length) throw new Error('Nenhum pool LLM ativo.')
 
   const slot = getNextSlot(slots)
-  
+  // TTS usa o mesmo base URL mas endpoint diferente
   const baseUrl = slot.url.replace(/\/chat\/completions.*$/, '')
   const ttsUrl = `${baseUrl}/audio/speech`
 
@@ -962,7 +964,7 @@ export async function callTTS({
     throw new Error(`[TTS] HTTP ${res.status}: ${text}`)
   }
 
-  
+  // Resposta é um stream de bytes de áudio (não JSON)
   const buf = await res.arrayBuffer()
   const ext = responseFormat === 'pcm' ? 'pcm' : 'mp3'
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true })
@@ -974,7 +976,7 @@ export async function callTTS({
   return { filePath, model, voice, format: responseFormat }
 }
 
-
+// ── callSTT — Speech-to-Text ──────────────────────────────────────────────────
 
 /**
  * Retém somente slots que podem atender o endpoint HTTP de transcrição.
@@ -1040,7 +1042,7 @@ export async function callSTT({
   return res.json()
 }
 
-
+// ── callVideoGen — Geração de vídeo assíncrona ────────────────────────────────
 
 /**
  * Gera vídeo via endpoint assíncrono /api/v1/videos, faz polling até completar
@@ -1083,7 +1085,7 @@ export async function callVideoGen({
   const baseUrl = slot.url.replace(/\/chat\/completions.*$/, '')
   const vidUrl = `${baseUrl}/videos`
 
-  
+  // Resolve paths em frame_images e input_references
   const resolveImageRef = (refs) => refs?.map(ref => {
     if (!ref?.image_url?.url) return ref
     const url = ref.image_url.url
@@ -1105,7 +1107,7 @@ export async function callVideoGen({
   if (callbackUrl) body.callback_url = callbackUrl
   if (provider) body.provider = provider
 
-  
+  // Submete o job
   const submitRes = await fetch(vidUrl, {
     method: 'POST', headers: slot.headers, body: JSON.stringify(body),
   })
@@ -1120,7 +1122,7 @@ export async function callVideoGen({
 
   onStatus?.('pending', job)
 
-  
+  // Polling
   const deadline = Date.now() + maxWaitMs
   while (Date.now() < deadline) {
     await new Promise(r => setTimeout(r, pollInterval))
@@ -1146,7 +1148,7 @@ export async function callVideoGen({
   throw new Error(`[VideoGen] Timeout após ${maxWaitMs / 1000}s para job ${jobId}`)
 }
 
-
+// ── getEmbedding ──────────────────────────────────────────────────────────────
 
 export async function getEmbedding(text) {
   /** @register_hook llm:embed */
@@ -1167,7 +1169,7 @@ export async function getEmbedding(text) {
   return (await res.json()).data[0].embedding
 }
 
-
+// ── Response parsers ──────────────────────────────────────────────────────────
 
 /**
  * Normaliza a resposta raw da API.
@@ -1183,7 +1185,7 @@ export function parseResponse(r) {
 
   const audioFiles = msg.audio_files ?? []
 
-  
+  // Annotations de PDF parsing
   const annotations = msg.annotations ?? []
 
   return {
@@ -1221,7 +1223,7 @@ export function buildToolResultMessage(id, content, is_error = false) {
   return { role: 'tool', tool_call_id: id, content: is_error ? `ERROR: ${t}` : t }
 }
 
-
+// ── Hook: llm:stt ────────────────────────────────────────────────────────────
 
 export async function onLlmStt(payload) {
   /**
@@ -1248,18 +1250,18 @@ export async function onLlmStt(payload) {
   }
 }
 
-
-
-
+// Resolve centrally configured HTTP chat providers plus CLI pools that have
+// been explicitly exposed through `remote_api`. CLI remains deny-by-default
+// because its harness can access the gateway workspace.
 export async function routeRemoteLlm(payload) {
   /** @register_hook llm:route-remote */
   const config = getConfig()
   const pools = new Map((config?.llm?.pools ?? []).flatMap(pool =>
     [[pool.id, pool], [pool.name, pool], [pool.name ? `name:${pool.name}` : null, pool]].filter(([name]) => name)))
   const configuredRoutes = Array.isArray(payload?.gatewayRoutes) ? payload.gatewayRoutes.filter(route => route?.enabled !== false) : null
-  
-  
-  
+  // The public ThinkIac gateway can ask for another candidate after an
+  // upstream transport failure. Keep the exclusion at the exact pool/model
+  // pair so a pool with several models remains usable.
   const excludedRoutes = new Set((payload?.excludedRoutes ?? []).map(route => `${route?.pool}\0${route?.model}`))
   const routeFor = (poolName, model = null) => configuredRoutes?.find(route => {
     const routedPool = pools.get(route.poolId)
@@ -1304,14 +1306,14 @@ export async function routeRemoteLlm(payload) {
     provider: resolution.selected.provider, economics: resolution.selected.economics }
 }
 
-
+// ── Hook: llm:call ────────────────────────────────────────────────────────────
 
 export async function onLlmCall(payload) {
   /** @register_hook llm:call */
   const {
     prompt = null, system = 'You are a helpful assistant.',
     messages = [], model = null, requirements = null, tools = [],
-    pool = null, cliOpts = null, sessionId = null, abortSignal = null,
+    pool = null, cliOpts = null, exactModel = false, sessionId = null, abortSignal = null,
     requestOptions = null, remoteRequest = false, stream = false, onChunk = null,
     modalities = null, imageConfig = null, audioConfig = null,
     plugins = null, outputDir = './generated',
@@ -1322,7 +1324,7 @@ export async function onLlmCall(payload) {
   try {
     const data = await (stream ? callLLMStream : callLLM)({
       system, messages: msgs, tools,
-      model, requirements, pool, cliOpts, sessionId, abortSignal,
+      model, requirements, pool, cliOpts, exactModel, sessionId, abortSignal,
       requestOptions, remoteRequest, onChunk,
       modalities, imageConfig, audioConfig, plugins, outputDir,
     })
@@ -1346,7 +1348,7 @@ export async function onLlmCall(payload) {
   }
 }
 
-
+// ── Tool: call_llm ────────────────────────────────────────────────────────────
 
 export async function callLlm(payload) {
   /**
@@ -1381,7 +1383,7 @@ export async function callLlm(payload) {
   return { success: true, text: parsed.text, images: parsed.images, audioFiles: parsed.audioFiles, annotations: parsed.annotations, model: response.model ?? null }
 }
 
-
+// ── Exports utilitários (para uso por outros módulos) ─────────────────────────
 
 export {
   classifyMedia,

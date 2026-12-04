@@ -66,18 +66,18 @@ function normalizeAccess(pool = {}, slot = null, modelConfig = {}) {
   const model = modelConfig.id ?? slot?.model ?? pool.model ?? null
   const modelKey = model ?? `default:${provider}`
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  // Capacidades descobertas/configuradas no pool descrevem um modelo concreto,
+  // não todos os itens de `pool.models`. Um item só pode herdá-las quando é o
+  // modelo ao qual a descoberta foi vinculada (`capabilities_model`) ou, no
+  // formato legado, o modelo padrão do pool. Capacidades próprias do item
+  // continuam tendo precedência.
+  //
+  // Exceção `mode === 'cli'`: num pool cli as capacidades descrevem o HARNESS,
+  // não o modelo — o binário (claude/codex) resolve tool-calling via MCP dentro
+  // do subprocesso, e todo modelo do pool passa pelo mesmo caminho. Sem esta
+  // exceção o 2º modelo de um pool cli (um `sonnet` ao lado do `opus`) nasce com
+  // tools.supported=false e é rejeitado com `override_incompatible` assim que o
+  // usuário o fixa na InputBar, já que o agentLoop sempre exige `tools: true`.
   const poolCapabilityModel = pool.capabilities_model ?? pool.model ?? slot?.model ?? null
   const inheritsPoolCapabilities = !Array.isArray(pool.models) || mode === 'cli' || model === poolCapabilityModel
   const declared = mergeObjects(
@@ -94,9 +94,9 @@ function normalizeAccess(pool = {}, slot = null, modelConfig = {}) {
     provider,
     mode,
     enabled: pool.enabled !== false,
-    
-    
-    
+    // `keyless`: providers que não têm api_key por natureza (daemon local do
+    // ollama) — estar de pé JÁ é a autenticação. Sem isso todo acesso local
+    // entraria como não-autenticado e seria rejeitado/escondido.
     authenticated: slot ? (slot.mode === 'cli' || slot.keyless === true || Boolean(slot.key)) : pool.authenticated !== false,
     available: pool.available !== false,
     capabilities: {
@@ -130,13 +130,13 @@ function normalizeAccess(pool = {}, slot = null, modelConfig = {}) {
     evidence: [...(Array.isArray(pool.evidence) ? pool.evidence : []), ...(Array.isArray(modelConfig.evidence) ? modelConfig.evidence : [])],
     metadata: {
       poolName: pool.id ?? pool.name ?? accessId,
-      
-      
+      // Rótulo legível do pool pra UI agrupar por algo melhor que o id técnico
+      // ("Ollama · local" em vez de "local"). Cai no id quando não declarado.
       poolLabel: pool.label ?? pool.id ?? pool.name ?? accessId,
       slotId: slot?.id ?? null,
       defaultModel: model === (pool.model ?? slot?.model ?? null),
-      
-      
+      // Limites operacionais pertencem ao acesso (modelo + pool), não à
+      // capacidade intrínseca do modelo.
       limits: modelConfig.limits ?? pool.limits ?? null,
     },
   }

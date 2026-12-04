@@ -1,7 +1,7 @@
-
-
-
-
+// Keep the Android-critical HTTP contracts in a module with no eager imports.
+// Lógos loads every decorated module independently. If the complete Agent
+// dependency graph is unavailable on Android, this file can still register the
+// routes and expose the real import failure when a valid turn is attempted.
 
 export async function chatSendContract(req, res) {
     /**

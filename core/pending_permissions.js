@@ -1,21 +1,21 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// pending_permissions.js — Registro de pedidos de permissão pendentes.
+//
+// Análogo a core/pending_questions.js, mas para o fluxo de aprovação de
+// ferramentas do provider "claude-cli" em modo interativo (pool.cli.permissions
+// === 'interactive'). O binário `claude` roda num subprocesso separado; a cada
+// ferramenta que ele quer usar, um hook PreToolUse (llm/permission_hook.mjs)
+// faz um POST pra routes/permission.js, que registra o pedido AQUI e pendura
+// (await) até o usuário decidir no Chat (routes/permission.js resolve).
+//
+// Diferenças pra pending_questions.js:
+//   - chaveado por requestId (uuid), não por sessionId — pode haver mais de um
+//     pedido em voo (o Claude pode encadear ferramentas), e a resposta é uma
+//     DECISÃO estruturada (allow/deny), não texto livre.
+//   - guarda metadados da ferramenta (nome/input) pra UI mostrar o que vai rodar.
 
 import { randomUUID } from 'node:crypto'
 
-const pending = new Map() 
+const pending = new Map() // requestId -> { resolve, sessionId, toolName, toolInput, toolUseId, createdAt, timeoutHandle }
 
 /**
  * Registra um pedido de permissão e devolve { requestId, promise }.

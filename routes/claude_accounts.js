@@ -1,24 +1,24 @@
 import { saveConfig as persistAgentConfig, normalizeConfig } from '../utils/config.js'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// routes/claude_accounts.js — Gerenciamento das contas Claude Code (CLI) usadas
+// pelo pool "claude-cli" de agent.config.json (ver pool.cli.accounts[] em
+// llm/llm_keys.js).
+//
+// O LOGIN em si é feito manualmente no terminal (uma vez por conta):
+//
+//   CLAUDE_CONFIG_DIR=<config_dir> claude auth login
+//
+// — o CLI imprime a URL de autorização, o usuário abre no navegador, autoriza
+// e cola o código de volta no terminal. Esta API deliberadamente NÃO
+// automatiza esse fluxo (spawnar o login, capturar o link, receber o código
+// pela UI): automatizar a aquisição de credencial de assinatura Pro/Max pra
+// alimentar chamadas de backend é o mesmo padrão de "credential exploration"
+// que o classificador do Claude Code já bloqueou neste projeto quando foi
+// tentado via `ant auth print-credentials` (ver providers/anthropic.js). O
+// que a tela faz é gerenciar o REGISTRO das contas (nome + config_dir),
+// checar se cada uma já tem login feito, e gerar o tutorial com o comando
+// exato pra rodar no terminal.
+//
+// Consumida pela view em packages/claude/views/Index.svelte.
 
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname, resolve, isAbsolute } from 'path'
@@ -33,7 +33,7 @@ const CONFIG_FILE = join(PKG_DIR, 'agent.config.json')
 const POOL_NAME = 'claude-engineer'
 const ACCOUNT_NAME_RE = /^[a-z0-9_-]+$/i
 
-
+// ── Config helpers ───────────────────────────────────────────────────────────
 
 function loadConfig() {
   return normalizeConfig(JSON.parse(readFileSync(CONFIG_FILE, 'utf8')))
@@ -41,7 +41,7 @@ function loadConfig() {
 
 function saveConfig(config) {
   persistAgentConfig(config)
-  clearConfigCache() 
+  clearConfigCache() // getConfig() em utils/config.js cacheia — invalida pro runtime enxergar a mudança
 }
 
 /** Acha (ou cria, se create=true) o pool claude-cli gerenciado por esta tela. */
@@ -57,7 +57,7 @@ function findPool(config, { create = false } = {}) {
       name: POOL_NAME,
       provider: 'claude-cli',
       model: 'sonnet',
-      enabled: false, 
+      enabled: false, // habilita explicitamente pela tela quando houver conta logada
       cli: { mcp: true, timeout_ms: null, accounts: [] },
       _comment: 'Gerenciado pela tela Claude Accounts (packages/claude/views). Login manual: CLAUDE_CONFIG_DIR=<dir> claude auth login',
     }
@@ -97,9 +97,9 @@ function loginCommand(configDir) {
 
 function serializeState(config) {
   const pool = findPool(config)
-  
-  
-  
+  // Contas registradas manualmente (tela) + contas já logadas em perfis do
+  // Terminal (packages/terminal/profiles/*) descobertas automaticamente —
+  // ver terminal_accounts.js. Não precisa clicar "adicionar" pra elas aparecerem.
   const accounts = mergeWithTerminalAccounts(pool?.cli?.accounts ?? []).map(a => ({
     name: a.name,
     config_dir: a.config_dir,
@@ -117,7 +117,7 @@ function serializeState(config) {
   }
 }
 
-
+// ── Routes ───────────────────────────────────────────────────────────────────
 
 export async function listClaudeAccounts(req, res) {
   /**
@@ -151,7 +151,7 @@ export async function addClaudeAccount(req, res) {
 
     const dir = expandHome(config_dir?.trim() || join(homedir(), `.claude-${name}`))
     if (!isAbsolute(dir)) return { success: false, error: 'config_dir precisa ser um caminho absoluto (ou começar com ~/)' }
-    
+    // Guarda-chuva mínimo: não deixar apontar pra raiz ou pra um diretório de sistema óbvio
     if (resolve(dir) === '/' || resolve(dir).startsWith('/etc') || resolve(dir).startsWith('/usr')) {
       return { success: false, error: `config_dir suspeito: ${dir}` }
     }
@@ -180,7 +180,7 @@ export async function removeClaudeAccount(req, res) {
     if (pool.cli.accounts.length === before) {
       return { success: false, error: `Conta "${name}" não encontrada.` }
     }
-    
+    // Remover a conta NÃO apaga o config_dir nem desloga nada — só tira da rotação.
     if (!pool.cli.accounts.length) pool.enabled = false
     saveConfig(config)
     return serializeState(config)

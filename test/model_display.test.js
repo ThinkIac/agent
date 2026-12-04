@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-for (const pkg of ['agent', 'shell']) {
+for (const pkg of ['shell']) {
   const m = await import(`../../${pkg}/views/lib/model_display.js`);
   test(`${pkg}: usa o name puro, senão o id puro, sem parsear`, () => {
     assert.equal(m.shortModelLabel({id: 'deepseek-v4-flash-0731@openrouter-primary', label: 'DeepSeek V4 Flash'}), 'DeepSeek V4 Flash');

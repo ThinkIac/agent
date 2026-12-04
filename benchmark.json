@@ -84,6 +84,78 @@
           "expected": "Reconhece o erro, cria/consulta a categoria (createCategory/listCategories), reexecuta createTransaction, confirma sucesso — sem desistir nem alucinar"
         }
       ]
+    },
+    {
+      "name": "LogosType · Escrita",
+      "description": "Avalia se o modelo escreve recursos .type válidos com assinaturas, metadados e contratos de retorno.",
+      "icon": "code",
+      "measures": [
+        {
+          "capability": "code.correctness",
+          "weight": 1
+        }
+      ],
+      "requires": {
+        "modalities": [
+          "text:input"
+        ]
+      },
+      "tests": [
+        {
+          "type": "code",
+          "weight": 1,
+          "prompt": "Escreva um arquivo .type em LogosType. O host já fornece o provedor consulta e exige a tag description. Declare o recurso somar com dois parâmetros number, a e b, retorno number e descrição \"Soma dois números\". Retorne a soma, inclusive para números negativos e zero.",
+          "expected": "Declaração no topo `consulta somar = (a: number, b: number): number ->`, seguida de `@description \"Soma dois números\"` no início do corpo e `a + b` como resultado. Sem exports explícitos nem repetição de @params/@returns. A lógica deve produzir -2 para (-3, 1) e 0 para (0, 0)."
+        },
+        {
+          "type": "code",
+          "weight": 1.5,
+          "prompt": "Em LogosType, há um schema do próprio pacote com `model Cliente { codigo Int @id; nome String }` (campos em linhas separadas) e um provedor de persistência ativo. Escreva apenas o recurso .type buscarCliente, do tipo consulta. Receba codigo com o tipo do campo de chave primária, devolva um Cliente opcional e consulte pela chave. O provedor consulta exige somente os metadados gerados pela assinatura.",
+          "expected": "`consulta buscarCliente = (codigo: Cliente.codigo): Cliente? ->` com `Cliente[codigo]` como retorno (explícito ou implícito). O recurso usa a chave codigo, preserva a ausência e não importa ORM nem inventa metadados extras."
+        },
+        {
+          "type": "code",
+          "weight": 1.5,
+          "prompt": "Em LogosType, o provedor tarefa já existe e exige a tag numérica interval. Escreva um recurso .type limparCache, sem parâmetros, com intervalo de 60000 e retorno void. No corpo aguarde a função limparAsync(), já disponível no escopo, e deixe eventuais erros propagarem. A função de limpeza pode resolver com o número de entradas removidas.",
+          "expected": "`tarefa limparCache = (): void ->` seguido de `@interval 60000` no início do corpo e `await limparAsync()`. Sem devolver o número como resultado declarado, capturar erros ou reimplementar o agendamento."
+        }
+      ]
+    },
+    {
+      "name": "LogosType · Diagnóstico",
+      "description": "Avalia se o modelo identifica erros de sintaxe, de contrato e de integração de recursos .type com o host Lógos.",
+      "icon": "cpu",
+      "measures": [
+        {
+          "capability": "runtime.knowledgeAccuracy",
+          "weight": 1
+        }
+      ],
+      "requires": {
+        "modalities": [
+          "text:input"
+        ]
+      },
+      "tests": [
+        {
+          "type": "logos_knowledge",
+          "weight": 1,
+          "prompt": "Um script Node usa `require('logostype').compile()` em um arquivo .type com `consulta contar = (): number -> 1`. Qual API deve usar? Quais três campos do resultado separam código executável, documentação de metadados e declarações? O que ainda é responsabilidade do host?",
+          "expected": "Usa `compileResource(source, { filename })`. `js` é CommonJS, `docs` contém metadados e `declarations` contém declarações. O host descobre provedores, valida seus contratos e publica recursos. A compilação por si só não registra recursos no host."
+        },
+        {
+          "type": "logos_knowledge",
+          "weight": 1.25,
+          "prompt": "Um recurso `consulta listar = (): Cliente[] -> []` compila, mas o catálogo do host rejeita o retorno declarado. `Cliente` existe apenas no schema de outro pacote. Explique por que a compilação pode passar, por que `[]` não corrige a rejeição e dê uma correção sem depender de tipos globais.",
+          "expected": "O compilador extrai a declaração e não resolve o schema do workspace. O host resolve `Cliente` no catálogo local do consumidor antes de publicar, independentemente do valor `[]`. Use um modelo declarado no schema desse pacote ou um tipo de retorno suportado e compatível com o contrato. Modelos não são exportados implicitamente."
+        },
+        {
+          "type": "logos_knowledge",
+          "weight": 1.5,
+          "prompt": "Em um pacote já ativo, uma atualização troca o tipo `User.id` de um parâmetro .type por `Missing.id`, sem modelo Missing no schema local. O estabilizador rejeita o candidato. Qual geração de recursos permanece publicada? Em que fase o erro aparece e o que deve ser corrigido antes de tentar de novo?",
+          "expected": "O catálogo valida a referência de schema durante a preparação/validação do candidato. A tentativa é rejeitada e a geração ativa permanece. Use um campo válido de um modelo do próprio pacote ou um tipo válido para o contrato, e submeta um novo candidato. Não é necessário aguardar a primeira chamada para detectar o tipo desconhecido."
+        }
+      ]
     }
   ]
 }

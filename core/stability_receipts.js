@@ -1,5 +1,5 @@
-
-
+// Evidence is scoped to an explicit run and candidate. Legacy events remain
+// queryable, but package names and timing never establish authorship.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, copyFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { dirname, join } from 'node:path'
@@ -129,7 +129,7 @@ export function createStabilityReceipts({ file = DEFAULT_FILE, now = Date.now } 
     }).join('\n\n')
   }
   return {
-    
+    // Kept for consumers of the old hook. Starting a tool is not a write.
     markPotentialMutation: () => null,
     recordRejected: payload => record('rejected', payload),
     recordRolledBack: payload => record('rolled_back', payload),

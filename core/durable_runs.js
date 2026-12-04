@@ -18,8 +18,8 @@ export class DurableRunStore {
   constructor({ dir = DEFAULT_DURABLE_RUNS_DIR, ownerId = randomUUID(), bootId = randomUUID(), now = Date.now, leaseMs = 30_000, maxRecoveryAttempts = 3 } = {}) {
     this.dir = dir
     this.ownerId = ownerId
-    
-    
+    // Diferencia processos, não apenas workers. Um boot novo sabe que o
+    // processo anterior não pode mais renovar a lease, sem aguardar 30 s.
     this.bootId = bootId
     this.now = now
     this.leaseMs = leaseMs
@@ -38,10 +38,6 @@ export class DurableRunStore {
     const next = { ...run, updatedAt: new Date(this.now()).toISOString() }
     const target = this.path(next.id)
     const temporary = `${target}.${this.ownerId}.tmp`
-    // The process can outlive a cleanup or volume remount. Recreate the journal
-    // directory immediately before the atomic write instead of relying only on
-    // construction-time setup.
-    mkdirSync(this.dir, { recursive: true })
     writeFileSync(temporary, JSON.stringify(next, null, 2), 'utf8')
     renameSync(temporary, target)
     return clone(next)

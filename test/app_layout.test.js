@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DEFAULT_APP_LAYOUT, LAYOUTS, normalizeAppLayout } from '../views/lib/app_layout.js';
+import { DEFAULT_APP_LAYOUT, LAYOUTS, normalizeAppLayout } from '../../shell/views/lib/app_layout.js';
 
 test('o launcher inicia em grid e preserva preferências válidas', () => {
   assert.deepEqual(DEFAULT_APP_LAYOUT, { layout: 'grid', sort: 'manual' });

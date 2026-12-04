@@ -1,31 +1,31 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// routes/session_channel.js — ponte HTTP entre um agente externo e uma sessão
+// de chat do Agent. É o par de rotas que as tools MCP estáticas say_to_user e
+// ask_user (llm/mcp_server.js) chamam.
+//
+// Por que HTTP e não chamada de função: o mcp_server.js é spawnado como
+// `node mcp_server.js` PELO binário `claude` (via --mcp-config), num processo
+// Node separado do servidor principal do Agent — não compartilha memória nem
+// módulos. A única forma de "voltar" pro processo onde vivem o histórico da
+// sessão, o hub WS e o registro de perguntas pendentes é a rede.
+//
+// As duas rotas são o mesmo canal com bloqueios diferentes:
+//
+//   POST /agent/session/say  → fala e volta na hora (não bloqueia).
+//   POST /agent/session/ask  → fala, registra a pergunta como pendente e
+//                               deixa o request pendurado até a resposta
+//                               chegar (via routes/chat.js ou o hook `chat`,
+//                               que chamam resolvePendingQuestion) ou estourar
+//                               o timeout. É assim que o agente "pausa e
+//                               espera" sem travar o processo principal.
 
 import { sendToSession, isValidBridgeToken } from '../core/session_channel.js'
 import { registerPendingQuestion } from '../core/pending_questions.js'
 import { sendProactive } from '../channels/channels.js'
 
-
-
-
-
+// Estas rotas estão na allowlist do gate de auth (packages/auth/index.js) porque
+// o chamador é um subprocesso sem cookie de sessão — então a autenticação é
+// aqui, pelo token de processo. Sem ele, qualquer processo local escreveria na
+// conversa do usuário. Ver o docblock do token em core/session_channel.js.
 export function authorizeBridge(req, res) {
   const header = String(req.headers?.authorization ?? '')
   const token = header.startsWith('Bearer ') ? header.slice(7) : req.headers?.['x-agent-session-token']
@@ -43,14 +43,14 @@ export function authorizeBridge(req, res) {
  * @returns {Promise<string>} o texto da resposta do usuário
  */
 export async function askInSession(sessionId, question, { timeoutMs } = {}) {
-  
-  
+  // Registra ANTES de publicar: se já houver pergunta pendente nessa sessão,
+  // isso lança, e é melhor lançar do que jogar uma pergunta órfã na conversa.
   const promise = registerPendingQuestion(sessionId, question, {
-    timeoutMs: timeoutMs ?? undefined, 
+    timeoutMs: timeoutMs ?? undefined, // undefined → default de 30min
   })
 
-  
-  
+  // Fire-and-forget nos dois canais: a entrega da pergunta não deve atrasar
+  // nem derrubar a espera pela resposta (que é a Promise acima).
   sendToSession(sessionId, question, 'assistant').catch(() => {})
   sendProactive(
     `Pergunta da sessão "${sessionId}":\n\n${question}\n\n(Responda normalmente pelo chat — a resposta volta pra tarefa em andamento.)`
@@ -95,8 +95,8 @@ export async function sessionAsk(req, res) {
     const answer = await askInSession(session_id, question, { timeoutMs: timeout_ms })
     res.json({ success: true, answer })
   } catch (e) {
-    
-    
+    // 200 com success:false — o chamador é uma tool MCP, que precisa distinguir
+    // "o usuário não respondeu" de "a ponte caiu"; um 5xx viraria erro de rede.
     res.status(200).json({ success: false, error: e.message })
   }
 }
