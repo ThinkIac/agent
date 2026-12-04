@@ -6,8 +6,8 @@ const [sidebar, home] = await Promise.all([
     readFile(new URL("../views/Home.svelte", import.meta.url), "utf8"),
 ]);
 
-
-
+// Desktop reutiliza os dois destinos já existentes no mobile, preservando a
+// esquerda aberta e iniciando a direita fechada.
 assert.match(sidebar, /export let rightCollapsed = true/);
 assert.match(sidebar, /context="left"/);
 assert.match(sidebar, /context="right"/);

@@ -33,8 +33,8 @@ test('! roda shell na sessão e !! roda isolado', () => {
 });
 
 test('!! é reconhecido antes de ! (senão todo isolado viraria sessão)', () => {
-  
-  
+  // Se a ordem do parser invertesse, `!!x` casaria com `!` e o comando
+  // sairia como `!x` — rodando com estado onde o usuário pediu descartável.
   const r = parseInput('!!echo oi');
   assert.equal(r.isolated, true);
   assert.equal(r.command, 'echo oi');
@@ -62,8 +62,8 @@ test('comando é case-insensitive no nome', () => {
 });
 
 test('comando desconhecido não vira mensagem silenciosamente', () => {
-  
-  
+  // Mandar `/deploi` pro modelo como texto esconderia o erro de digitação
+  // atrás de uma resposta plausível.
   const r = parseInput('/deploi agora');
   assert.equal(r.kind, 'unknown-command');
   assert.equal(r.name, 'deploi');
@@ -81,7 +81,7 @@ test('@arquivo e #pacote viram referências sem sumir do texto', () => {
     { kind: 'file', target: 'lib/main.dart' },
     { kind: 'package', target: 'agent' },
   ]);
-  
+  // A frase precisa continuar legível para quem ler a mensagem depois.
   assert.equal(r.text, 'olha o lib/main.dart junto do agent');
 });
 

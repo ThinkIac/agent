@@ -33,7 +33,7 @@ export function saveComposerDraft(sessionId, text, storage) {
         if (value) target.setItem(storageKey(sessionId), value);
         else target.removeItem(storageKey(sessionId));
     } catch {
-        
+        // O composer continua funcional quando o storage está indisponível.
     }
 }
 
@@ -42,6 +42,6 @@ export function clearComposerDraft(sessionId, storage) {
     try {
         resolveStorage(storage)?.removeItem(storageKey(sessionId));
     } catch {
-        
+        // O envio não deve falhar porque o storage está indisponível.
     }
 }

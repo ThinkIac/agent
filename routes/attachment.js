@@ -4,12 +4,12 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-
+// routes -> agent -> packages -> thinkiac
 const projectRoot = path.resolve(__dirname, '../../..');
 
-
-
-
+// Raízes permitidas: uploads (upload.js/transcribe.js) + a própria árvore do
+// projeto, que é onde o agente escreve os arquivos que ele mesmo anexa.
+// AGENT_ATTACHMENT_ROOTS (separado por ':') acrescenta outras.
 function allowedRoots() {
   const extra = (process.env.AGENT_ATTACHMENT_ROOTS || '')
     .split(':')
@@ -66,13 +66,13 @@ export async function inspectAttachment(raw) {
 
   let resolved;
   try {
-    
-    
-    
-    
+    // Além de caminhos absolutos do host, o Shell pode receber uma referência
+    // parcial à árvore do projeto (por exemplo, /packages/artifacts/...).
+    // Nunca aceitamos uma busca por sufixo: essa forma é resolvida somente a
+    // partir de projectRoot, preservando uma correspondência determinística.
     const hostPath = path.resolve(raw);
     const projectPath = path.resolve(projectRoot, `.${raw}`);
-    
+    // realpath é deliberado: a contenção é verificada após resolver symlinks.
     try {
       resolved = await realpath(hostPath);
     } catch {
@@ -119,9 +119,9 @@ export async function validateAttachment(req) {
     : { status: result.status, data: { error: result.error } };
 }
 
-
-
-
+// Serve um anexo pelo caminho absoluto no disco. É o que permite reexibir
+// imagens/arquivos ao reabrir uma sessão antiga: o histórico só guarda o path,
+// não o base64.
 export async function getAttachment(req) {
   /**
    * @register_router attachment
@@ -138,7 +138,7 @@ export async function getAttachment(req) {
   }
   const { path: resolved, mimetype } = inspected.data;
   const info = await stat(resolved);
-  
+  // 25MB: o upload aceita 50mb, mas exibir inline acima disso não faz sentido.
   if (info.size > 25 * 1024 * 1024) {
     return { status: 413, data: { error: 'Arquivo grande demais para exibir' } };
   }

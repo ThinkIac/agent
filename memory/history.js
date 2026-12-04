@@ -1,5 +1,5 @@
-
-
+// history.js — versionamento de arquivos com contexto de sessão
+// Salva snapshots antes de qualquer mutação, com rotação automática (max 7 versões/arquivo)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync, statSync } from 'fs'
 import { join, dirname } from 'path'

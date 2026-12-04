@@ -4,13 +4,14 @@ import { createInterface } from 'node:readline'
 import { classifyCliFailure } from './cli_failures.js'
 import { requestCodexApproval } from './codex_approval.js'
 
-
-
+// Keep the existing provider result and progress contract while using the
+// bidirectional Codex protocol. Never retry a turn after it executed actions.
 export function runCodexAppServer({ bin, args, input, cwd, env, model, sessionId,
   resumeThreadId = null, onThread = null,
   timeoutMs = 120_000, signal, onToken, onProgress, approvalTimeoutMs,
   executionMode = 'runtime-controlled', requestApproval = requestCodexApproval } = {}) {
   return new Promise((resolve, reject) => {
+    console.info('[agent:turn-tools-trace]', JSON.stringify({ stage: 'codex-adapter-spawn', sessionId: sessionId ?? null, capabilityPresent: Boolean(env?.AGENT_TURN_TOOLS_TOKEN), mcpConfigPresent: args?.some(arg => String(arg).includes('mcp_servers.thinkiac-runtime')) === true }))
     if (signal?.aborted) { reject(Object.assign(new Error('Codex cancelado.'), { name: 'AbortError' })); return }
     const lifecycle = new AbortController()
     let child, lines, timer, performedAction = false, done = false, seq = 0, stderr = '', text = '', threadId
@@ -73,7 +74,10 @@ export function runCodexAppServer({ bin, args, input, cwd, env, model, sessionId
         const task = pending.get(message.id)
         if (!task) return
         pending.delete(message.id)
-        if (message.error) task.reject(new Error(message.error.message ?? JSON.stringify(message.error)))
+        if (message.error) {
+          const { message: detail, code } = message.error
+          task.reject(Object.assign(new Error(detail ?? 'Erro no protocolo Codex.'), { code }))
+        }
         else {
           if (task.method === 'turn/start') activeTurnId = message.result?.turn?.id || null
           task.resolve(message.result)
@@ -100,7 +104,7 @@ export function runCodexAppServer({ bin, args, input, cwd, env, model, sessionId
             : { decision: accepted ? 'accept' : 'decline' }
           send({ id: message.id, result })
         } else {
-          
+          // Unsupported server requests must not hang or imply consent.
           send({ id: message.id, error: { code: -32601, message: `Pedido Codex não suportado: ${message.method}` } })
         }
         return

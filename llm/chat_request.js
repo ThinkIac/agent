@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-
+// Both HTTP paths must serialize exactly the same context and routing policy.
 export function buildChatRequest({ model, system, messages, tools = [], stream = false,
   maxTokens, temperature, slot, sessionId, openrouter = {}, contextLimit = null, onBudget = null }) {
   const body = { model, messages: [{ role: 'system', content: system }, ...messages] }
@@ -21,8 +21,8 @@ export function buildChatRequest({ model, system, messages, tools = [], stream =
   if (contextLimit != null) {
     if (!Number.isFinite(contextLimit) || contextLimit <= 0) throw new Error('BAG_INVALID_CONTEXT_LIMIT')
     const outputReserve = body.max_tokens || Math.min(4096, Math.floor(contextLimit / 4))
-    
-    
+    // UTF-8 bytes plus protocol framing are a conservative text-token bound.
+    // Multimodal input needs a model-specific counter; never claim it fits.
     if (body.messages.some(m => typeof m.content !== 'string' && m.content != null)) throw new Error('BAG_MULTIMODAL_BUDGET_UNAVAILABLE')
     const inputBound = Buffer.byteLength(JSON.stringify(body)) + 32 * body.messages.length + 256
     const metric = { inputUpperBound: inputBound, outputReserve, contextLimit, accounting: 'utf8_upper_bound' }

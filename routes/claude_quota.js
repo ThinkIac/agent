@@ -1,18 +1,18 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// routes/claude_quota.js — Quota de cada conta Claude Code AO VIVO, exatamente
+// o que o `/usage` do CLI mostra. Em vez de falar HTTP com a Anthropic (e ter
+// que manusear o token OAuth), rodamos o próprio CLI: `claude -p "/usage"` na
+// conta certa. O CLI faz a chamada autenticada dele e imprime o texto do
+// /usage; a gente só parseia. Zero manuseio de credencial.
+//
+// Contas: perfis do Terminal (HOME=<perfil>) + contas manuais
+// (CLAUDE_CONFIG_DIR=<dir>), mesma descoberta do widget de sessões.
+//
+// O texto do /usage é tipo:
+//   Current session: 80% used · resets Jul 20, 7:10am (UTC)
+//   Current week (all models): 95% used · resets Jul 21, 11am (UTC)
+//   Current week (Fable): 0% used
+// Guardamos cada linha "Current …: N% used" como uma janela; o texto cru vai
+// em `rawText` pro caso do formato mudar.
 
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname } from 'path'
@@ -25,7 +25,7 @@ const PKG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CONFIG_FILE = join(PKG_DIR, 'agent.config.json')
 
 const USAGE_TIMEOUT_MS = 45000
-const CACHE_MS = 30000 
+const CACHE_MS = 30000 // a quota muda devagar; não roda o CLI a cada refresh
 
 function expandHome(p) {
   if (!p) return p
@@ -80,15 +80,15 @@ function quotaEnv(account) {
   return env
 }
 
-
+// Remove códigos ANSI (por via das dúvidas; -p em pipe normalmente já vem limpo).
 const ANSI_RE = /\[[0-9;]*m/g
 
 /** Parseia o texto do /usage em janelas {label, utilization(0-100), resetText}. */
 function parseUsage(text) {
   const windows = []
   const clean = text.replace(ANSI_RE, '')
-  
-  
+  // Ex.: "Current session: 80% used · resets Jul 20, 7:10am (UTC)"
+  //      "Current week (all models): 95% used · resets Jul 21, 11am (UTC)"
   const re = /Current (session|week(?:\s*\(([^)]+)\))?):\s*(\d+)%\s*used(?:\s*[·-]\s*resets\s*([^\n]+))?/gi
   let m
   while ((m = re.exec(clean)) !== null) {
@@ -103,7 +103,7 @@ function parseUsage(text) {
   return windows
 }
 
-const _cache = new Map() 
+const _cache = new Map() // config_dir → { ts, data }
 
 function runUsage(account) {
   return new Promise((resolve) => {

@@ -2,10 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { classifyCliFailure, describeCliFailure, isCreditFailure, parseRetryAt, cooldownFor, cliFailureDisposition } from './cli_failures.js'
 
-
-
-
-
+// Caso real gravado em memory/slots_state.json — o limite do Codex ficava sem
+// classificação porque a regra só casava a forma do Claude ("usage limit
+// reached"). Sem kind, o failover tratava como erro transitório, não rotacionava
+// e despejava o NDJSON cru no chat.
 const CODEX_USAGE_LIMIT = `[cli:codex] saiu com código 1: {"type":"error","message":"You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jul 28th, 2026 7:00 PM."}`
 
 test('classifica saldo/cota esgotada como credit', () => {
@@ -23,7 +23,7 @@ test('classifica saldo/cota esgotada como credit', () => {
 test('distingue rate limit, auth e modelo de falta de crédito', () => {
   assert.equal(classifyCliFailure('429 Too Many Requests'), 'rate_limit')
   assert.equal(classifyCliFailure('401 Missing bearer token'), 'auth')
-  
+  // Caso real gravado em memory/slots_state.json
   assert.equal(
     classifyCliFailure("There's an issue with the selected model (sabia-4-thinking). It may not exist or you may not have access to it."),
     'model',
@@ -72,12 +72,12 @@ test('política de falha preserva tolerância para erro desconhecido', () => {
 test('limite de uso do Codex conta como cota, não como erro genérico', () => {
   assert.equal(classifyCliFailure(CODEX_USAGE_LIMIT), 'credit')
   assert.equal(isCreditFailure({ message: CODEX_USAGE_LIMIT }), true)
-  
+  // A forma do Claude continua valendo.
   assert.equal(classifyCliFailure('Usage limit reached — resets at 4pm'), 'credit')
 })
 
 test('parseRetryAt lê a hora de retomada anunciada pelo CLI', () => {
-  
+  // "Jul 28th, 2026 7:00 PM" — Date.parse não engole o sufixo ordinal cru.
   assert.equal(parseRetryAt(CODEX_USAGE_LIMIT), Date.parse('Jul 28, 2026 7:00 PM'))
 
   const rel = parseRetryAt('try again in 42 minutes')
@@ -88,23 +88,23 @@ test('parseRetryAt lê a hora de retomada anunciada pelo CLI', () => {
 })
 
 test('cooldownFor converte a retomada em prazo, com piso, teto e sem prazo p/ auth', () => {
-  
+  // Sem hora anunciada → base da causa.
   assert.equal(cooldownFor('credit', 'out of credits'), 60 * 60_000)
   assert.equal(cooldownFor('rate_limit', '429 Too Many Requests'), 5 * 60_000)
 
-  
-  
+  // Causas que não voltam sozinhas não ganham retomada automática: reabilitar
+  // o slot só repetiria a falha até desabilitá-lo de novo.
   assert.equal(cooldownFor('auth', '401 unauthorized'), 0)
   assert.equal(cooldownFor('model', 'issue with the selected model'), 0)
   assert.equal(cooldownFor(null, 'boom'), 0)
 
-  
+  // Hora já passada (erro antigo, relógio fora de sincronia) → base, nunca negativo.
   assert.equal(cooldownFor('credit', 'try again at Jan 1st, 2020 7:00 PM'), 60 * 60_000)
 
-  
+  // Teto de 24h: um "try again" absurdo não pode aposentar a conta.
   assert.equal(cooldownFor('credit', 'try again in 90 days'), 24 * 60 * 60_000)
 
-  
+  // Prazo real: ~1h no futuro, com a folga de 30s.
   const alvo = new Date(Date.now() + 3600_000)
   const ms = cooldownFor('credit', `try again at ${alvo.toDateString()} ${alvo.toTimeString().slice(0, 5)}`)
   assert.ok(ms > 0 && ms <= 3600_000 + 30_000)

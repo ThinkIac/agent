@@ -1,6 +1,6 @@
-
-
-
+// Display copy lives beside the keyboard matcher so changes to the shell's
+// shortcuts have one obvious place to update. `Mod` is rendered as Ctrl / ⌘ by
+// the InputBar, keeping the catalog platform-neutral.
 export const desktopShortcutGroups = [
     {
         id: "writing",

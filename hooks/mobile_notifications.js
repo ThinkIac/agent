@@ -1,15 +1,15 @@
-
-
-
-
-
-
+// Notificações de respostas de chat para aparelhos pareados.
+//
+// O hook não conhece transporte, tokens ou aparelhos. Ele só traduz o evento
+// estável do chat para o contrato `device:notify`; Hermes é o consumidor que
+// entrega/encaminha para a fila do device. Isso mantém o chat funcional sem
+// mobile e impede que uma resposta seja enviada duas vezes por caminho HTTP.
 
 import { eventCall } from '../host/agent_host.js'
 import { submitChatMessage } from '../routes/chat.js'
 
-
-
+// A Agent publica intenções, mas não possui superfície visual. A Shell é a
+// única responsável por materializar a conversa e interpretar este deep-link.
 const SHELL_HOME = '/view/shell/Index'
 const MAX_PREVIEW = 240
 const RESPONSE_TTL_MS = 24 * 60 * 60 * 1000
@@ -52,8 +52,8 @@ export function mobileResponseNotification(payload = {}, emit = eventCall) {
     message,
     click,
     sessionId,
-    
-    
+    // A chave por sessão faz cada resposta substituir a anterior, em vez de
+    // empilhar alertas quando o usuário ainda não abriu a conversa.
     discreteId: `chat:${sessionId}`,
     interaction: 'prompt',
     context: { kind: 'chat-response', sessionId },
@@ -73,8 +73,8 @@ export async function onDeviceResponse(payload = {}, emit = eventCall, submit = 
   const pending = pendingChatReplies.get(id)
   if (!pending) return payload
 
-  
-  
+  // Consome antes de iniciar o turno: dois callbacks concorrentes não podem
+  // inserir a mesma mensagem duas vezes.
   pendingChatReplies.delete(id)
   consumedReplies.set(id, Date.now())
   await Promise.resolve(emit('device:notify', {

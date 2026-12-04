@@ -1,5 +1,5 @@
-
-
+// Funções de persistência para Agent
+// Usadas exclusivamente dentro de onMount e handlers de eventos
 
 const STATE_KEY = "agent-session-state";
 const LEGACY_STATE_KEYS = ["aurora-session-state", "aurora:state", "agent:state"];

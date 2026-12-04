@@ -1,4 +1,4 @@
-
+// privileged.js — Builtins com acesso direto ao Node
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync } from 'fs'
 import { join, resolve, relative, dirname, basename, isAbsolute }                    from 'path'
@@ -8,10 +8,10 @@ import { execFile }                                                             
 import { promisify }                                                                  from 'util'
 import { saveSnapshot }                                                               from '../memory/history.js'
 import { bagReadCache } from './bag_read_cache.js'
-
-
-
-
+// Package opcional — ver nota em builtin_tools.js. Sem ele, nenhuma sessão está
+// dentro de uma variante, então o fallback natural é "não achou". require() em
+// vez de await import() para não introduzir top-level await neste grafo, que o
+// Lógos carrega via require() ao descobrir rotas.
 const { findBySession } = (() => {
   try {
     return createRequire(import.meta.url)('../../variants/lib/registry.js')
@@ -25,7 +25,7 @@ const execAsync     = promisify(execFile)
 const PKG_DIR     = dirname(fileURLToPath(import.meta.url))
 const PROJECT_DIR = resolve(PKG_DIR, '..', '..', '..')
 
-
+// ── Arquivos core protegidos ─────────────────────────────────────────────────
 const CORE_FILES = new Set([
   'agent.js', 'builtin_tools.js', 'channels.js', 'config.js',
   'history.js', 'llm.js', 'llm_keys.js', 'memory.js',
@@ -45,10 +45,10 @@ export function setPrivilegedContext(ctx) { _currentCtx = { ..._currentCtx, ...c
 export function clearPrivilegedContext()  { _currentCtx = { session_id: 'unknown', tool_call: 'unknown' } }
 export function getPrivilegedContext()    { return _currentCtx }
 
-
-
-
-
+// Se a sessão atual estiver "dentro" de uma variante (spawn_agent com
+// variant_id, ou a própria sessão que chamou create_variant), os tools de
+// arquivo/shell operam no worktree isolado da variante em vez do runtime ao
+// vivo — mesma ideia do EnterWorktree, mas por sessão em vez de por processo.
 function currentRoot() {
   try {
     const variant = findBySession(_currentCtx.session_id)
@@ -118,7 +118,7 @@ export async function handleReadFile({ path: p }, hostContext = {}) {
 export async function handleWriteFile({ path: p, content, append = false }) {
   const abs = assertWrite(p)
 
-  
+  // ── Bloqueio de arquivos core ────────────────────────────────────────────
   if (isCoreFile(abs)) {
     console.warn(`[Agent] ⛔ write_file bloqueado em arquivo core: ${basename(abs)}`)
     return {

@@ -19,17 +19,17 @@ const PKG_DIR = dirname(fileURLToPath(import.meta.url))
 const AGENT_DIR = resolve(PKG_DIR, '..')
 const FACTS_FILE = join(AGENT_DIR, 'memory', 'facts.md')
 
-
+// ── Configuração padrão ────────────────────────────────────────────────────────
 const DEFAULTS = {
-  FACTS_TOP_N: 10,           
-  CONTEXTS_TOP_N: 5,         
-  RELEVANCE_THRESHOLD: 0.15, 
-  STALE_TTL_HOURS: 168,      
-  MAX_SNAPSHOT_PACKAGES: 8,  
-  RECENT_ITERATIONS: 5,      
+  FACTS_TOP_N: 10,           // máximo de facts retornadas
+  CONTEXTS_TOP_N: 5,         // máximo de runtime contexts retornados
+  RELEVANCE_THRESHOLD: 0.15, // score mínimo para incluir um fact
+  STALE_TTL_HOURS: 168,      // 7 dias — contextos mais velhos são podados
+  MAX_SNAPSHOT_PACKAGES: 8,  // máximo de packages no workspace snapshot
+  RECENT_ITERATIONS: 5,      // últimas N iterações para determinar packages relevantes
 }
 
-
+// ── Bag-of-Words fallback ─────────────────────────────────────────────────────
 
 function tokenize(text) {
   return text.toLowerCase()
@@ -49,7 +49,7 @@ function bowSimilarity(textA, textB) {
   return intersection / Math.sqrt(tokensA.size * tokensB.size)
 }
 
-
+// ── Embedding-based similarity ────────────────────────────────────────────────
 
 function cosineSimilarity(a, b) {
   if (!a || !b || a.length !== b.length) return 0
@@ -63,7 +63,7 @@ function cosineSimilarity(a, b) {
   return denom === 0 ? 0 : dot / denom
 }
 
-
+// ── Classe principal ──────────────────────────────────────────────────────────
 
 export class ContextRefiner {
   constructor(options = {}) {
@@ -99,7 +99,7 @@ export class ContextRefiner {
   async scoreRelevance(text, query) {
     if (!text || !query) return 0
 
-    
+    // Tentar embeddings
     const [embText, embQuery] = await Promise.all([
       this.getCachedEmbedding(text),
       this.getCachedEmbedding(query),
@@ -109,7 +109,7 @@ export class ContextRefiner {
       return cosineSimilarity(embText, embQuery)
     }
 
-    
+    // Fallback: bag-of-words
     return bowSimilarity(text, query)
   }
 
@@ -163,16 +163,16 @@ export class ContextRefiner {
     const pruned = []
 
     for (const line of bodyLines) {
-      
+      // Always keep pinned and schedule lines
       if (line.includes('[pin]') || line.includes('SCHEDULE |') || line.includes('METACOGNITION')) {
         kept.push(line)
         continue
       }
 
-      
+      // Extract timestamp from [YYYY-MM-DDTHH:mm:ss.sssZ] or [YYYY-MM-DD]
       const tsMatch = line.match(/\[(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?)?)\]/)
       if (!tsMatch) {
-        
+        // No timestamp — keep (safe fallback)
         kept.push(line)
         continue
       }
@@ -204,7 +204,7 @@ export class ContextRefiner {
   async buildTailoredContext(sources, activeTopic) {
     const { facts = '', summary = '', runtimeContexts = [] } = sources || {}
   
-    
+    // Fallback seguro: se tópico muito curto, retorna tudo
     if (!activeTopic || activeTopic.trim().length < 3) {
       return {
         facts,
@@ -216,13 +216,13 @@ export class ContextRefiner {
   
     let totalPruned = 0
   
-    
+    // 1. Remover facts stale primeiro
     const { kept: freshFacts, pruned: prunedFacts } =
       this.pruneStaleFacts(facts)
   
     totalPruned += prunedFacts.length
   
-    
+    // 2. Ranquear facts por relevância
     const factsLines = freshFacts
       .split('\n')
       .filter(line => line.trim().startsWith('-'))
@@ -237,7 +237,7 @@ export class ContextRefiner {
   
         if (!text) continue
   
-        
+        // Sempre manter schedules e metacognition
         if (
           text.includes('SCHEDULE |') ||
           text.includes('METACOGNITION')
@@ -283,7 +283,7 @@ export class ContextRefiner {
         .join('\n')
     }
   
-    
+    // 3. Remover runtime contexts stale
     const {
       kept: freshContexts,
       pruned: staleContexts,
@@ -291,7 +291,7 @@ export class ContextRefiner {
   
     totalPruned += staleContexts.length
   
-    
+    // 4. Ranquear runtime contexts
     let selectedContexts = freshContexts
   
     if (
@@ -327,7 +327,7 @@ export class ContextRefiner {
       selectedContexts = top.map(s => s.ctx)
     }
   
-    
+    // 5. Avaliar summary
     let selectedSummary = summary
   
     if (summary && summary.length > 200) {
@@ -375,6 +375,6 @@ export class ContextRefiner {
   }
 }
 
-
+// ── Singleton export ──────────────────────────────────────────────────────────
 
 export const contextRefiner = new ContextRefiner()

@@ -11,19 +11,19 @@
  */
 import { writable } from "svelte/store";
 
-
+// type canônico -> loader (() => import(Componente))
 export const renderers = {};
-
+// type canônico -> (source) => props extras passadas ao componente
 const propMaps = {};
-
+// type canônico -> mínimo de chars para preview parcial em streaming
 const partialMins = {};
-
+// alias -> type canônico
 export const aliases = {};
 
-
+// Incrementa a cada registro. Consumers podem assinar para re-parsear.
 export const registryVersion = writable(0);
 
-
+// Live-bindings: reatribuídas em rebuildRegex(). Consumers veem a atualização.
 export let BLOCK_REGEX;
 export let OPEN_BLOCK_REGEX;
 
@@ -32,12 +32,12 @@ function escapeRe(s) {
 }
 
 function rebuildRegex() {
-    
+    // Langs mais longas primeiro evita casamento parcial (ex: javascript vs js).
     const allLangs = [...Object.keys(renderers), ...Object.keys(aliases)]
         .sort((a, b) => b.length - a.length)
         .map(escapeRe);
     if (allLangs.length === 0) {
-        
+        // Regex que nunca casa, evita `` ```() ``
         BLOCK_REGEX = /$^/g;
         OPEN_BLOCK_REGEX = /$^/;
         return;
@@ -100,8 +100,8 @@ export function resolveType(lang) {
     return aliases[l] ?? (renderers[l] ? l : null);
 }
 
-
-
+// ── Built-ins ──────────────────────────────────────────────────────────────
+// SvelteFrame usa "code", FilePreview usa "path", os demais usam "source".
 registerRenderer("html", () => import("../components/SvelteFrame.svelte"), {
     aliases: ["svelte"],
     propMap: (source) => ({ code: source }),

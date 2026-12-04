@@ -1,6 +1,6 @@
-
-
-
+// fallback.test.js — cobre a ordem de failover e a sanitização de erro que
+// fazem "conta claude sem plano" cair pra outra conta do mesmo provider, depois
+// pra outro modelo base, sem vazar "[cli:claude] saiu com código 1" pro usuário.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -16,9 +16,11 @@ import {
 } from './llm.js'
 
 test('roteador streaming troca A limitada por B sem aviso e respeita noRetry', async () => {
+  // Executa o corpo real do roteador com fronteiras isoladas; não escreve
+  // configuração/estado de slots nem inicia providers do Runtime vivo.
   const source = readFileSync(new URL('./llm.js', import.meta.url), 'utf8')
   const start = source.indexOf('export async function callLLMStream(')
-  const end = source.indexOf('\n/**', start)
+  const end = source.indexOf('// ── Fallback helpers', start)
   assert.ok(start >= 0 && end > start)
   const body = source.slice(start, end).replace('export async function', 'async function')
   for (const noRetry of [false, true]) {
@@ -68,7 +70,7 @@ test('orderSlotsForFallback: conta atual → outras contas do MESMO provider →
   const or   = slot('openrouter[0]', 'openrouter')
   const all  = [cliA, cliB, cliC, or]
 
-  
+  // primário = cliB; espera cliB, depois demais claude-cli, depois o resto.
   const order = orderSlotsForFallback(all, all, cliB).map(s => s.id)
   assert.deepEqual(order, ['claude[1]', 'claude[0]', 'claude[2]', 'openrouter[0]'])
 })
@@ -90,7 +92,7 @@ test('orderSlotsForFallback: escala pra slots fora do pool do propósito (outro 
   const cli = slot('claude[0]', 'claude-cli')
   const or  = slot('openrouter[0]', 'openrouter')
   const all = [cli, or]
-  const usable = [cli] 
+  const usable = [cli] // propósito restringiu só a claude-cli
 
   const order = orderSlotsForFallback(all, usable, cli).map(s => s.id)
   assert.deepEqual(order, ['claude[0]', 'openrouter[0]'])
@@ -147,7 +149,7 @@ test('sanitizeProviderError: mensagem limpa, sem vazar o erro cru do cli', () =>
   assert.doesNotMatch(clean.message, /código 1/)
   assert.doesNotMatch(clean.message, /Credit balance/)
   assert.equal(clean.sanitized, true)
-  assert.equal(clean.cause, raw) 
+  assert.equal(clean.cause, raw) // detalhe cru preservado só pra debug/log
 })
 
 test('sanitizeProviderError: tolera null/undefined', () => {
@@ -167,6 +169,23 @@ test('sanitizePinnedProviderError: identifica a seleção sem expor resposta cru
   assert.match(clean.message, /free-groq/)
   assert.match(clean.message, /não troquei automaticamente/i)
   assert.doesNotMatch(clean.message, /secret provider payload/)
+  assert.equal(clean.cause, raw)
+})
+
+test('sanitizePinnedProviderError: Codex inclui diagnóstico JSON com credenciais ocultas', () => {
+  const raw = Object.assign(new Error('HTTP 401 Authorization: Bearer private-token\n\x60\x60\x60 <log>'), {
+    code: -32603,
+    failureKind: 'auth',
+  })
+  const clean = sanitizePinnedProviderError(raw, { model: 'gpt-5.6-sol', poolName: 'codex-engineer' })
+  const diagnostic = JSON.parse(clean.message.split('\n\n\x60\x60\x60json\n')[1].slice(0, -4))
+
+  assert.deepEqual(diagnostic, {
+    message: 'HTTP 401 Authorization: [REDACTED]\n\x60\x60\x60 <log>',
+    code: -32603,
+    failureKind: 'auth',
+  })
+  assert.doesNotMatch(clean.message, /private-token|<log>/)
   assert.equal(clean.cause, raw)
 })
 

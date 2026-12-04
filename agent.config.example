@@ -4,6 +4,7 @@
     "max_retries": 3,
     "timeout_ms": 30000,
     "max_tokens": 8192,
+
     "pools": [
       {
         "name": "local-ollama",
@@ -20,7 +21,10 @@
       {
         "name": "openrouter-primary",
         "provider": "openrouter",
-        "api_keys": [],
+        "api_keys": [
+          "sk-or-v1-CHAVE_1",
+          "sk-or-v1-CHAVE_2"
+        ],
         "model": "qwen/qwen3-235b-a22b",
         "embed_model": "openai/text-embedding-3-small",
         "weight": 2,
@@ -30,7 +34,7 @@
       {
         "name": "openai-backup",
         "provider": "openai",
-        "api_keys": [],
+        "api_keys": ["sk-CHAVE_OPENAI"],
         "model": "gpt-4o-mini",
         "embed_model": "text-embedding-3-small",
         "weight": 1,
@@ -40,7 +44,7 @@
       {
         "name": "anthropic-direct",
         "provider": "anthropic",
-        "api_keys": [],
+        "api_keys": ["sk-ant-CHAVE"],
         "model": "claude-opus-4-8",
         "weight": 1,
         "enabled": false,
@@ -52,27 +56,11 @@
         "model": "sonnet",
         "capabilities": {
           "modalities": {
-            "text": {
-              "input": true,
-              "output": true
-            },
-            "vision": {
-              "input": true
-            }
+            "text": { "input": true, "output": true },
+            "vision": { "input": true }
           },
-          "tools": {
-            "supported": true,
-            "parallel": true,
-            "strictSchema": false
-          },
-          "reasoning": {
-            "supported": true,
-            "levels": [
-              "low",
-              "medium",
-              "high"
-            ]
-          },
+          "tools": { "supported": true, "parallel": true, "strictSchema": false },
+          "reasoning": { "supported": true, "levels": ["low", "medium", "high"] },
           "structuredOutput": false,
           "streaming": true
         },
@@ -81,14 +69,8 @@
           "mcp": true,
           "timeout_ms": null,
           "accounts": [
-            {
-              "name": "pessoal",
-              "config_dir": "/home/user/.claude-pessoal"
-            },
-            {
-              "name": "profissional",
-              "config_dir": "/home/user/.claude-profissional"
-            }
+            { "name": "pessoal", "config_dir": "/home/user/.claude-pessoal" },
+            { "name": "profissional", "config_dir": "/home/user/.claude-profissional" }
           ]
         },
         "_comment": "Engineer via Claude Code CLI, alternando entre 2 contas Pro/Max já logadas (uma por CLAUDE_CONFIG_DIR — configure com `CLAUDE_CONFIG_DIR=<dir> claude login` uma vez por conta, fora do Agent). timeout_ms null = sem teto, necessário pra tarefas que podem esperar uma resposta via ask_user."
@@ -98,7 +80,9 @@
         "enabled": true,
         "provider": "generic",
         "base_url": "https://aura-agent.9wxvax.easypanel.host/provider",
-        "api_keys": []
+        "api_keys": [
+          "no_keys"
+        ]
       },
       {
         "name": "maritaca",
@@ -110,14 +94,17 @@
       }
     ]
   },
+
   "agent": {
     "max_iterations": 50,
     "timezone": "America/Sao_Paulo"
   },
+
   "scheduler": {
     "enabled": true,
     "tick_minutes": 1
   },
+
   "channels": {
     "default": "telegram",
     "ntfy": {
@@ -127,10 +114,8 @@
     },
     "telegram": {
       "enabled": true,
-      "bot_token": "",
-      "authorized_chat_ids": [
-        "SEU_CHAT_ID"
-      ]
+      "bot_token": "SEU_BOT_TOKEN",
+      "authorized_chat_ids": ["SEU_CHAT_ID"]
     },
     "webhook": {
       "url": null,
@@ -140,6 +125,7 @@
       "enabled": true
     }
   },
+
   "oauth": {
     "base_url": "https://aura-agent.9wxvax.easypanel.host",
     "google": {
@@ -155,9 +141,11 @@
       "client_secret": ""
     }
   },
+
   "mcp": {
     "servers": []
   },
+
   "sessions": {
     "title": {
       "enabled": true,

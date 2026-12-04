@@ -1,6 +1,6 @@
-
-
-
+// timezone.js — utilitário de fuso horário
+// Usa Intl nativo do Node 18+, zero dependências externas.
+// Importar onde precisar de "agora" no fuso correto.
 
 import { getConfig } from './config.js'
 
@@ -34,7 +34,7 @@ export function nowInTz(tz) {
     const localStr = new Date().toLocaleString('en-US', { timeZone: timezone })
     return new Date(localStr)
   } catch {
-    
+    // Fallback seguro se o timezone for inválido
     console.warn(`[timezone] Timezone inválido: "${timezone}". Usando UTC.`)
     return new Date()
   }

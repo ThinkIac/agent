@@ -1,25 +1,25 @@
 import { saveConfig as persistAgentConfig, normalizeConfig } from '../utils/config.js'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// agent/llm/provider_app.js — Factory compartilhada dos "apps de provider".
+//
+// Vários apps (openrouter, ollama, e as abas de API key do claude/codex) fazem
+// exatamente a mesma coisa: garantir um slot em agent.config.json → llm.pools[],
+// salvar chave/base_url/modelo, ligar/desligar e testar a conexão. Só mudam o
+// provider, o formato da chave e como o teste é feito. Esta factory concentra
+// essa lógica; cada app tem um index.js fino que só declara os routers
+// (@register_router) e delega pra cá.
+//
+// A execução real de cada provider já vive na engine (llm_keys.js PROVIDER_DEFS
+// + o caminho HTTP/anthropic de llm.js). Estes apps são só configuração.
+//
+// Importante: os comentários @register_router/@register_hook DEVEM ficar nos
+// index.js de cada pacote (é onde o runtime os escaneia). A factory não os
+// carrega — ela só implementa os corpos.
 
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname }                           from 'path'
 import { fileURLToPath }                            from 'url'
 
-
+// Este arquivo vive em agent/llm/ — sobe 1 nível pra agent/ e acha o config.
 const __dirname   = dirname(fileURLToPath(import.meta.url))
 const AGENT_DIR  = join(__dirname, '..')
 const CONFIG_FILE = join(AGENT_DIR, 'agent.config.json')
@@ -77,8 +77,8 @@ export function synchronizePoolModels(pool, requestedModels, requestedDefault = 
     if (id && !existing.has(id)) existing.set(id, typeof item === 'object' ? { ...item, id } : { id })
   }
 
-  
-  
+  // Configurações antigas guardavam a capacidade no pool. Ela descreve somente
+  // o modelo padrão antigo, então é migrada para aquela entrada — nunca copiada.
   if (legacyId && (pool?.capabilities || pool?.capabilities_model)) {
     const legacyEntry = existing.get(legacyId) ?? { id: legacyId }
     if (!legacyEntry.capabilities && pool.capabilities) legacyEntry.capabilities = pool.capabilities
@@ -125,18 +125,20 @@ export function makeProviderApp(opts) {
     testStyle  = 'openai',
     testHeaders = {},
     resolveCapabilities = null,
-    
-    
+    defaultModels = null,
+    defaultEnabled = false,
+    // Caminho do endpoint chat-completions relativo à base (testStyle 'openai').
+    // Ollama expõe o compat OpenAI em /v1/chat/completions; o resto usa /chat/completions.
     chatPath   = '/chat/completions',
     comment    = '',
   } = opts
 
   function findPool(cfg) {
     const pools = cfg.llm?.pools ?? []
-    
-    
+    // Alguns providers têm mais de um pool. Um id explícito é autoridade: não
+    // podemos abrir/editar por acidente outro slot do mesmo provider.
     if (poolId) return pools.find(p => p.id === poolId) ?? null
-    
+    // Compatibilidade com os apps que ainda identificam seu slot por nome/provider.
     return pools.find(p => p.name === poolName || p.provider === provider) ?? null
   }
 
@@ -146,9 +148,9 @@ export function makeProviderApp(opts) {
       name:     poolName,
       provider,
       model:    defaultModel,
-      models:   [{ id: defaultModel }],
+      models:   defaultModels ?? [{ id: defaultModel }],
       weight:   1,
-      enabled:  false,
+      enabled:  defaultEnabled,
       _comment: comment,
     }
     if (!keyless) pool.api_keys = []
@@ -204,11 +206,14 @@ export function makeProviderApp(opts) {
       await clearAgentCache()
       console.log(`[${poolName}] slot vazio inserido em agent.config.json (desligado).`)
     } else {
+      if (Array.isArray(defaultModels) && defaultModels.length) {
+        synchronizePoolModels(pool, defaultModels, pool.model || defaultModel)
+      }
       console.log(`[${poolName}] slot já presente em agent.config.json.`)
     }
   }
 
-  
+  // ── Routers (delegados pelos index.js dos pacotes) ────────────────────────
 
   async function onBoot() {
     try { await ensurePool() }
@@ -373,8 +378,8 @@ export function makeProviderApp(opts) {
       if (testStyle === 'anthropic') {
         url     = `${base}/messages`
         headers = { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', ...testHeaders }
-        
-        
+        // Body enxuto de propósito: sem temperature/thinking (rejeitados por 400
+        // no Opus 4.8/4.7). Um turno curto só valida chave + modelo.
         payload = { model, max_tokens: 50, messages: [{ role: 'user', content: 'Responda apenas com a palavra "ok".' }] }
       } else {
         url     = `${base}${chatPath}`
@@ -394,8 +399,8 @@ export function makeProviderApp(opts) {
           : res.status === 402 ? ' (créditos/quota insuficientes)'
           : res.status === 404 ? ` (modelo "${model}" indisponível)`
           : ''
-        
-        
+        // NÃO devolver 5xx: o Cloudflare troca o corpo por página de erro dele.
+        // Falha do provider é resultado esperado do teste → 200 + success:false.
         return { data: { success: false, error: `${apiErr}${hint}` } }
       }
 

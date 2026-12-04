@@ -67,7 +67,7 @@ const ndjsonResponse = (chunks) => new Response(chunks.map(c => JSON.stringify(c
   status: 200, headers: { 'Content-Type': 'application/x-ndjson' },
 })
 
-
+// ── Descoberta ──────────────────────────────────────────────────────────────
 
 test('ollamaBase normaliza a URL do slot de volta pra raiz da API', () => {
   assert.equal(ollamaBase({ url: 'http://localhost:11434/v1/chat/completions' }), 'http://localhost:11434')
@@ -91,8 +91,8 @@ test('toCatalogModel traduz as capabilities do daemon em capacidades do catálog
   assert.equal(qwen.capabilities.modalities.vision.input, false)
   assert.equal(qwen.capabilities.reasoning.supported, false)
 
-  
-  
+  // Sem tools nativas, ainda pode ser escolhido para conversa porque a Agent
+  // sempre carrega o contrato de tools; `native` continua distinguindo isso.
   assert.equal(phi.capabilities.tools.supported, true)
   assert.equal(phi.capabilities.tools.native, false)
   assert.equal(phi.capabilities.tools.emulated, false)
@@ -102,8 +102,8 @@ test('toCatalogModel traduz as capabilities do daemon em capacidades do catálog
   assert.equal(thinker.capabilities.modalities.vision.input, true)
   assert.equal(thinker.name, 'Thinker · 1.2B')
 
-  
-  
+  // Evidência ancorada nas capacidades que o resolvedor consulta, senão ela é
+  // descartada justamente na chamada com tools.
   const capabilities = qwen.evidence.map(e => e.capability)
   assert.ok(capabilities.includes('tools.supported'))
   assert.ok(capabilities.includes('modalities.text.input'))
@@ -120,9 +120,9 @@ test('refreshOllamaModels descobre tudo que está baixado, embeddings inclusive'
     assert.match(stub.calls[0].url, /\/api\/tags$/)
     assert.deepEqual(snapshot.models.map(m => m.id), TAGS.models.map(m => m.model))
 
-    
-    
-    
+    // getEmbedding() (llm.js) só coloca o slot local na rotação de embeddings
+    // se o modelo estiver baixado — por isso o de embedding fica no snapshot,
+    // mesmo saindo da lista de chat. Casa com e sem a tag :latest.
     assert.equal(ollamaHasModel(BASE, 'nomic-embed-text'), true)
     assert.equal(ollamaHasModel(BASE, 'phi3'), true)
     assert.equal(ollamaHasModel(BASE, 'llama3'), false)
@@ -133,8 +133,8 @@ test('refreshOllamaModels descobre tudo que está baixado, embeddings inclusive'
 })
 
 test('daemon sem `capabilities` em /api/tags é completado por /api/show', async () => {
-  
-  
+  // Versões mais antigas do ollama não trazem capabilities na listagem. Sem o
+  // complemento, todo modelo local entraria como "sem tools nativas".
   const stub = stubFetch((url, body) => url.endsWith('/api/tags')
     ? jsonResponse({ models: [
         { name: 'velho:7b', model: 'velho:7b', details: { parameter_size: '7B' } },
@@ -147,7 +147,7 @@ test('daemon sem `capabilities` em /api/tags é completado por /api/show', async
       }))
   try {
     const { models } = await refreshOllamaModels(BASE, { force: true })
-    
+    // Cada modelo recebe o resultado do SEU /api/show, não o do vizinho.
     assert.deepEqual(models.map(m => [m.id, m.capabilities.tools.native]), [
       ['velho:7b', true],
       ['antigo:3b', false],
@@ -172,7 +172,7 @@ test('daemon fora do ar vira snapshot inalcançável, não exceção', async () 
   }
 })
 
-
+// ── Integração com o catálogo ───────────────────────────────────────────────
 
 const poolConfig = (extra = {}) => ({
   llm: {
@@ -180,8 +180,8 @@ const poolConfig = (extra = {}) => ({
       { id: 'local', label: 'Ollama · local', provider: 'ollama', base_url: BASE, model: 'qwen2.5:3b', enabled: true, ...extra },
       {
         id: 'remoto', provider: 'openrouter', model: 'vendor/remoto', api_keys: ['k'], enabled: true,
-        
-        
+        // Sem evidência declarada: entra no score neutro (0.5), como os pools
+        // remotos reais do agent.config.json.
         capabilities: { tools: { supported: true } },
       },
     ],
@@ -197,8 +197,8 @@ test('modelos baixados entram no catálogo como acessos autenticados e selecion�
     const local = catalog.accesses.filter(a => a.provider === 'ollama')
 
     assert.deepEqual(local.map(a => a.id), ['qwen2.5:3b@local', 'phi3:latest@local', 'lab/thinker:latest@local'])
-    
-    
+    // keyless: sem api_key, o daemon rodando JÁ é a autenticação — sem isso a
+    // InputBar filtraria todos eles.
     assert.ok(local.every(a => a.authenticated && a.available && a.enabled))
     assert.equal(local[0].metadata.poolLabel, 'Ollama · local')
 
@@ -208,7 +208,7 @@ test('modelos baixados entram no catálogo como acessos autenticados e selecion�
     const textOnly = resolveModel(catalog, { requires: { modalities: ['text:input'], tools: true }, override: 'phi3:latest@local' })
     assert.equal(textOnly.ok, true, 'modelo local sem tools nativas continua selecionável para conversa')
 
-    
+    // …mas "auto" não escolhe local por conta própria.
     const auto = resolveModel(catalog, { requires: { modalities: ['text:input'], tools: true } })
     assert.equal(auto.selected.provider, 'openrouter')
   } finally {
@@ -238,14 +238,14 @@ test('default do pool cai num modelo baixado quando o do config não existe', ()
     const pool = config.llm.pools[0]
     assert.equal(pool.model, 'qwen2.5:3b', 'primeiro modelo com tools nativas')
     assert.equal(pool.capabilities_model, 'qwen2.5:3b')
-    
+    // O config original não pode ser mutado — utils/config.js devolve um cache.
     assert.equal(poolConfig({ model: 'llama3:70b' }).llm.pools[0].model, 'llama3:70b')
   } finally {
     __setOllamaSnapshot(BASE, null)
   }
 })
 
-
+// ── Conversão de mensagens / corpo ──────────────────────────────────────────
 
 const HISTORY = [
   { role: 'user', content: 'que horas são?' },
@@ -262,7 +262,7 @@ test('convertMessages nativo usa tool_calls/role tool do ollama', () => {
 
 test('convertMessages emulado reescreve o histórico no protocolo de texto', () => {
   const out = convertMessages(HISTORY, { emulated: true })
-  
+  // Sem tools nativas o template do modelo não conhece role:"tool".
   assert.ok(out.every(m => m.role !== 'tool'))
   assert.match(out[1].content, /```tool_call\n\{"name":"get_time","input":\{"city":"Tokyo"\}\}\n```/)
   assert.match(out[2].content, /Resultado da ferramenta get_time/)
@@ -323,8 +323,8 @@ test('resolveOllamaOptions dimensiona a janela pelo prompt, com teto e piso', ()
   assert.ok(long.num_ctx >= 12_288 && long.num_ctx <= 32_768, `num_ctx inesperado: ${long.num_ctx}`)
   assert.equal(long.num_predict, 2048)
 
-  
-  
+  // O system prompt e os schemas das ferramentas também ocupam contexto. O
+  // incidente real era contado só pelo histórico e pedia 6k para 23k tokens.
   const operational = resolveOllamaOptions({
     contextWindow: 131072,
     system: 's'.repeat(80_000),
@@ -335,16 +335,16 @@ test('resolveOllamaOptions dimensiona a janela pelo prompt, com teto e piso', ()
   assert.ok(operational.num_ctx >= 28_672 && operational.num_ctx <= 32_768,
     `janela operacional inesperada: ${operational.num_ctx}`)
 
-  
+  // Nunca além do que o modelo suporta.
   const tiny = resolveOllamaOptions({ contextWindow: 2048, messages: [{ content: 'x'.repeat(80_000) }] })
   assert.equal(tiny.num_ctx, 4096)
 
-  
+  // pool.options vence tudo.
   const forced = resolveOllamaOptions({ contextWindow: 32768, messages: [], overrides: { num_ctx: 30_000 } })
   assert.equal(forced.num_ctx, 30_000)
 })
 
-
+// ── Execução do turno ───────────────────────────────────────────────────────
 
 const slotFor = (model) => ({ provider: 'ollama', baseUrl: BASE, model, providerOptions: null })
 
@@ -453,8 +453,8 @@ test('texto normal de modelo sem tools nativas é emitido sem sumir', async () =
 })
 
 test('daemon recusando tools refaz o turno pelo protocolo de texto', async () => {
-  
-  
+  // Cache diz que o modelo tem tools nativas (descoberta desatualizada), o
+  // daemon discorda com HTTP 400.
   __setOllamaSnapshot(BASE, { models: [toCatalogModel({ ...TAGS.models[1], capabilities: ['completion', 'tools'] })] })
   const stub = stubFetch((url, body, n) => {
     if (url.endsWith('/api/tags')) return jsonResponse(TAGS)
@@ -487,7 +487,7 @@ test('OOM do llama-server refaz o turno com a janela padrão do daemon', async (
   try {
     const res = await runOllamaTurn(slotFor('qwen2.5:3b'), {
       chainModel: 'qwen2.5:3b',
-      
+      // Prompt longo o bastante pra pedir num_ctx acima do default.
       messages: [{ role: 'user', content: 'x'.repeat(30_000) }],
     })
     assert.equal(res.choices[0].message.content, 'ok')
@@ -534,8 +534,8 @@ test('erro do daemon vira Error com a mensagem do ollama (sem retry infinito)', 
 test('timeout do turno interrompe o stream local e explica a falha', async () => {
   __setOllamaSnapshot(BASE, { models: [toCatalogModel(TAGS.models[0])] })
   const stub = stubFetch((url, body, n) => new Promise((resolve, reject) => {
-    
-    
+    // O fetch real rejeita ao receber o AbortSignal; a simulação preserva esse
+    // contrato para garantir que não deixaremos a UI carregando sem fim.
     setTimeout(() => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })), 30)
   }))
   try {

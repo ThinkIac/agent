@@ -1,22 +1,22 @@
-
-
-
-
-
-
-
-
-
-
+// Título automático de sessão — "Correção de Xyz", "Dúvidas sobre ABC".
+//
+// A cada X mensagens um modelo compatível com o contrato leve de titulação
+// lê a conversa e devolve uma frase curta. O título mora no metadado da sessão,
+// nunca dentro de `messages`: o histórico original fica intacto e o título pode
+// ser regerado ou apagado sem tocar na conversa.
+//
+// Nada aqui pode derrubar um turno. Toda falha (modelo fora do ar, config
+// ausente, resposta lixo) só significa "segue sem título" — o chamador dispara
+// isto em fire-and-forget e ignora o resultado.
 
 import { getConfig } from '../utils/config.js'
 import { getSession, setSessionTitle } from '../memory/session.js'
 
-
+// Defaults em código para funcionar sem editar o config de cada tenant.
 const DEFAULTS = {
   enabled: true,
-  every: 6,        
-  minMessages: 2,  
+  every: 6,        // X: intervalo em mensagens entre gerações
+  minMessages: 2,  // abaixo disso não há conversa suficiente para titular
   maxChars: 60,
   model: null,
 }
@@ -82,7 +82,7 @@ export function sanitizeTitle(raw, maxChars = DEFAULTS.maxChars) {
   text = text.replace(/\s+/g, ' ')
   if (!text) return null
   if (text.length > maxChars) {
-    
+    // Corta na palavra para não terminar no meio de uma.
     const cut = text.slice(0, maxChars)
     const space = cut.lastIndexOf(' ')
     text = (space > maxChars * 0.6 ? cut.slice(0, space) : cut).trim()
@@ -144,7 +144,7 @@ export async function maybeTitleSession(sessionId, callLLM, deps = {}) {
     write(sessionId, title, count)
     return title
   } catch {
-    
+    // Título é enfeite: falhou, a sessão segue com o id curto de sempre.
     return null
   }
 }

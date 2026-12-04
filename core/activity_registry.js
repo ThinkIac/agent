@@ -1,5 +1,5 @@
-
-
+// Registro pequeno e agnóstico de atividades que alimentam o slot do composer.
+// Pacotes publicam dados, o Harness decide como e onde eles aparecem.
 import { randomUUID } from 'node:crypto'
 import { broadcastMessage } from '../host/agent_host.js'
 

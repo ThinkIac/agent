@@ -9,7 +9,7 @@ import test from 'node:test'
 
 const require = createRequire(import.meta.url)
 const logosRoot = path.dirname(require.resolve('logos/package.json'))
-const engineUrl = pathToFileURL(path.join(logosRoot, '../modules/svelte/index.cjs')).href
+const engineUrl = pathToFileURL(path.join(logosRoot, 'dist/src/modules/views/engine.js')).href
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const packagesRoot = path.dirname(packageRoot)
 
@@ -27,8 +27,8 @@ test('DesktopChat reuses the current Shell InputBar and renders without browser 
   assert.match(source, /sessions\/list/)
   assert.match(source, /desktop-chat:open-session/)
   assert.match(source, /on:stop=\{stop\}/)
-  
-  
+  // O histórico usa a linguagem visual do widget de Sessões e ocupa a mesma
+  // coluna máxima do composer real (InputBar .ib-wrap).
   assert.match(source, /session-card/)
   assert.match(source, /session-group-label/)
   assert.match(source, /max-width:768px/)

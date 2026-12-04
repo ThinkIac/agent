@@ -28,7 +28,7 @@ export function createMcpHttpClient({ baseUrl = process.env.AGENT_MCP_HTTP_URL |
       const invoke = async () => request('/mcp/call', { name, args, ...(decisionId ? {decisionId} : {}) }, await getSession());
       try { return (await invoke()).result; }
       catch (error) {
-        
+        // Only INVALID_SESSION is guaranteed to occur before tool execution.
         if (error.status !== 401 || error.code !== 'INVALID_SESSION') throw error;
         session = null;
         return (await invoke()).result;

@@ -1,5 +1,5 @@
-
-
+// Proveniência compacta do contexto de uma mensagem. Nunca persiste o prompt
+// completo nem o conteúdo de instruções, memória, ferramentas ou anexos.
 
 const estimateTokens = (content) => Math.ceil(String(content || '').length / 4)
 

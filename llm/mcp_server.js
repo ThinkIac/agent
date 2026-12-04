@@ -1,33 +1,33 @@
-
+#!/usr/bin/env node
 import { createMcpHttpClient } from './mcp_http_client.js'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// mcp_server.js — expõe as tools do runtime como MCP server stdio, para o
+// provider "claude-cli" (ver llm_keys.js) e pro `think agent:claude`
+// (packages/agent) usarem tool-calling nativo do Claude Code em vez da
+// convenção de texto ```tool_call```.
+//
+// Proxy pro MCP HTTP que já sobe DENTRO do servidor principal do Agent
+// (bootstrap({ mcp: { http: true } }) em apps/thinkiac/index.js — mesmo
+// processo, porta AGENT_MCP_HTTP_URL/3333 por padrão) — não chama as tools
+// localmente. Esse arquivo aqui roda num subprocesso separado (spawnado pelo
+// binário `claude`), sem o boot do logos (schema.prisma, registro de
+// tenant/scriba etc. — ver modules/db.ts em packages/logos): invocar as
+// tools direto aqui (como a versão antiga fazia, via
+// runtime_bridge.discoverRuntimeTools/invokeRuntimeTool) reconstruía o
+// registry do zero neste processo novo, e qualquer tool que use getProxy()
+// (tasks, bags, wiki, memory…) batia em erro de tenant não registrado —
+// esse registro só acontece no boot do server principal. Proxyar pro HTTP
+// já booted evita ter que reboot o kernel inteiro dentro do subprocesso.
+//
+// Uso: node mcp_server.js (spawnado automaticamente pelo Claude CLI via
+// --mcp-config, gerado em ensureMcpConfig() em llm_keys.js e em
+// agent/commands.js).
+//
+// ── Tools de sessão (estáticas, fora do proxy) ──────────────────────────────
+// say_to_user e ask_user não são tools do catálogo do runtime: elas precisam
+// saber EM QUAL sessão de chat falar, e essa informação chega por ambiente
+// (AGENT_SESSION_ID), não por argumento — deixar o modelo escolher a sessão
+// seria deixá-lo escrever na conversa de outra pessoa. Por isso têm as suas
+// próprias requisições HTTP dedicadas (routes/session_channel.js).
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
@@ -68,10 +68,10 @@ const ASK_USER_DEF = {
 
 const BASE_URL = process.env.AGENT_BASE_URL || 'http://localhost:5040'
 
-
-
-
-
+// A sessão de chat em que este subprocesso pode falar. AGENT_SESSION_ID é o
+// binding atual (posto por run_claude, run_engineer_task e qualquer chamador
+// que queira dar voz ao subprocesso); AGENT_ENGINEER_SESSION_ID é o nome
+// antigo, aceito como fallback para não quebrar quem já o define.
 function resolveSessionId() {
   const sessionId = process.env.AGENT_SESSION_ID || process.env.AGENT_ENGINEER_SESSION_ID
   if (!sessionId) {
@@ -81,9 +81,9 @@ function resolveSessionId() {
 }
 
 async function postSession(path, body) {
-  
-  
-  
+  // As rotas /agent/session/* estão fora do gate de cookie (não temos sessão de
+  // navegador aqui) e autenticam pelo token de processo que o runtime nos passou
+  // no spawn. Ver core/session_channel.js.
   const res = await fetch(`${BASE_URL}/agent/session/${path}`, {
     method: 'POST',
     headers: {
@@ -100,9 +100,9 @@ async function postSession(path, body) {
 
 async function handleSayToUser({ message }) {
   const data = await postSession('say', { session_id: resolveSessionId(), message })
-  
-  
-  
+  // O modelo precisa saber se a fala chegou de fato: `live` false significa que
+  // ninguém está com a sessão aberta agora (a mensagem está no histórico, mas o
+  // usuário só vai ver depois) — informação relevante antes de decidir esperar.
   return data.live
     ? 'Mensagem entregue na sessão do usuário.'
     : 'Mensagem gravada no histórico da sessão, mas ninguém está com ela aberta no momento — o usuário verá quando abrir.'
@@ -127,7 +127,7 @@ async function turnRequest(body) {
       body: JSON.stringify(body),
     })
   } catch (error) {
-    
+    // Never log request arguments, credentials, URLs or arbitrary error messages.
     const knownCodes = new Set(['ECONNREFUSED', 'ECONNRESET', 'EPIPE', 'ETIMEDOUT', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'ABORT_ERR'])
     const code = error?.cause?.code || error?.code
     console.error('[mcp_server] turn_transport', JSON.stringify({
@@ -159,13 +159,13 @@ const server = new Server(
 server.setRequestHandler(ListToolsRequestSchema, async () => {
   try {
     const tools = await fetchLiveTools()
-    
-    
+    // Uma capability de turno representa um catálogo fechado. Nem mesmo as
+    // tools auxiliares de sessão podem escapar da seleção explícita do Agent.
     return { tools: process.env.AGENT_TURN_TOOLS_TOKEN ? tools : [SAY_TO_USER_DEF, ASK_USER_DEF, ...tools] }
   } catch (e) {
-    
-    
-    
+    // Servidor principal do Agent fora do ar (ou porta MCP HTTP diferente de
+    // 3333) — melhor devolver só as tools de sessão do que derrubar a conexão
+    // MCP inteira; o erro real fica visível no stderr do Claude Code.
     if(process.env.AGENT_TURN_TOOLS_TOKEN)throw e;
     console.error(`[mcp_server] não consegui listar tools em ${mcpHttpUrl}: ${e.message}`)
     return { tools: [SAY_TO_USER_DEF, ASK_USER_DEF] }

@@ -5,9 +5,9 @@ const DEFAULT_ERROR = Object.freeze({
   category: 'tool',
 })
 
-
-
-
+// Proxies de dados do Logos apontam de volta para o Runtime em `_scriba`.
+// Resultados de tools precisam atravessar eventos, sessões e modelos como JSON
+// puro, sem permitir que esse detalhe interno interrompa o turno.
 export function jsonSafeValue(value) {
   if (value === undefined) return null
   if (typeof value !== 'object' || value === null) return value

@@ -1,5 +1,5 @@
-
-
+// Sessões locais do Codex são rollout JSONL em <CODEX_HOME>/sessions. O scanner
+// só usa metadata/transcritos; auth.json nunca é aberto.
 import { existsSync, readdirSync, readFileSync, statSync } from 'fs'
 import { join, dirname, basename } from 'path'
 import { fileURLToPath } from 'url'
@@ -61,9 +61,9 @@ export async function openCodexSession(req) {
   if (!s) return { success:false, error:'sessão não encontrada' }
   const profileId = s.accountKind === 'terminal' ? (s.profileId || 'default') : 'default'
   const env = s.accountKind === 'manual' ? `CODEX_HOME=${shq(s.config_dir)} ` : ''
-  
-  
-  
+  // Codex valida o id por conta; cwd é obtido do rollout local, não do cliente.
+  // `codex exec resume` não aceita --cd; mudar o diretório no shell preserva
+  // o contexto do projeto e mantém compatibilidade com as versões atuais do CLI.
   pending.push({ profileId, label: s.title, initCommand: `cd ${shq(s.cwd || '.')} && ${env}codex exec resume ${shq(s.id)}` , ts: Date.now() })
   return { success:true }
 }

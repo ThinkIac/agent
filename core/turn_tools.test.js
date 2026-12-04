@@ -29,3 +29,16 @@ test('catálogo vazio continua sendo uma capacidade válida e não herda tools g
  await assert.rejects(turn.call('say_to_user',{}),/não autorizada/);
  bridge.close();
 });
+
+test('capabilities concorrentes mantêm sessão e executor isolados',async()=>{
+ const seen=[];
+ const a=openTurnTools('session-a',[{name:'read'}],async()=>{await new Promise(resolve=>setTimeout(resolve,5));seen.push('a');return 'result-a';});
+ const b=openTurnTools('session-b',[{name:'read'}],async()=>{seen.push('b');return 'result-b';});
+ try{
+  assert.notEqual(a.token,b.token);
+  assert.equal(getTurnTools(a.token).sessionId,'session-a');
+  assert.equal(getTurnTools(b.token).sessionId,'session-b');
+  assert.deepEqual(await Promise.all([getTurnTools(a.token).call('read',{}),getTurnTools(b.token).call('read',{})]),['result-a','result-b']);
+  assert.deepEqual(seen.sort(),['a','b']);
+ }finally{a.close();b.close();}
+});

@@ -1,7 +1,7 @@
 import { saveConfig as persistAgentConfig, normalizeConfig } from '../utils/config.js'
-
-
-
+// provider.js — Multi-provider LLM abstraction
+// Suporta: openrouter, openai, ollama
+// Config em agent.config.json → llm.provider / llm.model / llm.base_url
 
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname } from 'path'
@@ -37,7 +37,7 @@ const PROVIDER_DEFAULTS = {
   },
   anthropic: {
     chat:   (base) => `${base || 'https://api.anthropic.com'}/v1/messages`,
-    embed:  () => null, 
+    embed:  () => null, // Messages API não tem endpoint de embeddings
     models: (base) => `${base || 'https://api.anthropic.com'}/v1/models`,
     authHeader: (key) => ({ 'x-api-key': key, 'anthropic-version': '2023-06-01' }),
     defaultModel: 'claude-opus-4-8',
@@ -45,7 +45,7 @@ const PROVIDER_DEFAULTS = {
   },
 }
 
-let _override = null  
+let _override = null  // { provider?, model?, base_url?, api_key? }
 
 export function setProviderOverride(opts) { _override = opts ? { ..._override, ...opts } : null }
 export function getProviderOverride() { return _override }
@@ -57,7 +57,7 @@ export function resolveProvider() {
   const provider = _override?.provider ?? llm.provider ?? 'openrouter'
   const def = PROVIDER_DEFAULTS[provider] ?? PROVIDER_DEFAULTS.openrouter
 
-  
+  // api key: override > llm.api_key > openrouter.api_keys[next]
   let apiKey = _override?.api_key ?? llm.api_key ?? null
   if (!apiKey && provider === 'openrouter') {
     const keys = cfg.openrouter?.api_keys ?? []
@@ -78,7 +78,7 @@ export function getAuthHeader() { const { def, apiKey }  = resolveProvider(); re
 export function getCurrentModel()      { return resolveProvider().model }
 export function getCurrentProvider()   { return resolveProvider().provider }
 
-
+// ── Persist agent agent.config.json ───────────────────────────────────────────────
 
 export function persistProviderConfig({ provider, model, base_url, api_key }) {
   const file = join(PKG_DIR, '..', 'agent.config.json')
@@ -94,7 +94,7 @@ export function persistProviderConfig({ provider, model, base_url, api_key }) {
   return cfg.llm
 }
 
-
+// ── List models from provider ─────────────────────────────────────────────────
 
 export async function listProviderModels(provider, { base_url, api_key } = {}) {
   const def = PROVIDER_DEFAULTS[provider]
@@ -108,7 +108,7 @@ export async function listProviderModels(provider, { base_url, api_key } = {}) {
     const res = await fetch(url, { headers: { 'Content-Type': 'application/json', ...def.authHeader(key) } })
     if (!res.ok) return { success: false, error: `HTTP ${res.status}: ${await res.text()}` }
     const data = await res.json()
-    
+    // normalize: openai/openrouter → data.data[].id, ollama → data.models[].name
     const models = provider === 'ollama'
       ? (data.models ?? []).map(m => ({ id: m.name, name: m.name }))
       : (data.data ?? []).map(m => ({ id: m.id, name: m.id }))

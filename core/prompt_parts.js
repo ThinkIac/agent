@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 
-
+// Ordered to preserve the existing personality at every approximation level.
 const PARTS = [
   ['core/identity.inflect', 'Identidade e autorização', ['compact', 'detailed', 'full']],
   ['core/communication.inflect', 'Comunicação e conclusão', ['compact', 'detailed', 'full']],

@@ -1,38 +1,38 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Contrato completo: ../../docs/package-widgets-and-ui-bus.md
+// bus.js — event bus LOCAL do frontend do Agent, espelhando a semântica do
+// `$` (dispatchEvent) do logos no backend. Permite que qualquer view/widget
+// dispare eventos de UI e que a Home reaja — sem prop-drilling.
+//
+//   import { $, on } from "./lib/bus.js";
+//   $("open:app", "file-manager");             // abre outro app
+//   $("open:iframe", { url, title: "Docs" }); // abre um iframe com título de aba
+//   $("open:canvas", { html });                // abre o Canvas de verdade com esse HTML
+//   const off = on("open:app", (pkg) => { ... });
+//
+// Ponte com iframes: apps rodam em <iframe> (possivelmente cross-origin), então
+// não conseguem importar este módulo. Eles chamam
+//   parent.postMessage({ source: "agent", type: "open:app", detail: "pkg" }, "*")
+// e a ponte abaixo re-emite no bus local. Mensagens sem `source:"agent"` são
+// ignoradas para não colidir com outros postMessage.
 
 const ACCEPTED_UI_SOURCES = new Set(["agent", "aurora", "thinkiac-shell"]);
-const handlers = new Map(); 
+const handlers = new Map(); // event -> Set<fn>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ── Gestos — contrato Flutter → Lógos/front ───────────────────────────────
+//
+// O app Flutter chama, após reconhecer um gesto de BORDA:
+//   window.__thinkiacGestures.dispatch(JSON.stringify({
+//     type: "swipe", direction: "right", distance: 72, velocity: .8,
+//     fromEdge: "left", atScrollTop: true
+//   }))
+//
+// `dispatch` retorna Promise<{handled:boolean}> no browser. No WebView, o
+// Flutter registra o JavaScriptChannel `ThinkIacGestures`; após chamar
+// `dispatch({requestId, ...})`, recebe nesse canal `{requestId, handled}`.
+// Apps em iframe optam por receber o gesto com:
+//   parent.postMessage({source:"agent", type:"gesture:register", detail:{type:"swipe"}}, "*")
+// e respondem à mensagem `gesture:dispatch` com `gesture:result` + requestId.
+// Assim o shell só executa seu fallback quando o app ativo não o consumiu.
 
 const GESTURE_DIRECTIONS = new Set(["left", "right", "down"]);
 const GESTURE_EDGES = new Set(["left", "right", null]);
@@ -74,7 +74,7 @@ export function createGestureRouter() {
                     return { handled: true };
                 }
             } catch (error) {
-                
+                // Um app defeituoso não pode bloquear o fallback do sistema.
                 console.error("[gestures] handler falhou:", error);
             }
         }
@@ -93,8 +93,8 @@ export function installNativeGestureBridge(dispatch) {
             try { raw = JSON.parse(payload); } catch { return Promise.resolve({ handled: false, reason: "invalid-json" }); }
         }
         return Promise.resolve(dispatch(raw)).then((result) => {
-            
-            
+            // `evaluateJavascript` não espera Promise em todas as versões de
+            // WebView. O canal é a resposta nativa determinística do protocolo.
             window.ThinkIacGestures?.postMessage?.(JSON.stringify({
                 requestId: raw?.requestId ?? null,
                 handled: result?.handled === true,
@@ -195,12 +195,12 @@ export function installEdgeSwipeDetector(element, dispatch, isEnabled = () => tr
     };
 }
 
-
-
-
+// Prefixos que fazem o evento ATRAVESSAR pro backend (via WS → dispatchEvent).
+// `logos:` é o primário; `think:` é alias. Ex.: $("logos:algo", x) cai nos
+// @register_hook logos:algo do backend.
 const SERVER_PREFIXES = ["logos:", "think:"];
 
-
+// Encaminhador para o backend (setado pela camada WS — ver setServerForwarder).
 let serverForwarder = null;
 
 /** Liga o encaminhamento front→back. fn(event, detail) envia pelo socket. */
@@ -212,8 +212,8 @@ function isServerEvent(event) {
     return SERVER_PREFIXES.some((p) => event.startsWith(p));
 }
 
-
-
+// Dispara SÓ localmente (sem reencaminhar). Usado para eventos que CHEGAM do
+// backend, evitando loop de reenvio.
 export function emitLocal(event, detail) {
     const set = handlers.get(event);
     if (!set) return 0;
@@ -223,7 +223,7 @@ export function emitLocal(event, detail) {
             fn(detail);
             n++;
         } catch (e) {
-            
+            // Um handler não pode derrubar os demais.
             console.error(`[bus] handler de "${event}" falhou:`, e);
         }
     }
@@ -266,7 +266,7 @@ export function once(event, handler) {
     return off;
 }
 
-
+// ── Ponte postMessage (iframes → bus local) ─────────────────────────────────
 let bridged = false;
 export function installPostMessageBridge() {
     if (bridged || typeof window === "undefined") return;
@@ -279,7 +279,7 @@ export function installPostMessageBridge() {
     });
 }
 
-
+// Exposto no window para debug/inline scripts same-origin.
 if (typeof window !== "undefined") {
     window.$agent = { $, on, once };
 }

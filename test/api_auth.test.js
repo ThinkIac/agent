@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { api as agentApi } from '../views/api.js';
+import { api as desktopApi } from '../../desktop/views/lib/api.js';
 import { api as shellApi } from '../../shell/views/api.js';
 
-for (const [name, api] of [['Agent', agentApi], ['Shell', shellApi]]) {
+for (const [name, api] of [['Agent', agentApi], ['Desktop', desktopApi], ['Shell', shellApi]]) {
   test(`${name}: respostas válidas, sessão expirada e acesso negado`, async (t) => {
     const redirects = [];
     t.mock.method(globalThis, 'fetch', async () => ({
@@ -22,12 +23,14 @@ for (const [name, api] of [['Agent', agentApi], ['Shell', shellApi]]) {
     for (const status of [401, 403]) {
       fetch.mock.mockImplementation(async () => ({ status, ok: false, url: 'https://thinkiac.test/agent/session',
         json: async () => ({ error: 'Acesso negado' }), text: async () => '{"error":"Acesso negado"}' }));
-      await api('/session');
+      if (name === 'Desktop') await assert.rejects(api('/session'));
+      else await api('/session');
       assert.equal(redirects.length, 1, 'somente 401 deve redirecionar');
     }
     assert.equal(redirects[0], '/view/auth/Login?next=%2Fdesktop%3Ftab%3Dchat%23work');
     fetch.mock.mockImplementation(async () => ({ status: 200, ok: true, url: 'https://thinkiac.test/view/auth/Login' }));
-    assert.equal(await api('/session'), null);
+    if (name === 'Desktop') await assert.rejects(api('/session'));
+    else assert.equal(await api('/session'), null);
     assert.equal(redirects.length, 2);
   });
 }

@@ -18,9 +18,9 @@ function toModel(entry) {
     },
     capabilities: {
       modalities: { text: { input: true, output: true } },
-      
-      
-      
+      // O middleware local converte a resposta JSON do modelo em tool_call.
+      // Portanto, a capacidade exigida pelo Agent existe mesmo antes do teste
+      // nativo; `native` continua informando o que foi realmente verificado.
       tools: { supported: true, native: tools, emulated: !tools, parallel: false },
       streaming: entry.capabilities?.streaming === true,
     },

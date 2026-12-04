@@ -1,47 +1,47 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// inputbar_bootstrap.js — registry das entradas da InputBar, no mesmo espírito
+// de menu_bootstrap.js (Sidebar) e widget_bootstrap.js (blocos de markdown).
+//
+// ── As duas naturezas ──────────────────────────────────────────────────
+//
+// Tudo que aparece na InputBar é uma de duas coisas, e a diferença não é
+// estética — muda onde fica, o que mostra e quanto dura:
+//
+//   kind: "action"  verbo. Faz algo AGORA (anexar, gravar voz, abrir uma
+//                   view). Mostra só o ícone. Vive à ESQUERDA da barra:
+//                   os primeiros ficam em destaque, o resto cai na caixa.
+//
+//   kind: "state"   adjetivo. Modifica COMO a próxima mensagem vai ser
+//                   processada (modelo, modo de aprovação). Precisa
+//                   mostrar rótulo + valor atual, e persiste na sessão.
+//                   Vive numa caixa única colada ao botão de enviar.
+//
+// Um pacote declara no package.json:
+//
+//   "manifest": {
+//     "inputbar": {
+//       "id": "governanca",
+//       "kind": "state",      // "action" (padrão) | "state"
+//       "label": "Governança",
+//       "hint": "Modo de aprovação da sessão",
+//       "view": true,         // abre a view do pacote numa caixa própria
+//       "hidden": false       // nasce desativada (só na primeira descoberta)
+//     }
+//   }
+//
+// O ícone é o do próprio pacote (o mesmo da grade de Apps). Sem ícone, a
+// barra desenha um monograma a partir do label — o DESIGN.md proíbe emoji na
+// UI, então `manifest.inputbar.icon` NÃO é lido como glifo.
+//
+// O /apps/list (aura-system) já expõe o manifest inteiro; aqui filtramos o
+// campo `inputbar`.
+//
+// As ferramentas nativas (anexar, voz e modelo) entram no MESMO
+// registry, como entradas `native:*`. É isso que permite ocultá-las e
+// reordená-las igual a qualquer contribuição de pacote — antes elas eram
+// markup fixo, sem nenhuma configuração possível.
+//
+// Preferências do usuário (ocultas + ordem) ficam em localStorage, mesmo
+// padrão do menu.
 import { writable, derived, get } from "svelte/store";
 import { api } from "../api.js";
 import { registerProfileScope, touchActiveProfile } from "./profiles_bootstrap.js";
@@ -49,8 +49,8 @@ import { readMigratedStorage } from "./storage_migration.js";
 
 const STORAGE_KEY = "agent:inputbar-config";
 
-
-
+// Teto padrão de ícones em destaque: três, mais o botão de "mais". É teto,
+// não cota — se o usuário desativar ações, a barra mostra somente as ativas.
 export const DEFAULT_MAX_PINNED = 3;
 
 export const maxPinned = writable(DEFAULT_MAX_PINNED);
@@ -123,7 +123,7 @@ function saveOverrides(overrides) {
     } catch (e) {
         console.warn("[inputbar] falha ao salvar config:", e);
     }
-    
+    // Espelha a mudança no perfil ativo (ver profiles_bootstrap).
     touchActiveProfile();
 }
 
@@ -150,7 +150,7 @@ export function normalizePackageInputBarEntry(app) {
     };
 }
 
-
+// Escopo de perfil: trocar de perfil reescreve STORAGE_KEY e re-hidrata daqui.
 registerProfileScope({
     key: STORAGE_KEY,
     hydrate() {
@@ -180,15 +180,15 @@ function reconcile(entries) {
 
 /** Descobre entradas de InputBar declaradas por pacotes (manifest.inputbar). */
 export async function bootstrapInputBarEntries() {
-    
+    // Reidrata também quando o módulo veio do SSR.
     overridesStore.set(loadOverrides());
     let apps;
     try {
         apps = await api("/apps/list", "GET", null, "aura-system");
     } catch (e) {
         console.error("[inputbar] falha ao listar apps:", e);
-        
-        
+        // As nativas continuam valendo — a barra não pode ficar sem anexo e
+        // voz só porque a listagem de apps falhou.
         reconcile(get(entriesStore));
         return;
     }
@@ -299,7 +299,7 @@ export function moveEntry(id, delta) {
     if (i < 0 || j < 0 || j >= ordem.length) return;
     [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
 
-    
+    // Preserva a ordem da OUTRA natureza intacta.
     const outras = ov.order.filter((x) => !mesmaNatureza.includes(x));
     reorderEntries([...ordem, ...outras]);
 }

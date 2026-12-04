@@ -36,7 +36,7 @@ test("NtfyInbox despacha deep-links internos pelo bus local sem refresh", async 
         "utf8",
     );
 
-    
+    // Protege tanto o despacho quanto o alias importado usado em activate().
     assert.match(
         source,
         /import\s*\{[^}]*emitLocal\s+as\s+busEmitLocal[^}]*\}\s*from\s*["']\.\.\/lib\/bus\.js["']/s,

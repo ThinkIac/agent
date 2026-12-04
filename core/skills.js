@@ -1,40 +1,40 @@
 import { observeSkills, skillsMode } from '../../classification/skills.js'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// agent/core/skills.js
+// Roteador de skills por AGENT.md (feature portada do agentic).
+//
+// Cada pacote do runtime pode ter um AGENT.md com frontmatter:
+//   ---
+//   name: Instagram
+//   description: gerar/agendar conteúdo no Instagram
+//   language: pt-BR
+//   always: true          # (opcional) fixa a skill em todo prompt
+//   ---
+//   <corpo com instruções especializadas>
+//
+// Skills com `always: true` são fixas (pinned) e sempre entram no system prompt.
+// As demais viram candidatas e são roteadas por relevância via o evento `llm:call`
+// (dinâmico, dirigido por eventos) conforme a mensagem do usuário. O resultado é
+// publicado no evento `agent:skills:classified` para observabilidade.
+//
+// O AGENT.md do próprio pacote `agent` NÃO entra aqui — ele já é a personality
+// base montada em agent.js (loadConf). Ver buildSystem().
+//
+// A descoberta e o parsing de frontmatter em si moram em
+// specialists/lib/discovery.js — é o mesmo scanner que alimenta o catálogo do
+// pacote `specialists`. Antes este arquivo tinha o próprio scanner+parser
+// (idêntico, campo a campo), e os dois podiam divergir sem ninguém notar.
 
 import { dirname } from 'path'
 import { eventCall as $ } from '../host/agent_host.js'
 import { renderTemplate } from 'inflect'
 import { discoverAgentFiles, sha256 } from '../../specialists/lib/discovery.js'
 
-
+// ── Descoberta ───────────────────────────────────────────────────────────────
 
 function discoverSkills() {
   const files = discoverAgentFiles({ excludePackages: ['agent'] })
 
-  
+  // Dedup por nome — mantém a versão pinned/mais desenvolvida.
   const byName = new Map()
   for (const s of files) {
     const existing = byName.get(s.name)
@@ -45,7 +45,7 @@ function discoverSkills() {
   return [...byName.values()]
 }
 
-
+// ── Classificação por relevância (via evento llm:call) ──────────────────────────
 
 function buildRouterPrompt(message, candidates) {
   const list = candidates.map(s => `- ${s.name}: ${s.description || '(sem descrição)'}`).join('\n')
@@ -93,7 +93,7 @@ function parseSkillNames(text, validNames) {
 }
 
 const CACHE = new Map()
-const CACHE_TTL = 300_000 
+const CACHE_TTL = 300_000 // 5 minutos
 
 function normalizeMessage(message) {
   return String(message ?? '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR')
@@ -190,7 +190,7 @@ export function explicitDevelopmentSkill(message, candidates) {
   return action && subject ? candidates.filter(s => s.name === 'Engineer').map(s => s.name) : []
 }
 
-
+// ── API pública ────────────────────────────────────────────────────────────────
 
 /**
  * Retorna o bloco de skills (fixas + roteadas por relevância) já pronto para o
@@ -243,8 +243,8 @@ export async function composeSkills(sessionId = 'default', message = '', {
   discover = discoverSkills, dispatch = $, cache = CACHE, logger = console,
   mode = skillsMode(), recommend = observeSkills, protectedNames = [],
 } = {}) {
-  
-  
+  // Cacheia somente a decisão de roteamento. O corpo é renderizado novamente em
+  // toda composição para que eventos de contexto permaneçam realmente dinâmicos.
   const skills = discover()
   if (!skills.length) return { block: '', sources: [], requiredTools: [] }
 
@@ -285,9 +285,9 @@ export async function composeSkills(sessionId = 'default', message = '', {
   const block = rendered.map(({ skill, body }) => `### ${skill.name}\n${body}`).join('\n\n---\n\n')
   const result = {
     block,
-    
-    
-    
+    // AGENT.md pode declarar as ferramentas necessárias ao seu domínio. Elas
+    // seguem para o filtro final como requisito, que ainda reconcilia o nome
+    // com o catálogo vivo e respeita allowlists de execução/especialista.
     requiredTools: [...new Set(rendered.flatMap(({ skill }) => skill.tools || []))],
     sources: rendered.map(({ skill: s, body }) => ({
       type: 'agent_md',

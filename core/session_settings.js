@@ -31,8 +31,8 @@ export function getSessionSettings(config = null) {
   }
 }
 
-
-
+// A preferência é usada pelo fluxo de governança, mas permanece no mesmo
+// arquivo de configuração do Agent para não quebrar instalações existentes.
 export function getConfirmationSettings(config = null) {
   const settings = getSessionSettings(config)
   return { ...settings.confirmation, options: settings.options }
@@ -91,7 +91,7 @@ export function saveSessionSettings(patch = {}, deps = {}) {
   const titlePatch = {}
   for (const key of ['enabled', 'every', 'model']) if (key in patch) titlePatch[key] = patch[key]
   if (Object.keys(titlePatch).length) {
-    
+    // A função já valida modelos e preserva a semântica de `model: null`.
     return saveTitleSettings(titlePatch, { load: () => config, save: (next) => { config = next } }) && (() => {
       save(config)
       return getSessionSettings(config)

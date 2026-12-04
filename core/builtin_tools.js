@@ -46,33 +46,33 @@ import { isCreditFailure } from '../llm/cli_failures.js'
 import { eventCall, pushToHostSession } from '../host/agent_host.js'
 import { listConnectedFronts, getConnectedFront, sendFrontCommand } from './chat_bus.js'
 import { normalizeToolOutcome } from './tool_outcome.js'
-import { inheritPolicy } from '../../governance/lib/policy.js'
+import { inheritPolicy } from '../../cognitive-governance/lib/policy.js'
 import { grantToolAccess } from './tool_access.js'
 
-
-
-
-
-
-
+// `variants` é um package opcional: a tela de packages o desativa movendo a
+// pasta para .disabled-packages/. Com import estático, desativá-lo derrubava o
+// carregamento deste módulo — e junto as rotas de chat (routes/chat.js importa
+// daqui), sem log de erro: o runtime só deixava de registrar chat/send e
+// chat/stream e a UI ficava "pensando" para sempre. Importa opcionalmente e
+// deixa a falha para a hora em que uma tool de variante for de fato chamada.
 const VARIANTS_OFF = 'O package "variants" está desativado. Reative-o em packages/ para usar as ferramentas de variante.'
 
 function variantsStub() {
   return new Proxy({}, {
     get(_target, prop) {
-      
-      
+      // `then` precisa ficar undefined: um await neste stub o trataria como
+      // thenable e travaria. Symbols cobrem inspect/toStringTag.
       if (prop === 'then' || typeof prop === 'symbol') return undefined
       return () => { throw new Error(VARIANTS_OFF) }
     }
   })
 }
 
-
-
-
-
-
+// createRequire e não `await import()`: o Lógos descobre as rotas fazendo
+// require() deste grafo de módulos, e require() é incompatível com top-level
+// await (ERR_REQUIRE_ASYNC_MODULE) — usar await aqui faz o runtime deixar de
+// registrar as rotas de chat, exatamente o bug que este fix existe para evitar.
+// require() resolve ESM sem TLA de forma síncrona no Node >= 22.12.
 const requireOptional = createRequire(import.meta.url)
 
 function optionalVariants(file) {
@@ -150,8 +150,10 @@ export const BUILTIN_SCHEMAS = [
 
   {
     name: 'run_parallel',
-    description: 'Executa duas ou mais tools independentes em paralelo. Não use quando uma chamada depende de outra, não aninhe e avalie falhas por chamada.',
+    // É uma capacidade de coordenação, não dependente de domínio: mantê-la no
+    // catálogo permite que o modelo agrupe leituras/consultas independentes.
     reach: 'always',
+    description: 'Coordena tools independentes em paralelo. Use quando duas ou mais chamadas não dependem uma da outra; não use quando uma precisa do resultado da outra. Cada resultado informa sucesso ou falha individualmente. Não aninhar run_parallel.',
     input_schema: {
       type: 'object', required: ['tools'], properties: {
         tools: {
@@ -259,17 +261,17 @@ export const BUILTIN_SCHEMAS = [
     }
   },
 
-  
-  
-  
+  // { name: 'set_model',
+  //   description: 'Troca o modelo LLM ativo sem mudar de provedor.',
+  //   input_schema: { type: 'object', required: ['model'], properties: { model:{type:'string'}, persist:{type:'boolean'} }}},
 
-  
-  
-  
+  // { name: 'get_provider',
+  //   description: 'Retorna provedor, modelo e configuração LLM ativos.',
+  //   input_schema: { type: 'object', properties: {} }},
 
-  
-  
-  
+  // { name: 'list_models',
+  //   description: 'Lista modelos disponíveis no provedor atual.',
+  //   input_schema: { type: 'object', properties: { provider:{type:'string'}, base_url:{type:'string'}, api_key:{type:'string'} }}},
 
   {
     name: 'run_runtime_tool',
@@ -307,14 +309,14 @@ export const BUILTIN_SCHEMAS = [
     input_schema: { type: 'object', properties: { force_refresh: { type: 'boolean' } } }
   },
 
-  
-  
-  
-  
-  
-  
-  
-  
+  // { name: 'create_runtime_package',
+  //   description: 'Cria um novo package em packages/<name>/.',
+  //   input_schema: { type: 'object', required: ['name'], properties: {
+  //     name: { type: 'string' }, description: { type: 'string' },
+  //     tools:  { type: 'array', items: { type: 'object' }},
+  //     routes: { type: 'array', items: { type: 'object' }},
+  //     hooks:  { type: 'array', items: { type: 'object' }}
+  //   }}},
 
   { name: 'remember',
     description: 'Armazena fato na memória de longo prazo (grafo de entidades/observações) e gera embedding vetorial para busca semântica. Opcionalmente associa o fato a uma entidade nomeada.',
@@ -341,13 +343,13 @@ export const BUILTIN_SCHEMAS = [
       from:{type:'string'}, type:{type:'string'}, to:{type:'string'},
     }}},
 
-  
-  
-  
+  // { name: 'notify',
+  //   description: 'Envia notificação via canal configurado.',
+  //   input_schema: { type: 'object', required: ['message'], properties: { message:{type:'string'}, channel:{type:'string'} }}},
 
-  
-  
-  
+  // { name: 'trigger_tick',
+  //   description: 'Dispara manualmente o tick do scheduler.',
+  //   input_schema: { type: 'object', properties: {} }},
 
   {
     name: 'get_secret',
@@ -355,37 +357,37 @@ export const BUILTIN_SCHEMAS = [
     input_schema: { type: 'object', required: ['provider'], properties: { provider: { type: 'string', enum: ['google', 'github', 'meta'] } } }
   },
 
-  
-  
+  // plan_objective desabilitado do BUILTIN_SCHEMAS para evitar planejamento excessivo.
+  // O handler em HANDLERS ainda existe para compatibilidade se for chamado via dispatchBuiltin.
   /*{
     name: 'plan_objective',
     description: 'Decompõe um objetivo em tasks atômicas com prioridades.',
     input_schema: { type: 'object', required: ['objective'], properties: { objective: { type: 'string' }, context: { type: 'string' } } }
   },*/
 
-  
-  
-  
+  // { name: 'read_file',
+  //   description: 'Lê qualquer arquivo do projeto. SEMPRE ler antes de editar.',
+  //   input_schema: { type: 'object', required: ['path'], properties: { path:{type:'string'} }}},
 
-  
-  
-  
+  // { name: 'write_file',
+  //   description: 'Cria/sobrescreve qualquer arquivo do projeto.',
+  //   input_schema: { type: 'object', required: ['path','content'], properties: { path:{type:'string'}, content:{type:'string'}, append:{type:'boolean'} }}},
 
-  
-  
-  
+  // { name: 'patch_file',
+  //   description: 'Substituição cirúrgica em qualquer arquivo.',
+  //   input_schema: { type: 'object', required: ['path','old_str','new_str'], properties: { path:{type:'string'}, old_str:{type:'string'}, new_str:{type:'string'} }}},
 
-  
-  
-  
+  // { name: 'list_dir',
+  //   description: 'Lista árvore de diretórios do projeto.',
+  //   input_schema: { type: 'object', properties: { path:{type:'string'}, depth:{type:'number'} }}},
 
-  
-  
-  
+  // { name: 'run_shell',
+  //   description: 'Executa comando bash no projeto. Timeout 15s.',
+  //   input_schema: { type: 'object', required: ['command'], properties: { command:{type:'string'}, cwd:{type:'string'} }}},
 
-  
-  
-  
+  // { name: 'search_code',
+  //   description: 'Grep em todo o projeto.',
+  //   input_schema: { type: 'object', required: ['query'], properties: { query:{type:'string'}, path:{type:'string'}, file_pattern:{type:'string'} }}},
 
   {
     name: 'reload_config',
@@ -411,32 +413,32 @@ export const BUILTIN_SCHEMAS = [
     input_schema: { type: 'object', properties: {} }
   },
 
-  
-  
-  
-  
-  
-  
+  // { name: 'push_to_front',
+  //   description: 'Envia uma mensagem/step para a interface do usuário via WebSocket.',
+  //   input_schema: { type: 'object', required: ['payload'], properties: {
+  //     payload:    { type: 'object' },
+  //     session_id: { type: 'string' },
+  //   }}},
 
-  
-  
-  
-  
-  
+  // { name: 'get_dom_snapshot',
+  //   description: 'Retorna o último snapshot do DOM recebido do front para esta sessão.',
+  //   input_schema: { type: 'object', properties: {
+  //     session_id: { type: 'string' },
+  //   }}},
 
-  
-  
-  
-  
-  
+  // { name: 'get_os_context',
+  //   description: 'Retorna o OsContext completo: app em foco, apps abertos, viewport, aura-labels visíveis.',
+  //   input_schema: { type: 'object', properties: {
+  //     session_id: { type: 'string' },
+  //   }}},
 
-  
-  
-  
-  
-  
-  
-  
+  // { name: 'run_ui_action',
+  //   description: 'Executa uma ação na interface do usuário (click, type, navigate, wait). Após a ação, aguarda novo snapshot automaticamente.',
+  //   input_schema: { type: 'object', required: ['action'], properties: {
+  //     action:     { type: 'object', description: 'Step de automação: { type, elementIndex, value, url, ms, key }' },
+  //     session_id: { type: 'string' },
+  //     wait_snapshot: { type: 'boolean', description: 'Aguardar novo snapshot após ação (default: true)' },
+  //   }}},
 ]
 
 const PROTECTED = new Set(BUILTIN_SCHEMAS.map(s => s.name))
@@ -639,17 +641,17 @@ export async function handleRunRuntimeTool({ package: pkg, tool, args = {} }) {
   if (!tool) return { success: false, error: '`tool` é obrigatório' }
   try {
     const privileged = getPrivilegedContext()
-    
-    
+    // Artefatos pertencem sempre à sessão que está executando o agente. Assim
+    // a LLM não precisa conhecer nem adivinhar IDs de sessão para criar arquivos.
     if (pkg === 'artifacts' && !args.sessionId) {
       args = { ...args, sessionId: getPrivilegedContext().session_id }
     }
     await eventCall('tool:call', { package: pkg, tool, args });
 
-    
-    
-    
-    
+    // O agentLoop classificou esta chamada antes de chegar ao dispatcher. A
+    // marca é explícita e preserva a mesma sessão, evitando uma segunda decisão
+    // no bridge. Chamadas diretas ao bridge continuam sem esse marcador e são
+    // avaliadas ou bloqueadas lá.
     const sessionId = privileged.session_id && privileged.session_id !== 'unknown'
       ? privileged.session_id
       : null
@@ -727,8 +729,8 @@ async function handleCreateRuntimePackage({ name, description = '', tools = [], 
     lines.push(`export function ${fnName}(payload, context) {\n  /**\n   * @register_hook ${hook.event}\n   */\n  ${(hook.code ?? `// handle ${hook.event}`).replace(/\n/g, '\n  ')}\n}\n`)
   }
   writeFileSync(join(pkgDir, 'index.js'), lines.join('\n'), 'utf8')
-  
-  
+  // O manifesto é o sinal de prontidão do Lógos. Só o escrevemos depois dos
+  // arquivos do pacote, evitando uma ativação sobre uma pasta incompleta.
   writeFileSync(join(pkgDir, 'package.json'), JSON.stringify({ name, version: '1.0.0', description, type: 'module' }, null, 2), 'utf8')
   let activation = { attempted: false, reason: 'activation_unavailable' }
   try {
@@ -779,9 +781,9 @@ async function handleRunParallel({ tools = [] }) {
   return results.map(r => r.status === 'fulfilled' ? r.value : { success: false, error: r.reason?.message })
 }
 
-
-const SUBAGENT_SESSIONS = new Set() 
-const SUBAGENT_RESULTS = new Map()  
+// ─── spawn_agent: subagentes com loop ReAct e contexto isolado ─────────────
+const SUBAGENT_SESSIONS = new Set() // sessionIds que são subagentes (guard de profundidade)
+const SUBAGENT_RESULTS = new Map()  // handle -> { status, description, result, error, startedAt, finishedAt }
 
 async function handleSpawnAgent({ description, prompt, background = false, max_iterations, variant_id }) {
   const { session_id: parentSessionId } = getPrivilegedContext()
@@ -794,8 +796,8 @@ async function handleSpawnAgent({ description, prompt, background = false, max_i
     return { success: false, error: `Variante "${variant_id}" não encontrada.` }
   }
   SUBAGENT_SESSIONS.add(subSessionId)
-  
-  
+  // A governanca e session-scoped. Sem esta copia, toda sessao filha voltava
+  // silenciosamente ao preset padrao, ignorando a politica escolhida no pai.
   inheritPolicy(parentSessionId, subSessionId)
   const maxIterations = Math.min(max_iterations || 8, getMaxIterations())
 
@@ -813,9 +815,9 @@ async function handleSpawnAgent({ description, prompt, background = false, max_i
     } finally {
       SUBAGENT_SESSIONS.delete(subSessionId)
       forgetSession(subSessionId)
-      
-      
-      
+      // A atividade recém-concluída ainda aponta para esta sessão. Não a
+      // apagamos aqui: o usuário pode abrir o resultado pelo Composer Slot.
+      // O ciclo normal de limpeza de sessões continua sendo o dono do dado.
     }
   }
 
@@ -830,9 +832,9 @@ async function handleSpawnAgent({ description, prompt, background = false, max_i
     title: description, summary: 'Subagente trabalhando em segundo plano', capabilities: ['open'],
   })
 
-  
-  
-  
+  // Fire-and-forget: roda concorrente ao loop do agente pai. Isso pode intercalar
+  // com o setPrivilegedContext do pai (estado ambiente em privileged.js) — no
+  // pior caso o "reason" de um snapshot fica atribuído à sessão errada, cosmético.
   run().then((outcome) => {
     const prev = SUBAGENT_RESULTS.get(handle)
     SUBAGENT_RESULTS.set(handle, {
@@ -861,16 +863,16 @@ function handleGetAgentResult({ handle }) {
   return { success: true, handle, ...entry }
 }
 
-
-
-
-
-
-
-
-
-
-
+// ─── run_engineer_task: delega pra Claude Code via CLI local (MCP nativo) ──
+//
+// Diferente de spawn_agent (que roda o loop ReAct do próprio Agent com o
+// LLM só respondendo completions), aqui o subprocesso `claude` é quem
+// itera/decide as tool calls internamente — Agent aciona, espera o
+// processo terminar (ou faz polling se background) e recebe só o texto
+// final. Tools reais do workspace chegam nativamente via MCP (ver
+// mcp_server.js) incluindo ask_user, que deixa o Claude Code pausar e
+// perguntar ao usuário real no meio da tarefa (ver core/pending_questions.js
+// e routes/engineer.js).
 const ENGINEER_SYSTEM_PROMPT = `Você é um engenheiro de software sênior trabalhando diretamente no workspace do Agent OS, com acesso real a arquivos e shell via tools (read_file, write_file, patch_file, list_dir, run_shell, search_code, create_runtime_package — ver packages/engineer). Use-as de verdade: leia antes de editar, prefira patch_file a write_file em arquivos existentes, rode os testes/checks relevantes antes de declarar a tarefa concluída.
 
 Se em algum momento precisar de uma decisão, confirmação ou informação que só o usuário humano real sabe (não o Agent, não você mesmo) — use a tool ask_user. Ela pausa a tarefa e espera a resposta chegar; pode levar minutos, tudo bem. Não invente a resposta nem prossiga com uma suposição arriscada quando isso for evitável com uma pergunta.
@@ -903,23 +905,23 @@ async function handleRunEngineerTask({ description, task, background = true, acc
       const data = await runCliSlot(slot, slot.model, {
         system: ENGINEER_SYSTEM_PROMPT,
         abortSignal: getRuntimeExecutionContext()?.signal,
-        
-        
-        
-        
-        
+        // 'append': esta tarefa QUER o agente de engenharia padrão do Claude Code
+        // (protocolo de git, cautela com ações destrutivas, convenções de tool use)
+        // — ENGINEER_SYSTEM_PROMPT só acrescenta contexto do workspace por cima,
+        // não substitui. Diferente do chat comum (runCliSlot default 'replace'),
+        // que não quer a persona de agente de terminal vazando na conversa.
         systemMode: 'append',
         messages: [{ role: 'user', content: task }],
         tools: [],
         extraEnv: {
-          
-          
-          
-          
-          
-          
+          // A sessão em que o subprocesso fala/pergunta tem que ser a sessão de
+          // chat REAL do usuário: é por ela que routes/chat.js e o hook `chat`
+          // resolvem a pergunta pendente quando a resposta chega. Mandar o id
+          // sintético `engineer:…` aqui (como era antes) registrava a pergunta
+          // sob uma chave que o chat nunca consulta — a resposta do usuário
+          // jamais voltava e o ask_user só morria no timeout.
           AGENT_SESSION_ID: parentSessionId,
-          AGENT_ENGINEER_SESSION_ID: engineerSessionId, 
+          AGENT_ENGINEER_SESSION_ID: engineerSessionId, // rótulo/correlação desta tarefa
           AGENT_SESSION_TOKEN: getBridgeToken(),
           AGENT_BASE_URL: process.env.AGENT_BASE_URL || 'http://localhost:5040',
         },
@@ -927,9 +929,9 @@ async function handleRunEngineerTask({ description, task, background = true, acc
       reportSlotSuccess(slot.id)
       return { success: true, result: data.choices[0]?.message?.content ?? '' }
     } catch (e) {
-      
-      
-      
+      // Aqui não há failover (a tarefa roda numa conta só), então o mínimo é
+      // não deixar a conta morta no rodízio: sem crédito ela sai já na 1ª
+      // falha e o próximo run_engineer_task cai em outra conta do pool.
       const noCredit = isCreditFailure(e)
       const state = reportSlotFailure(slot.id, e.message, {
         forceDisable: noCredit,
@@ -977,7 +979,7 @@ async function handleRunEngineerTask({ description, task, background = true, acc
   return { success: true, background: true, handle, activity_id: activity.id, status: 'running', account: slot.cli?.account ?? null }
 }
 
-
+// ─── variantes: worktree + branch + preview isolados, promoção manual ─────
 const PKG_NAME_RE = /^[a-z0-9_-]+$/i
 
 async function handleCreateVariant({ pkg, description }) {
@@ -1072,19 +1074,19 @@ const handleDeleteTool = ({ name }) => {
 
 async function handleSetProvider({ provider, model, base_url, api_key, persist = true }) {
   try {
-    
+    // Aplica override de runtime (efeito imediato, sem reiniciar)
     setSlotOverride({ provider, model, base_url, api_key })
  
-    
+    // Persiste no agent.config.json se solicitado
     if (persist) {
       const { persistProviderConfig } = await import('../llm/provider.js')
       persistProviderConfig({ provider, model, base_url, api_key })
     }
  
-    
+    // Retorna o slot que será usado na próxima chamada
     const { getConfig } = await import('../utils/config.js')
     const slots  = buildSlots(getConfig())
-    const active = slots[0] 
+    const active = slots[0] // override sempre é o primeiro slot
  
     return {
       success:   true,

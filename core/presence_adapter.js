@@ -1,5 +1,5 @@
-
-
+// Framework-free adapter. The event payload only identifies a durable reservation;
+// every execution constraint comes from Presence's one-time claim.
 export function createPresenceAdapter({ request, run, publish, flush = async () => {}, now = Date.now }) {
   const active = new Map();
   return {

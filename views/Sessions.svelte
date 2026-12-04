@@ -16,6 +16,7 @@
   let initialLoaded = false;
   let fetchError = false;
   let deletingId = null;
+  let deleteError = null;
   let selectingId = null;
   let bagsBySession = {};
   let debounceTimer = null;
@@ -172,11 +173,21 @@
   }
 
   async function deleteSession(sessionId) {
+    if (deletingId !== null) return;
     deletingId = sessionId;
-    await api(`/sessions/${sessionId}`, 'DELETE');
-    deletingId = null;
-    dispatch('deleteSession', { sessionId });
-    loadSessions();
+    deleteError = null;
+    try {
+      const path = sessionId === '' ? '/sessions/legacy/empty' : `/sessions/${encodeURIComponent(sessionId)}`;
+      const result = await api(path, 'DELETE');
+      if (result?.success !== true) {
+        deleteError = result?.error || result?.message || 'Could not delete the session.';
+        return;
+      }
+      dispatch('deleteSession', { sessionId });
+      await loadSessions();
+    } finally {
+      deletingId = null;
+    }
   }
 
   function formatDate(dateStr) {
@@ -258,6 +269,7 @@
 <div class="sessions-widget">
   <header class="sessions-header">
     <div class="sessions-actions">
+      {#if deleteError}<p role="alert">{deleteError}</p>{/if}
       {#if fetchError}
         <span class="fetch-error" title="Refresh failed — showing the latest available list"></span>
       {/if}

@@ -1,32 +1,32 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// menu_bootstrap.js — registry configurável dos itens de menu do Sidebar/
+// painéis mobile. Combina:
+//   1. Itens nativos (Dock, Sessions, Apps) — sempre existem.
+//   2. Itens contribuídos por PACOTES via manifest:
+//        "manifest": { "menu": { "id": "meu-pkg", "label": "Meu Pkg", "icon": "..." } }
+//      O /apps/list (aura-system) expõe isso em `app.menu` (mesmo padrão já
+//      usado para `app.widget`, ver widget_bootstrap.js) — aqui descobrimos
+//      esses itens no boot.
+//   3. Overrides do usuário persistidos em localStorage (mesmo padrão de
+//      theme.js):
+//        order            — ordem no desktop (coluna única)
+//        mobileOrderLeft  — ordem no painel esquerdo do mobile
+//        mobileOrderRight — ordem no painel direito do mobile
+//      As três são INDEPENDENTES — reordenar no mobile não mexe no desktop
+//      e vice-versa (cada contexto lembra da própria ordem).
+//        hidden   — itens desativados (fora de qualquer ordem, à parte)
+//        targets  — { id: "left"|"right" } painel de destino no mobile
+//        labels   — { id: "nome customizado" }
+//        accordion — bool, modo sanfona ligado/desligado
+//        seen     — ids que já passaram pela reconciliação inicial (ver
+//                   reconcileKnownItems) — evita que um item com
+//                   defaultHidden volte a ficar oculto depois que o usuário
+//                   já reativou ele uma vez.
+//   4. Estado de aberto/fechado de cada item no modo sanfona, persistido
+//      separadamente (é estado de UI, não de configuração).
+//
+// Consumido por Sidebar.svelte (desktop + os 2 painéis mobile: left/right)
+// via MenuList.svelte, que também hospeda o modo de edição inline (o antigo
+// modal MenuEditor foi removido na Reforma na Configuração dos Menus).
 import { writable, derived, get } from "svelte/store";
 import { api } from "../api.js";
 import { registerProfileScope, touchActiveProfile } from "./profiles_bootstrap.js";
@@ -35,9 +35,9 @@ import { readMigratedStorage } from "./storage_migration.js";
 const STORAGE_KEY = "agent:menu-config";
 const ACCORDION_STATE_KEY = "agent:menu-accordion-open";
 
-
-
-
+// target: em qual dos 2 "menus" mobile o item aparece — "left" (painel de
+// Workstation/Conversations) ou "right" (painel de Packages). No desktop os dois painéis
+// viram uma única coluna, então target não é usado ali, só a ordem.
 const BUILTIN_ITEMS = [
     { id: "windows", label: "Workstation", kind: "builtin", defaultTarget: "left" },
     { id: "sessions", label: "Sessions", kind: "builtin", defaultTarget: "right" },
@@ -45,9 +45,9 @@ const BUILTIN_ITEMS = [
     { id: "chat-sessions", label: "Conversations", kind: "builtin", defaultTarget: "left" },
 ];
 
-
-
-
+// Defaults aplicados somente quando o perfil não tem configuração de menu.
+// Perfis existentes continuam usando as ordens, alvos, visibilidade e nomes
+// personalizados já persistidos em localStorage.
 export const MENU_DEFAULTS = Object.freeze({
     order: ["chat-sessions", "apps", "windows", "sessions"],
     mobileOrderLeft: ["chat-sessions", "windows"],
@@ -78,9 +78,9 @@ function loadOverrides() {
     if (typeof localStorage === "undefined") return emptyOverrides();
     try {
         const raw = readMigratedStorage(localStorage, STORAGE_KEY, ["aurora:menu-config"]);
-        
-        
-        
+        // Ausência de configuração significa perfil novo/em branco: use o
+        // layout padrão. Uma configuração já persistida continua sendo lida
+        // campo a campo para preservar as escolhas que ela contém.
         if (!raw) return emptyOverrides();
         const parsed = JSON.parse(raw);
         const arr = (v) => (Array.isArray(v) ? v : []);
@@ -107,8 +107,8 @@ function saveOverrides(overrides) {
     } catch (e) {
         console.warn("[menu] falha ao salvar config:", e);
     }
-    
-    
+    // Mantém o perfil ativo em dia com o que acabou de mudar na tela
+    // (ver profiles_bootstrap: o perfil ativo espelha as chaves vivas).
     touchActiveProfile();
 }
 
@@ -146,11 +146,11 @@ export function isDedicatedMenuView(menu) {
     return view !== "index" && view !== "home";
 }
 
-
-
-
-
-
+// Este é um escopo de PERFIL: trocar de perfil reescreve STORAGE_KEY e chama
+// o hydrate abaixo, que relê a chave para dentro do store (e reconcilia itens
+// que o perfil de destino nunca tinha visto). Registrado antes da primeira
+// reconciliação para que a chave do menu já entre no perfil "Default" criado
+// na migração.
 registerProfileScope({
     key: STORAGE_KEY,
     hydrate() {
@@ -204,12 +204,12 @@ export async function bootstrapMenuItems() {
         items.push({
             id: `pkg:${m.id}`,
             label: m.label || app.name || m.id,
-            
-            
-            
-            
-            
-            
+            // Ícone real do pacote (raster ou svg inline). As variantes dark
+            // vêm do `manifest.iconDark` e são resolvidas no registro de apps
+            // (aura-system/apps/index.js); quem renderiza escolhe pelo tema.
+            // Se o item de menu declara ícone próprio (`manifest.menu.icon`),
+            // ele manda — e só a variante dark DELE vale, senão o ícone do
+            // pacote apareceria no tema escuro contradizendo o do menu.
             ...(m.icon
                 ? { icon: m.icon, iconDark: m.iconDark || null }
                 : {
@@ -221,17 +221,17 @@ export async function bootstrapMenuItems() {
             kind: "package",
             defaultTarget: m.target === "right" ? "right" : "left",
             order: Number.isFinite(Number(m.order)) ? Number(m.order) : 1000,
-            
-            
+            // Cada pacote declara sua visibilidade inicial; depois da primeira
+            // reconciliação, a preferência persistida do usuário prevalece.
             defaultHidden: m.hidden !== false,
-            
-            
-            
+            // O backend anexa o manifest apenas à view pedida em `m.view`.
+            // Portanto `app.url` já é a rota exata, sem reconstruir URL a
+            // partir do rótulo exibido da app.
             url: app.url,
-            
-            
-            
-            
+            // Widget de Edição do Widget: se o pacote declara `manifest.menu.edit`,
+            // a MESMA view sabe se auto-configurar quando recebe `mode=edit` no
+            // hash (ver PackageWidget `edit`). No modo edição do menu, o item
+            // ganha um chevron que revela esse painel de configuração inline.
             editable: !!m.edit,
         });
     }
@@ -239,9 +239,9 @@ export async function bootstrapMenuItems() {
     reconcileKnownItems(new Map([...BUILTIN_ITEMS, ...items].map((it) => [it.id, it])));
 }
 
-
-
-
+// Metadados de todos os itens conhecidos (builtin + pacotes), com
+// visível/target/label resolvidos — SEM aplicar ordem ainda (isso é feito
+// por contexto abaixo: desktop/left/right têm ordens independentes).
 export const menuItems = derived(
     [overridesStore, externalItemsStore],
     ([$ov, $external]) => {
@@ -262,9 +262,9 @@ export const menuItems = derived(
     },
 );
 
-
-
-
+// Aplica uma ordem salva (array de ids) sobre uma lista de itens elegíveis:
+// itens já ordenados antes mantêm a posição relativa; itens novos (nunca
+// ordenados nesse contexto) entram no fim, na ordem em que apareceram.
 function applyOrder(orderArr, eligibleItems) {
     const byId = new Map(eligibleItems.map((it) => [it.id, it]));
     const placed = orderArr.filter((id) => byId.has(id));
@@ -279,7 +279,7 @@ export const leftPanelItems = derived([menuItems, overridesStore], ([$items, $ov
 export const rightPanelItems = derived([menuItems, overridesStore], ([$items, $ov]) =>
     applyOrder($ov.mobileOrderRight, $items.filter((i) => i.visible && i.target === "right")),
 );
-
+// Desktop: uma única coluna, ambos os alvos juntos, com ordem própria.
 export const desktopMenuItems = derived([menuItems, overridesStore], ([$items, $ov]) =>
     applyOrder($ov.order, $items.filter((i) => i.visible)),
 );
@@ -334,7 +334,7 @@ export function resetMenuConfig() {
     reconcileKnownItems(new Map([...BUILTIN_ITEMS, ...get(externalItemsStore)].map((it) => [it.id, it])));
 }
 
-
+// ── Modo sanfona: cada widget vira um item colapsável ──────────────────────
 export const accordionMode = derived(overridesStore, ($ov) => !!$ov.accordion);
 
 export function setAccordionMode(enabled) {
@@ -345,8 +345,8 @@ export function setAccordionMode(enabled) {
     });
 }
 
-
-
+// Estado aberto/fechado por item (só relevante com accordionMode ligado).
+// Persistido à parte por ser estado de UI, não de configuração do menu.
 export const accordionOpenMap = writable(loadAccordionState());
 
 export function toggleAccordionOpen(id) {
@@ -357,11 +357,11 @@ export function toggleAccordionOpen(id) {
     });
 }
 
-
-
-
-
-
+// ── Modo edição do menu (transiente, NÃO persistido) ───────────────────────
+// A "Reforma na Configuração dos Menus" trocou o modal MenuEditor por um modo
+// de edição inline: o gear alterna este flag e o próprio Sidebar/painéis viram
+// sanfonas arrastáveis com on/off, desativados destacados no topo e o botão de
+// tema só aparecendo aqui. "Salvar" volta ao modo visualização (desliga isto).
 export const menuEditMode = writable(false);
 
 export function setMenuEditMode(on) {

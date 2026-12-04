@@ -1,8 +1,8 @@
-
-
-
-
-
+// app_folders.js — pastas de apps no grid do Apps.svelte (Sidebar/menu
+// mobile), pra o usuário agrupar apps por critério próprio (trabalho,
+// estudo, favoritos etc.) em vez de depender só da ordem alfabética +
+// paginação. Local ao dispositivo (localStorage) — sem sync entre
+// dispositivos por enquanto (mesma ressalva que pinned packages).
 import { writable, derived } from "svelte/store";
 import { readMigratedStorage } from "./storage_migration.js";
 
@@ -59,7 +59,7 @@ export function createFolderWith(name, appIds = []) {
     const clean = [...new Set(appIds.filter(Boolean))];
     const label = (name || "").trim() || "Nova pasta";
     folders.update((list) => {
-        
+        // Tira esses apps de qualquer pasta anterior antes de agrupar aqui.
         const cleared = list.map((f) => ({
             ...f,
             appIds: f.appIds.filter((aid) => !clean.includes(aid)),
@@ -131,9 +131,9 @@ export const folderIdByApp = derived(folders, ($folders) => {
     return map;
 });
 
-
-
-
+// ── Ordem manual dos apps soltos ("Sem pasta") ────────────────────────────
+// Só guardamos a ordem dos apps que o usuário arrastou; apps ainda não
+// posicionados caem depois, na ordem natural (alfabética/pin) do grid.
 function loadOrder() {
     if (typeof localStorage === "undefined") return [];
     try {
@@ -171,6 +171,6 @@ export function applyLooseOrder(apps, order) {
         const ra = rank.has(a.id) ? rank.get(a.id) : Infinity;
         const rb = rank.has(b.id) ? rank.get(b.id) : Infinity;
         if (ra !== rb) return ra - rb;
-        return 0; 
+        return 0; // estável: preserva a ordem de entrada pros não-rankeados
     });
 }

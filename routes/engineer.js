@@ -1,11 +1,11 @@
-
-
-
-
-
-
-
-
+// routes/engineer.js — Alias histórico de /agent/session/ask.
+//
+// A implementação real (e a documentação de por que isso é uma rota HTTP e não
+// uma chamada de função) vive em routes/session_channel.js: este arquivo é só
+// o nome antigo, mantido porque versões já instaladas do mcp_server.js — em
+// worktrees, variantes e subprocessos de longa duração — ainda chamam
+// /agent/engineer/ask. Delegar em vez de duplicar garante que as duas rotas
+// tenham exatamente o mesmo comportamento.
 
 import { askInSession, authorizeBridge } from './session_channel.js'
 

@@ -1,7 +1,7 @@
 # Widgets de pacote e bus de UI
 
 Este documento detalha a extensão do chat. Para escolher entre widget, menu,
-Settings, schema e diálogos, consulte o [mapa central](../../../README.md#contratos-de-pacotes-e-interface).
+Settings, schema e diálogos, consulte o [mapa de extensões](../../../README.md#extensões-de-interface).
 
 Este documento descreve os dois contratos usados por pacotes para integrar
 interfaces ao Agent:

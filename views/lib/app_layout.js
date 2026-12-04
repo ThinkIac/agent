@@ -1,17 +1,17 @@
-
-
+// app_layout.js — preferências de exibição do grid de Apps (launcher/menu
+// mobile): qual dos 3 layouts e o modo de ordenação. Local ao dispositivo.
 import { writable } from "svelte/store";
 import { readMigratedStorage } from "./storage_migration.js";
 
 const STORAGE_KEY = "agent:app-layout";
 const LEGACY_STORAGE_KEY = "aurora:app-layout";
 
-
-
+// Os 3 layouts pedidos: grade padrão, grade compacta (mais colunas/ícones
+// menores) e lista (uma linha por app, ícone + nome à esquerda).
 export const LAYOUTS = ["grid", "compact", "list"];
 export const DEFAULT_APP_LAYOUT = { layout: "grid", sort: "manual" };
-
-
+// Ordenação: "manual" respeita a ordem do usuário (drag&drop); "auto" reordena
+// por score de uso (ver app_usage.js), do mais usado pro menos usado.
 export const SORT_MODES = ["manual", "auto"];
 
 export function normalizeAppLayout(value) {

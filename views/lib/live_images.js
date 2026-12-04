@@ -6,8 +6,8 @@ void main() {
     gl_Position = vec4(a_position, 0.0, 1.0);
 }`;
 
-
-
+// Frequencias irracionais e independentes evitam que o estado volte ao quadro
+// inicial em um intervalo curto. O movimento e continuo, nao um video em loop.
 const FRAGMENT_SHADER = `
 precision highp float;
 varying vec2 v_uv;

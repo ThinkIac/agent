@@ -1,5 +1,6 @@
 <script>
     import { retryTurnInput } from './lib/retry-turn.js';
+    import { THEME_REFRESH } from "../../shell/views/lib/workspace-theme.js";
     import { onMount, tick } from "svelte";
     import { FILE_MANAGER_PREVIEW_EVENT, filePreviewUrl } from "../../file-manager/views/lib/protocol.js";
 
@@ -204,7 +205,7 @@
         const decisionId = steps.find((step) => step?.governanceDecisionId)?.governanceDecisionId;
         if (!decisionId) return;
         try {
-            const response = await fetch(`/governance/confirmations/pending?sessionId=${encodeURIComponent(sid)}`);
+            const response = await fetch(`/cognitive-governance/confirmations/pending?sessionId=${encodeURIComponent(sid)}`);
             const result = await response.json();
             const pending = result?.data ?? result;
             if (response.ok && Array.isArray(pending) && !pending.some((row) => row?.id === decisionId)) {
@@ -1012,7 +1013,7 @@
     // é onde o olho espera a última coisa que você digitou. Quando o turno a
     // consome (queued: false), ela sobe para o lugar cronológico e o bloco de
     // pensamento desce — a troca de lugar que o usuário vê acontecer.
-    function insertUserMessage(hist, msg) {
+    function insertTurnMessage(hist, msg) {
         const last = hist[hist.length - 1];
         if (!msg.queued && last?.role === "assistant" && last.streaming) {
             return [...hist.slice(0, -1), msg, last];
@@ -1045,7 +1046,7 @@
         } else if (event === "assistant_message") {
             updateSessionHistory(sid, (hist) => {
                 if (hist.some(message => message.turnUpdateId === data.turnUpdateId)) return hist;
-                return insertUserMessage(hist, processAssistantMessage({ ...data, streaming: false }));
+                return insertTurnMessage(hist, processAssistantMessage({ ...data, streaming: false }));
             });
             if (sid === sessionId) listRef?.scrollBottom();
         } else if (event === "user_message") {
@@ -1068,7 +1069,7 @@
                     if (m.content === data.text) return hist; // já renderizada
                 }
                 const refs = extractAttachmentRefs(data.text);
-                return insertUserMessage(hist, {
+                return insertTurnMessage(hist, {
                     role: "user",
                     content: refs.content,
                     attachments: refs.attachments,
@@ -1100,7 +1101,7 @@
                 );
                 if (echoed) return hist;
                 const refs = extractAttachmentRefs(data.text);
-                return insertUserMessage(hist, {
+                return insertTurnMessage(hist, {
                     role: "user",
                     content: refs.content,
                     attachments: refs.attachments,
@@ -1847,7 +1848,7 @@
         if (handlerStep.governanceDecisionId) {
             const approved = detail.responses?.[structuredProps.indexOf(handlerStep)] === handlerStep.confirmLabel;
             try {
-                const response = await fetch('/governance/confirmations/resolve', {
+                const response = await fetch('/cognitive-governance/confirmations/resolve', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ sessionId, decisionId: handlerStep.governanceDecisionId, approved }),
                 });
@@ -1913,6 +1914,7 @@
             } else if (msg.type === "sessions:updated") {
                 refreshTrigger++;
             } else if (msg.type === "bus:event") {
+                if (msg.event === "tema:activated") window.dispatchEvent(new Event(THEME_REFRESH));
                 // Evento vindo do backend → re-emite no bus local (sem
                 // reencaminhar, para não criar loop).
                 busEmitLocal(msg.event, msg.detail);
@@ -2195,7 +2197,7 @@
                         </div>
                     {/if}
                     {#key appReloadKeys[tab.id] || 0}
-                        <iframe
+                        <iframe data-thinkiac-app data-thinkiac-canvas
                             bind:this={iframeRefs[tab.id]}
                             src={tab.url}
                             title={tab.name}
@@ -2892,4 +2894,37 @@
         justify-content: center;
         background: var(--bg);
     }
+    :global(html[data-thinkiac-theme]) .shell[data-theme] {
+        --bg: var(--tk-bg);
+        --surface: var(--tk-surface);
+        --surface-2: var(--tk-surface-2);
+        --bg-elevated: var(--tk-surface);
+        --border: var(--tk-border);
+        --border-hi: var(--tk-border-hi);
+        --border-strong: var(--tk-border-hi);
+        --txt: var(--tk-text);
+        --txt-2: var(--tk-muted);
+        --txt-3: var(--tk-muted-2);
+        --accent: var(--tk-accent);
+        --accent-2: var(--tk-accent);
+        --bot-bg: var(--tk-bg);
+        --rail-bg: var(--tk-bg);
+        --rail-surface: var(--tk-surface);
+        --rail-border: var(--tk-border);
+        --rail-border-hi: var(--tk-border-hi);
+        --rail-txt: var(--tk-text);
+        --rail-txt-2: var(--tk-muted);
+        --rail-txt-3: var(--tk-muted-2);
+        --r-md: var(--tk-radius-md);
+        --r-lg: var(--tk-radius-lg);
+        --font-head: var(--tk-font);
+        --font-body: var(--tk-font);
+        --font-mono: var(--tk-mono);
+        --bs-border-width: var(--tk-border-width, 1px);
+        --bs-border-style: var(--tk-border-style, solid);
+        font-size: var(--tk-font-size, 15px);
+        font-weight: var(--tk-font-weight, 400);
+        line-height: var(--tk-line-height, normal);
+    }
+
 </style>

@@ -9,7 +9,7 @@ const base = {
     sessionId: "orbit-a",
 };
 
-
+// Fechar todos os apps remove o Dock e volta para a conversa atual.
 assert.deepEqual(closeAllAppTabs(base), {
     ...base,
     appTabs: [],
@@ -17,7 +17,7 @@ assert.deepEqual(closeAllAppTabs(base), {
     activeIsApp: false,
 });
 
-
+// Sem conversa aberta, fechar o app ativo deixa o workspace vazio.
 assert.deepEqual(closeAllAppTabs({ ...base, sessionId: "" }), {
     ...base,
     sessionId: "",
@@ -26,7 +26,7 @@ assert.deepEqual(closeAllAppTabs({ ...base, sessionId: "" }), {
     activeIsApp: false,
 });
 
-
+// Se o usuário está num chat, o chat ativo permanece selecionado.
 assert.deepEqual(closeAllAppTabs({ ...base, activeTab: "orbit-a", activeIsApp: false }), {
     ...base,
     appTabs: [],

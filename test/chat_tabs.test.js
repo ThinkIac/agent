@@ -13,7 +13,7 @@ const base = {
     activeIsApp: false,
 };
 
-
+// Fechar uma aba ativa seleciona a vizinha anterior.
 assert.deepEqual(closeChatTab("orbit-b", base), {
     ...base,
     tabs: [{ sessionId: "orbit-a", name: "A" }],
@@ -21,7 +21,7 @@ assert.deepEqual(closeChatTab("orbit-b", base), {
     sessionId: "orbit-a",
 });
 
-
+// A última conversa pode ser fechada e deixa o workspace sem chat ativo.
 assert.deepEqual(closeChatTab("orbit-a", {
     ...base,
     tabs: [{ sessionId: "orbit-a", name: "A" }],
@@ -36,7 +36,7 @@ assert.deepEqual(closeChatTab("orbit-a", {
     activeIsApp: false,
 });
 
-
+// Fechar todos preserva um app que esteja ativo.
 assert.deepEqual(closeAllChatTabs({ ...base, activeTab: "tasks", activeIsApp: true }), {
     ...base,
     tabs: [],
@@ -46,7 +46,7 @@ assert.deepEqual(closeAllChatTabs({ ...base, activeTab: "tasks", activeIsApp: tr
     activeIsApp: true,
 });
 
-
+// Fechar todas preserva conversas que ainda processam ou têm resposta não lida.
 assert.deepEqual(closeAllChatTabs({
     ...base,
     loadingMap: { "orbit-a": true },
@@ -58,7 +58,7 @@ assert.deepEqual(closeAllChatTabs({
     unreadMap: { "orbit-b": true },
 });
 
-
+// Estados de abas fechadas não permanecem no workspace.
 assert.deepEqual(closeAllChatTabs({
     ...base,
     loadingMap: { "orbit-a": false, "orbit-b": false },

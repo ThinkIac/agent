@@ -9,11 +9,11 @@ import {
   buildSchema,
 } from '../core/registry.js'
 
-
-
-
-
-
+// Só o registro em memória é exercitado aqui. persistTool/loadPersistedTools
+// escrevem em packages/agent/generated/ e executam código no sandbox — cobrir
+// isso exige um fake de filesystem, registrado como lacuna em vez de sujar a
+// árvore real. deleteTool só encosta em disco quando a tool tem `file`, e
+// nenhuma destas tem.
 let seq = 0
 const nextName = () => `__test_tool_${process.pid}_${seq++}`
 
@@ -56,8 +56,8 @@ test('parâmetros repetidos: o último vence nas propriedades', () => {
   ])
 
   assert.equal(out.properties.x.type, 'number')
-  
-  
+  // O nome duplicado aparece duas vezes em required — comportamento atual,
+  // fixado aqui pra que uma mudança futura seja deliberada.
   assert.deepEqual(out.required, ['x', 'x'])
 })
 
@@ -147,7 +147,7 @@ test('catálogo expõe nome, descrição, schema e modo — e nada mais', () => 
   const entrada = listToolSchemas().find(t => t.name === name)
   assert.deepEqual(Object.keys(entrada).sort(), ['description', 'input_schema', 'mode', 'name'])
   assert.deepEqual(entrada.input_schema, input_schema)
-  
+  // A função e o created_at são detalhe interno; não podem vazar pro modelo.
   assert.equal(entrada.fn, undefined)
 
   deleteTool(name)

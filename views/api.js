@@ -1,4 +1,4 @@
-
+// const BASE = "https://aura-agent.9wxvax.easypanel.host";
 
 export async function api(path, method = "GET", body = null, domain = 'agent') {
     const baseUrl = `/${domain}`;

@@ -1,7 +1,7 @@
 export async function loadBagForPrompt(getHostProxy, sessionId, { maxItems = 15, maxItemLength = 400, activeTopic = '' } = {}) {
-  
-  
-  
+  // Le do pacote "bags" novo (SQLite via getProxy), nao mais do JSON antigo
+  // em packages/bags/data/bags.json (que nunca existiu para o schema novo,
+  // entao essa funcao sempre devolvia vazio).
   try {
     const db = getHostProxy('bags')
     const bag = db.plan.findOne({ sessionId }) || {}
@@ -14,7 +14,7 @@ export async function loadBagForPrompt(getHostProxy, sessionId, { maxItems = 15,
     const progress = steps.length ? Math.round((doneCount / steps.length) * 100) : 0
     lines.push('Status: ' + (bag.status || 'idle') + ' | Progresso: ' + progress + '% | Steps: ' + steps.length)
 
-    
+    // Step atual = primeiro in_progress, senao primeiro pending. E o ponto de retomada.
     const current = steps.find(s => s.status === 'in_progress') || steps.find(s => s.status === 'pending')
 
     if (steps.length > 0) {
@@ -27,8 +27,8 @@ export async function loadBagForPrompt(getHostProxy, sessionId, { maxItems = 15,
       }
     }
 
-    
-    
+    // Este plano é a trajetória durável da tarefa. A interpretação de uma
+    // mensagem depende do histórico da conversa, não de palavras reservadas.
     lines.push('')
     if (current) {
       lines.push(`>> RETOMADA: o step atual e #${current.seq} ("${String(current.description).slice(0, 120)}"). ` +
@@ -38,10 +38,10 @@ export async function loadBagForPrompt(getHostProxy, sessionId, { maxItems = 15,
       lines.push('>> RETOMADA: nenhum step pendente e o plano nao esta concluido — avalie plan_status e finalize ou replaneje com plan_set.')
     }
 
-    const notes = db.note.query({ sessionId }, { sort: 'createdAt DESC' }) 
+    const notes = db.note.query({ sessionId }, { sort: 'createdAt DESC' }) // busca mais para filtrar
     if (!bag.objective && !bag.status && !steps.length && !notes.length) return ''
     
-    
+    // Aplicar context refiner nas notas se houver tópico ativo
     let filteredNotes = notes
     if (activeTopic && activeTopic.length >= 3 && notes.length > maxItems) {
       try {
@@ -52,12 +52,12 @@ export async function loadBagForPrompt(getHostProxy, sessionId, { maxItems = 15,
           const score = terms.reduce((sum, term) => sum + Number(text.toLowerCase().includes(term)), 0)
           scoredNotes.push({ note, score })
         }
-        
+        // Ordenar por relevância e pegar top maxItems
         scoredNotes.sort((a, b) => b.score - a.score)
         filteredNotes = scoredNotes.slice(0, maxItems).map(s => s.note)
       } catch (e) {
         console.warn('[Agent] Falha ao refinar notas da bag:', e.message)
-        filteredNotes = notes.slice(0, maxItems) 
+        filteredNotes = notes.slice(0, maxItems) // fallback: primeiras N
       }
     } else {
       filteredNotes = notes.slice(0, maxItems)

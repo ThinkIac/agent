@@ -172,7 +172,7 @@ function renderMarkdownUncached(raw) {
 
 export { escapeHtml };
 
-
+// Small per-module cache; long streaming answers cannot grow it without bound.
 const markdownCache = new Map();
 let markdownCacheBytes = 0;
 export function renderMarkdown(raw) {

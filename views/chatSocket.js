@@ -1,11 +1,11 @@
-
-
-
-
-
-
-
-
+// chatSocket.js — canal WebSocket único por aba do navegador para eventos de
+// chat (tokens, steps, done…) e invalidação da lista de sessões.
+//
+// Conecta no hub WS do logos (`/ws?session=agent-ui-<tabId>`) e se subscreve
+// nas sessões de CHAT abertas via `{ type:'chat:subscribe', sessions:[ids] }`.
+// Recebe `chat:event` (com seq para dedupe/replay) e `sessions:updated`.
+// Reconecta com backoff; a cada (re)abertura re-subscreve e dispara os
+// handlers de reopen para o Home reconciliar sessões ativas.
 
 let ws = null;
 let wsReady = false;
@@ -15,14 +15,14 @@ let currentSubs = [];
 let lastSentSubs = null;
 let tabId = null;
 
-
-
-
-
-
-
+// ── Heartbeat / liveness ─────────────────────────────────────────────────────
+// O evento `close` não dispara numa morte silenciosa do socket (proxy ocioso,
+// sleep/wake, troca de rede) — sem isto os eventos de chat simplesmente param
+// de chegar e a bolha trava em "pensando". Mandamos um ping app-level e
+// exigimos o pong; se nenhum frame chega dentro de LIVENESS_TIMEOUT, forçamos
+// close() → dispara a reconexão com replay (reconcileSession).
 const HEARTBEAT_MS = 20_000;
-const LIVENESS_TIMEOUT_MS = 60_000; 
+const LIVENESS_TIMEOUT_MS = 60_000; // ~3 pings sem resposta → considera morto
 let heartbeatTimer = null;
 let lastActivity = 0;
 
@@ -46,8 +46,8 @@ function startHeartbeat() {
     markAlive();
     heartbeatTimer = setInterval(() => {
         if (!ws || ws.readyState !== WebSocket.OPEN) return;
-        
-        
+        // Sem nenhum frame (pong/evento) dentro da janela → conexão morta em
+        // silêncio: força close() para acionar o backoff/reconnect.
         if (Date.now() - lastActivity > LIVENESS_TIMEOUT_MS) {
             try { ws.close(); } catch { /* já fechado */ }
             return;
@@ -116,11 +116,11 @@ export function connect() {
     });
 
     ws.addEventListener("message", (event) => {
-        
+        // Qualquer frame recebido comprova que a conexão está viva.
         markAlive();
         let msg;
         try { msg = JSON.parse(event.data); } catch { return; }
-        
+        // Resposta do heartbeat app-level — só serve para marcar vida (feito acima).
         if (msg.type === "pong") return;
         if (msg.type === "ui:command") {
             for (const cb of commandHandlers) {
@@ -154,8 +154,8 @@ export function connect() {
     });
 }
 
-
-
+// Envia um objeto JSON pelo socket (se aberto). Usado pela ponte do bus
+// (front→back): send({ type: "bus:emit", event, detail }).
 export function send(obj) {
     if (!ws || ws.readyState !== WebSocket.OPEN) return false;
     try {

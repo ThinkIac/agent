@@ -7,7 +7,7 @@ import {
 
 test('string curta passa intacta, sem reserialização', () => {
   assert.equal(serializeToolResult('resultado'), 'resultado')
-  
+  // Uma string já é texto: não deve ganhar aspas de JSON.
   assert.doesNotMatch(serializeToolResult('resultado'), /^"/)
 })
 
@@ -22,8 +22,8 @@ test('valores não-objeto viram sua forma JSON', () => {
 })
 
 test('undefined não vira a string "undefined"', () => {
-  
-  
+  // JSON.stringify(undefined) devolve undefined, não uma string — o retorno
+  // precisa continuar sendo algo que dá pra concatenar sem virar lixo no prompt.
   const out = serializeToolResult(undefined)
   assert.notEqual(out, 'undefined')
 })
@@ -36,7 +36,7 @@ test('estrutura circular cai no fallback em vez de estourar', () => {
 })
 
 test('BigInt também cai no fallback', () => {
-  
+  // JSON.stringify lança TypeError em BigInt — mesmo caminho de proteção.
   assert.equal(serializeToolResult({ n: 1n }), '{"error":"resultado não serializável"}')
 })
 
@@ -69,7 +69,7 @@ test('objeto grande é truncado depois de serializado, não antes', () => {
 
   assert.equal(out.slice(0, 50).length, 50)
   assert.match(out, /original_chars=\d+ kept_chars=50/)
-  
+  // A contagem reportada é a do JSON, que é maior que a string crua.
   const original = Number(out.match(/original_chars=(\d+)/)[1])
   assert.ok(original > 200, `esperava contar o JSON serializado, veio ${original}`)
 })

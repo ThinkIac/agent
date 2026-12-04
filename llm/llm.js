@@ -1,22 +1,23 @@
 import { buildChatRequest, bagContextLimit } from './chat_request.js'
 import { codexBagBinding } from '../core/bag_runtime.js'
+import { sanitizeBagValue } from '../core/bag_store.js'
 import { runCodexAppServer } from './codex_app_server.js'
-import { getPolicy as getCodexSessionPolicy } from '../../governance/lib/policy.js'
-
+import { getPolicy as getCodexSessionPolicy } from '../../cognitive-governance/lib/policy.js'
+// llm.js — Multi-pool LLM router
 
 export function configuredCliTimeout(opts) {
   return Object.prototype.hasOwnProperty.call(opts ?? {}, 'timeout_ms')
     ? opts.timeout_ms
     : undefined
 }
-
-
-
-
-
-
-
-
+//
+// Roteia callLLM() entre todos os slots ativos via round-robin com failover
+// automático. A seleção, estado e construção de slots vive em llm_keys.js.
+//
+// Hierarquia de fallback para o modelo usado em cada chamada:
+//   1. Parâmetro `model` explícito na chamada
+//   2. slot.model    (model do pool ou override por key)
+//   3. getDefaultModel() do utils/config.js
 
 import { eventCall as $ } from '../host/agent_host.js'
 import { getConfig, getDefaultModel, getEmbedModel } from '../utils/config.js'
@@ -56,7 +57,7 @@ import { serializeToolResult } from './tool_results.js'
 import { resolveGlobalModelFresh } from './model_registry.js'
 import { fetchWithRetry } from './http_retry.js'
 
-
+// HTTP 4xx que sinalizam problema permanente com a key → desativa o slot
 const FATAL_ERRORS = new Set([401, 402, 403])
 
 function httpFailureDisposition(response) {
@@ -70,13 +71,13 @@ function httpFailureDisposition(response) {
   return { forceDisable: true, reason: 'rate_limit', cooldownMs }
 }
 
-
-
-
-
-
-
-
+// O evento `result` do --output-format stream-json do claude-cli reporta uso
+// no formato nativo da Anthropic (usage.input_tokens/output_tokens) e o custo
+// real já calculado como campo IRMÃO de usage (total_cost_usd), não dentro
+// dele — diferente do formato OpenAI/OpenRouter (usage.prompt_tokens/
+// completion_tokens/cost) que o resto do pipeline de billing espera. Sem essa
+// normalização, computeCostMicros (billing/pricing.js) não reconhece nada
+// aqui e a chamada nunca é cobrada.
 function normalizeCliResultUsage(resultEvent) {
   if (!resultEvent?.usage) return null
   return {
@@ -86,19 +87,19 @@ function normalizeCliResultUsage(resultEvent) {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Último recurso quando um turno em --output-format stream-json não produziu
+// texto por nenhum caminho estruturado: varre o NDJSON e reconstrói SÓ o texto
+// visível (o `result` final, ou os blocos `text` dos eventos `assistant`).
+// Nunca devolve o protocolo cru.
+//
+// Existe porque o fallback anterior era um `|| stdout` solto, que despejava o
+// NDJSON inteiro — system/init, stream_event, e principalmente os blocos
+// `tool_use` com o input completo — na bolha do chat como se fosse a resposta
+// do modelo. Era esse o "vazamento de tool calls" no Chat (ver runCliProvider).
+//
+// Se NENHUMA linha parsear como JSON, o stdout não é protocolo: é texto puro
+// (binário configurado com stream mas que ignorou o --output-format). Aí
+// devolver o stdout intacto é o comportamento certo.
 function textFromCliNdjson(stdout) {
   const raw = String(stdout || '')
   const blocks = []
@@ -121,8 +122,8 @@ function textFromCliNdjson(stdout) {
   }
 
   if (!sawJson) return raw.trim()
-  
-  
+  // `result` é canônico quando veio; os blocos `assistant` só cobrem o caso de
+  // um stream truncado antes do evento final (usá-los junto duplicaria o texto).
   return (resultText || blocks.join('')).trim()
 }
 
@@ -138,28 +139,28 @@ function getMimeType(filePath) {
   return mimes[ext] || 'application/octet-stream';
 }
 
+// ── Providers "modo cli" ─────────────────────────────────────────────────────
+//
+// claude-cli / ollama-cli não falam HTTP: o slot carrega um descritor
+// `slot.cli = { bin, buildArgs, opts }` (ver llm_keys.js). Aqui achatamos
+// system+messages num único texto (o binário só aceita um prompt de texto,
+// não uma lista de mensagens estruturada) e devolvemos a resposta já no
+// mesmo formato "OpenAI chat-completions" usado pelo resto do arquivo, para
+// que parseResponse()/buildAssistantMessage() funcionem sem saber a diferença.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ── Tool-calling em modo cli ──────────────────────────────────────────────────
+//
+// O binário (claude -p -, ollama run) só fala texto livre — sem tool_calls
+// estruturados nativos. Convenção: instruímos o modelo a emitir um bloco
+// fenced ```tool_call``` com JSON { "name", "input" } por chamada; no
+// pós-processamento extraímos esses blocos e remontamos o mesmo formato
+// tool_calls (id/function.name/function.arguments) usado pelos providers
+// HTTP, para que parseResponse()/agentic/core/loop.js não precisem saber
+// a diferença entre um provider cli e um provider com function calling nativo.
+//
+// buildCliToolsPreamble/extractCliToolCalls agora vivem em
+// text_tool_protocol.js (compartilhados com providers/maritaca.js, que usa a
+// mesma convenção) e são importados no topo deste arquivo.
 
 /**
  * Executa um slot "modo cli" e devolve a resposta no formato chat-completions.
@@ -173,8 +174,8 @@ function getMimeType(filePath) {
  * (ex.: AGENT_ENGINEER_SESSION_ID/AGENT_BASE_URL pra bridge do ask_user)
  * além do que já vem fixo em slot.cli.env (isolamento de conta).
  */
-
-
+// Último turno do usuário (texto), pra o modo resume mandar só a mensagem nova
+// no stdin — o Claude já tem o resto do histórico na própria sessão nativa.
 function lastUserMessage(messages) {
   if (!Array.isArray(messages)) return null
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -184,28 +185,28 @@ function lastUserMessage(messages) {
   return null
 }
 
-
-
-
-
-
+// Um slot DESCARTA a lista de tools da chamada quando resolve tool-calling
+// nativamente dentro do subprocesso, contra o catálogo MCP inteiro — é o caso
+// de claude-cli/codex-cli com MCP ligado (o default). Mesma condição do
+// `usesMcp` em runCliSlot/_runCliSlotInner, isolada aqui porque o roteamento
+// (callLLM/strictTools) precisa decidir ANTES de escolher o slot.
 function discardsToolList(slot, cliOpts = null) {
   if (slot?.mode !== 'cli') return false
   if (slot.provider !== 'claude-cli' && slot.provider !== 'codex-cli') return false
   const opts = cliOpts ? { ...slot.cli?.opts, ...cliOpts } : slot.cli?.opts
   if (opts?.mcp === false) return false
-  
+  // A capacidade efêmera faz o MCP publicar somente o catálogo desta chamada.
   return !opts?.turnToolsToken
 }
 
 export async function runCliSlot(slot, chainModel, params) {
   if (params.cliOpts?.requireGovernedTools) throw new Error('Presence requer provider API com ferramentas mediadas; CLI nativa não aceita neste turno.');
-  
-  
-  
-  
-  
-  
+  // Gate de sessão NATIVA persistente (claude-cli): só o chat com MCP e uma
+  // sessionId entra. Fica FORA da função interna pra podermos serializar os
+  // turnos da mesma sessão sob lock — dois `--resume <uuid>` concorrentes sobre
+  // o mesmo transcript nativo corromperiam a sessão. Benchmark/call_llm (sem
+  // sessionId) e o Engineer (systemMode 'append', que quer o agente completo do
+  // Claude Code com seu próprio fluxo) seguem o caminho stateless de sempre.
   const opts = params.cliOpts ? { ...slot.cli.opts, ...params.cliOpts } : slot.cli.opts
   const usesMcp = (slot.provider === 'claude-cli' || slot.provider === 'codex-cli') && opts?.mcp !== false
   const sysMode = params.systemMode || opts?.system_prompt_mode || 'replace'
@@ -219,11 +220,11 @@ export async function runCliSlot(slot, chainModel, params) {
       try {
         return await _runCliSlotInner(slot, chainModel, params, true)
       } catch (e) {
-        
-        
-        
-        
-        
+        // Sessão nativa sumiu (jsonl apagado, conta trocada, restart com store
+        // órfão) → `--resume` falha. Em vez de derrubar o slot (o failover o
+        // desabilitaria após N falhas), recomeça uma sessão limpa e tenta de
+        // novo UMA vez. O retry usa --session-id novo (não --resume), então não
+        // pode reincidir no mesmo erro.
         if (isMissingSessionError(e) && peekCliSession(slot.provider, params.sessionId)) {
           resetCliSession(slot.provider, params.sessionId)
           console.warn(`[cli_sessions] resume falhou (${String(e.message || '').slice(0, 140)}); recomeçando sessão limpa para ${params.sessionId}`)
@@ -236,9 +237,9 @@ export async function runCliSlot(slot, chainModel, params) {
   return _runCliSlotInner(slot, chainModel, params, false)
 }
 
-
-
-
+// Erro de `claude --resume <uuid>` quando a sessão nativa não existe mais.
+// Conservador: só bate em mensagens claramente de sessão-ausente, pra não
+// mascarar erros reais (rede, MCP, permissão) recomeçando a sessão à toa.
 function isMissingSessionError(e) {
   const blob = `${e?.message || ''} ${e?.stderr || ''}`.toLowerCase()
   return /no conversation found|session .*not found|no session with|could not find session|invalid session|resume.*not found/.test(blob)
@@ -246,36 +247,37 @@ function isMissingSessionError(e) {
 
 async function _runCliSlotInner(slot, chainModel, { system, messages, tools = [], extraEnv = null, onToken = null, onProgress = null, sessionId = null, systemMode = null, cliOpts = null, cwd = null, abortSignal = null }, persist = false) {
   const { bin, buildArgs } = slot.cli
-  
-  
-  
+  // cliOpts sobrepõe opts do pool por chamada (ex.: benchmark força mcp:false +
+  // timeout_ms limitado pra medir o modelo cru, sem subir o Claude Code + MCP
+  // inteiro nem correr risco de travar sem teto de tempo).
   const opts = cliOpts ? { ...slot.cli.opts, ...cliOpts } : slot.cli.opts
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  // Env pro subprocesso: além de isolar conta/contexto (slot.cli.env/extraEnv),
+  // injeta o que o hook de permissão (llm/permission_hook.mjs) precisa pra
+  // correlacionar o pedido com a sessão de Chat certa. Sem AGENT_SESSION_ID o
+  // hook cai no fallback (não sabe pra quem perguntar).
+  //
+  // O mesmo binding tem um segundo uso: com a sessão vinculada, o subprocesso
+  // também ganha voz (tools MCP say_to_user/ask_user — ver llm/mcp_server.js).
+  // Elas voltam por HTTP nas rotas /agent/session/*, que ficam fora do gate de
+  // cookie e se autenticam pelo segredo de processo (core/session_channel.js).
+  // Sem ele no env, o turno de chat comum — o caso mais óbvio de "a sessão
+  // Claude quer falar com o usuário" — tomaria 403 na primeira fala. extraEnv
+  // vence: quem monta o env explicitamente (run_engineer_task) já sabe o que quer.
   const permEnv = {}
   if (opts?.turnToolsToken) permEnv.AGENT_TURN_TOOLS_TOKEN = opts.turnToolsToken
+  if (opts?.turnToolsToken) console.info('[agent:turn-tools-trace]', JSON.stringify({ stage: 'capability-received-by-adapter', sessionId: sessionId ?? null, capabilityPresent: true, provider: slot.provider }))
   if (sessionId != null) {
     permEnv.AGENT_SESSION_ID = String(sessionId)
     if (!extraEnv?.AGENT_SESSION_TOKEN) permEnv.AGENT_SESSION_TOKEN = getBridgeToken()
     if (!extraEnv?.AGENT_BASE_URL) permEnv.AGENT_BASE_URL = process.env.AGENT_BASE_URL || 'http://localhost:5040'
   }
   if (permGateActive(opts)) {
-    
-    
-    
-    
-    
+    // Política do hook: 'auto' (default — só pede aprovação em comando de risco),
+    // 'interactive' (pergunta em tudo) ou 'allow' (libera tudo). Distinto do
+    // --permission-mode do próprio CLI (opts.permission_mode em buildArgs).
+    // Setada sempre e explicitamente (não depende do default do hook), resolvida
+    // de permission_policy > permissions > 'auto'.
     permEnv.AGENT_PERMISSION_MODE = resolvePermissionMode(opts)
     if (opts.risky_patterns) {
       permEnv.AGENT_PERMISSION_RISKY_PATTERNS = Array.isArray(opts.risky_patterns)
@@ -293,48 +295,48 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
     ? { ...slot.cli?.env, ...extraEnv, ...permEnv }
     : undefined
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  // claude-cli com MCP habilitado (padrão — ver ensureMcpConfig/buildArgs em
+  // llm_keys.js) resolve tool-calling nativamente *dentro* do subprocesso:
+  // o Claude Code já chama as tools via MCP e devolve só o texto final. Não
+  // há tool_calls pra extrair de volta pro loop do agente — e não faz
+  // sentido injetar o preâmbulo ```tool_call```, que o Claude Code recusa
+  // seguir (trata como prompt injection). Fallback de texto continua valendo
+  // pra ollama-cli e para quem desligar explicitamente com opts.mcp:false.
+  //
+  // codex-cli entra no mesmo caminho: agora que buildArgs pluga o MCP server do
+  // runtime via `-c mcp_servers.*` (ver codexMcpArgs em llm_keys.js), o Codex
+  // chama as tools nativamente e devolve só o texto final — igual ao Claude
+  // Code. Injetar o preâmbulo ```tool_call``` aqui era inútil (o Codex, agente
+  // autônomo, o ignora) e só poluía o prompt.
   const usesMcp = (slot.provider === 'claude-cli' || slot.provider === 'codex-cli') && opts?.mcp !== false
   const promptTools = usesMcp ? [] : tools
 
-  
-  
-  
-  
-  
-  
+  // O descarte acima é o ponto onde uma lista de tools ESCOLHIDA pelo chamador
+  // (ex.: as tools marcadas à mão num nó `agent` do Flows) deixa de existir: o
+  // subprocesso sobe com o servidor MCP inteiro e o modelo vê o catálogo todo,
+  // não a seleção. Isso era silencioso e custava o catálogo completo em tokens
+  // a cada chamada. Quem precisa da seleção respeitada usa `strictTools` em
+  // callLLM (que nem roteia pra cá); aqui pelo menos o descarte fica visível.
   if (usesMcp && tools.length && !opts?.turnToolsToken) {
     console.warn(`[llm] slot ${slot.provider} com MCP nativo: as ${tools.length} tools passadas na chamada foram DESCARTADAS — o subprocesso usa o catálogo MCP completo. Use strictTools para exigir a seleção.`)
   }
 
-  
-  
-  
-  
-  
-  
+  // claude-cli aceita system prompt nativo (--system-prompt/--append-system-prompt,
+  // ver buildArgs). Passar por ali em vez de achatar no stdin evita que o system
+  // prompt real da sessão fique sendo o default de agente-de-terminal do Claude
+  // Code, com a persona da Agent reduzida a um parágrafo solto no meio do prompt
+  // (ver comentário grande em llm_keys.js). ollama-cli não tem flag equivalente,
+  // então continua recebendo o system achatado no prompt como sempre.
   const usesSystemFlag = slot.provider === 'claude-cli'
 
-  
-  
-  
-  
-  
-  
-  
-  
+  // Sessão Claude Code NATIVA e persistente (ver llm/cli_sessions.js). Quando
+  // `persist` está ativo, amarramos este turno a uma sessão real do Claude:
+  //   1º turno → --session-id <uuid>, semeando a sessão com TODO o histórico que
+  //              a Agent já tem (flatten completo) + a persona via --system-prompt.
+  //              Cobre também a migração de chats anteriores à persistência.
+  //   resume   → --resume <uuid>, mandando SÓ a mensagem nova no stdin e SEM
+  //              reenviar a persona (já vive na sessão nativa). O Claude mantém o
+  //              próprio contexto — é o que corrige a perda entre turnos.
   let sessCwd = null, sessionUuid = null, resume = false
   if (persist) {
     const s = ensureCliSession(slot.provider, sessionId)
@@ -342,28 +344,29 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
     console.log(`[cli_sessions] ${resume ? 'resume' : 'new'} ${slot.provider} session=${sessionId} uuid=${sessionUuid} cwd=${sessCwd}`)
   }
 
-  
-  
+  // No resume o prompt é só o último turno do usuário (o Claude tem o resto na
+  // própria sessão). Sem um turno de usuário claro, cai no flatten completo.
   const prompt = (persist && resume)
     ? (lastUserMessage(messages) ?? flattenToPrompt(null, messages, buildCliToolsPreamble(promptTools)))
     : flattenToPrompt(usesSystemFlag ? null : system, messages, buildCliToolsPreamble(promptTools))
 
-  
-  
-  
-  
+  // Codex: streama sempre que houver callback (não depende de pool.cli.stream) —
+  // --json não tem downside e é o que dá as etapas do Codex em tempo real. Passa
+  // opts.stream=true só pro buildArgs (pra emitir --json), sem tocar no opts real
+  // usado no resto (cwd/timeout).
   const codexStream = slot.provider === 'codex-cli' && (onToken || onProgress)
-  
-  
-  
-  
-  
-  
+  // ctx do buildArgs: persona só quando NÃO é resume (no resume ela já está na
+  // sessão nativa); + identidade da sessão (sessionUuid/resume) pro --session-id/--resume.
+  // O Codex não repassa o env do próprio processo aos MCP servers que spawna
+  // (ambiente higienizado, ~8 variáveis), então a sessão precisa ir declarada
+  // no config do server — senão o mcp_server.js roda anônimo e a governança
+  // barra toda ação de estado com MISSING_SESSION. Ver codexMcpArgs().
   const mcpEnv = {}
   for (const key of ['AGENT_TURN_TOOLS_TOKEN', 'AGENT_SESSION_ID', 'AGENT_SESSION_TOKEN', 'AGENT_BASE_URL', 'THINKIAC_MCP_TOKEN', 'AGENT_MCP_HTTP_URL']) {
     const value = callEnv?.[key] ?? (slot.provider === 'codex-cli' ? process.env[key] : undefined)
     if (value != null && value !== '') mcpEnv[key] = String(value)
   }
+  if (slot.provider === 'codex-cli') console.info('[agent:turn-tools-trace]', JSON.stringify({ stage: 'mcp-subprocess-environment-mounted', sessionId: sessionId ?? null, capabilityPresent: Boolean(mcpEnv.AGENT_TURN_TOOLS_TOKEN), sessionIdPresent: Boolean(mcpEnv.AGENT_SESSION_ID), configMode: 'per-invocation-codex-app-server' }))
   const cliCtx = usesSystemFlag
     ? { system: resume ? null : system, systemMode, sessionUuid, resume, mcpEnv }
     : (Object.keys(mcpEnv).length || cwd ? { mcpEnv, workspaceDir: cwd } : undefined)
@@ -378,16 +381,16 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
       model: chainModel, bin, sessionPolicy,
     })
     const delivery = binding?.prepare(messages)
-    
-    
+    // Instructions and currently available tools remain current on every turn.
+    // Only transcript prefixes with a durable completion receipt can be omitted.
     const codexPrompt = delivery
       ? flattenToPrompt(system, delivery.messages, buildCliToolsPreamble(promptTools))
       : prompt
     const codexResult = await runCodexAppServer({
       resumeThreadId: binding?.threadId, onThread: binding ? value => binding.started(value) : null,
       bin, args, input: codexPrompt, cwd: codexCwd, env: callEnv, model: chainModel,
-      
-      
+      // `null` é legado de tarefas de terminal longas. A conversa continua
+      // tendo um teto absoluto no App Server para não ficar presa sem retorno.
       sessionId, executionMode: opts.execution_mode ?? opts.executionMode ?? 'runtime-controlled',
       timeoutMs: configuredCliTimeout(opts), approvalTimeoutMs: opts?.permission_timeout_ms,
       signal: abortSignal, onToken,
@@ -401,8 +404,8 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
         } else onProgress?.(event)
       },
     }).catch(error => {
-      
-      
+      // The durable binding may represent a dispatched turn whose effects are
+      // not observable yet. Never fail over that turn to another account.
       if (binding) error.noRetry = true
       throw error
     })
@@ -412,35 +415,35 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
   }
   const args = buildArgs(chainModel, codexStream ? { ...opts, stream: true } : opts, cliCtx)
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  // ── Caminho streaming (claude-cli com opts.stream) ─────────────────────────
+  // Consome o NDJSON (--output-format stream-json) em tempo real e reemite:
+  //   text_delta      → onToken(delta)                    (resposta visível)
+  //   thinking_delta  → onProgress({ type:'reasoning' })  (cadeia de raciocínio)
+  //   tool_use        → onProgress({ type:'tool-step' })  (ferramentas do Claude)
+  //   tool_result     → onProgress({ type:'tool-result'})
+  // dando ao Agent a mesma experiência de "etapas acontecendo" do OpenRouter.
+  // O texto final canônico vem do evento `result`; se faltar, cai no acumulado
+  // dos text_delta. Requer onToken OU onProgress — senão não há pra quem emitir
+  // e cai no caminho não-streaming abaixo.
   if ((opts?.stream || codexStream) && (onToken || onProgress)) {
     let finalText = ''
     let streamedText = ''
-    
-    
-    
-    
+    // Codex (--json): eventos JSONL num formato próprio (thread/turn/item.*),
+    // diferente do stream-json do Claude. pendingMsg segura o último
+    // agent_message até o fim do turno — só aí sabemos qual é a resposta final
+    // (os anteriores eram narração intermediária → viram "reasoning"/etapas).
     const isCodex = slot.provider === 'codex-cli'
     let pendingMsg = null
-    
-    
-    
-    
-    
-    
+    // O Codex sinaliza a falha do turno dentro do próprio NDJSON e nem sempre
+    // sai com código != 0 — quando isso acontece, execCliProviderStream resolve
+    // normalmente e o turno "bem-sucedido" volta vazio (ou com o JSON cru como
+    // texto), que é como o limite de uso aparecia no chat: uma resposta que
+    // simplesmente não veio. Guardamos a mensagem para transformá-la num erro
+    // de verdade lá embaixo, e aí o failover troca de conta.
     let codexError = null
-    
-    
-    
+    // Vimos o evento `result` do claude-cli? Ele é a palavra final do turno —
+    // inclusive quando o texto é vazio. Sem essa distinção, `result:""` (turno
+    // legítimo sem texto visível) era indistinguível de "não parseei nada".
     let sawResult = false
     const { stdout } = await execCliProviderStream({
       bin,
@@ -470,7 +473,7 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
           if (ct === 'item.completed') {
             const it = obj.item || {}
             if (it.type === 'agent_message') {
-              
+              // Novo agent_message: o anterior era intermediário → emite como reasoning.
               if (pendingMsg != null && onProgress) onProgress({ type: 'reasoning', text: pendingMsg })
               pendingMsg = it.text || ''
             } else if (it.type === 'command_execution' && onProgress) {
@@ -485,8 +488,8 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
             return
           }
           if (ct === 'turn.completed') {
-            
-            
+            // pendingMsg agora é a resposta final: emite de uma vez (o Codex não
+            // dá deltas token-a-token pro agent_message) e persiste em finalText.
             finalText = pendingMsg ?? finalText
             if (finalText && onToken) onToken(finalText)
             const u = obj.usage
@@ -514,8 +517,8 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
           return
         }
         if (t === 'assistant') {
-          
-          
+          // Blocos text/thinking já saíram via deltas; aqui só as tool_use
+          // (com input completo) viram etapa visível.
           for (const b of (obj.message?.content || [])) {
             if (b?.type === 'tool_use' && onProgress) {
               onProgress({ type: 'tool-step', name: b.name, input: b.input })
@@ -542,23 +545,23 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
         }
       },
     })
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    // Um turno pode terminar LEGITIMAMENTE sem texto visível: o Claude Code
+    // fecha com `result:""` (is_error:false, subtype:"success") quando gastou o
+    // turno em thinking/tools — o caso mais comum sendo ter falado pelo
+    // say_to_user do MCP, que já entregou o texto ao chat por outro canal.
+    //
+    // O `|| stdout` que existia aqui não distinguia esse caso de "não consegui
+    // parsear nada" e, como `""` é falsy, caía direto no NDJSON cru: o protocolo
+    // inteiro (incluindo os `tool_use` com input completo) virava a resposta
+    // visível. Recebido o `result`, ele é a palavra final mesmo vazio; sem ele,
+    // o fallback reconstrói só o texto, nunca o protocolo.
     const content = sawResult
       ? (finalText || pendingMsg || streamedText || '')
       : (finalText || pendingMsg || streamedText || textFromCliNdjson(stdout) || '')
 
-    
-    
-    
+    // Turno do Codex que falhou sem produzir resposta: vira erro classificado
+    // (cota, login, modelo) para o failover de callLLM trocar de conta, em vez
+    // de devolver um turno vazio como se tivesse dado certo.
     if (codexError && !finalText && !pendingMsg) {
       const err = new Error(`[cli:${bin}] ${codexError}`)
       err.failureKind = classifyCliFailure(codexError)
@@ -579,21 +582,21 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
     args,
     input: prompt,
     cwd: opts?.cwd || sessCwd || undefined,
-    
-    
-    
+    // undefined/null aqui = sem teto (ver "timeout_ms": null no docblock de
+    // pool.cli.accounts em llm_keys.js) — necessário pra tarefas de Engineer
+    // que podem ficar minutos esperando uma resposta via ask_user.
     timeoutMs: opts?.timeout_ms,
-    env: callEnv, 
+    env: callEnv, // isola conta + contexto + env de permissão por-chamada
     accountLabel: slot.cli?.account ?? null,
     signal: abortSignal,
   })
 
-  
-  
-  
-  
-  
-  
+  // buildArgs decide o --output-format só a partir de opts.stream (llm_keys.js) —
+  // não sabe se quem chamou passou onToken/onProgress. Uma chamada com
+  // opts.stream=true mas SEM callback (ex.: a tool call_llm, que nunca passa
+  // onToken/onProgress) cai aqui com stdout em NDJSON bruto — sem este parse,
+  // "content" viraria o protocolo inteiro (system/stream_event/result...) em
+  // vez do texto final, e o usage nunca seria extraído/cobrado.
   let content = stdout
   if (opts?.stream) {
     let usage = null
@@ -604,10 +607,10 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
       try { obj = JSON.parse(trimmed) } catch { continue }
       if (obj?.type === 'result') usage = normalizeCliResultUsage(obj)
     }
-    
-    
-    
-    
+    // Mesmo motivo do caminho streaming acima: o `content` nunca pode ser o
+    // NDJSON cru. Antes, um `result:""` (ou um stream sem evento `result`)
+    // deixava `content = stdout`, e o protocolo seguia daqui direto pro
+    // extractCliToolCalls e pra mensagem do assistente.
     content = textFromCliNdjson(stdout)
     if (usage && typeof $ !== 'undefined') {
       $('agent:token:usage', { usage, model: chainModel, provider: slot.provider, sessionId })
@@ -636,7 +639,7 @@ async function _runCliSlotInner(slot, chainModel, { system, messages, tools = []
   }
 }
 
-
+// ── callLLM ──────────────────────────────────────────────────────────────────
 
 /**
  * Carimba na resposta crua qual modelo/provider efetivamente respondeu.
@@ -690,9 +693,9 @@ export async function callLLMStream({ system, messages, tools = [], model = null
   }
   if (!slots.length) throw new Error('Nenhum pool LLM ativo.')
 
-  
-  
-  
+  // Slot preferido (round-robin, pula desabilitados) + ordem de fallback.
+  // `slots` já foi restringido acima por `resolution` (requirements), então
+  // não há filtragem extra por propósito aqui — só a ordem de tentativa.
   const primary = getNextSlot(slots)
   const blockedIds = new Set(
     getSlotStatus(allSlots)
@@ -704,10 +707,10 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     blockedIds,
   })
 
-  
-  
-  
-  
+  // Rastreia se algum token visível já foi emitido. Enquanto NADA saiu, um
+  // slot que falha (ex.: conta claude-cli sem plano) é substituído em silêncio
+  // pelo próximo. Depois que texto começou a fluir, não dá pra trocar de conta
+  // sem duplicar — aí a falha é relançada.
   let streamedAny = false
   const wrappedOnToken = onToken
     ? (delta) => { streamedAny = true; onToken(delta) }
@@ -717,20 +720,20 @@ export async function callLLMStream({ system, messages, tools = [], model = null
   const maxAttempts = Math.min(attemptOrder.length, 6)
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const slot = attemptOrder[attempt]
-    
-    
+    // ELM ('ada-thin', …): resolve pro 1º membro compatível com o formato do slot
+    // (Anthropic usa id "bare", os OpenAI-compatible usam id vendor-prefixado).
     let elmModel = null
     if (isElm(model, config)) {
       const members = resolveElm(model, config).models
       elmModel = members.find(m => slot.provider === 'anthropic' ? !m.includes('/') : !/^claude-/.test(m))
         ?? members[0]
     }
-    
-    
-    
-    
-    
-    
+    // Codex tem auth própria (login ChatGPT/API) e usa o modelo do SEU config —
+    // nunca um ID de modelo do OpenRouter. Sem esse guard, um chat sem `model`
+    // explícito cai no getDefaultModel() (openai/gpt-4o-mini) e vira
+    // `--model openai/gpt-4o-mini` no codex, que o backend do ChatGPT não serve
+    // → 401/erro em toda mensagem. Só o modelo explícito do pool (se houver) é
+    // passado; senão undefined → o binário codex usa o default dele.
     const routedModel = resolvedPoolName && slot.poolName !== resolvedPoolName ? null : model
     const chainModel = slot.provider === 'codex-cli'
       ? (elmModel || routedModel || slot.model || undefined)
@@ -743,29 +746,29 @@ export async function callLLMStream({ system, messages, tools = [], model = null
       if (!canFailoverAfter(e)) throw e
       if (abortSignal?.aborted) throw e
       lastError = e
-      
+      // Texto já visível na UI → não dá pra recomeçar noutro slot sem duplicar.
       if (streamedAny) {
         throw explicitOverride
           ? sanitizePinnedProviderError(e, { model, poolName: resolvedPoolName })
           : sanitizeProviderError(e)
       }
-      
+      // Senão: silenciosamente tenta a próxima conta/modelo na ordem de fallback.
     }
   }
   throw explicitOverride
     ? sanitizePinnedProviderError(lastError, { model, poolName: resolvedPoolName })
     : sanitizeProviderError(lastError)
 
-  
-  
-  
+  // Tentativa contra UM slot específico. Mantém as ramificações por provider
+  // (cli / anthropic / maritaca / openai-compatible) do comportamento antigo,
+  // agora usando wrappedOnToken pra o laço de fallback saber se já houve texto.
   async function attemptStreamSlot(slot, chainModel) {
 
-  
-  
-  
-  
-  
+  // Quando tools estão disponíveis, o provider pode enviar um preâmbulo
+  // visível antes dos deltas da tool_call (ex.: "Vou verificar..."). Esse
+  // texto ainda não é uma resposta final. Se o emitirmos imediatamente, a UI
+  // mostra uma conclusão antes de a tool ser executada. Seguramos o texto
+  // durante esta tentativa e só o liberamos quando não houve tool call.
   let pendingVisibleText = ''
   const emitVisible = (text) => {
     if (!text) return
@@ -779,15 +782,15 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     }
   }
 
-  
-  
-  
-  
-  
+  // Providers "modo cli": por padrão não streamam token a token — roda a
+  // chamada completa e emite o texto inteiro de uma vez via onToken(). Mas o
+  // claude-cli com pool.cli.stream=true consome NDJSON e emite deltas em tempo
+  // real (reasoning/text/tool-steps) dentro do runCliSlot — nesse caso os
+  // tokens já saíram incrementais e NÃO reemitimos o texto inteiro.
   if (slot.mode === 'cli') {
-    
-    
-    
+    // codex-cli sempre streama (--json) quando há callback — runCliSlot já emite
+    // reasoning/tool-steps + a resposta final via onToken, então NÃO reemitimos
+    // o texto inteiro depois (evita duplicar). claude-cli só streama com pool.cli.stream.
     const cliStreaming = (
       (slot.provider === 'claude-cli' && slot.cli?.opts?.stream) ||
       slot.provider === 'codex-cli'
@@ -811,19 +814,19 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     } catch (e) {
       const disposition = cliFailureDisposition(e)
       const state = reportSlotFailure(slot.id, e.message, disposition)
-      
-      
-      
+      // Cota é uma troca operacional esperada: o slot fica em cooldown e o
+      // próximo assume sem emitir um falso erro terminal/proativo ao usuário.
+      // Desabilitações permanentes continuam usando a notificação existente.
       if (state.disabled && !state.disabled_until) notifySlotDisabled(slot, disposition.reason).catch(() => { })
       throw e
     }
   }
 
-  
-  
-  
-  
-  
+  // Anthropic direta: a Messages API tem seu próprio formato de streaming
+  // SSE (não usado pelo loop principal do agente hoje — agentLoop chama
+  // callLLM, não callLLMStream). Pra não deixar esse caminho quebrado,
+  // fazemos a chamada não-streaming e emitimos o texto completo de uma vez,
+  // mesmo padrão já usado acima pros providers "modo cli".
   if (isAnthropicProvider(slot.provider)) {
     let failureReported = false
     try {
@@ -862,11 +865,11 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     }
   }
 
-  
-  
-  
-  
-  
+  // Maritaca: a API do chat web streama via SSE de texto puro com máquina de
+  // estados (reasoning → resposta), consumida dentro de runMaritacaTurn. Aqui
+  // repassamos onToken (deltas da resposta visível) E onProgress (deltas do
+  // raciocínio → {type:'reasoning'}), mesma experiência de streaming dos
+  // providers "modo cli". Ver providers/maritaca.js.
   if (isMaritacaProvider(slot.provider)) {
     let failureReported = false
     try {
@@ -887,12 +890,12 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     }
   }
 
-  
-  
-  
-  
-  
-  
+  // Ollama local: API nativa (/api/chat), NDJSON com `thinking` em campo
+  // separado — raciocínio vai pra onProgress({type:'reasoning'}) e a resposta
+  // pra onToken, igual aos "modo cli". Modelos sem function-calling nativo
+  // caem no protocolo de tools em texto dentro do adapter, então selecionar
+  // qualquer modelo baixado na InputBar continua produzindo um turno válido.
+  // Ver providers/ollama.js.
   if (isOllamaProvider(slot.provider)) {
     try {
       const data = await runOllamaTurn(slot, {
@@ -951,13 +954,13 @@ export async function callLLMStream({ system, messages, tools = [], model = null
   let buffer = ''
   let fullContent = ''
   let fullReasoning = ''
-  const toolCallsAccum = {}  
+  const toolCallsAccum = {}  // index → partial tool call
 
-  
-  
-  
-  
-  
+  // Filtra <think>/<thinking> AO VIVO, antes de onToken — ver
+  // createThinkTagFilter() acima. Sem isso, provedores que embutem o
+  // raciocínio como tag inline em delta.content vazavam ele inteiro na
+  // resposta visível (parseResponse só faz esse strip depois que o stream já
+  // terminou e os tokens já foram exibidos).
   const thinkFilter = createThinkTagFilter(
     (text) => { fullContent += text; emitVisible(text) },
     (text) => { fullReasoning += text; if (onProgress) onProgress({ type: 'reasoning', text }) }
@@ -969,7 +972,7 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     buffer += decoder.decode(value, { stream: true })
 
     const lines = buffer.split('\n')
-    buffer = lines.pop()  
+    buffer = lines.pop()  // keep incomplete line
 
     for (const line of lines) {
       if (!line.startsWith('data: ')) continue
@@ -979,10 +982,10 @@ export async function callLLMStream({ system, messages, tools = [], model = null
       let chunk
       try { chunk = JSON.parse(data) } catch { continue }
 
-      
-      
-      
-      
+      // An upstream can only discover a generation failure after SSE headers
+      // were sent. OpenAI-compatible gateways report that as an error frame;
+      // treating it as a chunk without `delta` silently converted the failure
+      // into a successful empty assistant response.
       if (chunk?.error) {
         const message = typeof chunk.error === 'string'
           ? chunk.error
@@ -995,18 +998,18 @@ export async function callLLMStream({ system, messages, tools = [], model = null
       const delta = chunk.choices?.[0]?.delta
       if (!delta) continue
 
-      
+      // Text content streaming (com strip de <think> ao vivo)
       if (delta.content) thinkFilter.push(delta.content)
 
-      
-      
-      
+      // reasoning_content: DeepSeek/Qwen e compatíveis que já separam o
+      // raciocínio num campo próprio em vez de tag inline (mesmo padrão já
+      // tratado em llm2.js pro caminho multimodal).
       if (delta.reasoning_content) {
         fullReasoning += delta.reasoning_content
         if (onProgress) onProgress({ type: 'reasoning', text: delta.reasoning_content })
       }
 
-      
+      // Tool calls streaming (delta acumulativo)
       if (delta.tool_calls) {
         for (const tc of delta.tool_calls) {
           const idx = tc.index
@@ -1024,7 +1027,7 @@ export async function callLLMStream({ system, messages, tools = [], model = null
 
   reportSlotSuccess(slot.id)
 
-  
+  // Reconstroi tool_calls no formato esperado por parseResponse
   const toolCalls = Object.values(toolCallsAccum)
   const finishReason = toolCalls.length > 0 ? 'tool_calls' : 'stop'
 
@@ -1045,10 +1048,10 @@ export async function callLLMStream({ system, messages, tools = [], model = null
     }],
     model: chainModel,
   }, { model: chainModel, provider: slot.provider })
-  } 
+  } // fim attemptStreamSlot
 }
 
-
+// ── Fallback helpers (compartilhados por callLLM/callLLMStream) ─────────────────
 
 /**
  * Ordena os slots pra tentar na sequência que o usuário espera quando um
@@ -1066,11 +1069,11 @@ export function orderSlotsForFallback(allSlots, usableSlots, primary, { strictSc
       order.push(s)
     }
   }
-  add(primary)                                                          
-  for (const s of usableSlots) if (s.provider === primary.provider) add(s) 
-  for (const s of usableSlots) add(s)                                    
+  add(primary)                                                          // conta atual
+  for (const s of usableSlots) if (s.provider === primary.provider) add(s) // outras contas do mesmo provider
+  for (const s of usableSlots) add(s)                                    // resto do pool do propósito
   if (!strictScope) {
-    for (const s of allSlots) add(s)                                     
+    for (const s of allSlots) add(s)                                     // escala pra outros modelos base
   }
   return order
 }
@@ -1101,8 +1104,8 @@ export function estimateRequestInputTokens({ system = '', messages = [], tools =
   let chars = String(system).length
   try { chars += JSON.stringify(messages ?? []).length } catch { chars += String(messages).length }
   try { chars += JSON.stringify(tools ?? []).length } catch { chars += String(tools).length }
-  
-  
+  // 3,5 chars/token cobre texto pt/en misturado com JSON; 32 tokens reservam
+  // os marcadores de role e o framing do protocolo do provider.
   return Math.ceil(chars / 3.5) + 32
 }
 
@@ -1135,13 +1138,24 @@ export function sanitizePinnedProviderError(err, { model, poolName } = {}) {
       ? 'não troquei automaticamente para outro provider. Verifique se o modelo foi baixado e se o Runtime local está online.'
       : 'não troquei automaticamente para outro provider. Verifique a chave, a cota e a disponibilidade desse pool.')
   )
+  if (poolName === 'codex-engineer' && err) {
+    const message = sanitizeBagValue(detail
+      .replace(/(["']?(?:authorization|cookie|password|secret|[\w-]*token|api[_-]?key)["']?\s*[:=]\s*)(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\r\n,;}]+)/gi, '$1[REDACTED]'))
+      .slice(0, 4000)
+    const diagnostic = JSON.stringify({
+      message,
+      code: typeof err.code === 'number' ? err.code : undefined,
+      failureKind: err.failureKind,
+    }, null, 2).replaceAll('\x60', '\\u0060').replaceAll('<', '\\u003c')
+    clean.message += '\n\n\x60\x60\x60json\n' + diagnostic + '\n\x60\x60\x60'
+  }
   clean.cause = err
   clean.sanitized = true
   clean.pinned = true
   return clean
 }
 
-
+// ── callLLM ──────────────────────────────────────────────────────────────────
 
 /**
  * Executa uma chamada chat-completion roteando pelo próximo slot disponível.
@@ -1184,16 +1198,16 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
     )
   }
 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  // ── Tool-calling ESTRITO ───────────────────────────────────────────────────
+  // Slots "modo cli" com MCP nativo (claude-cli/codex-cli) descartam a lista de
+  // tools da chamada e resolvem tool-calling dentro do subprocesso, contra o
+  // catálogo MCP INTEIRO (ver promptTools em _runCliSlotInner). Para quem passou
+  // uma seleção explícita isso é errado duas vezes: a seleção é ignorada e o
+  // custo vira o catálogo completo (~50k tokens) por chamada.
+  //
+  // Com strictTools, esses slots saem do pool: a chamada vai por API direta,
+  // onde `tools` é de fato o que o modelo enxerga. Sem nenhum slot capaz, erra
+  // alto — degradar em silêncio pro catálogo completo é justamente o bug.
   if (strictTools) {
     const direct = allSlots.filter(s => !discardsToolList(s, cliOpts))
     if (!direct.length) {
@@ -1208,14 +1222,14 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
   let usableSlots = slots
   const elmChain = model ? [model] : []
 
-  
-  
-  
-  
-  
-  
-  
-  
+  // Tenta primeiro o pool selecionado pelo catálogo
+  // pra 'development'). Se esse pool restrito se esgotar
+  // de verdade (todas as tentativas falharam — não é o caso de "nenhum slot
+  // bateu o filtro", que já cai pro full set acima em `usableSlots = slots`),
+  // escalona pro conjunto COMPLETO de slots. É assim que o fallback pra
+  // OpenRouter/DeepSeek acontece quando as contas/keys da Anthropic ficam
+  // sem crédito/cota — sem isso, o retry ficaria preso só nos slots
+  // anthropic mesmo depois deles se esgotarem, e nunca chegaria no resto.
   try {
     return await attemptPool(usableSlots)
   } catch (narrowError) {
@@ -1236,47 +1250,47 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
     const slot = getNextSlot(pool)
     const routedModel = resolvedPoolName && slot.poolName !== resolvedPoolName ? null : model
 
-    
+    // Resolve cadeia de modelos: modelo resolvido/override > modelo do slot > default.
     const rawChain = routedModel
       ? [routedModel]
       : [slot.model ?? getDefaultModel()]
-    
-    
-    
-    
+    // ELM ('ada-thin', …) é um MODEL de fachada: expande na pool de membros reais
+    // (ver elm.js). Vale tanto pra `model` explícito quanto pra cadeia resolvida
+    // que aponte pra um ELM. `chainFromElm` faz a chain expandida ser tratada
+    // como implícita no filtro de formato por slot abaixo, mesmo com `model` setado.
     const chainFromElm = chainHasElm(rawChain, config)
     let modelChain = expandModelChain(rawChain, config)
 
-    
-    
-    
-    
-    
-    
-    
+    // Slots "modo cli" ignoram o parâmetro de modelo (buildArgs do claude-cli
+    // não repassa --model; ollama usa slot.model direto) — iterar a chain
+    // inteira só repetiria a MESMA chamada N vezes, e N falhas idênticas
+    // desabilitariam o slot (MAX_FAILURES=3) numa única invocação. Colapsa
+    // pra 1 tentativa: o modelo preferido do slot, ou o 1º da chain. Maritaca
+    // entra na mesma regra — é um endpoint fixo (sabia-4-thinking), não aceita
+    // troca real de modelo, e cada tentativa custa 2 requests HTTP.
     if (slot.provider === 'codex-cli') {
-      
-      
-      
-      
+      // Codex nunca recebe um ID de modelo do OpenRouter (ver nota em
+      // callLLMStream): só o modelo explícito do pool, senão null → o binário
+      // codex usa o default dele. [slot.model] (mesmo null) garante 1 iteração
+      // do loop; buildArgs pula o --model quando o model é null/undefined.
       modelChain = [slot.model]
     } else if (slot.mode === 'cli' || isMaritacaProvider(slot.provider)) {
       modelChain = [slot.model ?? modelChain[0]]
     } else if (!routedModel || chainFromElm) {
-      
-      
-      
-      
-      
-      
-      
+      // Formato de ID de modelo é incompatível entre providers: a API direta
+      // da Anthropic usa IDs "bare" (claude-opus-4-8), enquanto os providers
+      // OpenAI-compatible (openrouter/thinkiac/generic) usam IDs vendor-
+      // prefixados (anthropic/claude-sonnet-4.5). Uma cadeia mista
+      // (ex.: development) gastaria uma tentativa 404 garantida em cada slot
+      // do formato "errado" — filtra o que não pode funcionar neste slot.
+      // Só em chains implícitas: `model` explícito do chamador é respeitado.
       modelChain = slot.provider === 'anthropic'
         ? modelChain.filter(m => !m.includes('/'))
         : modelChain.filter(m => !/^claude-/.test(m))
       if (!modelChain.length) modelChain = [slot.model ?? getDefaultModel()]
     }
 
-    
+    // Tenta cada modelo na cadeia dentro do mesmo slot
     let slotSucceeded = false
     for (const chainModel of modelChain) {
       let failureReported = false
@@ -1286,16 +1300,16 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
         let data
 
         if (slot.mode === 'cli') {
-          
-          
-          
-          
+          // Providers "modo cli" (claude-cli, ollama-cli): sem HTTP, sem
+          // status code — tool_calls são emulados via convenção de texto
+          // (ver buildCliToolsPreamble/extractCliToolCalls acima), exceto
+          // quando MCP nativo resolve tudo dentro do subprocesso.
           data = await runCliSlot(slot, chainModel, { system, messages, tools, sessionId, cwd, abortSignal, cliOpts })
         } else if (isAnthropicProvider(slot.provider)) {
-          
-          
-          
-          
+          // Messages API nativa da Anthropic — corpo/headers/resposta com
+          // shape diferente do OpenAI-chat-completions; convertido pro
+          // mesmo formato interno em providers/anthropic.js, então o resto
+          // do pipeline (parseResponse etc.) não precisa saber a diferença.
           const anthropicBody = buildAnthropicBody({
             model: chainModel,
             system,
@@ -1318,7 +1332,7 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
             failureReported = true
             if (state.disabled && !state.disabled_until) notifySlotDisabled(slot).catch(() => { })
             lastError = new Error(`[${slot.poolName}] HTTP ${res.status}: ${text}`)
-            break 
+            break // slot quebrou (ex.: plano/crédito Anthropic esgotado) — tenta próximo slot
           }
 
           if (!res.ok) {
@@ -1327,11 +1341,11 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
 
           data = anthropicResponseToOpenAIShape(await res.json())
         } else if (isMaritacaProvider(slot.provider)) {
-          
-          
-          
-          
-          
+          // API do chat web do Maritaca (2 requests HTTP — create+message —
+          // encapsulados em runMaritacaTurn, ver providers/maritaca.js). Uma
+          // falha em qualquer uma das 2 chamadas já vem com `.status` anexado
+          // no Error, tratada aqui igual aos outros providers HTTP: erro fatal
+          // quebra o slot inteiro (break), não só o modelo atual.
           try {
             data = await runMaritacaTurn(slot, { chainModel, system, messages, tools, abortSignal })
           } catch (e) {
@@ -1345,9 +1359,9 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
             throw e
           }
         } else if (isOllamaProvider(slot.provider)) {
-          
-          
-          
+          // Daemon local via API nativa (mesmo adapter do caminho streaming —
+          // ver providers/ollama.js). Sem callbacks o turno só não emite deltas;
+          // `usage` vem dos contadores do próprio ollama.
           data = await runOllamaTurn(slot, {
             chainModel, system, messages, tools, abortSignal,
             maxTokens: requestMaxTokens, temperature: config.llm?.temperature,
@@ -1378,7 +1392,7 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
             failureReported = true
             if (state.disabled && !state.disabled_until) notifySlotDisabled(slot).catch(() => { })
             lastError = new Error(`[${slot.poolName}] HTTP ${res.status}: ${text}`)
-            break 
+            break // slot quebrou, tenta próximo slot por completo
           }
 
           if (!res.ok) {
@@ -1407,9 +1421,9 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
         if (abortSignal?.aborted || e.name === 'AbortError' || e.noRetry) throw e
         lastError = e
         if (!failureReported) {
-          
-          
-          
+          // A classificação textual cobre a saída dos CLIs. Providers HTTP
+          // já têm política própria por status acima e não devem mudar por
+          // uma mensagem incidental que contenha "usage limit".
           const disposition = slot.mode === 'cli'
             ? cliFailureDisposition(e)
             : { reason: null, forceDisable: false, cooldownMs: 0 }
@@ -1418,7 +1432,7 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
             notifySlotDisabled(slot, disposition.reason).catch(() => { })
           }
         }
-        
+        // Continua para o próximo modelo na cadeia
       } finally {
         releaseSlot()
       }
@@ -1428,10 +1442,10 @@ export async function callLLM({ system, messages, tools = [], model = null, requ
   }
 
   throw sanitizeProviderError(lastError)
-  } 
+  } // fim attemptPool
 }
 
-
+// ── getEmbedding ──────────────────────────────────────────────────────────────
 
 /**
  * Gera embedding vetorial para um texto.
@@ -1445,12 +1459,12 @@ export async function getEmbedding(text) {
    * @register_hook llm:embed
    */
   const config = getConfig()
-  
-  
-  
-  
-  
-  
+  // Providers "modo cli" (claude-cli, ollama-cli) e Anthropic direta (a
+  // Messages API não expõe endpoint de embeddings) não entram na rotação.
+  // O ollama entra SÓ se o modelo de embedding estiver de fato baixado: o
+  // daemon serve /v1/embeddings mesmo sem o modelo e responde 404 na hora da
+  // chamada, então um pool local habilitado sem `ollama pull nomic-embed-text`
+  // derrubaria uma em cada N embeddings por round-robin.
   const slots = buildSlots(config).filter(s =>
     s.mode !== 'cli' && !isAnthropicProvider(s.provider) && !isMaritacaProvider(s.provider) &&
     (!isOllamaProvider(s.provider) || ollamaHasModel(s.baseUrl, s.embedModel)))
@@ -1477,16 +1491,16 @@ export async function getEmbedding(text) {
   return (await res.json()).data[0].embedding
 }
 
-
+// ── Response parsers ──────────────────────────────────────────────────────────
 
 export function parseResponse(r) {
-  
-  
-  
+  // Quem realmente respondeu: com pool, chain de fallback e ELM, o modelo
+  // efetivo só é conhecido aqui dentro — a UI precisa dele para identificar
+  // cada resposta, então viaja carimbado na própria resposta (ver stampModel).
   const msg = r.choices?.[0]?.message ?? {}
   let rawContent = msg.content ?? ''
 
-  
+  // ── Extração de Chain-of-Thought (CoT) ──────────────────────────────────
   let cot = null
   let visibleContent = rawContent
 
@@ -1550,14 +1564,14 @@ function parseCoTBlock(cotText) {
   return result
 }
 
-
-
-
-
-
-
-
-
+// ─── Normalização de ordem tool_calls ↔ tool responses ──────────────────────
+// Providers estritos (OpenAI & cia) devolvem 400 se um assistant com
+// tool_calls não for seguido por exatamente UMA mensagem role:'tool' por
+// tool_call_id, na ordem das calls — ou se existir role:'tool' órfã. Aplicado
+// como última linha de defesa em callLLM/callLLMStream para que TODOS os
+// callers (agent loop, hooks llm:call, packages) mandem histórico válido em
+// qualquer provider. Faltou resultado? Sintetiza placeholder em vez de
+// derrubar o bloco (preserva contexto e mantém a request válida).
 export function normalizeToolOrder(messages) {
   if (!Array.isArray(messages)) return messages
   const out = []
@@ -1586,7 +1600,7 @@ export function normalizeToolOrder(messages) {
       i = j - 1
       continue
     }
-    if (msg?.role === 'tool') continue 
+    if (msg?.role === 'tool') continue // órfã: sem assistant com a call correspondente antes
     out.push(msg)
   }
   return out
@@ -1598,8 +1612,8 @@ export function buildAssistantMessage(r) {
     ...m,
     content: m.content ?? '',
     reasoning_content: m.reasoning_content ?? m.reasoning ?? undefined,
-    
-    
+    // Persistido junto da mensagem para o identificador de modelo sobreviver
+    // ao reload do histórico, não só ao turno ao vivo.
     model: r._model ?? undefined,
     provider: r._provider ?? undefined,
   }
@@ -1610,22 +1624,22 @@ export function buildToolResultMessage(id, content, is_error = false) {
   return { role: 'tool', tool_call_id: id, content: is_error ? `ERROR: ${t}` : t }
 }
 
+// apps/thinkiac/packages/agent/hooks/llm.js
+//
+// Expõe a LLM configurada da Agent para outros packages via:
+//
+//   1. Evento:  dispatchEvent('llm:call', { prompt, system?, messages?, model? })
+//   2. Tool:    run_runtime_tool({ package: 'agent', tool: 'call_llm', args: { prompt } })
+//
+// Outros packages NÃO precisam conhecer o provider, api_key ou modelo —
+// tudo é resolvido pelo pool ativo de agent.config.json.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ─── Tool: call_llm ──────────────────────────────────────────────────────────
+//
+// Disponível nativamente em qualquer agente Agent via:
+//   run_runtime_tool({ package: 'agent', tool: 'call_llm', args: { prompt: '...' } })
+//
+// Ou em outros packages JS via dispatchEvent (acima).
 
 export async function callLlm(payload) {
   /**
@@ -1662,31 +1676,31 @@ export async function callLlm(payload) {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ─── Tool: call_llm_agent ────────────────────────────────────────────────────
+//
+// Rota CRUA de tool-calling: manda o prompt direto pro modelo com EXATAMENTE as
+// tools pedidas, sem passar pelo harness do Claude Code.
+//
+// Por que existe: o caminho normal (runAgentTask do lógos → llm:call) filtra as
+// tools corretamente no lógos e depois perde o filtro no slot CLI, que sobe o
+// servidor MCP inteiro (342 tools, ~50k tokens) e ignora a seleção. E `call_llm`
+// não serve de alternativa: força `tools: []`, ou seja, não faz tool-calling.
+//
+// Aqui: `tool_names` é a lista final e literal. Vazia = NENHUMA tool (default
+// seguro — nada de ganhar o catálogo inteiro por omissão). A saída de cada tool
+// é truncada antes de voltar pro histórico, senão uma resposta grande é
+// reenviada a cada passo seguinte (custo quadrático).
 const AGENT_MAX_STEPS = 6
 const AGENT_MAX_TOOL_RESULT = 4000
 
-
-
-
-
-
-
-
-
+// ── Structured output na rota crua ──────────────────────────────────────────
+//
+// O `runAgentTask` do lógos aceita `outputSchema` e devolve `output` já
+// parseado. Enquanto a rota crua não fazia o mesmo, o nó `agent` do Flows
+// desviava pro runAgent sempre que o flow pedia JSON — e aí caía no slot CLI,
+// que troca as tools selecionadas pelo catálogo MCP inteiro. Ou seja: pedir
+// structured output custava ~50k tokens de catálogo por chamada. Aqui a rota
+// crua fecha essa lacuna mantendo o MESMO contrato de retorno (`output`).
 
 /**
  * Extrai o primeiro objeto/array JSON de uma resposta de modelo.
@@ -1708,8 +1722,8 @@ function extractJsonBlock(text) {
     const start = src.search(/[{[]/)
     if (start === -1) continue
 
-    
-    
+    // Contagem equilibrada respeitando strings: um `}` dentro de "a}b" não fecha
+    // nada, e cortar ali produziria JSON inválido a partir de texto válido.
     const open = src[start]
     const close = open === '{' ? '}' : ']'
     let depth = 0
@@ -1774,6 +1788,10 @@ export async function callLlmAgent(payload) {
  * @param {object?} output_schema - JSON Schema da resposta final. Quando presente, o retorno traz `output` já parseado e validado (mesmo contrato do runAgentTask do lógos).
    * @param {object[]?} tool_bindings - Bindings compilados pelo Flow. Campos fixos não são mostrados ao modelo e prevalecem na execução.
    */
+  return runLlmAgent(payload)
+}
+
+export async function runLlmAgent(payload, internal = null) {
   const {
     prompt = null,
     system = 'You are a helpful assistant.',
@@ -1794,8 +1812,8 @@ export async function callLlmAgent(payload) {
   const bindingsByName = new Map((Array.isArray(tool_bindings) ? tool_bindings : []).filter(b => b?.name).map(b => [b.name, b]))
   const maxSteps = Math.min(Math.max(Number(max_steps) || AGENT_MAX_STEPS, 1), 20)
 
-  
-  
+  // Resolve os schemas SÓ das tools pedidas. Import dinâmico: runtime_bridge
+  // carrega os pacotes do runtime, que por sua vez importam este módulo.
   let tools = []
   let invoke = null
   if (wanted.length) {
@@ -1805,9 +1823,9 @@ export async function callLlmAgent(payload) {
     const byName = new Map(all.map(t => [t.name, t]))
     const missing = wanted.filter(n => !byName.has(n))
     if (missing.length) throw new Error(`tools inexistentes: ${missing.join(', ')}`)
-    
-    
-    
+    // Formato interno de tools do callLLM: {name, description, input_schema}
+    // (shape nativo da Anthropic — providers OpenAI-compatible convertem no
+    // buildBody, ver body.tools acima). O bridge entrega o schema em `parameters`.
     tools = wanted.map(n => {
       const t = byName.get(n)
       return {
@@ -1820,7 +1838,7 @@ export async function callLlmAgent(payload) {
 
   const messages = [{ role: 'user', content: prompt }]
   const trace = []
-  let repaired = false 
+  let repaired = false // já gastamos a rodada de conserto do JSON?
 
   const executeSelectedTool = async (name, rawArgs, step) => {
     if (!wanted.includes(name)) throw new Error(`tool "${name}" não está liberada para este agente`)
@@ -1837,6 +1855,12 @@ export async function callLlmAgent(payload) {
         if (actual !== spec.type && !(args[key] === null && spec.nullable)) throw new Error(`argumento "${key}" deve ser ${spec.type}, recebido ${actual}`)
       }
     }
+    if (internal?.executeTool) {
+      internal.signal?.throwIfAborted()
+      const result = await internal.executeTool(name, args)
+      trace.push({ step, tool: name })
+      return result
+    }
     const { getRuntimeExecutionContext } = await import('../core/runtime_execution_context.js')
     const parent = getRuntimeExecutionContext()
     const result = await invoke(null, name, args, parent ? {
@@ -1849,11 +1873,14 @@ export async function callLlmAgent(payload) {
   }
 
   for (let step = 0; step < maxSteps; step++) {
-    
-    
-    
-    
-    const turnTools = openTurnTools(null, tools, (name, args) => executeSelectedTool(name, args, step))
+    // strictTools: exige que a seleção chegue mesmo ao modelo — nunca cai no
+    // slot CLI que trocaria estas N tools pelo catálogo inteiro.
+    // Para CLI com MCP, a capability efêmera troca o catálogo global por este
+    // conjunto exato e executa pelo mesmo contexto autorizado do Flow.
+    // A capability is scoped to one model call and carries the parent session
+    // into the governed runtime bridge. The MCP subprocess receives only this
+    // token; it never falls back to the static MCP credential.
+    const turnTools = openTurnTools(payload?.sessionId ?? null, tools, (name, args) => executeSelectedTool(name, args, step))
     let response
     try {
       response = await callLLM({
@@ -1865,6 +1892,7 @@ export async function callLlmAgent(payload) {
           requires: { modalities: ['text:input'], ...(tools.length ? { tools: true } : {}) },
         },
         strictTools: true,
+        abortSignal: internal?.signal ?? null,
         cliOpts: { turnToolsToken: turnTools.token },
       })
     } finally {
@@ -1881,9 +1909,9 @@ export async function callLlmAgent(payload) {
       const problem = output === null ? 'a resposta não continha JSON' : schemaMismatch(output, schema)
       if (!problem) return { ...done, output }
 
-      
-      
-      
+      // Uma tentativa de conserto: apontar o defeito costuma resolver, e é bem
+      // mais barato que refazer o trabalho todo. Duas seria insistir num modelo
+      // que não entrega esse formato — melhor falhar dizendo o motivo.
       if (repaired || step === maxSteps - 1) {
         return { ...done, success: false, error: `resposta não bate com output_schema (${problem})` }
       }
@@ -1903,8 +1931,8 @@ export async function callLlmAgent(payload) {
       let result
       let isError = false
       if (!wanted.includes(name)) {
-        
-        
+        // O modelo inventou/lembrou de uma tool fora da seleção. Recusa explícita
+        // em vez de executar: a lista do nó é o limite de capacidade, não sugestão.
         result = { error: `tool "${name}" não está liberada para este agente` }
         isError = true
       } else {
@@ -1951,15 +1979,15 @@ export async function listModels(payload) {
     )
   }
 
-  
+  // Pegamos o slot ativo para herdar a URL base (ou endpoint do OpenRouter) e os Headers de Autenticação
   const slot = getNextSlot(slots)
 
-  
-  
+  // O slot.url original aponta para algo como ".../chat/completions". 
+  // Modificamos o path para apontar para a rota correta de listagem de modelos (/models)
   const baseUrl = slot.url.split('/chat/completions')[0]
   const targetUrl = new URL(`${baseUrl}/models`)
 
-  
+  // Injeta os query parameters passados pelos decorators da tool
   targetUrl.searchParams.append('output_modalities', output_modalities)
   if (category) targetUrl.searchParams.append('category', category)
   if (supported_parameters) targetUrl.searchParams.append('supported_parameters', supported_parameters)
@@ -1967,7 +1995,7 @@ export async function listModels(payload) {
   try {
     const res = await fetch(targetUrl.toString(), {
       method: 'GET',
-      headers: slot.headers, 
+      headers: slot.headers, // Reaproveita o Bearer Token do slot configurado
     })
 
     if (!res.ok) {
@@ -1976,9 +2004,9 @@ export async function listModels(payload) {
 
     const data = await res.json()
 
-    
-    
-    
+    // Prepende os ELMs (modelos de fachada do ThinkIac) à lista do provider —
+    // são ids selecionáveis de verdade (model:'ada-thin'), com os membros reais
+    // expostos em `elm_members` pra transparência da elasticidade.
     const elmEntries = listElms(config).map(e => ({
       id: e.id,
       name: `ELM · ${e.id}`,
@@ -1990,7 +2018,7 @@ export async function listModels(payload) {
     }))
     const providerModels = data.data ?? []
 
-    
+    // O retorno respeita a estrutura "ModelsListResponse" do OpenAPI do OpenRouter
     return {
       success: true,
       count: elmEntries.length + providerModels.length,
@@ -2005,7 +2033,7 @@ export async function listModels(payload) {
   }
 }
 
-
-
-
+// Internos expostos SÓ para teste (agent_output_schema.test.js). O parser de
+// JSON e a validação do output_schema são a parte que erra na prática; testá-los
+// direto é bem mais barato que exercitá-los através de uma chamada de modelo.
 export const __testables = { extractJsonBlock, schemaMismatch, schemaInstruction, textFromCliNdjson }

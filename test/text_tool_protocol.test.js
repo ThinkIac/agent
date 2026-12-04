@@ -6,9 +6,9 @@ import {
   flattenToPrompt,
 } from '../llm/text_tool_protocol.js'
 
-
-
-
+// Silencia (e captura) o console.warn que extractCliToolCalls emite ao topar com
+// um bloco tool_call inválido — sem isso a suíte polui a saída e não dá pra
+// afirmar que o descarte foi mesmo reportado.
 function captureWarn(fn) {
   const original = console.warn
   const warnings = []
@@ -40,8 +40,8 @@ test('preâmbulo lista cada ferramenta com schema serializado', () => {
 test('preâmbulo tolera ferramenta sem descrição nem schema', () => {
   const preamble = buildCliToolsPreamble([{ name: 'nu' }])
 
-  
-  
+  // Sem descrição vira string vazia e sem schema vira `{}` — nunca "undefined",
+  // que o modelo leria como parte do contrato.
   assert.match(preamble, /- nu: \n {2}input_schema: \{\}/)
   assert.doesNotMatch(preamble, /undefined/)
 })
@@ -60,7 +60,7 @@ test('extração aceita entrada vazia, nula e não-string', () => {
     assert.deepEqual(toolCalls, [])
   }
 
-  
+  // Números viram texto em vez de estourar.
   assert.equal(extractCliToolCalls(42).cleaned, '42')
 })
 
@@ -100,7 +100,7 @@ test('bloco com JSON inválido é descartado com aviso, sem derrubar a resposta'
   )
 
   assert.deepEqual(result.toolCalls, [])
-  
+  // O bloco sai do texto mesmo sendo inválido — o usuário não deve ver o lixo.
   assert.equal(result.cleaned, 'antes\n\ndepois')
   assert.equal(warnings.length, 1)
   assert.match(warnings[0], /JSON inválido/)
@@ -132,7 +132,7 @@ test('flatten junta system, preâmbulo e turnos em blocos separados', () => {
     'PREÂMBULO',
   )
 
-  
+  // O system é aparado; as partes são separadas por linha em branco.
   assert.equal(prompt, 'você é a Agent\n\nPREÂMBULO\n\noi')
 })
 

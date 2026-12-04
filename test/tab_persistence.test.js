@@ -10,8 +10,8 @@ globalThis.localStorage = {
     removeItem: (key) => values.delete(key),
 };
 
-
-
+// A persistência precisa receber o workspace já mutado: um refresh logo após
+// fechar uma aba não pode restaurá-la.
 const previous = {
     tabs: [{ sessionId: "orbit-a" }, { sessionId: "orbit-b" }],
     appTabs: [],

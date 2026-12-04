@@ -1,16 +1,16 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
+// cli_failures.js — Classificação da causa de falha de um provider "modo cli"
+//
+// Os CLIs de LLM (claude, codex, gemini, …) saem com código 1 para QUALQUER
+// falha: crédito acabado, login expirado, modelo inexistente, bug de verdade.
+// Sem classificar, o Agent só consegue dizer "[cli:claude] saiu com código 1"
+// — inútil pra quem usa o chat e, pior, indistinguível de um erro transitório,
+// então o failover queima 3 chamadas na mesma conta morta antes de desistir
+// (MAX_FAILURES em llm_keys.js).
+//
+// Aqui a saída do CLI (stderr + erros estruturados do NDJSON) vira uma causa
+// nomeada, que cli_exec.js anexa ao erro (`.failureKind`) e llm2.js usa pra
+// decidir o failover: crédito/cota derruba o slot na primeira falha e pula pra
+// próxima conta do pool; se TODAS caírem por crédito, o usuário é avisado.
 
 /**
  * Ordem importa: a primeira regra que casar vence. `credit` vem antes de
@@ -28,10 +28,10 @@ const RULES = [
     /billing|payment required/i,
     /quota (exceeded|exhausted)/i,
     /upgrade to (pro|plus|max)\b/i,
-    
-    
-    
-    
+    // O Codex escreve "You've hit your usage limit"; o Claude, "usage limit
+    // reached". Casar só a segunda deixava o limite do Codex sem classificação:
+    // failureKind ficava null, o failover tratava como erro transitório comum e
+    // o NDJSON cru subia pro chat em vez da causa real.
     /usage limit/i,
     /\b402\b/,
   ]],
@@ -93,17 +93,17 @@ export function describeCliFailure(kind, { bin = 'cli', account = null } = {}) {
   }
 }
 
-
-
-
-
-
-
-
-
+// ── Janela de recuperação ────────────────────────────────────────────────────
+//
+// Limite de uso de CLI por assinatura (Codex, Claude) NÃO é conta morta: é uma
+// janela que reabre sozinha, e o próprio CLI diz quando — "try again at Jul 28th,
+// 2026 7:00 PM". Sem ler isso, o slot era desabilitado para sempre e só voltava
+// com reset manual; com 3 contas de Codex, três estouros matavam o pool inteiro
+// em definitivo. Aqui a mensagem vira um cooldown, e llm_keys.js reabilita o
+// slot sozinho quando ele expira.
 
 const DEFAULT_COOLDOWN_MS = {
-  credit:     60 * 60 * 1000, 
+  credit:     60 * 60 * 1000, // 1h — janela típica de recarga por assinatura
   rate_limit:  5 * 60 * 1000,
 }
 
@@ -122,7 +122,7 @@ export function parseRetryAt(text) {
 
   const abs = blob.match(/try again at ([^.)\n"]+)/i)
   if (abs) {
-    
+    // "Jul 28th, 2026 7:00 PM" → Date.parse não aceita o sufixo ordinal.
     const cleaned = abs[1].trim().replace(/(\d+)(st|nd|rd|th)\b/gi, '$1')
     const ts = Date.parse(cleaned)
     if (Number.isFinite(ts)) return ts
@@ -151,12 +151,12 @@ export function cooldownFor(kind, text) {
   if (!base) return 0
   const retryAt = parseRetryAt(text)
   if (retryAt == null) return base
-  
-  
+  // +30s de folga: o servidor libera a janela no horário cheio, e voltar no
+  // segundo exato costuma render só mais um 429.
   const delta = retryAt - Date.now() + 30_000
-  
+  // Horário já passado (erro antigo, relógio fora de sincronia) → base mínima.
   if (delta <= 0) return base
-  
+  // Teto de 24h: um "try again" absurdo não pode aposentar a conta.
   return Math.min(delta, 24 * 60 * 60 * 1000)
 }
 

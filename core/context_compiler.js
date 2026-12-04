@@ -53,7 +53,7 @@ export class ContextCompiler {
       let content = renderFragment(fragment)
       let tokens = this.estimateTokens(content)
       if (!fragment.required && fragment.maxTokens != null && tokens > fragment.maxTokens) {
-        
+        // Truncate the payload, then render its complete trust boundary.
         let low = 0, high = fragment.content.length
         while (low < high) {
           const middle = Math.ceil((low + high) / 2)

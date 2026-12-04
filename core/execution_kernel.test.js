@@ -38,3 +38,34 @@ test('replay completo distingue execução, falha e conclusão', async () => {
   assert.equal(coordinator.state, 'finalized')
   assert.ok(checkpoints.some(item => item.phase === 'tool-completed'))
 })
+
+test('ferramenta nativa retorna ao modelo após sucesso ou erro', () => {
+  for (const ok of [true, false]) {
+    const coordinator = new TurnCoordinator()
+    coordinator.transition('context-compiled')
+    coordinator.transition('model-selected')
+    coordinator.beginNativeTool({ toolCallId: 'native-1' })
+    coordinator.transition('governed')
+    coordinator.transition('tool-executing')
+    coordinator.transition('checkpointed', { phase: 'tool-completed', ok })
+    // A resposta intermediária da ferramenta retoma a chamada do modelo;
+    // model-responded pertence ao retorno final do gateway.
+    coordinator.transition('model-selected', { nativeTool: true })
+    coordinator.transition('model-responded')
+    coordinator.transition('parsed')
+    assert.equal(coordinator.state, 'parsed')
+  }
+})
+
+test('callback nativo em streaming prepara a governança antes do checkpoint', () => {
+  const coordinator = new TurnCoordinator()
+  coordinator.transition('context-compiled')
+  coordinator.transition('model-selected')
+
+  coordinator.beginNativeTool({ toolCallId: 'native-streaming' })
+  coordinator.transition('governed')
+  coordinator.transition('tool-executing')
+  coordinator.transition('checkpointed', { phase: 'tool-completed' })
+
+  assert.equal(coordinator.state, 'checkpointed')
+})

@@ -1,23 +1,23 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// providers/anthropic.js — Adapter entre o formato interno do Agent
+// (OpenAI chat-completions, usado por todo o resto de llm.js) e a Messages
+// API nativa da Anthropic (system top-level, content blocks, tool_use/
+// tool_result). Mantém o resto do pipeline (parseResponse, agentLoop,
+// dispatchBuiltin) intocado: convertemos a resposta da Anthropic de volta
+// pro mesmo shape { choices: [{ message, finish_reason }], model, usage }
+// que runCliSlot() já produz hoje pra providers "modo cli".
+//
+// Ver llm_keys.js (PROVIDERS.anthropic) para o catálogo de provider e a
+// construção do slot. Autenticação é só via API key paga (pool.api_keys) —
+// não existe caminho OAuth aqui de propósito: extrair o token de uma sessão
+// de assinatura Pro/Max (`ant auth print-credentials`) e reutilizá-lo num
+// cliente HTTP customizado fora do Claude Code/Agent SDK foi bloqueado pelo
+// classificador de auto mode do Claude Code como um padrão de "credential
+// exploration" (reuso de credencial de assinatura consumidor pra outro
+// propósito). O pooling das 2 contas Pro/Max continua existindo, mas só
+// pelo caminho suportado oficialmente: múltiplos logins do binário `claude`
+// via CLAUDE_CONFIG_DIR, no provider "claude-cli" (ver pool.cli.accounts[]
+// em llm_keys.js) — isso não extrai nem reutiliza token nenhum, só roda o
+// CLI já autenticado apontando pra diretórios de config diferentes.
 
 const ANTHROPIC_VERSION = '2023-06-01'
 const DEFAULT_MAX_TOKENS = 8192
@@ -33,7 +33,7 @@ export function getAnthropicHeaders(slot) {
   }
 }
 
-
+// ── Request: mensagens internas (OpenAI-chat-shape) → Messages API ─────────
 
 function convertUserContent(content) {
   if (typeof content === 'string') return content
@@ -98,7 +98,7 @@ function convertMessages(messages) {
       continue
     }
 
-    
+    // 'user' e afins — sem role explícita conhecida, trata como turno de usuário
     out.push({ role: 'user', content: convertUserContent(m.content) })
   }
 
@@ -118,7 +118,7 @@ function convertTools(tools) {
 export function buildAnthropicBody({ model, system, messages, tools, maxTokens, temperature }) {
   const body = {
     model,
-    max_tokens: maxTokens ?? DEFAULT_MAX_TOKENS, 
+    max_tokens: maxTokens ?? DEFAULT_MAX_TOKENS, // obrigatório na Messages API, sem default do servidor
     messages: convertMessages(messages),
   }
   if (system) body.system = system
@@ -128,7 +128,7 @@ export function buildAnthropicBody({ model, system, messages, tools, maxTokens, 
   return body
 }
 
-
+// ── Response: Messages API → shape interno (OpenAI-chat-completions-like) ──
 
 const FINISH_REASON_MAP = {
   end_turn: 'stop',

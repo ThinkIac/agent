@@ -380,7 +380,8 @@
       const catalog = state.catalog ?? {};
       // Sessão nova sem modelo próprio herda a última escolha (localStorage).
       const remembered = loadInputBarOptions().model;
-      if ((!state.model || state.model === "auto") && remembered && remembered !== "auto") {
+      if ((!state.model || state.model === "auto") && remembered && remembered !== "auto"
+          && (!catalog.declaredOnly || catalog.accesses.some(access => access.id === remembered))) {
         const propagate = await fetch(`/agent/session/model`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ session_id: id, model: remembered }),
@@ -403,7 +404,7 @@
             // técnico ("local") só entra quando o pool não declarou um.
             providerLabel: access.metadata?.poolLabel || access.metadata?.poolName || access.accessId || access.provider,
             purpose: access.purpose?.name || "",
-            description: access.purpose?.description || "",
+            description: access.description || access.purpose?.description || "",
           })),
       ];
     } catch (error) { console.error("Erro ao buscar modelos:", error); }

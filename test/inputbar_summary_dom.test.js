@@ -69,7 +69,7 @@ for (const [pkg, component] of [['agent', 'InputBar2'], ['shell', 'InputBar']]) 
       assert.match(footer.textContent, /DeepSeek V4 Flash 0731/, 'Fechar gaveta preserva o resumo');
       assert.equal(trigger.querySelector('.selection-inline').textContent, modelName);
       assert.ok(!trigger.textContent.includes('@openrouter'));
-      
+      // Sem name, o catálogo ainda tem o id de modelo original, sem o pool.
       modelName = '';
       trigger.click();
       await settle();

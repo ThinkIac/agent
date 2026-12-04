@@ -1,11 +1,11 @@
 import { saveConfig as persistAgentConfig, normalizeConfig } from '../utils/config.js'
-
-
-
-
-
-
-
+// Contas do Gemini CLI + lançamento de sessões no Terminal.
+//
+// Mesmo contrato do app Codex/Antigravity, com uma diferença de isolamento: o
+// `gemini` não tem env var de home própria — o estado vive em <HOME>/.gemini.
+// Por isso uma "conta" aqui é um HOME, e o Terminal (que já roda cada perfil
+// com HOME isolado) dá as contas de graça. O login é interativo (`/auth` dentro
+// do CLI); este módulo nunca lê o oauth_creds.json, só checa que ele existe.
 import { readFileSync, existsSync } from 'fs'
 import { join, dirname, resolve, isAbsolute } from 'path'
 import { fileURLToPath } from 'url'
@@ -78,7 +78,7 @@ export async function addGeminiAccount(req) {
     if (!isAbsolute(home) || resolve(home) === '/' || resolve(home).startsWith('/etc') || resolve(home).startsWith('/usr')) {
       return { success: false, error: 'config_dir inválido.' }
     }
-    
+    // Guardamos o HOME e derivamos o config_dir: é o HOME que isola o `gemini`.
     pool.cli.accounts.push({ name, home, config_dir: join(home, GEMINI.homeDirName) })
     save(config); return state(config)
   } catch (e) { return { success: false, error: e.message } }
@@ -140,8 +140,8 @@ export async function launchGeminiSession(req) {
   if (kind !== 'new' && kind !== 'resume') return { success: false, error: 'kind inválido' }
   const profileId = String(req.body?.profileId ?? 'default')
   if (!/^[a-zA-Z0-9_-]{1,40}$/.test(profileId)) return { success: false, error: 'profileId inválido' }
-  
-  
+  // O Gemini resolve sessão por diretório de trabalho: --resume latest retoma a
+  // última DESTE cwd. Por isso o cd explícito quando o cliente informa um.
   const cwd = req.body?.cwd ? `cd ${shq(req.body.cwd)} && ` : ''
   const args = kind === 'resume' ? ` ${GEMINI.resumeArgs('latest').join(' ')}` : ''
   pending.push({ profileId, label: kind === 'resume' ? 'Gemini — última sessão' : 'Nova sessão Gemini',

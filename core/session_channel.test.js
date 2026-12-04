@@ -16,7 +16,7 @@
  * Roda com: node core/session_channel.test.js
  */
 
-import { sendToSession, getBridgeToken, isValidBridgeToken } from './session_channel.js'
+import { sendDuringTurn, sendToSession, getBridgeToken, isValidBridgeToken } from './session_channel.js'
 import {
   registerPendingQuestion,
   resolvePendingQuestion,
@@ -34,8 +34,8 @@ function assert(cond, msg) {
 
 const SID = `test:session_channel:${process.pid}`
 
-
-
+// 1) Entrega: o piso é o histórico. Mesmo sem ninguém com a sessão aberta
+//    (sem chat_bus vivo neste processo), a mensagem tem que ficar gravada.
 {
   const out = await sendToSession(SID, 'oi, achei o bug no parser')
   assert(out.persisted === true, 'sendToSession persiste a mensagem no histórico')
@@ -47,8 +47,8 @@ const SID = `test:session_channel:${process.pid}`
   assert(last?.role === 'assistant', 'fala de agente entra como assistant por padrão')
 }
 
-
-
+// 2) role: 'user' existe pro caso de eco/atribuição — e qualquer outro valor
+//    cai em assistant (o canal não inventa roles que o front não trata).
 {
   await sendToSession(SID, 'linha do usuário', 'user')
   await sendToSession(SID, 'role esquisito', 'system')
@@ -57,15 +57,15 @@ const SID = `test:session_channel:${process.pid}`
   assert(msgs[msgs.length - 1]?.role === 'assistant', 'role desconhecido vira assistant')
 }
 
-
-
+// 3) Nunca lança: quem chama está no meio de um run e não pode morrer porque a
+//    entrega cosmética falhou. sessionId nulo cai na sessão 'default'.
 {
   let threw = false
   try { await sendToSession(null, null) } catch { threw = true }
   assert(threw === false, 'sendToSession não lança nem com sessão/conteúdo nulos')
 }
 
-
+// 4) Segredo da ponte: estável no processo, e só ele passa na validação.
 {
   const t = getBridgeToken()
   assert(typeof t === 'string' && t.length > 0, 'getBridgeToken devolve um segredo')
@@ -76,8 +76,8 @@ const SID = `test:session_channel:${process.pid}`
   assert(isValidBridgeToken(undefined) === false, 'rejeita ausente')
 }
 
-
-
+// 5) Pergunta pendente: registrada sob a sessão REAL, que é a chave que
+//    routes/chat.js e o hook `chat` consultam quando chega mensagem.
 {
   const promise = registerPendingQuestion(SID, 'posso apagar a branch antiga?')
   assert(hasPendingQuestion(SID) === true, 'a pergunta fica pendente na sessão')
@@ -90,15 +90,15 @@ const SID = `test:session_channel:${process.pid}`
   assert(hasPendingQuestion(SID) === false, 'a pendência some depois de respondida')
 }
 
-
-
+// 6) Resposta pra sessão sem pergunta não inventa nada (é o caminho normal do
+//    chat: mensagem comum tem que seguir pro turno do agente).
 {
   assert(resolvePendingQuestion(`${SID}:vazia`, 'texto') === false, 'sem pergunta pendente, resolve devolve false')
 }
 
-
-
-
+// 7) Uma por vez: a segunda pergunta lança na hora, ANTES de publicar qualquer
+//    coisa — melhor um erro claro pro agente do que duas perguntas empilhadas
+//    na conversa e uma resposta ambígua.
 {
   const first = registerPendingQuestion(SID, 'primeira?')
   let msg = ''
@@ -110,8 +110,8 @@ const SID = `test:session_channel:${process.pid}`
   await first.catch(() => {})
 }
 
-
-
+// 8) Timeout: rejeita com uma mensagem que o modelo consegue ler como "o
+//    usuário não respondeu" (e não como "a ponte caiu").
 {
   const p = registerPendingQuestion(SID, 'ainda aí?', { timeoutMs: 30 })
   let msg = ''
@@ -120,7 +120,7 @@ const SID = `test:session_channel:${process.pid}`
   assert(hasPendingQuestion(SID) === false, 'timeout limpa a pendência')
 }
 
-
+// 9) Cancelamento explícito (ex: sessão limpa no meio da espera).
 {
   const p = registerPendingQuestion(SID, 'segue?')
   const cancelled = cancelPendingQuestion(SID, 'sessão limpa')
@@ -131,15 +131,15 @@ const SID = `test:session_channel:${process.pid}`
   assert(cancelPendingQuestion(SID) === false, 'cancelar de novo não faz nada')
 }
 
-
-
-
+// 10) askInSession: o combinado. Publica a pergunta na conversa (é o que dá
+//     contexto pro usuário responder) e fica pendurada até a resposta chegar
+//     pela MESMA chave de sessão — o ponto exato onde o bug antigo morava.
 {
   const { askInSession } = await import('../routes/session_channel.js')
   const before = getMessages(SID).length
 
   const waiting = askInSession(SID, 'qual conta uso pro deploy?')
-  
+  // dá um tick pro registro + publicação fire-and-forget acontecerem
   await new Promise(r => setTimeout(r, 20))
 
   assert(hasPendingQuestion(SID) === true, 'askInSession deixa a pergunta pendente na sessão real')
@@ -149,6 +149,24 @@ const SID = `test:session_channel:${process.pid}`
 
   resolvePendingQuestion(SID, 'a de produção')
   assert(await waiting === 'a de produção', 'a resposta digitada no chat volta pro chamador')
+}
+
+// A atualização intermediária compartilha o mesmo ciclo da resposta final.
+{
+  const { beginEventCycle, chatStreamReconnect, emit } = await import('../routes/chat.js')
+  const epoch = beginEventCycle(SID)
+  emit(SID, 'start', {})
+  await sendDuringTurn(SID, 'Resumo intermediário', undefined, { kind: 'progress', title: 'Dados conferidos' })
+  emit(SID, 'token', { text: 'Resposta final' })
+  emit(SID, 'done', { response: 'Resposta final' })
+  const replay = await chatStreamReconnect({ body: { session_id: SID, epoch, last_event_id: 0 } })
+  const message = getMessages(SID).at(-1)
+  assert(message?.progressTitle === 'Dados conferidos' && replay.events[1]?.data.progressTitle === 'Dados conferidos', 'título persiste no histórico e replay')
+  assert(message?.kind === 'progress' && replay.events[1]?.data.kind === 'progress', 'a identificação de progresso persiste no histórico e replay')
+  assert(replay.epoch === epoch, 'o resumo conserva o ciclo do chat')
+  assert(replay.events.map(item => item.event).join(',') === 'start,assistant_message,token,done', 'o resumo não encerra o stream principal')
+  assert(replay.events[1]?.data.turnUpdateId === message?.turnUpdateId, 'o identificador permite deduplicar histórico e replay')
+  assert(message?.role === 'assistant' && message.content === 'Resumo intermediário', 'o resumo fica no histórico como mensagem do agente')
 }
 
 clearSession(SID)

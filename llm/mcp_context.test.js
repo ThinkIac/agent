@@ -49,7 +49,7 @@ const structured = serializeMcpError(createMcpToolError({
   error: 'confirme',
   code: 'CONFIRMATION_REQUIRED',
   blocked: true,
-  blockedBy: 'governance',
+  blockedBy: 'cognitive-governance',
   decisionId: 'decision-1',
 }, 409))
 
@@ -57,7 +57,7 @@ assert(
   structured.code === 'CONFIRMATION_REQUIRED' &&
     structured.status === 409 &&
     structured.decisionId === 'decision-1' &&
-    structured.blockedBy === 'governance',
+    structured.blockedBy === 'cognitive-governance',
   'preserva metadados estruturados do bloqueio até o cliente MCP',
 )
 

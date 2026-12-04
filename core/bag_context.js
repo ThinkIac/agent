@@ -14,9 +14,9 @@ export function refreshOperationalBag(system, content) {
   return content ? `${system}\n\n${rendered}` : system
 }
 
-
-
-
+// Pure request projection. The durable transcript remains intact. Only complete,
+// identical read results are substituted, and the latest full result is retained.
+// User messages, tool call IDs, errors, mutations and partial reads are untouched.
 export function compactBagReads(messages) {
   const calls = new Map()
   for (const message of messages) for (const call of message.tool_calls || []) {
@@ -45,10 +45,10 @@ export function compactBagReads(messages) {
     savedBytes: size(messages) - size(output), tokenAccounting: 'not_measured' } }
 }
 
-
-
-
-
+// Deterministic compaction triggered by a conservative token budget. Archive
+// receipts are host metadata, not model arguments. All user corrections and
+// assistant decisions stay verbatim; only old reads with committed evidence move
+// out of the prompt. The current user turn and its tool results stay complete.
 export function compactArchivedReads(messages, { receipts = new Map(), taskId, maxTokens } = {}) {
   const budget = Number(maxTokens)
   if (!Number.isFinite(budget) || budget <= 0) return { messages, archived: 0, overBudget: false }
@@ -97,8 +97,8 @@ export function compactHistoryToBudget(messages, { maxTokens } = {}) {
   for (let index = turns.length - 1; index >= 0; index -= 1) {
     const turnTokens = tokens(turns[index])
     if (retained.length && used + turnTokens > budget) {
-      
-      
+      // Keep the conversation verbatim even when tool transcripts are too large.
+      // Never leave orphaned tool results or tool calls in the API request.
       const projected = turns[index].flatMap(message => {
         if (message.role === 'tool') return []
         if (message.role === 'assistant' && message.tool_calls?.length) {
@@ -125,8 +125,8 @@ export function compactHistoryToBudget(messages, { maxTokens } = {}) {
   }
 }
 
-
-
+// Fingerprints contain no transcript text. A changed/compacted prefix forces a
+// checkpoint; pending delivery is never considered acknowledged.
 export function prepareBagDelivery(previous, messages, { forceCheckpoint = false } = {}) {
   const hashes = messages.map(m => digest(JSON.stringify(m)))
   const prior = previous?.delivery?.hashes

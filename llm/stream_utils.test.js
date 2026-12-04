@@ -17,14 +17,14 @@ function assert(condition, message) {
   else { failed++; console.error(`  ❌ ${message}`) }
 }
 
-
-
+// Reader falso: cada read() resolve após `delayMs`. Se delayMs === Infinity,
+// nunca resolve (simula upstream estagnado).
 function fakeReader(chunks, { delayMs = 0, stallForever = false } = {}) {
   let i = 0
   return {
     cancelled: false,
     async read() {
-      if (stallForever) return new Promise(() => {}) 
+      if (stallForever) return new Promise(() => {}) // nunca resolve
       await new Promise(r => setTimeout(r, delayMs))
       if (i >= chunks.length) return { done: true, value: undefined }
       return { done: false, value: chunks[i++] }

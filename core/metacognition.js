@@ -17,7 +17,7 @@ class Metacognition {
       reflectionInterval: 100,
       minCyclesBeforeReflection: 10,
       maxInsightsPerReflection: 5,
-      
+      // Padrões de nomes de ferramentas a ignorar no insight 'unused_tools'
       ignoreUnusedToolPatterns: [
         /^mcp_/,
         /^stitch_/,
@@ -92,11 +92,11 @@ class Metacognition {
     }
 
     const allTools = await this.getAllRegisteredTools();
-    
+    // Filtrar ferramentas que devem ser ignoradas (infraestrutura, administrativas)
     const ignoredPatterns = this.config.ignoreUnusedToolPatterns || [];
     const filteredAllTools = allTools.filter(t => {
-      
-      
+      // Se a ferramenta começa com '_', já foi filtrada em getAllRegisteredTools
+      // Agora aplicamos os patterns de ignore adicionais
       return !ignoredPatterns.some(pattern => pattern.test(t));
     });
     const unusedTools = filteredAllTools.filter(t => !Object.keys(snapshot.toolUsage).includes(t));

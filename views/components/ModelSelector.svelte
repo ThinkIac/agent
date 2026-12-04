@@ -26,7 +26,7 @@
         <button class="model-row press" class:selected={selected === option.id} disabled={saving} on:click={() => onSelect(option.id)}>
           <span class="model-copy">
             <strong>{option.label}</strong>
-            {#if option.purpose}<small>{option.purpose}{option.description ? ` · ${option.description}` : ""}</small>{/if}
+            {#if option.purpose || option.description}<small>{[option.purpose, option.description].filter(Boolean).join(" · ")}</small>{/if}
           </span>
           {#if selected === option.id}
             <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11l5.9-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>

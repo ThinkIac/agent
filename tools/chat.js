@@ -1,4 +1,4 @@
-
+// FIX: era './core/agent.js' (inexistente em tools/) → corrigido para '../core/agent.js'
 import { runAgent } from '../core/agent.js'
 import { eventCall } from '../host/agent_host.js'
 
@@ -12,7 +12,7 @@ export async function tool_chat(payload) {
   const { message, session_id = 'default' } = payload
   if (!message) throw new Error('`message` is required')
 
-  
+  // Notifica outros packages (ex: Reflexo) sobre a mensagem recebida
   eventCall('agent:message', { message, sessionId: session_id }).catch(() => {});
 
   return await runAgent(message, session_id)

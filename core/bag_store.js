@@ -8,7 +8,7 @@ try { Database = createRequire(import.meta.url)('better-sqlite3') } catch {}
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const TYPES = new Set(['request', 'tool_started', 'tool_result', 'checkpoint', 'delivery'])
 
-
+// Content is deliberately bounded. Never persist model reasoning or credentials.
 export function sanitizeBagValue(value) {
   return JSON.parse(JSON.stringify(value, (key, item) => {
     if (/password|secret|authorization|cookie|api.?key|token|reasoning|thinking/i.test(key)) return '[REDACTED]'
@@ -28,7 +28,7 @@ function scopeKey(scope) {
 }
 
 function sanitizeEvidence(text) {
-  
+  // Serialized tool objects must still pass through field-level redaction.
   try { return JSON.stringify(sanitizeBagValue(JSON.parse(text))) }
   catch { return sanitizeBagValue(text) }
 }
@@ -104,7 +104,7 @@ class SqliteBagStore {
     const budget = Math.max(0, Math.floor(Number(maxTokens) || 0))
     const items = []; let usedTokens = 0
     for (const row of ranked) {
-      
+      // UTF-8 bytes conservatively bound token use; no silent snippet cutting.
       const tokens = Buffer.byteLength(row.payload) + 64
       if (usedTokens + tokens > budget) continue
       items.push({ revision: row.sequence, type: row.type, payload: JSON.parse(row.payload), at: row.at })

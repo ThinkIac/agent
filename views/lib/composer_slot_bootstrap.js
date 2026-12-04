@@ -1,5 +1,5 @@
-
-
+// Descoberta declarativa do slot acima do composer. Igual a menu/inputbar:
+// pacote declara manifest.composerSlot e o Harness só aceita metadados seguros.
 import { writable } from 'svelte/store'
 import { api } from '../api.js'
 

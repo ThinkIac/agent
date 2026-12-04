@@ -1,9 +1,9 @@
-
-
-
-
-
-
+// Quota e atividade das contas Codex autenticadas nos perfis do Terminal.
+//
+// O coletor usa a superfície pública do próprio Codex (`codex app-server`) e
+// conversa por JSON-RPC. Cada processo recebe HOME/CODEX_HOME do perfil
+// correspondente, então as identidades continuam isoladas. auth.json nunca é
+// aberto, copiado ou enviado para a view.
 import { existsSync } from 'fs'
 import { join } from 'path'
 import { spawn } from 'child_process'
@@ -111,7 +111,7 @@ function readAccount(account) {
           const message = JSON.parse(line)
           if (message.id != null) replies.set(Number(message.id), message)
         } catch {
-          
+          // Logs inesperados em stdout não devem derrubar as outras contas.
         }
       }
       maybeFinish()
@@ -180,7 +180,7 @@ function consumeResetCredit(account) {
           if (message.error) return finish({ ok: false, error: friendlyError(new Error(message.error.message), stderr) })
           return finish({ ok: true, result: message.result || null })
         } catch {
-          
+          // Linhas não-JSON não fazem parte do protocolo e são ignoradas.
         }
       }
     })
