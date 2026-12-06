@@ -1775,7 +1775,7 @@ function schemaInstruction(schema) {
     'sem prosa e sem cercas de código:\n' + JSON.stringify(schema)
 }
 
-export async function callLlmAgent(payload) {
+export async function callLlmAgent(payload, context) {
   /**
    * @register_tool call_llm_agent
    * @description Loop de agente CRU: chama a LLM com exatamente as tools listadas em `tool_names` (sem o catálogo MCP inteiro do Claude Code) e executa as tools que o modelo pedir. Lista vazia = nenhuma tool, só geração de texto. Use quando quiser controlar precisamente o que o agente enxerga — e o quanto custa.
@@ -1788,7 +1788,11 @@ export async function callLlmAgent(payload) {
  * @param {object?} output_schema - JSON Schema da resposta final. Quando presente, o retorno traz `output` já parseado e validado (mesmo contrato do runAgentTask do lógos).
    * @param {object[]?} tool_bindings - Bindings compilados pelo Flow. Campos fixos não são mostrados ao modelo e prevalecem na execução.
    */
-  return runLlmAgent(payload)
+  // Identidade vem do CONTEXTO do transporte (bus ctx / sessão MCP), nunca
+  // dos args: os args podem ser controlados pelo modelo e não podem assumir
+  // a política de outra sessão (ver mcp_context.js). Quem chama por
+  // dispatchEvent('tool:call') passa a sessão no 3º argumento.
+  return runLlmAgent({ ...payload, sessionId: context?.sessionId ?? null })
 }
 
 export async function runLlmAgent(payload, internal = null) {
@@ -1801,6 +1805,7 @@ export async function runLlmAgent(payload, internal = null) {
     max_steps = AGENT_MAX_STEPS,
     output_schema = null,
     tool_bindings = [],
+    sessionId = null,
   } = payload ?? {}
 
   if (!prompt) throw new Error('`prompt` é obrigatório')
@@ -1867,7 +1872,7 @@ export async function runLlmAgent(payload, internal = null) {
       ...parent,
       flowContext: { ...(parent.flowContext || {}), toolBindingNodeId: binding?.id || null },
       authorize: () => parent.authorize?.({ name, input: args, nested: true, toolBindingNodeId: binding?.id || null }),
-    } : { sessionId: null })
+    } : { sessionId })
     trace.push({ step, tool: name, bindingId: binding?.id || undefined, aiArgNames: Object.keys(rawArgs || {}), fixedArgNames: binding?.fixedArgNames || [] })
     return result
   }
