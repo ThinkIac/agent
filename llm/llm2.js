@@ -593,6 +593,16 @@ export async function callLLMStream({
       let chunk
       try { chunk = JSON.parse(data) } catch { continue }
 
+      if (chunk?.error) {
+        const message = typeof chunk.error === 'string'
+          ? chunk.error
+          : chunk.error.message || 'O provider encerrou o stream com erro.'
+        const error = new Error(message)
+        error.code = chunk.error.code || chunk.error.type || 'stream_error'
+        void reader.cancel().catch(() => {})
+        throw error
+      }
+
       if (chunk.usage) streamUsage = chunk.usage
       if (chunk.choices?.[0]?.finish_reason) streamFinishReason = chunk.choices[0].finish_reason
       onChunk?.(chunk)

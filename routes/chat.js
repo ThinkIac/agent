@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { runAgent, activeSessions } from "../core/agent.js"
 import { hasPendingQuestion, resolvePendingQuestion, cancelPendingQuestion } from "../core/pending_questions.js"
 import { cancelSessionPermissions } from '../core/pending_permissions.js'
@@ -9,7 +10,7 @@ import { resetTurnUsage, getTurnUsage } from '../core/turn_usage.js'
 import { thinkingTitlesFor, STATIC_TITLES } from '../core/thinking_titles.js'
 import { normalizeMessageMetadata } from '../core/message_metadata.js'
 import { createChatEventState } from '../core/chat_event_state.js'
-import { getSessionWorkspace } from '../memory/session.js'
+import { getSessionWorkspace, pushMessageAsync, getMessages } from '../memory/session.js'
 import { createWorkspaceResolver, resolveWorkspaceSelection, workspaceRootsFromModule } from '../core/workspace.js'
 import { createGovernanceResumeCoordinator } from '../core/governance_resume.js'
 import { hasApprovedAction, approvedContinuation } from '../../cognitive-governance/service.js'
@@ -26,6 +27,7 @@ const activeStreamControllers = new Map()
 // eventos após o último `commit` são exatamente o estado parcial não-persistido
 // — é isso que o reconnect replaya sem duplicar conteúdo.
 const eventState = createChatEventState()
+const submissionChains = new Map()
 const cleanupTimers = new Map()    // sessionId → setTimeout ref (limpeza pós-turno)
 
 const CLEANUP_DELAY_MS = 60_000   // 1 min após término mantém buffer para reconexão tardia
@@ -99,8 +101,8 @@ function notifyWebResponse(subject, sessionId, terminal, response) {
   })).catch(() => {})
 }
 
-function emitDone(sessionId, response, subject) {
-  const data = { response, session_id: sessionId, usage: getTurnUsage(sessionId), timestamp: new Date().toISOString() }
+function emitDone(sessionId, response, subject, { cancelled = false } = {}) {
+  const data = { response, session_id: sessionId, usage: getTurnUsage(sessionId), ...(cancelled && { cancelled }), timestamp: new Date().toISOString() }
   const terminal = emit(sessionId, 'done', data)
   if (terminal) {
     eventCall('agent:response-published', {
@@ -150,7 +152,7 @@ async function resumeApprovedGovernanceAction(session_id) {
       else if (progress.type === 'reasoning') emit(session_id, 'reasoning', { text: progress.text, session_id })
       else if (progress.type === 'commit') emit(session_id, 'commit', {})
       else emit(session_id, 'step', { label: progress.label ?? 'Resuming approved action…', reasoning: progress.reasoning ?? null })
-    }, presenceController?.signal || null, { resume: true, ...continuation })
+    }, presenceController?.signal || null, { resume: true, ...continuation, turnId: epoch })
     emitDone(session_id, response)
   } catch (error) {
     emit(session_id, 'error', { error: 'Could not resume the approved action. The decision remains recorded; try again from the session.' })
@@ -197,7 +199,13 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
   const workspace = await resolveWorkspaceSelection(workspaceResolver, getSessionWorkspace(session_id))
   const messageMetadata = {
     ...normalizeMessageMetadata(metadata),
+    messageId: metadata.messageId || randomUUID(),
     ...(workspace ? { workspace } : {}),
+  }
+  // Confirm input only after the checkpoint succeeds. Direct runAgent callers
+  // retain its early-checkpoint fallback; this HTTP runner reuses the same id.
+  if (!getMessages(session_id).some(item => item.id === messageMetadata.messageId)) {
+    await pushMessageAsync(session_id, { role: 'user', content: message, metadata: messageMetadata, id: messageMetadata.messageId })
   }
   // Cada turno tem identidade própria; seq é local ao epoch.
   const epoch = beginEventCycle(session_id)
@@ -213,7 +221,7 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
   eventCall('agent:message', { message, sessionId: session_id }).catch(() => { })
 
   emit(session_id, 'start', { session_id, message })
-  emit(session_id, 'user_message', { text: message, metadata: messageMetadata })
+  emit(session_id, 'user_message', { text: message, metadata: messageMetadata, messageId: messageMetadata.messageId })
   chatBus.notifySessionsUpdated('turn_start', session_id)
 
   const abortController = new AbortController()
@@ -264,7 +272,7 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
         } else if (progress.type === 'commit') {
           emit(session_id, 'commit', {})
         } else if (progress.type === 'user_message') {
-          emit(session_id, 'user_message', { text: progress.text })
+          emit(session_id, 'user_message', { text: progress.text, metadata: progress.metadata, messageId: progress.messageId })
         } else {
           emit(session_id, 'step', {
             label: progress.label ?? '',
@@ -275,10 +283,11 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
         }
       }, abortController.signal, {
         messageMetadata,
+        turnId: epoch,
         persistUserMessageEarly: true,
-        reuseLastUserMessage: retry,
+        reuseLastUserMessage: true,
         cwd: workspace?.path,
-        onInputTrace: ({ text, inputTrace }) => emit(session_id, 'input_trace', { text, inputTrace }),
+        onInputTrace: ({ text, inputTrace }) => emit(session_id, 'input_trace', { text, inputTrace, messageId: messageMetadata.messageId }),
       })
 
       emitDone(session_id, response, subject)
@@ -286,57 +295,82 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
       if (watchdog.state.timedOut) {
         emit(session_id, 'timeout', { session_id, retryable: true })
       } else if (e.name === 'AbortError' || abortController.signal.aborted) {
-        emitDone(session_id, '*Geração interrompida.*')
+        emitDone(session_id, '*Geração interrompida.*', null, { cancelled: true })
       } else {
         console.log(e)
         emit(session_id, 'error', { error: e.message })
       }
     } finally {
       watchdog.stop()
-      activeStreamControllers.delete(session_id)
+      if (activeStreamControllers.get(session_id) === abortController) activeStreamControllers.delete(session_id)
       chatBus.notifySessionsUpdated('turn_end', session_id)
 
-      // Mensagens que chegaram tarde demais para o loop iniciam o próximo turno
-      if (queue.size(session_id) > 0 && !hasPendingQuestion(session_id)) {
-        const msgs = queue.drain(session_id)
-        const next = msgs[0]
-        const nextSubject = next?.subject
-        await startTurn(
-          session_id,
-          msgs.map(item => typeof item === 'string' ? item : item.message).join('\n\n'),
-          typeof next === 'string' ? {} : next.metadata,
-          { subject: msgs.every(item => item?.subject === nextSubject) ? nextSubject : null },
-        )
-      } else {
-        // Mantém buffer por CLEANUP_DELAY_MS após término (reconexão pós-término)
-        const timer = setTimeout(() => {
-          eventState.remove(session_id, epoch)
-          cleanupTimers.delete(session_id)
-        }, CLEANUP_DELAY_MS)
-        cleanupTimers.set(session_id, timer)
-      }
+      // A send may still be checkpointing input while the model finishes.
+      await serializeSubmission(session_id, async () => {
+        if (activeSessions.has(session_id)) return
+        // Mensagens que chegaram tarde demais para o loop iniciam o próximo turno
+        if (queue.size(session_id) > 0 && !hasPendingQuestion(session_id)) {
+          const msgs = queue.drain(session_id)
+          const next = msgs[0]
+          for (const item of msgs.slice(1)) queue.enqueue(session_id, item)
+          await startTurn(session_id, typeof next === 'string' ? next : next.message,
+            typeof next === 'string' ? {} : { ...next.metadata, persisted: next.persisted },
+            { subject: next?.subject })
+        } else {
+          // Mantém buffer por CLEANUP_DELAY_MS após término (reconexão pós-término)
+          const timer = setTimeout(() => {
+            eventState.remove(session_id, epoch)
+            cleanupTimers.delete(session_id)
+          }, CLEANUP_DELAY_MS)
+          cleanupTimers.set(session_id, timer)
+        }
+      })
     }
   })()
 }
 
-export async function submitChatMessage({ message, session_id = 'default', metadata = {}, retry = false } = {}, { subject = null } = {}) {
+export async function submitChatMessage(input = {}, options = {}) {
+  return serializeSubmission(input.session_id ?? 'default', () => submitChatMessageSerial(input, options))
+}
+
+async function serializeSubmission(sid, callback) {
+  const previous = submissionChains.get(sid) ?? Promise.resolve()
+  const operation = previous.catch(() => {}).then(callback)
+  submissionChains.set(sid, operation)
+  try { return await operation }
+  finally { if (submissionChains.get(sid) === operation) submissionChains.delete(sid) }
+}
+
+async function submitChatMessageSerial({ message, session_id = 'default', metadata = {}, retry = false } = {}, { subject = null } = {}) {
   if (!message) {
     return { error: '`message` is required', status: 400 }
+  }
+
+  metadata = normalizeMessageMetadata(metadata)
+  const lastUser = getMessages(session_id).findLast(item => item.role === 'user')
+  if (retry && lastUser?.content === message) metadata.messageId = lastUser.metadata?.messageId ?? lastUser.id
+  metadata.messageId ||= randomUUID()
+  if (!retry && getMessages(session_id).some(item => item.role === 'user' && item.id === metadata.messageId)) {
+    return { accepted: true, duplicate: true, session_id }
   }
 
   // Sessão com pergunta de ask_user pendente — essa mensagem é a resposta,
   // não um novo turno (mesma semântica do antigo chat/stream).
   if (hasPendingQuestion(session_id)) {
+    const cycle = eventState.current(session_id)
+    await pushMessageAsync(session_id, { role: 'user', content: message, metadata, id: metadata.messageId })
+    emit(session_id, 'user_message', { text: message, metadata, messageId: metadata.messageId })
     resolvePendingQuestion(session_id, message)
-    return { accepted: true, forwarded: true, session_id }
+    return { accepted: true, forwarded: true, session_id, busyEpoch: cycle?.terminal ? null : cycle?.epoch }
   }
 
   // Sessão ocupada: enfileira em vez de rejeitar (input não-bloqueante).
   // O agentLoop drena a fila no início da próxima iteração.
   if (activeSessions.has(session_id)) {
-    const position = queue.enqueue(session_id, { message, metadata: normalizeMessageMetadata(metadata), subject })
-    emit(session_id, 'queued', { text: message, position })
-    return { queued: true, position, session_id }
+    await pushMessageAsync(session_id, { role: 'user', content: message, metadata, id: metadata.messageId })
+    const position = queue.enqueue(session_id, { message, metadata, subject, persisted: true })
+    const event = emit(session_id, 'queued', { text: message, metadata, messageId: metadata.messageId, position })
+    return { queued: true, position, session_id, busyEpoch: event?.epoch }
   }
 
   await startTurn(session_id, message, metadata, { retry: retry === true, subject })
@@ -373,7 +407,7 @@ export async function chatStream(req, res) {
   // e routes/engineer.js) — essa mensagem é a resposta, não um novo turno do
   // agente. Curto-circuita antes de tudo (SSE, activeSessions etc.).
   if (hasPendingQuestion(session_id)) {
-    resolvePendingQuestion(session_id, message)
+    await submitChatMessage({ message, session_id, metadata: req.body?.metadata })
     res.setHeader('Content-Type', 'text/event-stream')
     res.setHeader('Cache-Control', 'no-cache')
     res.setHeader('Connection', 'keep-alive')
@@ -481,6 +515,7 @@ export async function chatStream(req, res) {
         })
       }
     }, abortController.signal, {
+      turnId: epoch,
       persistUserMessageEarly: true,
       reuseLastUserMessage: retry === true,
     })
@@ -495,7 +530,7 @@ export async function chatStream(req, res) {
       send('timeout', { session_id, retryable: true })
     } else if (e.name === 'AbortError' || abortController.signal.aborted) {
       const response = '*Geração interrompida.*'
-      const terminal = send('done', { response, session_id, usage: getTurnUsage(session_id) })
+      const terminal = send('done', { response, session_id, usage: getTurnUsage(session_id), cancelled: true })
       if (terminal) eventCall('agent:response-published', {
         response, sessionId: session_id, epoch: terminal.epoch, seq: terminal.id,
       }).catch(() => {})

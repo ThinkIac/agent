@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const inputBarPath = new URL("../../shell/views/InputBar.svelte", import.meta.url);
-const registryPath = new URL("../../shell/views/lib/inputbar_bootstrap.js", import.meta.url);
+const inputBarPath = new URL("../views/InputBar2.svelte", import.meta.url);
+const registryPath = new URL("../views/lib/inputbar_bootstrap.js", import.meta.url);
 const governanceManifestPath = new URL("../../cognitive-governance/package.json", import.meta.url);
 const governanceViewPath = new URL("../../cognitive-governance/views/Approval.svelte", import.meta.url);
 
@@ -18,6 +18,31 @@ test("InputBar v3 exposes three highlights and visibility tabs", async () => {
   assert.match(inputBar, /Active \(\{activeActions\.length\}\)/);
   assert.match(inputBar, /Inactive \(\{inactiveActions\.length\}\)/);
   assert.doesNotMatch(inputBar, /on bar/);
+});
+
+test("normaliza uma contribuição de InputBar sem depender do pacote de origem", async () => {
+  const [{ normalizePackageInputBarEntry }, inputBar] = await Promise.all([
+    import("../views/lib/inputbar_bootstrap.js"),
+    readFile(inputBarPath, "utf8"),
+  ]);
+  const entry = normalizePackageInputBarEntry({
+    packageName: "projects",
+    name: "Projects",
+    url: "/view/projects/ProjectSelector",
+    inputbar: {
+      id: "projects", kind: "state", label: "Project",
+      hint: "Project context for this session", view: "ProjectSelector",
+    },
+  });
+
+  assert.deepEqual(entry, {
+    id: "pkg:projects", kind: "state", label: "Project",
+    icon: null, iconSvg: null, iconDark: null, iconDarkSvg: null,
+    hint: "Project context for this session",
+    url: "/view/projects/ProjectSelector",
+    event: null, command: null, defaultHidden: false, kindSource: "package",
+  });
+  assert.doesNotMatch(inputBar, /ProjectSelector|projectsAvailable|fetchProject|selectProject|project-row/);
 });
 
 test("Cognitive governance owns the approval state view", async () => {

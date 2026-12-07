@@ -185,3 +185,27 @@ test('skill ativa transporta somente as tools declaradas como requisito do turno
   assert.deepEqual(result.requiredTools, ['create_artifact'])
   assert.deepEqual(result.sources[0].tools, ['create_artifact'])
 })
+
+test('skill exclusiva da default entra sem classificador e é inelegível em outras sessões', async () => {
+  const { composeSkills } = await import('../core/skills.js')
+  const { readAgentFile } = await import('../../specialists/lib/discovery.js')
+  const minimous = readAgentFile('minimous')
+  assert.ok(minimous)
+  const calls = []
+  const options = {
+    discover: () => [minimous],
+    protectedNames: ['Minimous'],
+    cache: new Map(),
+    mode: 'off',
+    dispatch: async event => { calls.push(event) },
+  }
+
+  const primary = await composeSkills('default', 'olá', options)
+  assert.match(primary.block, /### Minimous/)
+  assert.equal(primary.sources[0].activation, 'pinned')
+  assert.ok(primary.requiredTools.includes('call_llm_agent'))
+
+  const branch = await composeSkills('work-session', 'Minimous', options)
+  assert.deepEqual(branch, { block: '', sources: [], requiredTools: [] })
+  assert.ok(!calls.includes('llm:call'))
+})

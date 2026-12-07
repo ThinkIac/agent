@@ -15,6 +15,7 @@ const screenshotDirectory = process.env.CHAT_SESSIONS_SCREENSHOT_DIR;
 
 const implementations = [
   ['shell', path.join(packages, 'shell/views/ChatSessionsCompact.svelte')],
+  ['agent', path.join(packages, 'agent/views/ChatSessionsCompact.svelte')],
 ];
 
 for (const [surface, componentPath] of implementations) {

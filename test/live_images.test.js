@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { renderMarkdown } from "../../shell/views/lib/markdown.js";
-import { enhanceLiveImages } from "../../shell/views/lib/live_images.js";
+import { renderMarkdown } from "../views/lib/markdown.js";
+import { enhanceLiveImages } from "../views/lib/live_images.js";
 
 test("marca somente a imagem gerada com o titulo reservado viva", () => {
     const live = renderMarkdown('![imagem](/generated.webp "viva")');

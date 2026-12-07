@@ -2,20 +2,24 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const [home, sessions] = await Promise.all([
-    readFile(new URL("../../shell/views/Index.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../views/Home.svelte", import.meta.url), "utf8"),
     readFile(new URL("../routes/sessions.js", import.meta.url), "utf8"),
 ]);
 
 // A resposta de uma sessão que deixou de estar ativa não pode sobrescrever o
 // chat atualmente aberto; o histórico completo é solicitado para reabrir um
 // chat sem perder as mensagens mais antigas.
-assert.match(home, /createSessionActivationGuard\(\)/);
-assert.match(home, /sessionActivation\.isCurrent/);
-assert.match(home, /historyPath\(sid, true\)/);
+assert.match(home, /let sessionActivation = 0;/);
+assert.match(home, /const activation = \+\+sessionActivation;/);
+assert.match(home, /if \(activation !== sessionActivation \|\| sessionId !== sid\) return;/);
+assert.match(home, /function historyPath\(sid\).*limit=all/s);
+assert.match(home, /api\(historyPath\(sid\), "GET"\)/);
+assert.match(home, /activateSession\(newId, newHistory\)/);
+assert.match(home, /const data = prefetchedHistory \?\? await api\(historyPath\(sid\), "GET"\)/);
 
 // Uma resposta vazia não é confiável como cache: a próxima abertura deve
 // tentar reidratar do servidor novamente.
-assert.match(home, /if \(loadedHistory\.length > 0\) sessionCache\[sid\] = loadedHistory;/);
+assert.match(home, /if \(history\.length > 0\) sessionCache\[sid\] = history;/);
 assert.match(home, /else delete sessionCache\[sid\];/);
 
 // A reconciliação troca o snapshot de forma atômica: uma leitura vazia

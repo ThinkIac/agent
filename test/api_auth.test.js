@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { api as agentApi } from '../../shell/views/api.js';
+import { api as agentApi } from '../views/api.js';
 import { api as desktopApi } from '../../desktop/views/lib/api.js';
 import { api as shellApi } from '../../shell/views/api.js';
 

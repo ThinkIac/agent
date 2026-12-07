@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const inputBarPath = new URL("../../shell/views/InputBar.svelte", import.meta.url);
-const homePath = new URL("../../shell/views/Index.svelte", import.meta.url);
+const inputBarPath = new URL("../views/InputBar2.svelte", import.meta.url);
+const homePath = new URL("../views/Home.svelte", import.meta.url);
 
 test("InputBar2 exposes an explicit one-time location consent card", async () => {
   const source = await readFile(inputBarPath, "utf8");
@@ -45,5 +45,6 @@ test("InputBar2 supports Flutter and web geolocation without persisting coordina
 test("Home sends temporal and one-time location metadata to chat", async () => {
   const source = await readFile(homePath, "utf8");
 
-  assert.match(source, /metadata:\s*detail\?\.metadata/);
+  assert.match(source, /const outgoingMetadata = \{ \.\.\.detail\?\.metadata, messageId: outgoingId \}/);
+  assert.match(source, /metadata:\s*outgoingMetadata/);
 });

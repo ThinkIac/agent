@@ -21,6 +21,7 @@ export function normalizeMessageMetadata(input = {}, now = new Date()) {
   const timestamp = Number.isNaN(parsedTimestamp.getTime()) ? receivedAt : parsedTimestamp.toISOString()
   const timezone = validTimezone(input?.timezone) ? input.timezone : FALLBACK_TIMEZONE
   const metadata = { timestamp, timezone, receivedAt }
+  if (typeof input?.messageId === 'string' && /^[A-Za-z0-9:_-]{1,200}$/.test(input.messageId)) metadata.messageId = input.messageId
   if (input?.input_mode === 'audio') metadata.input_mode = 'audio'
 
   const latitude = finiteInRange(input?.location?.latitude, -90, 90)

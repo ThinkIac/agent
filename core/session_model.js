@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -11,15 +12,25 @@ function load() {
   return cache
 }
 
-function save() {
-  try { mkdirSync(dirname(FILE), { recursive: true }); writeFileSync(FILE, JSON.stringify(cache, null, 2), 'utf8') } catch {}
+function save(next) {
+  const temporary = `${FILE}.${randomUUID()}.tmp`
+  try {
+    mkdirSync(dirname(FILE), { recursive: true })
+    writeFileSync(temporary, JSON.stringify(next, null, 2), 'utf8')
+    renameSync(temporary, FILE)
+  } catch (error) {
+    try { unlinkSync(temporary) } catch {}
+    throw error
+  }
 }
 
 export function getModelOverride(sessionId) { return load()[sessionId] ?? null }
 export function setModelOverride(sessionId, model) {
   if (!sessionId) throw new Error('sessionId é obrigatório')
-  if (model && model !== 'auto') load()[sessionId] = String(model)
-  else delete load()[sessionId]
-  save()
+  const next = { ...load() }
+  if (model && model !== 'auto') next[sessionId] = String(model)
+  else delete next[sessionId]
+  save(next)
+  cache = next
   return getModelOverride(sessionId)
 }

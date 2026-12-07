@@ -37,7 +37,7 @@ test("o contrato ativo usa think:theme e conserva a migração de preferência l
         assert.match(source, /LEGACY_THEME_KEY/);
         assert.match(source, /localStorage\.setItem\((?:THEME_KEY|KEY),/);
     }
-    assert.match(agentTheme, /shell\/views\/theme\.js/);
+    assert.match(agentTheme, /think:theme-changed/);
     assert.match(shellTheme, /think:theme-changed/);
     assert.match(desktopTheme, /think:theme-changed/);
 });

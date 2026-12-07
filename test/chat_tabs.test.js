@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { closeAllChatTabs, closeChatTab } from "../../shell/views/lib/chat_tabs.js";
+import { closeAllChatTabs, closeChatTab } from "../views/lib/chat_tabs.js";
 
 const base = {
     tabs: [
@@ -75,10 +75,10 @@ assert.deepEqual(closeAllChatTabs({
 });
 
 const [compact, menuList, sidebar, home] = await Promise.all([
-    readFile(new URL("../../shell/views/ChatSessionsCompact.svelte", import.meta.url), "utf8"),
-    readFile(new URL("../../shell/views/MenuList.svelte", import.meta.url), "utf8"),
-    readFile(new URL("../../shell/views/Sidebar.svelte", import.meta.url), "utf8"),
-    readFile(new URL("../../shell/views/Index.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../views/ChatSessionsCompact.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../views/MenuList.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../views/Sidebar.svelte", import.meta.url), "utf8"),
+    readFile(new URL("../views/Home.svelte", import.meta.url), "utf8"),
 ]);
 
 assert.doesNotMatch(compact, /chatTabs\.length > 1/);
@@ -89,6 +89,12 @@ assert.doesNotMatch(compact, /csc-pulse/);
 assert.match(menuList, /aria-label="Fechar conversas prontas"/);
 assert.match(menuList, /disabled=\{chatTabs\.length === 0\}/);
 assert.match(sidebar, /closeAllChats/);
+assert.match(sidebar, /import \{ createEventDispatcher, tick \} from "svelte"/);
+assert.match(sidebar, /const openedMobilePanel = isMobile && mobilePanel && mobilePanel !== previousMobilePanel/);
+assert.match(sidebar, /if \(scrollEl\) scrollEl\.scrollTop = 0/);
+assert.match(sidebar, /bind:this=\{leftScrollEl\}/);
+assert.match(sidebar, /bind:this=\{rightScrollEl\}/);
+assert.match(sidebar, /bind:this=\{desktopScrollEl\}/);
 assert.match(home, /on:closeAllChats=\{handleCloseAllChats\}/);
 
 console.log("chat tabs: ok");
