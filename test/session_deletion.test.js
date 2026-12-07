@@ -23,7 +23,7 @@ async function fixture(t) {
     await mkdir(join(root, file, '..'), { recursive: true })
     await writeFile(join(root, file), source)
   }
-  for (const file of ['routes/sessions.js', 'memory/session.js', 'memory/session-writer.js']) {
+  for (const file of ['routes/sessions.js', 'memory/session.js', 'memory/session-writer.js', 'core/runtime_execution_context.js']) {
     await mkdir(join(agent, file, '..'), { recursive: true })
     await copyFile(new URL('../' + file, import.meta.url), join(agent, file))
   }
@@ -78,4 +78,29 @@ test('limpar o histórico mantém a sessão disponível para o próximo turno', 
   await memory.pushMessageAsync(id, { role: 'user', content: 'novo' })
   const history = await routes.getHistory({ params: { sessionId: id }, query: {} })
   assert.deepEqual(history.map(message => message.content), ['novo'])
+})
+
+test('mensagens antigas de fila são recuperadas com texto e identidade', async t => {
+  const { directory, memory } = await fixture(t)
+  await writeFile(join(directory, 'legacy-queue.json'), JSON.stringify({ messages: [
+    { role: 'user', content: { message: 'sim', metadata: { messageId: 'legacy-input' } } },
+  ] }))
+  const message = memory.getMessages('legacy-queue')[0]
+  assert.equal(message.content, 'sim')
+  assert.equal(message.id, 'legacy-input')
+  assert.equal(message.metadata.messageId, 'legacy-input')
+})
+
+test('persistência mantém a identidade do turno e desfaz mensagem cujo checkpoint falhou', async t => {
+  const { directory, memory } = await fixture(t)
+  const context = await import(pathToFileURL(join(directory, '../core/runtime_execution_context.js')).href)
+  await context.withRuntimeExecutionContext({ sessionId: 'turn-id', turnId: 't1' }, () =>
+    memory.pushMessageAsync('turn-id', { role: 'assistant', content: 'resposta' }))
+  const persisted = JSON.parse(await readFile(join(directory, 'turn-id.json'), 'utf8'))
+  assert.equal(persisted.messages[0].turnId, 't1')
+  assert.ok(persisted.messages[0].id)
+  const { SessionWriter } = await import(pathToFileURL(join(directory, '../memory/session-writer.js')).href)
+  t.mock.method(SessionWriter.prototype, 'write', async () => { throw Error('disk full') })
+  await assert.rejects(memory.pushMessageAsync('failed-input', { role: 'user', content: 'não confirmado' }), /disk full/)
+  assert.deepEqual(memory.getMessages('failed-input'), [])
 })

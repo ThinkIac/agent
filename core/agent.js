@@ -5,6 +5,7 @@ import { observedSource, sourceStatus } from '../../agent-evidence/sources.js'
 import { serializeToolResult } from '../llm/tool_results.js'
 import { createSpecialistActivation, specialistAppendix, specialistEvidencePrompt } from './specialist_activation.js'
 import { prepareBotContext } from './bot_activation.js'
+import { createReactSupervisor } from './react_supervisor.js'
 import { specialistActivationSettings } from '../../specialists/lib/activation.js'
 import { readEvidence, captureToolResult } from './bag_evidence.js'
 import { compactBagReads, compactArchivedReads, compactHistoryToBudget, refreshOperationalBag } from './bag_context.js'
@@ -40,7 +41,7 @@ import {
   getPendingReset, clearPendingReset, executeReset
 } from './builtin_tools.js'
 import { listToolSchemas, invokeTool } from './registry.js'
-import { withRuntimeExecutionContext } from './runtime_execution_context.js'
+import { withRuntimeExecutionContext, getRuntimeExecutionContext } from './runtime_execution_context.js'
 import { getMaxIterations, getConfig } from '../utils/config.js'
 import { sendProactive } from '../channels/channels.js'
 import { getSchedulerConfig } from '../utils/config.js'
@@ -54,7 +55,7 @@ import { getMetacore } from './metacore.js'
 import { discoverRuntimeTools, getRuntimeCatalog, discoverRuntimeContexts, invokeRuntimeTool } from './runtime_bridge.js'
 import { resolveProvider } from '../llm/provider.js'
 import { getFactsText } from '../../memory/lib/graph.js'
-import { drain as drainQueue } from './message_queue.js'
+import { drain as drainQueue, size as queuedMessageCount } from './message_queue.js'
 import { eventCall as $, getHostProxy } from '../host/agent_host.js'
 import { callDeclaredModel } from '../llm/declared_model.js'
 import inflectPkg from 'inflect'
@@ -1217,7 +1218,7 @@ async function generateMediaTurn(prompt, modality, sessionId, onProgress) {
 }
 
 export async function runAgent(message, sessionId = 'default', onProgress = null, abortSignal = null, opts = {}) {
-  return withRuntimeExecutionContext({ sessionId, signal: abortSignal }, () => runAgentTurn(message, sessionId, onProgress, abortSignal, opts))
+  return withRuntimeExecutionContext({ sessionId, signal: abortSignal, turnId: opts.turnId }, () => runAgentTurn(message, sessionId, onProgress, abortSignal, opts))
 }
 
 async function runAgentTurn(message, sessionId = 'default', onProgress = null, abortSignal = null, opts = {}) {
@@ -1249,10 +1250,10 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
     // o último pedido junto com o contexto que o acompanhava.
     const sessionMessages = getMessages(sessionId)
     const matchingUserIndex = opts.reuseLastUserMessage === true
-      ? [...sessionMessages].findLastIndex(item => item?.role === 'user' && item.content === message)
+      ? [...sessionMessages].findLastIndex(item => item?.role === 'user' && (opts.messageMetadata?.messageId ? (item.id ?? item.metadata?.messageId) === opts.messageMetadata.messageId : item.content === message))
       : -1
     reusedUserMessage = matchingUserIndex >= 0
-      && !sessionMessages.slice(matchingUserIndex + 1).some(item => item?.role === 'user')
+      && (opts.messageMetadata?.messageId || !sessionMessages.slice(matchingUserIndex + 1).some(item => item?.role === 'user'))
     earlyUserMessage = !opts.resume && !reusedUserMessage && opts.persistUserMessageEarly === true
     if (earlyUserMessage) {
       await pushMessage(sessionId, {
@@ -1667,6 +1668,34 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
   const metacore = getMetacore()
   const turnOutcomes = []
   const reactiveOutcomes = []
+  const supervisor = createReactSupervisor({
+    config: privacyForSession(sessionId) ? { agent: { supervisor: { enabled: false } } } : getConfig(), runId: durableRunId || execution.turnId || randomUUID(), sessionId,
+    initialState: evidenceRun?.supervisor,
+    signal: abortSignal,
+    respond: async text => {
+      checkAborted()
+      if (queuedMessageCount(sessionId)) throw new Error('superseded_user_message')
+      await sendDuringTurn(sessionId, text, abortSignal)
+    },
+    save: state => { if (durableRunId) durableRuns.update(durableRunId, run => ({ ...run, supervisor: state })) },
+    emit: entry => { void $('agent:supervisor', { sessionId, runId: durableRunId, ...entry }).catch(() => {}) },
+    invoke: async ({ system: supervisorSystem, context, model, signal }) => {
+      // Direct API only: CLI providers may execute native tools even with tools:[].
+      const response = await callLLM({
+        system: supervisorSystem,
+        messages: [{ role: 'user', content: JSON.stringify(context) }],
+        tools: [], strictTools: true, cliOpts: { requireGovernedTools: true },
+        requirements: { requires: { modalities: ['text:input'] }, ...((execution.model || model) ? { override: execution.model || model } : {}) },
+        abortSignal: signal,
+      })
+      const text = parseResponse(response).text
+      return String(text || '').trim().replace(/^```(?:json)?\s*|\s*```$/g, '')
+    },
+  })
+  if (!evidenceRun?.supervisor) {
+    const request = evidenceRun?.message || getMessages(sessionId).findLast(message => message.role === 'user' && !message.agentEvidenceInternal)?.content
+    if (typeof request === 'string') supervisor.user(request)
+  }
   const skillRecomposition = { calls: 0, lastCallIteration: -Infinity, lastOutcomeCount: 0 }
   const turnContext = createTurnContext({ runId: durableRunId, sessionId, turnId: execution.turnId })
   const outcomeEvaluator = new OutcomeEvaluator()
@@ -1805,7 +1834,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
   }
 
   async function executeToolCall(tc, { preapproved = false } = {}) {
-    return withRuntimeExecutionContext({ sessionId, signal: abortSignal }, () => executeToolCallInTurn(tc, { preapproved }))
+    return withRuntimeExecutionContext({ ...getRuntimeExecutionContext(), sessionId, signal: abortSignal }, () => executeToolCallInTurn(tc, { preapproved }))
   }
 
   async function executeToolCallInTurn(tc, { preapproved = false } = {}) {
@@ -1892,6 +1921,7 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     const is_error = !outcome.ok
     turnOutcomes.push(outcome)
     reactiveOutcomes.push({ tool: tc.name, status: outcome.ok ? 'success' : 'error', errorCategory: outcome.error?.category || null, iteration: iterations })
+    supervisor.tool({ name: tc.name, input: tc.input, ok: outcome.ok, category: outcome.error?.category })
     result = legacyToolResult(outcome)
     const archivedResult = getConfig()?.bag?.capture === true ? captureToolResult(result, 1024 * 1024) : { coverage: 'unknown' }
     const bagReceipt = ![BAG_TOOL_SCHEMA.name, BAG_CHECKPOINT_SCHEMA.name].includes(tc.name) ? recordBagEvent(getConfig(), durableRuns.get(durableRunId), { key: `${durableRunId}:${tc.id}:result`, type: 'tool_result',
@@ -1977,8 +2007,11 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     // confirma para a UI que a mensagem saiu da fila.
     const queuedMessages = drainQueue(sessionId)
     for (const queued of queuedMessages) {
-      await pushMessage(sessionId, { role: 'user', content: queued })
-      if (onProgress) onProgress({ type: 'user_message', text: queued })
+      const text = typeof queued === 'string' ? queued : queued.message
+      const metadata = normalizeMessageMetadata(queued?.metadata)
+      if (!queued?.persisted) await pushMessage(sessionId, { role: 'user', content: text, metadata })
+      supervisor.user(text)
+      if (onProgress) onProgress({ type: 'user_message', text, metadata, messageId: metadata.messageId })
     }
     // ─── ReAct Recursivo: Metacore check ─────────────────────────────────
     metacore.checkPatterns(sessionId);
@@ -2160,6 +2193,12 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
 
     // Só reconstrói o system prompt na 1ª iteração
     let currentSystem = refreshOperationalBag(system, operationalBagPrompt(getConfig(), durableRuns.get(durableRunId)));
+    await supervisor.review({ iteration: iterations, objective: evidenceRun?.message || getMessages(sessionId).findLast(message => message.role === 'user' && !message.agentEvidenceInternal)?.content,
+      newInstruction: queuedMessages.length > 0 })
+    checkAborted()
+    if (queuedMessageCount(sessionId) && iterations + 1 < maxIterations) { iterations++; continue }
+    const supervision = supervisor.context(iterations)
+    if (supervision) providerMessages = [...providerMessages, { role: 'user', content: supervision }]
     if (evidenceOffered && evidenceActive()) {
       try {
         const recent = rawMsgs.filter(message => ['user', 'assistant'].includes(message.role)).slice(-5)
@@ -2398,6 +2437,14 @@ async function agentLoop(system, sessionId, onProgress = null, abortSignal = nul
     // result. `tool_calls` is the authoritative continuation signal here.
     if (parsed.tool_calls.length === 0) {
       let finalText = (parsed.text ?? '').trim();
+      const reconsider = await supervisor.review({ iteration: iterations,
+        objective: evidenceRun?.message || turnIntent, finalText })
+      checkAborted()
+      if ((reconsider || queuedMessageCount(sessionId)) && iterations + 1 < maxIterations) {
+        // Keep the rejected draft out of chat; guidance is projected next iteration.
+        iterations++
+        continue
+      }
 
       // Um provider pode ignorar a instrução de recuperação e responder só
       // "já"/"feito" depois de uma tool cujo resultado foi perdido. Não

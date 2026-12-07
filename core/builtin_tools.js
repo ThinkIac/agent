@@ -285,7 +285,7 @@ export const BUILTIN_SCHEMAS = [
 
   {
     name: 'list_runtime_tools',
-    description: 'Descobre tools do Runtime. Use uma busca específica quando faltar capacidade; retorna somente resultados relevantes.',
+    description: 'Descobre tools do Runtime por pacote ou termo. Em uma busca bem-sucedida, total conta os resultados desse filtro. cache_valid informa a validade do cache compartilhado.',
     input_schema: { type: 'object', properties: {
       query: { type: 'string', description: 'Capacidade, ação ou nome procurado.' },
       package: { type: 'string', description: 'Restringe a descoberta a um package.' },

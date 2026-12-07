@@ -7,7 +7,8 @@ import { observeSkills, skillsMode } from '../../classification/skills.js'
 //   name: Instagram
 //   description: gerar/agendar conteúdo no Instagram
 //   language: pt-BR
-//   always: true          # (opcional) fixa a skill em todo prompt
+//   always: true               # (opcional) fixa a skill em todo prompt
+//   default_session_only: true # (opcional) fixa a skill apenas na sessão default
 //   ---
 //   <corpo com instruções especializadas>
 //
@@ -245,11 +246,11 @@ export async function composeSkills(sessionId = 'default', message = '', {
 } = {}) {
   // Cacheia somente a decisão de roteamento. O corpo é renderizado novamente em
   // toda composição para que eventos de contexto permaneçam realmente dinâmicos.
-  const skills = discover()
+  const skills = discover().filter(skill => !skill.defaultSessionOnly || sessionId === 'default')
   if (!skills.length) return { block: '', sources: [], requiredTools: [] }
 
-  const pinned = skills.filter(s => s.pinned)
-  const candidates = skills.filter(s => !s.pinned)
+  const pinned = skills.filter(s => s.pinned || s.defaultSessionOnly)
+  const candidates = skills.filter(s => !pinned.includes(s))
 
   const routing = await classifySkills(message, candidates, { dispatch, cache, mode, recommend })
   const explicitNames = explicitDevelopmentSkill(message, candidates)
@@ -293,7 +294,7 @@ export async function composeSkills(sessionId = 'default', message = '', {
       type: 'agent_md',
       name: s.name,
       path: s.path,
-      activation: s.pinned ? 'pinned' : explicitNames.includes(s.name) || protectedEligible.includes(s.name) ? 'explicit_development' : 'routed',
+      activation: pinned.includes(s) ? 'pinned' : explicitNames.includes(s.name) || protectedEligible.includes(s.name) ? 'explicit_development' : 'routed',
       hash: s.hash,
       estimatedTokens: Math.ceil(body.length / 4),
       tools: s.tools || [],

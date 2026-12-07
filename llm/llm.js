@@ -991,8 +991,16 @@ export async function callLLMStream({ system, messages, tools = [], model = null
           ? chunk.error
           : chunk.error.message || 'O provider encerrou o stream com erro.'
         const error = new Error(message)
-        error.code = chunk.error.type || chunk.error.code || 'stream_error'
+        error.code = chunk.error.code || chunk.error.type || 'stream_error'
+        void reader.cancel().catch(() => {})
         throw error
+      }
+
+      const antigravityProgress = chunk.antigravity_progress
+      if (antigravityProgress?.type === 'tool' || antigravityProgress?.type === 'subagent') {
+        const action = antigravityProgress.type === 'tool' ? 'Executando ferramenta' : 'Executando subagente'
+        const name = typeof antigravityProgress.name === 'string' ? antigravityProgress.name : ''
+        onProgress?.({ type: 'tool-step', name: name ? `${action} · ${name}` : action })
       }
 
       const delta = chunk.choices?.[0]?.delta

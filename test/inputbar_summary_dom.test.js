@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { compile } from 'svelte/compiler';
 import { JSDOM } from 'jsdom';
 
-for (const [pkg, component] of [['shell', 'InputBar']]) {
+for (const [pkg, component] of [['agent', 'InputBar2'], ['shell', 'InputBar']]) {
   test(`${pkg}: seleção aparece ao lado da seta e abaixo da barra`, async () => {
     const bundle = await build({
       entryPoints: [new URL(`../../${pkg}/views/${component}.svelte`, import.meta.url).pathname],

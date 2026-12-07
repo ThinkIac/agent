@@ -5,14 +5,16 @@ import test from 'node:test';
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 
-test('Shell defines a theme-aware, compact global scrollbar', async () => {
-  const [shell, shellTheme, sharedTheme] = await Promise.all([
+test('Agent and Shell define a theme-aware, compact global scrollbar', async () => {
+  const [home, shell, agentTheme, shellTheme, sharedTheme] = await Promise.all([
+    read('agent/views/Home.svelte'),
     read('shell/views/Index.svelte'),
+    read('agent/views/theme.js'),
     read('shell/views/theme.js'),
     read('shell/views/lib/workspace-theme.js'),
   ]);
 
-  for (const consumer of [shellTheme]) {
+  for (const consumer of [agentTheme, shellTheme]) {
     assert.match(consumer, /lib\/workspace-theme\.js/);
     assert.match(consumer, /applyThemeScrollbarToDocument/);
     assert.match(consumer, /applyThemeToDocument/);
@@ -24,6 +26,7 @@ test('Shell defines a theme-aware, compact global scrollbar', async () => {
     assert.match(source, /thinkiac-theme-scrollbar/);
   }
 
+  assert.match(home, /applyThemeToDocument\(iframeRefs\[tab\.id\]\?\.contentDocument\)/);
   assert.match(shell, /applyThemeToDocument\(iframeRefs\[tab\.id\]\?\.contentDocument\)/);
   assert.match(sharedTheme, /--thinkiac-scrollbar-thumb:\s*rgba\(245, 245, 245, \.14\)/);
   assert.match(sharedTheme, /--thinkiac-scrollbar-thumb-hover:\s*rgba\(245, 245, 245, \.30\)/);

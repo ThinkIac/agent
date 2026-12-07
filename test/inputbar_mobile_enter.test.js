@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const inputBarPath = new URL("../../shell/views/InputBar.svelte", import.meta.url);
+const inputBarPath = new URL("../views/InputBar2.svelte", import.meta.url);
 
 test("InputBar2 leaves Enter available for a new line on mobile", async () => {
   const source = await readFile(inputBarPath, "utf8");

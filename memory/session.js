@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto'
+import { getRuntimeExecutionContext } from '../core/runtime_execution_context.js'
 import { SessionWriter } from './session-writer.js'
 import { readFileSync, existsSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
@@ -47,7 +49,12 @@ export function getSession(id = 'default') {
       const isToolProtocolMessage = m => m?.role === 'tool' && typeof m.tool_call_id === 'string'
         || m?.role === 'assistant' && Array.isArray(m.tool_calls) && m.tool_calls.length > 0
       const cleanMessages = Array.isArray(raw.messages)
-        ? raw.messages
+        ? raw.messages.map((m, index) => {
+            if (!m || typeof m !== 'object') return m
+            const normalized = m.role === 'user' && m.content && typeof m.content === 'object' && typeof m.content.message === 'string'
+              ? { ...m, content: m.content.message, metadata: m.metadata ?? m.content.metadata } : m
+            return { ...normalized, id: normalized.id ?? normalized.metadata?.messageId ?? `legacy:${id}:${index}` }
+          })
             .filter(m => m && typeof m === 'object' && typeof m.content === 'string'
               && (m.content.trim().length > 0 || isToolProtocolMessage(m)))
             .map(m => ({
@@ -83,6 +90,9 @@ export function getSession(id = 'default') {
 export function pushMessage(sid, msg) {
   const s = getSession(sid)
   if (!msg?.role) msg.role = 'assistant'
+  if (!msg.id) msg.id = msg.metadata?.messageId || randomUUID()
+  const context = getRuntimeExecutionContext()
+  if (!msg.turnId && context?.sessionId === sid && context.turnId) msg.turnId = context.turnId
   if (!msg.createdAt) msg.createdAt = new Date().toISOString()
   s.messages.push(msg)
   save(s)
@@ -90,9 +100,17 @@ export function pushMessage(sid, msg) {
 export async function pushMessageAsync(sid, msg) {
   const s = getSession(sid)
   if (!msg?.role) msg.role = 'assistant'
+  if (!msg.id) msg.id = msg.metadata?.messageId || randomUUID()
+  const context = getRuntimeExecutionContext()
+  if (!msg.turnId && context?.sessionId === sid && context.turnId) msg.turnId = context.turnId
   if (!msg.createdAt) msg.createdAt = new Date().toISOString()
   s.messages.push(msg)
-  await sessionWriter.write(s)
+  try { await sessionWriter.write(s) }
+  catch (error) {
+    const index = s.messages.indexOf(msg)
+    if (index >= 0) s.messages.splice(index, 1)
+    throw error
+  }
 }
 export function getMessages(sid) { return getSession(sid).messages }
 

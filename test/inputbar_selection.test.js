@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
-for (const pkg of ['shell']) {
+for (const pkg of ['shell', 'agent']) {
   const input = read(`../../${pkg}/views/${pkg === 'shell' ? 'InputBar' : 'InputBar2'}.svelte`);
   test(`${pkg}: seções fechadas sem restaurar estado de abertura`, () => {
     assert.match(input, /let openSection = null;/);
@@ -16,7 +16,7 @@ for (const pkg of ['shell']) {
     const closes = [];
     let ok = true;
     const request = async () => ({ok, status: 500, json: async () => ({model: 'chosen'})});
-    const ctx = vm.createContext({modelSaving: false, modelOverride: 'auto', sessionId: 'test',
+    const ctx = vm.createContext({modelRequestGeneration: 0, modelSaving: false, modelOverride: 'auto', sessionId: 'test',
       agentRuntime: {request}, fetch: request, unwrapRouteData: x => x,
       closeSelectedSection: id => closes.push(id), console: {error() {}}});
     vm.runInContext(fn, ctx);
@@ -32,9 +32,9 @@ for (const pkg of ['shell']) {
   });
   test(`${pkg}: widget só recolhe com iframe, origem e sessão correspondentes`, () => {
     const widget = read(`../../${pkg}/views/components/PackageWidget.svelte`);
-    const fn = widget.slice(widget.indexOf('    function onMessage(ev)'), widget.indexOf('    function syncFrameTheme'));
-    const frame = {}, events = [];
-    const ctx = vm.createContext({iframeEl: {contentWindow: frame}, source: 'test',
+    const fn = widget.slice(widget.indexOf('    function onMessage(ev)'), widget.indexOf('    // Cleanup'));
+    const frame = { postMessage() {} }, events = [];
+    const ctx = vm.createContext({iframeEl: {contentWindow: frame}, source: 'test', theme: 'dark',
       window: {location: {origin: 'https://test.local'}}, dispatch: e => events.push(e)});
     vm.runInContext(fn, ctx);
     const event = {source: frame, origin: 'https://test.local', data: {source:'agent', type:'widget:selection', detail: {sessionId: 'test'}}};

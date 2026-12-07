@@ -152,6 +152,21 @@ async function getHistory(req, res, ctx) {
         // tool_calls e conteúdo vazio são parte do protocolo, não ruído: o
         // MessageList usa esses registros para reconstruir as etapas ReAct ao
         // reabrir/reconciliar a sessão.
+        // Copy calls before enriching them; leave the persisted LLM protocol intact.
+        const calls = new Map();
+        messages = messages.map((message, index) => {
+            const copy = { ...message, id: message.id ?? message.metadata?.messageId ?? `legacy:${sessionId}:${index}` };
+            if (Array.isArray(message.tool_calls)) copy.tool_calls = message.tool_calls.map(call => {
+                const cloned = { ...call };
+                if (call.id) calls.set(call.id, cloned);
+                return cloned;
+            });
+            if (message.role === 'tool' && calls.has(message.tool_call_id)) {
+                calls.get(message.tool_call_id).result = message.content;
+            }
+            return copy;
+        });
+
         const filtered = messages.filter(m => {
             if (m.role === 'tool') return false;          // resultados de tool calls
             if (m.role === 'assistant' && !m.content

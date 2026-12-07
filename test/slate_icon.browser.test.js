@@ -16,6 +16,7 @@ const packages = path.join(repository, 'packages');
 
 const implementations = [
   ['shell', path.join(packages, 'shell/views/components/SlateIcon.svelte')],
+  ['agent', path.join(packages, 'agent/views/components/SlateIcon.svelte')],
 ];
 
 for (const [surface, componentPath] of implementations) {

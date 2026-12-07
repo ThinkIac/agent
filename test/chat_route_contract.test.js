@@ -36,18 +36,16 @@ test('the composer only clears a message after explicit server acceptance', () =
 
 test('reconnect preserves an optimistic message until replay confirms it', () => {
   assert.match(home, /const hasLocalEcho = cached\?\.some/)
-  assert.match(home, /\(staleStreaming \|\| loadingMap\[sid\]\) && !hasLocalEcho/)
+  assert.match(home, /cached\?\.length \|\| staleStreaming \|\| loadingMap\[sid\] \|\| hasLocalEcho/)
   assert.match(home, /if \(!cached\?\.length\)/)
 })
 
-test('late history hydration cannot erase a message sent while loading', () => {
-  assert.match(home, /const liveHistory = sessionCache\[sid\]/)
-  assert.match(home, /liveHistory\?\.some\(\(item\) => item\?\._localEchoContent\)/)
-  assert.match(home, /history = liveHistory/)
+test('late history hydration merges concurrent messages into the server snapshot', () => {
+  assert.match(home, /mergeHistorySnapshot\(loadedHistory, sessionCache\[sid\] \|\| \[\], historyBefore\)/)
 })
 
 test('retry reuses a server checkpoint and normal turns checkpoint the user input early', () => {
   assert.match(chatRoutes, /retry = false/)
   assert.match(chatRoutes, /persistUserMessageEarly: true/)
-  assert.match(chatRoutes, /reuseLastUserMessage: retry/)
+  assert.match(chatRoutes, /reuseLastUserMessage: true/)
 })
