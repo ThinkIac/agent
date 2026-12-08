@@ -62,7 +62,11 @@ export async function chat(req) {
         const workspace = await resolveWorkspaceSelection(workspaceResolver, getSessionWorkspace(session_id))
         const response = await runAgent(message, session_id, (progress) => {
             pushAgentStatus(session_id, 'running', progress?.label ?? '')
-        }, null, { cwd: workspace?.path, messageMetadata: workspace ? { workspace } : undefined })
+        }, null, {
+            cwd: workspace?.path,
+            messageMetadata: workspace ? { workspace } : undefined,
+            memorySubject: req.principal?.type === 'user' ? req.principal.subject : null,
+        })
         
         pushAgentStatus(session_id, 'done', response)
         return { data: { response, session_id } }
