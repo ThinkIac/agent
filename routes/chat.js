@@ -278,6 +278,7 @@ async function startTurn(session_id, message, metadata = {}, { retry = false, su
         persistUserMessageEarly: true,
         reuseLastUserMessage: retry,
         cwd: workspace?.path,
+        memorySubject: subject,
         onInputTrace: ({ text, inputTrace }) => emit(session_id, 'input_trace', { text, inputTrace }),
       })
 
@@ -483,6 +484,7 @@ export async function chatStream(req, res) {
     }, abortController.signal, {
       persistUserMessageEarly: true,
       reuseLastUserMessage: retry === true,
+      memorySubject: requestSubject(req),
     })
 
     const terminal = send('done', { response, session_id, usage: getTurnUsage(session_id) })
