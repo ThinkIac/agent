@@ -804,7 +804,8 @@ async function buildSystem(
   addPromptBlock = null,
   userMessage = '',
   runId = null,
-  androidAllowlist = null
+  androidAllowlist = null,
+  learnedContext = ''
 ) {
   const { agentMeta, prefMeta, prefBody } = loadConf()
 
@@ -1065,6 +1066,7 @@ ${bagStr}`
     promptFragment({ id: 'runtime-catalog', source: 'logos:tools', content: runtimeCatalog, priority: 90, trust: 'system' }),
     promptFragment({ id: 'bag', source: 'bags:session', content: bagSection, maxTokens: 2000, priority: 85, trust: 'untrusted' }),
     promptFragment({ id: 'operational-bag', source: 'agent:bag', content: operationalBagPrompt(getConfig(), durableRuns.get(runId)), maxTokens: 2000, priority: 86, trust: 'untrusted' }),
+    promptFragment({ id: 'learned-memory', source: 'memory:turn', content: learnedContext, maxTokens: 500, priority: 88, trust: 'untrusted' }),
     promptFragment({ id: 'memory', source: 'memory:session', content: refinedContext, maxTokens: 2000, priority: 80, trust: 'context' }),
     promptFragment({ id: 'os-context', source: 'logos:os-context', content: osContextSection, priority: 75, trust: 'context' }),
     promptFragment({ id: 'experience', source: 'classification:experience', content: experienceSection, priority: 70, trust: 'context' }),
@@ -1077,7 +1079,7 @@ ${bagStr}`
   const section = id => compiledSections.get(id) || ''
 
   const ctx = {
-    refinedContext: section('memory'), personality: section('personality'), skillsBlock: section('skills'),
+    refinedContext: section('learned-memory') + section('memory'), personality: section('personality'), skillsBlock: section('skills'),
     proactiveCtx: section('proactive'), resetNote: section('reset'), osContextSection: section('os-context'), bagSection: section('bag') + section('operational-bag'),
     contextsSection: section('runtime-contexts'), experienceSection: section('experience'), promptBlocks: section('prompt-blocks'), stabilityReceipt: section('stability-receipt'), sessionSection: section('session'),
     localTime, provider, model, runtimeCatalog: section('runtime-catalog'), snapshot: section('workspace'),
@@ -1097,7 +1099,7 @@ ${bagStr}`
 
   if (!result) {
     // Fallback (template ausente ou erro de render): mesma saída, sem skills.
-    result = `${section('memory')}${section('personality')}${section('skills')}${section('proactive')}${section('reset')}${section('stability-receipt')}${section('os-context')}${section('bag')}${section('operational-bag')}${section('runtime-contexts')}${section('experience')}${section('prompt-blocks')}${section('session')}
+    result = `${section('learned-memory')}${section('memory')}${section('personality')}${section('skills')}${section('proactive')}${section('reset')}${section('stability-receipt')}${section('os-context')}${section('bag')}${section('operational-bag')}${section('runtime-contexts')}${section('experience')}${section('prompt-blocks')}${section('session')}
 
 ## Horario Atual: ${localTime}
 ## Modelo: ${provider} / ${model}
@@ -1344,6 +1346,25 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
     const promptBlocksWithSpecialist = specialistBlock
       ? [...baseBlocks, ...optionBlocks, specialistBlock]
       : [...baseBlocks, ...optionBlocks]
+    const turnContext = !opts.origin && !getSession(sessionId).work && !privacyForSession(sessionId)
+      ? {
+          cwd: opts.cwd,
+          workspaceRoot: PROJECT_DIR,
+          request: message,
+          sessionId,
+          subject: opts.memorySubject,
+          turnId: opts.messageMetadata?.messageId || durableRunId,
+        }
+      : null
+    let learnedContext = ''
+    if (turnContext) {
+      try {
+        const result = await $('agent:turn:memory', { ...turnContext, phase: 'recall' })
+        if (typeof result?.context === 'string') learnedContext = result.context
+      } catch {
+        console.warn('[Agent] Falha ao consultar memória do turno')
+      }
+    }
     const builtSystem = await buildSystem(
       getSummaryContext(sessionId),
       sessionId,
@@ -1353,6 +1374,7 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
       finalMessage,
       durableRunId,
       opts.toolAllowlist && activeSpecialistForPrompt?.toolsAllowlist ? opts.toolAllowlist.filter(name => activeSpecialistForPrompt.toolsAllowlist.includes(name)) : opts.toolAllowlist || activeSpecialistForPrompt?.toolsAllowlist || null,
+      learnedContext,
     )
     try {
       opts.onInputTrace?.({ text: finalMessage, inputTrace: builtSystem.inputTrace })
@@ -1396,6 +1418,26 @@ async function runAgentTurn(message, sessionId = 'default', onProgress = null, a
     });
     recordBagEvent(getConfig(), durableRuns.get(durableRunId), { key: `${durableRunId}:delivery`, type: 'delivery', payload: { text: String(response).slice(0, 8000), epistemicStatus: 'assistant_reported' } })
     durableRuns.complete(durableRunId, response)
+    if (turnContext && !abortSignal?.aborted && !opts.resume && !privacyForSession(sessionId)) {
+      try {
+        await $('agent:turn:memory', {
+          ...turnContext, phase: 'learn', response,
+          async generateText({ system, messages }) {
+            const timeout = AbortSignal.timeout(4500)
+            const signal = abortSignal ? AbortSignal.any([abortSignal, timeout]) : timeout
+            const result = await callLLM({
+              system, messages,
+              tools: [], strictTools: true, cliOpts: { requireGovernedTools: true },
+              requirements: { requires: { modalities: ['text:input'] } },
+              abortSignal: signal,
+            })
+            return signal.aborted ? '' : parseResponse(result).text
+          },
+        })
+      } catch {
+        console.warn('[Agent] Falha ao processar memória do turno')
+      }
+    }
     return response;
   } catch (error) {
     if (opts.resume) {
